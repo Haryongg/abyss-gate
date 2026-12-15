@@ -1715,7 +1715,7 @@ function triggerEvent(id){
   S.event={id:e.id,day:S.day,turn:S.turn};
   S.evHist.push(e.id);
   if(S.evHist.length>8)S.evHist.shift();
-  S.evCool=9;
+  S.evCool=6;
   S.evCount=(S.evCount||0)+1;
   story(e.line);
   logEntry('warn','사건 — '+e.n+'. 아래 선택지에서 대응을 골라라.');
@@ -1726,7 +1726,7 @@ function maybeEvent(why){
   if(S.ending||S.event||S.raid||S.enc)return false;
   if(S.signal>0)return false;
   if(S.evCool>0){S.evCool--;return false;}
-  const p=why==='morning'?(S.day<=2?0.75:0.55):(0.09+struggle()*0.03);
+  const p=why==='morning'?(S.day<=2?0.8:0.6):(0.13+struggle()*0.03);
   if(!chance(p))return false;
   return triggerEvent();
 }
@@ -1743,7 +1743,7 @@ function resolveEvent(idx){
   logEntry('cmd',c.t,null,'대응');
   try{ if(c.run)c.run(); }catch(e){ sys('대응 도중 상황이 어긋났다.'); }
   S.event=null;
-  S.evCool=Math.max(S.evCool,7);
+  S.evCool=Math.max(S.evCool,6);
   checkDeath();
   render();save();
   return true;
@@ -1777,7 +1777,7 @@ function renderEventCard(){
   const wrap=$('#eventCard');
   if(!wrap)return;
   const d=evDef();
-  if(!d){wrap.hidden=true;return;}
+  if(!d){if(S.event)S.event=null;wrap.hidden=true;return;}
   wrap.hidden=false;
   $('#evTag').textContent='사건';
   $('#evTitle').textContent=d.n;
