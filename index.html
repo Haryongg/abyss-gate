@@ -978,29 +978,29 @@ const LEGENDS=[
     line:'심연의 문을 지키다 버려진 검. 날은 무뎠지만 무게가 정직하다.'},
   {id:'ashdagger', base:true, n:'잿더미의 단검', kind:'dagger', atk:22, bonus:{luck:1,agi:1},
     line:'재만 남은 자리에서 주워진 단검. 손에 쥐면 아직 미지근하다.'},
-  {id:'dawnblade', e:'true', n:'성화의 대검', kind:'sword', atk:34, bonus:{str:3,luck:2},
+  {id:'dawnblade', e:'true', n:'성화의 대검', kind:'sword', atk:34, el:'fire', bonus:{str:3,luck:2},
     line:'꺼졌던 성화의 심지가 검날을 따라 붉게 든다. 빼앗지 않고 부른 자의 손에서만 잡힌다.'},
-  {id:'frostblade', e:'hidden', n:'심연의 서리검', kind:'sword', atk:32, bonus:{int:2,agi:2},
+  {id:'frostblade', e:'hidden', n:'심연의 서리검', kind:'sword', atk:32, el:'ice', bonus:{int:2,agi:2},
     line:'계약서의 빈칸에서 길어 올린 얼음. 이름을 지운 자리를 검날이 대신 기억한다.'},
-  {id:'breakeraxe', e:'breaker', n:'부순 어깨의 대부', kind:'axe', atk:33, bonus:{str:2,agi:1},
+  {id:'breakeraxe', e:'breaker', n:'부순 어깨의 대부', kind:'axe', atk:33, el:'earth', bonus:{str:2,agi:1},
     line:'봉인을 이해하지 않고 부순 자의 무게. 무엇이든 열 수 있지만, 닫지는 못한다.'},
-  {id:'gamblerdagger', e:'gambler', n:'도박사의 비수', kind:'dagger', atk:28, bonus:{luck:4},
+  {id:'gamblerdagger', e:'gambler', n:'도박사의 비수', kind:'dagger', atk:28, el:'elec', bonus:{luck:4},
     line:'주사위 눈이 새겨진 날. 여섯이 나올 때마다 조금 더 깊이 들어간다.'},
-  {id:'oathbook', e:'normal', n:'잿빛 서약의 마도서', kind:'book', atk:30, bonus:{int:3},
+  {id:'oathbook', e:'normal', n:'잿빛 서약의 마도서', kind:'book', atk:30, el:'arcane', bonus:{int:3},
     line:'문을 닫고 돌아온 자의 기록. 마지막 장은 아직 비어 있다.'},
   {id:'jesterbow', e:'gag', n:'웃는 광대의 석궁', kind:'crossbow', atk:27, bonus:{luck:2,agi:2},
     line:'쏘면 웃음소리가 난다. 맞은 쪽도 웃는다. 그게 문제다.'},
-  {id:'mazestaff', e:'maze', n:'미궁의 끝을 읽는 지팡이', kind:'staff', atk:30, bonus:{int:2,luck:2},
+  {id:'mazestaff', e:'maze', n:'미궁의 끝을 읽는 지팡이', kind:'staff', atk:30, el:'arcane', bonus:{int:2,luck:2},
     line:'길이 끊긴 자리에 서서, 끊긴 길을 읽어 준다.'},
-  {id:'ashenaxe', e:'ash', n:'재를 삼킨 도끼', kind:'axe', atk:29, bonus:{str:2,luck:1},
+  {id:'ashenaxe', e:'ash', n:'재를 삼킨 도끼', kind:'axe', atk:29, el:'fire', bonus:{str:2,luck:1},
     line:'한 번 죽은 자의 손에 남은 무게. 재가 다시 불이 되지는 않아도, 도끼는 아직 무겁다.'},
-  {id:'namelessbook', e:'nameless', n:'이름 없는 자의 책', kind:'book', atk:29, bonus:{int:2,str:1},
+  {id:'namelessbook', e:'nameless', n:'이름 없는 자의 책', kind:'book', atk:29, el:'arcane', bonus:{int:2,str:1},
     line:'표지에 이름이 없다. 읽는 동안에만 당신의 이름이 적힌다.'},
-  {id:'swordlordblade', e:'swordlord', n:'검왕의 마지막 검', kind:'sword', atk:33, bonus:{str:4},
+  {id:'swordlordblade', e:'swordlord', n:'검왕의 마지막 검', kind:'sword', atk:33, el:'arcane', bonus:{str:4},
     line:'검을 버리지 않은 자가 마지막으로 든 검. 부러진 적이 없다.'},
-  {id:'primestaff', e:'sage', n:'태초의 지팡이', kind:'staff', atk:31, bonus:{int:4},
+  {id:'primestaff', e:'sage', n:'태초의 지팡이', kind:'staff', atk:31, el:'arcane', bonus:{int:4},
     line:'모든 룬의 첫 획. 이 지팡이로 그은 선은 아직 지워지지 않았다.'},
-  {id:'windbow', e:'wind', n:'바람의 신궁', kind:'bow', atk:30, bonus:{agi:4},
+  {id:'windbow', e:'wind', n:'바람의 신궁', kind:'bow', atk:30, el:'elec', bonus:{agi:4},
     line:'시위를 놓지 않아도 화살이 먼저 날아간다. 바람이 대신 당겨 준다.'},
   {id:'golddagger', e:'gold', n:'황금의 단검', kind:'dagger', atk:26, bonus:{luck:3,int:1},
     line:'값을 매길 수 없는 것을 값으로 바꾸는 날. 베면 금화 소리가 난다.'}
@@ -1023,10 +1023,13 @@ function pickLegend(){
 function mkLegend(L){
   if(!L) return null;
   const bonus = Object.assign({}, L.bonus || {});
+  const el = L.el || null;
+  const elTag = (el && EL[el]) ? EL[el].ic+EL[el].n : '';
   const optTxt = STATKEYS.filter(function(s){ return bonus[s]; }).map(function(s){ return STAT[s].n+' +'+bonus[s]; }).join(', ');
-  return { uid:uid('w'), type:'weapon', kind:L.kind, tier:4, tierName:'전설', legend:L.id,
+  const tail = [elTag, optTxt].filter(Boolean).join(', ');
+  return { uid:uid('w'), type:'weapon', kind:L.kind, tier:4, tierName:'전설', legend:L.id, el:el,
     grade:'legend', gradeN:'전설', atk:L.atk, bonus:bonus, lore:L.line,
-    name:'[전설] '+L.n+(optTxt ? ' ['+optTxt+']' : ''), ic:KIND[L.kind].ic };
+    name:'[전설] '+L.n+(tail ? ' ['+tail+']' : ''), ic:KIND[L.kind].ic };
 }
 
 /* ---------- scene art ---------- */
@@ -1287,6 +1290,8 @@ function artHTML(key){
 
 /* ---------- item factories ---------- */
 function uid(p){ return p + Date.now().toString(36) + rnd(99999).toString(36); }
+const EL_POOL=['fire','ice','elec','earth','arcane'];
+const EL_PRE={fire:'화염의',ice:'서리의',elec:'뇌전의',earth:'대지의',arcane:'비전의'};
 function mkWeapon(kind, tierIdx, plain){
   const t = TIERS[clamp(parseInt(tierIdx,10)||0, 0, 4)];
   const g = GRADES[t.g];
@@ -1297,10 +1302,17 @@ function mkWeapon(kind, tierIdx, plain){
       bonus[pool[i]] = (bonus[pool[i]]||0) + 1 + (t.g>=2 ? 1 : 0) + (Math.random()<0.35 ? 1 : 0);
     }
   }
+  let el = null;
+  if(!plain && t.r >= 1 && Math.random() < (t.r >= 2 ? 0.72 : 0.45)){
+    el = pick(EL_POOL);
+  }
   const atk = t.atk + (t.g>=3 ? rnd(3)+1 : (t.g>=2 ? rnd(2) : 0));
+  const elTag = (el && EL[el]) ? EL[el].ic+EL[el].n : '';
   const optTxt = STATKEYS.filter(function(s){ return bonus[s]; }).map(function(s){ return STAT[s].n+' +'+bonus[s]; }).join(', ');
-  return { uid:uid('w'), type:'weapon', kind:kind, tier:t.r, tierName:t.n, grade:g.k, gradeN:g.n, atk:atk, bonus:bonus,
-    name: t.n+' '+KIND[kind].n + (optTxt ? ' ['+optTxt+']' : ''), ic:KIND[kind].ic };
+  const tail = [elTag, optTxt].filter(Boolean).join(', ');
+  const baseName = el ? (EL_PRE[el]+' '+KIND[kind].n) : (t.n+' '+KIND[kind].n);
+  return { uid:uid('w'), type:'weapon', kind:kind, tier:t.r, tierName:t.n, grade:g.k, gradeN:g.n, atk:atk, el:el, bonus:bonus,
+    name: (el ? t.n+' '+baseName : baseName) + (tail ? ' ['+tail+']' : ''), ic:KIND[kind].ic };
 }
 function mkPotion(kind){
   const p = POTION[kind] || POTION.heal;
@@ -2775,8 +2787,11 @@ function combatChoices(node){
   const nf = node.fight || { dc:10 };
   const st = atkStat();
   const intent = S.fight && S.fight.intent;
+  const wEl = (S.weapon && S.weapon.el) ? S.weapon.el : null;
   const out = [{
     kind:'attack', label: (S.weapon ? KIND[S.weapon.kind].n : '맨손')+'으로 공격한다',
+    note: (wEl && EL[wEl]) ? EL[wEl].ic+' '+EL[wEl].n+' 속성 공격' : null,
+    el: wEl,
     check:{ stat:st, dc:(nf.dc||10) }, dmgBase:(S.weapon ? S.weapon.atk : 1),
     dmgBonus: (intent && intent.type === 'charge') ? 2 : 0,
     winText: S.weapon ? '정확히 꽂힌다. 돌가루가 튄다.' : '주먹이 정확히 박힌다. 손등이 얼얼하다.',
