@@ -2468,6 +2468,13 @@ function specDue(){
   if((S.depth || 1) >= base + 2) return true;
   return topStat() >= 20;
 }
+function trainPick(stat, msg){
+  return function(){
+    const d = 1 + rnd(6);
+    const fx = {}; fx[stat] = d;
+    return { roll:{ kind:'train', stat:stat, die:d }, fx:fx, text:msg+' (주사위 '+d+' → '+STAT[stat].n+' +'+d+')', next:'@next' };
+  };
+}
 function growthNode(){
   const d = S.depth;
   const g = S.flags.growthStat;
@@ -2481,10 +2488,10 @@ function growthNode(){
     text:['굴을 나와 잠깐 앉는다. 방금 지나온 것이 몸에 남아 있다.'+(g ? ' ('+STAT[g].n+' +1)' : ''),
           lines[(d||1)%lines.length]],
     choices:[
-      { label:'힘을 단련한다', fx:{str:2}, result:'팔이 무거워졌다가 가벼워진다. 무게를 견디는 법을 몸이 외웠다.', next:'@next' },
-      { label:'몸을 가볍게 만든다', fx:{agi:2}, result:'발목을 푼다. 돌바닥이 조금 덜 미끄럽게 느껴진다.', next:'@next' },
-      { label:'지식을 새긴다', fx:{int:2}, result:'지나온 룬과 벽화를 머릿속에서 다시 그린다. 선이 조금 더 선명해진다.', next:'@next' },
-      { label:'운을 빈다', fx:{luck:2}, result:'주머니 속 주사위를 한 번 굴린다. 이번엔 여섯. 기분 탓이어도 좋다.', next:'@next' },
+      { label:'힘을 단련한다', extraTags:[['check','주사위 1~6']], onPick:trainPick('str','팔이 무거워졌다가 가벼워진다. 무게를 견디는 법을 몸이 외웠다.') },
+      { label:'몸을 가볍게 만든다', extraTags:[['check','주사위 1~6']], onPick:trainPick('agi','발목을 푼다. 돌바닥이 조금 덜 미끄럽게 느껴진다.') },
+      { label:'지식을 새긴다', extraTags:[['check','주사위 1~6']], onPick:trainPick('int','지나온 룬과 벽화를 머릿속에서 다시 그린다. 선이 조금 더 선명해진다.') },
+      { label:'운을 빈다', extraTags:[['check','주사위 1~6']], onPick:trainPick('luck','주머니 속 주사위를 한 번 굴린다. 기분 탓이어도 좋다.') },
       { label:'상처를 돌본다', fx:{hp:24,mp:14}, result:'천을 찢어 상처를 묶고, 숨을 고른다. 아직 걸을 만하다.', next:'@next' }
     ] };
 }
@@ -3543,6 +3550,9 @@ function dieHTML(n){
 
 function rollLine(r, compact){
   if(!r) return '';
+  if(r.kind === 'train'){
+    return '<span class="roll ok">'+dieHTML(r.die)+' 주사위 '+r.die+' → '+STAT[r.stat].n+' +'+r.die+'</span>';
+  }
   if(r.kind === 'dice'){
     return '<span class="roll '+(r.total>=r.dc?'ok':'no')+'">'+dieHTML(r.die)+' 운 '+r.base+' + 주사위 '+r.die+' = '+r.total+'</span>';
   }
