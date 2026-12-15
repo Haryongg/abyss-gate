@@ -18,7 +18,6 @@
 function q(id){ return document.getElementById(id).contentWindow; }
 window.setup = function(){
   var w = q('phone'), z = w.__zs;
-  z.closeSheet();
   z.newRun('normal','ZMB-CHK001');
   z.S.day = 5; z.S.turn = 0; z.S.zone = 'mart';
   z.S.hp = 78; z.S.food = 41; z.S.water = 33; z.S.infection = 12; z.S.noise = 34;
