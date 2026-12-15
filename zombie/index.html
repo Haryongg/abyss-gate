@@ -1573,9 +1573,9 @@ function renderGoals(){
   const g=goalState();
   const rows=[['survive','#goalSurvive','#goalSurviveBar'],['rescue','#goalRescue','#goalRescueBar'],['base','#goalBase','#goalBaseBar']];
   rows.forEach(function(r){
-    const cell=$('#'+r[1]);
+    const cell=$(r[1]);
     if(cell){cell.textContent=g[r[0]].v;cell.title=g[r[0]].sub;}
-    const bar=$('#'+r[2]);
+    const bar=$(r[2]);
     if(bar&&bar.style)bar.style.width=clamp(g[r[0]].pct)+'%';
     const box=document.querySelector('.goal[data-k="'+r[0]+'"]');
     if(box&&box.classList)box.classList.toggle('ready',!!g[r[0]].ready);
