@@ -1586,8 +1586,7 @@ let bannerAct=null;
 function statusWarning(){
   if(S.ending)return null;
   if(S.raid){
-    const r=S.raid;
-    return {kind:'raid',text:'습격 '+r.round+'/'+r.total+' — 압박 '+Math.round(r.push)+'%. 문이 밀리고 있다.',action:'바리케이드를 밀어낸다',label:'방어 태세'};
+    return {kind:'raid',text:'좀비 무리가 문을 밀고 있다. 파상마다 압박이 오른다.',action:'바리케이드를 밀어낸다',label:'방어 태세'};
   }
   if(S.enc){
     return {kind:'enc',text:'공격은 받고 있다 — '+S.enc.list.length+'개체. 먼저 처리해야 한다.',action:S.hp<=30?'도망친다':'공격한다',label:S.hp<=30?'도주':'전투'};
