@@ -1419,8 +1419,9 @@ function struggle(){
 function apply(d){
   const out=[];
   const put=(label,val,suffix)=>{
-    if(!val)return;
-    out.push({t:label+' '+(val>0?'+':'')+val+(suffix||''),up:val>0});
+    const rv=Math.round(val);
+    if(!rv)return;
+    out.push({t:label+' '+(rv>0?'+':'')+rv+(suffix||''),up:rv>0});
   };
   if(d.hp){const before=S.hp;S.hp=clamp(S.hp+d.hp);put('체력',S.hp-before);
     if(d.hp<0&&S.hp<before)traceHurt(before-S.hp);}
