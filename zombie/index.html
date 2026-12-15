@@ -2319,9 +2319,9 @@ const EVENTS=[
     line:'빗줄기가 옥상을 때린다. 빗물통 뚜껑이 열린 채 뒤집혀 있다.',
     text:'받을 수 있는 건 한 번뿐이다. 물을 채우면 방벽과 몸이 젖고, 방벽을 덮으면 물은 버려야 한다.',
     choices:[
-      EV('빗물을 받는다','생수 +2 · 수분 +8 · 방벽 -12 · 젖은 몸(감염 +6)',()=>{
+      EV('빗물을 받는다','생수 +2 · 수분 +8 · 방벽 -8~14 · 젖은 몸(감염 +4~8)',()=>{
         narr('양동이와 병을 꺼내 빗줄기 아래에 늘어놓았다. 손이 금세 얼얼해진다.');
-        logEntry('good','물을 채웠다. 판자 두 장은 물을 먹고 휘었다.',apply({items:{water:2},water:8,barricade:-12,infection:6,noise:2}));
+        logEntry('good','물을 채웠다. 판자 두 장은 물을 먹고 휘었다.',apply({items:{water:2},water:8,barricade:-rnd(8,14),infection:rnd(4,8),noise:2}));
       },()=>true),
       EV('방벽부터 덮는다','천 -1 · 방벽 유지 · 물은 포기',()=>{
         addItem('cloth',-1);
@@ -2343,33 +2343,33 @@ const EVENTS=[
         narr('물을 통째로 부었다. 하얀 김이 올라오고, 타는 냄새가 비린내로 바뀐다.');
         logEntry('good','불길이 꺼졌다. 판자 끝만 그을렸다.',apply({barricade:-4,noise:4}));
       },()=>have('water')>=2||S.water>=25,'부을 물이 없다'),
-      EV('판자와 천으로 덮는다','천 -1 · 방벽 -8 · 연기(체력 -)',()=>{
+      EV('판자와 천으로 덮는다','천 -1 · 방벽 -6~10 · 연기(체력 -2~6)',()=>{
         addItem('cloth',-1);
-        const dmg=compHas('firefighter')?-2:-5;
+        const dmg=compHas('firefighter')?-rnd(1,3):-rnd(2,6);
         narr(compHas('firefighter')?'오세라가 숨을 참고 천을 불 위에 내리눌렀다. 각을 정확히 잡았다.':'젖은 천을 덮었다. 연기가 얼굴로 몰려온다.');
-        logEntry('good','산소가 끊기자 불이 죽는다.',apply({barricade:-8,hp:dmg}));
+        logEntry('good','산소가 끊기자 불이 죽는다.',apply({barricade:-rnd(6,10),hp:dmg}));
       },()=>have('cloth')>=1,'덮을 천이 없다'),
-      EV('그냥 둔다','방벽 -26 · 체력 -14 · 감염 +8',()=>{
+      EV('그냥 둔다','방벽 -20~30 · 체력 -10~16 · 감염 +6~10',()=>{
         const h=compHas('firefighter')?0.5:1;
         narr('연기가 난간 너머로 길게 흘러간다. 누군가 뒤에서 욕을 삼킨다.');
         hit('불이 판자를 다 먹고 나서야 꺼졌다.',
-          apply({barricade:-Math.round(26*h),hp:-Math.round(14*h),infection:Math.round(8*h),noise:8}));
+          apply({barricade:-Math.round(rnd(20,30)*h),hp:-Math.round(rnd(10,16)*h),infection:Math.round(rnd(6,10)*h),noise:8}));
       },()=>true)
     ]},
   {id:'supply',n:'수상한 보급품',
     line:'계단참에 군용 상자가 놓여 있다. 테이프가 새로 감겨 있다.',
     text:'누가 왜 여기 두고 갔는지 알 수 없다. 안에는 식량과 부품이 보이지만, 상자 주변 먼지가 이상하게 고르다.',
     choices:[
-      EV('전부 챙긴다','식량 +3 · 부품 +2 · 감염 +12 · 함정 위험',()=>{
+      EV('전부 챙긴다','식량 +3 · 부품 +2 · 감염 +8~14 · 함정 위험',()=>{
         narr('상자를 통째로 열었다. 통조림 냄새가 확 퍼진다. 손에 묻은 것이 미끈하다.');
-        logEntry('good','값나가는 것을 챙겼다.',apply({items:{food:3,part:2},infection:12,noise:4}));
+        logEntry('good','값나가는 것을 챙겼다.',apply({items:{food:3,part:2},infection:rnd(8,14),noise:4}));
         if(chance(compHas('cop')?0.12:0.3)){
-          hit('상자 밑에 붙은 덫이 손목을 물었다.',apply({hp:-12}));
+          hit('상자 밑에 붙은 덫이 손목을 물었다.',apply({hp:-rnd(8,14)}));
         }
       },()=>true),
-      EV('조금만 챙긴다','식량 +1 · 부품 +1 · 감염 +3',()=>{
+      EV('조금만 챙긴다','식량 +1 · 부품 +1 · 감염 +1~5',()=>{
         narr('겉에 놓인 것만 집어 들고 상자는 그대로 두었다. 손끝이 조금 얼얼하다.');
-        logEntry('good','적당히 챙겼다.',apply({items:{food:1,part:1},infection:3}));
+        logEntry('good','적당히 챙겼다.',apply({items:{food:1,part:1},infection:rnd(1,5)}));
       },()=>true),
       EV('지나친다','소음 -4 · 아무것도 얻지 않는다',()=>{
         apply({noise:-4});
@@ -2441,12 +2441,12 @@ const EVENTS=[
         narr('찢어진 곳을 닦고 테이프를 세 겹 감았다. 물줄기가 뚝 끊긴다.');
         logEntry('good','남은 물을 병에 옮겨 담았다.',apply({items:{water:1}}));
       },()=>have('tape')>=1,'테이프가 없다'),
-      EV('다 받아 마신다','수분 +20 · 감염 +5',()=>{
+      EV('다 받아 마신다','수분 +20 · 감염 +3~7',()=>{
         narr('흐르는 물을 손으로 받아 마셨다. 미지근하고 흙내가 난다. 그래도 목은 축여진다.');
-        logEntry('warn','물은 몸에 들어갔지만 물통은 비었다.',apply({water:20,infection:5}));
+        logEntry('warn','물은 몸에 들어갔지만 물통은 비었다.',apply({water:20,infection:rnd(3,7)}));
       },()=>true),
-      EV('놔둔다','수분 -12 · 방벽 -6',()=>{
-        apply({water:-12,barricade:-6});
+      EV('놔둔다','수분 -12 · 방벽 -4~8',()=>{
+        apply({water:-12,barricade:-rnd(4,8)});
         narr('물이 바닥을 적시고 바리케이드 아래로 스며든다. 나중에 고치면 된다고 생각했다.');
       },()=>true)
     ]},
@@ -2478,8 +2478,8 @@ const EVENTS=[
     text:'신뢰가 얇아진 사람의 눈은 자꾸 문 쪽을 본다. 말로 풀 수도, 가진 것으로 증명할 수도, 모른 척할 수도 있다.',
     when:function(){return (S.comps||[]).some(function(k){return condOf(k).trust<=40})},
     choices:[
-      EV('새벽까지 함께 불을 지킨다','체력 -4 · 모두 신뢰 +8',function(){
-        apply({hp:-4,noise:-2});trustAll(8);
+      EV('새벽까지 함께 불을 지킨다','체력 -2~6 · 모두 신뢰 +8',function(){
+        apply({hp:-rnd(2,6),noise:-2});trustAll(8);
         narr('말없이 장작을 나눠 넣었다. 새벽에 그가 먼저 입을 열었다. "...고맙다."');
         logEntry('good','않아진 신뢰가 조금 두꺼워졌다.');
       },function(){return true}),
@@ -2510,8 +2510,8 @@ const EVENTS=[
         trustAll(-4);
         apply({noise:-6});
       },function(){return (S.comps||[]).length>0},'내보낼 동료가 없다'),
-      EV('먼저 손을 잡는다','체력 -6 · 모두 신뢰 +15',function(){
-        apply({hp:-6});trustAll(15);
+      EV('먼저 손을 잡는다','체력 -4~8 · 모두 신뢰 +15',function(){
+        apply({hp:-rnd(4,8)});trustAll(15);
         narr('먼저 손을 내밀었다. 그는 잡지 않았다. 대신 가방을 도로 열어 식량을 꺼내 놓았다.');
         logEntry('good','믿음을 다시 걸었다. 대가는 몸이 받았다.');
       },function(){return true})
@@ -2543,8 +2543,8 @@ const EVENTS=[
         trustAll(9);apply({hp:2,noise:-2});
         narr('사진 속 얼굴 이야기를 밤이 다 갈 때까지 들었다. 이름을 처음 알았다.');
       },function(){return true},'지금은 들을 수 없다'),
-      EV('물건을 찾아 주러 간다','체력 -8 · 부상 위험 · 신뢰 +16',function(){
-        apply({hp:-8,noise:6});trustAll(16);
+      EV('물건을 찾아 주러 간다','체력 -5~10 · 부상 위험 · 신뢰 +16',function(){
+        apply({hp:-rnd(5,10),noise:6});trustAll(16);
         narr('주소를 적어 들고 다녀왔다. 돌아왔을 때 그의 손이 떨리고 있었다.');
         if(S.comps.length&&chance(0.35))injureComp(pick(S.comps),20,'계단에서 발을 헛더뎠다.');
       },function(){return true}),
@@ -2557,9 +2557,9 @@ const EVENTS=[
     line:'가방 쪽에서 부스러기가 흩날린다. 어둠 속에서 여러 개의 눈이 반짝인다.',
     text:'식량을 노리고 온다. 쫓으면 몸이 상하고, 내주면 내일이 줄어든다.',
     choices:[
-      EV('쫓아낸다','체력 -5 · 소음 +8',()=>{
+      EV('쫓아낸다','체력 -3~7 · 소음 +8',()=>{
         narr('파이프를 바닥에 내려쳤다. 것들이 흩어지지만 발목을 한 번 물고 갔다.');
-        hit('이가 살을 물고 늘어졌다.',apply({hp:-5,noise:8}));
+        hit('이가 살을 물고 늘어졌다.',apply({hp:-rnd(3,7),noise:8}));
       },()=>true),
       EV('식량을 내준다','식량 -2 · 소음 -4',()=>{
         addItem('food',-2);
@@ -2607,9 +2607,9 @@ const EVENTS=[
         narr('귀를 막고 벽에 등을 대었다. 두드리는 소리는 한 시간쯤 뒤에 멎었다.');
         logEntry('sys','아무 일도 일어나지 않았다.',apply({noise:-8}));
       },()=>true),
-      EV('무기를 들고 응대한다','체력 -3 · 보급품 확률',()=>{
+      EV('무기를 들고 응대한다','체력 -1~5 · 보급품 확률',()=>{
         narr('무기를 쥐고 문가에 섰다. 문틈으로 손전등 빛이 지나간다.');
-        apply({hp:-3,noise:2});
+        apply({hp:-rnd(1,5),noise:2});
         if(chance(0.5))logEntry('good','문 아래로 작은 보따리가 밀려 들어왔다.',apply({items:{food:1,part:1}}));
         else warn('빛이 멀어졌다. 아무것도 남지 않았다.');
       },()=>true)
