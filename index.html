@@ -2143,7 +2143,7 @@ const ROOMS = {
         result:'글자가 읽는 순간 움직인다. “성화는 봉인이 아니라 열쇠다. 봉인을 풀려면 이름을 불러라. 불러도 되는 것은 계약자뿐.” 마지막 장을 넘기자 책이 재가 되어 흩어진다. 기억만 남았다.' },
       { label:'무너진 서가를 뒤진다', hide:function(s){ return !!s.flags.searched; }, flags:{searched:true}, loot:'search',
         result:'책더미 아래에서 무언가 단단한 것이 손에 걸린다. 먼지투성이지만 쓸 만하다.' },
-      { label:'책을 불태워 횃불을 만든다', fx:{luck:-1}, flags:{arson:true}, extraTags:[['minus','운 −1']],
+      { label:'책을 불태워 횃불을 만든다', fx:{luck:-1}, flags:{arson:true},
         result:'책이 타오르자 굴 전체가 한숨을 쉰다. 불꽃 속에서 낮은 음성이 들린다. “무단 방화 접수. 담당자 배정 중.” ...던전이 당신을 직원으로 보고 있다.' },
       { label:'아무것도 건드리지 않고 지나친다',
         result:'책은 조용히 당신이 지나가기를 기다린다. 돌아보니 책이 아주 조금 움직여 있다. 기분 탓이겠지.' }
@@ -3499,24 +3499,13 @@ function saveAndTitle(){
   toast(ok ? '저장했다 — 이어하기로 돌아올 수 있다' : '저장 실패 — 화면을 닫으면 진행이 사라질 수 있다');
 }
 
-/* 선택지에는 판정 스탯·목표 수치·성공률을 적지 않는다.
+/* 선택지에는 판정 스탯·목표 수치·성공률·스탯 결과값을 미리 적지 않는다.
    무엇이 걸려 있는지는 상황과 지금 빌드로 판단하고, 결과는 고른 뒤에 본다. */
 function tagHTML(c){
   const t = [];
   (c.extraTags||[]).forEach(function(x){ t.push('<span class="tg '+x[0]+'">'+x[1]+'</span>'); });
   if(c.mp) t.push('<span class="tg check">MP '+c.mp+'</span>');
-  if(c.heal) t.push('<span class="tg plus">HP +'+c.heal+'</span>');
   if(c.el && EL[c.el]) t.push('<span class="tg check">'+EL[c.el].n+'</span>');
-  if(c.fx && c.fx !== 'full'){
-    Object.keys(c.fx).forEach(function(k){
-      const v = c.fx[k];
-      if(!v) return;
-      if(k==='hpPct' || k==='mpPct'){ t.push('<span class="tg '+(v>0?'plus':'minus')+'">'+(k==='hpPct'?'HP':'MP')+' '+(v>0?'+':'−')+Math.abs(v)+'%</span>'); return; }
-      if(k==='hp' || k==='mp') t.push('<span class="tg '+(v>0?'plus':'minus')+'">'+k.toUpperCase()+' '+(v>0?'+':'−')+Math.abs(v)+'</span>');
-      else if(k==='gold') t.push('<span class="tg gold">'+(v>0?'+':'−')+'금화 '+Math.abs(v)+'</span>');
-      else t.push('<span class="tg '+(v>0?'plus':'minus')+'">'+STAT[k].n+' '+(v>0?'+':'−')+Math.abs(v)+'</span>');
-    });
-  }
   return t.join('');
 }
 
