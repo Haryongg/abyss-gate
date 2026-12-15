@@ -1295,7 +1295,7 @@ function mkKey(id){
 function freshRun(){
   return { cls:null, spec:null, node:'origin', steps:0, jobDepth:1,
     base:{str:0,agi:0,int:0,luck:0}, perm:{str:0,agi:0,int:0,luck:0},
-    hp:BAL.hpStart, hpMax:BAL.hpStart, mp:BAL.mpStart, mpMax:BAL.mpStart, gold:15,
+    hp:BAL.hpStart, hpMax:BAL.hpStart, mp:BAL.mpStart, mpMax:BAL.mpStart, gold:0,
     bag:[], weapon:null, artifact:null, skills:[], flags:{}, fight:null, enc:null, ending:null,
     debuffs:{}, seenRooms:{}, seenMons:{}, log:emptyLog(),
     depth:1, route:[], room:null, roomType:null, tunnels:null, dungeon:null, midAt:5, finalAt:10 };
@@ -2556,6 +2556,10 @@ function enterTunnel(t){
   S.enc = rollRoomEvent(t.room);
   S.seenRooms[t.room] = S.depth;
   if(t.guide){ S.flags.guided = true; }
+  if(t.label === '낡은 좌판 자리'){
+    S.gold = (S.gold || 0) + 15;
+    t.enter = '버려진 좌판 틈에서 누군가 남긴 15금화를 주웠다. 안쪽 벽에 무언가 새겨져 있다.';
+  }
   logPush('rooms', { d:S.depth, type:S.roomType, id:t.room, n:(r && r.title) || TYPE[S.roomType].n });
   logPush('picks', { d:S.depth, act:'갈림길', n:t.label });
 }
