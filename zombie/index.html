@@ -902,7 +902,7 @@ function save(){
       zone:S.zone,barricade:S.barricade,barricadeMax:S.barricadeMax,
       kills:S.kills,looted:S.looted,raids:S.raids,lastRaid:S.lastRaid,
       radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started,
-      weather:S.weather,secretCall:!!S.secretCall
+      weather:S.weather,secretCall:!!S.secretCall,raid:S.raid
     }));
     localStorage.setItem('zs.bag',JSON.stringify({inv:S.inv,weapon:S.weapon,armor:S.armor}));
     localStorage.setItem('zs.base',JSON.stringify({facilities:S.facilities,dur:S.dur}));
@@ -921,7 +921,8 @@ function load(){
   const e=readJSON('zs.event');if(e){S.event=e.event||null;S.evHist=Array.isArray(e.hist)?e.hist:[];S.evCool=e.cool||0;S.evCount=e.count||0;}
   const l=readJSON('zs.log');if(Array.isArray(l))S.log=l;
   migrate();
-  S.enc=null;S.raid=null;S.used=S.used||{};S.lastScene=S.lastScene||{};
+  S.enc=null;S.used=S.used||{};S.lastScene=S.lastScene||{};
+  if(S.ending||!S.raid||typeof S.raid!=='object'||!S.raid.pattern)S.raid=null;
   return true;
 }
 /* 예전 세이브(물·동료 상태·사건 없음) 호환 */
@@ -943,6 +944,7 @@ function migrate(){
   if(!S.dur||typeof S.dur!=='object')S.dur={weapon:null,armor:null};
   if(!('omen' in S))S.omen=null;
   if(typeof S.secretCall!=='boolean')S.secretCall=false;
+  if(S.raid&&typeof S.raid!=='object')S.raid=null;
   (S.comps||[]).forEach(k=>condOf(k));
 }
 
