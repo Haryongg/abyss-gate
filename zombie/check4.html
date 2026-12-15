@@ -18,12 +18,13 @@
 function q(id){ return document.getElementById(id).contentWindow; }
 window.setup = function(){
   var w = q('phone'), z = w.__zs;
+  z.closeSheet();
   z.newRun('normal','ZMB-CHK001');
   z.S.day = 5; z.S.turn = 0; z.S.zone = 'mart';
   z.S.hp = 78; z.S.food = 41; z.S.water = 33; z.S.infection = 12; z.S.noise = 34;
   z.S.inv = {food:2, water:1, cloth:2, tape:1, pipe:1, bandage:1, nail:3};
   z.S.comps = ['medic','mechanic'];
-  z.render(); z.renderLog(true);
+  z.render();
   return true;
 };
 window.measure = function(){
