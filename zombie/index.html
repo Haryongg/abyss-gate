@@ -1992,24 +1992,32 @@ function doCraft(text){
   sys('제작 목록을 열었다. 만들 것을 골라라.');
 }
 
+let craftNotice=null;
 function craft(id,fromSheet){
   const r=RECIPES.find(x=>x.id===id);
   if(!r)return;
   if(!needMet(r.need)){
-    sys(r.n+'은(는) '+r.need.map(function(k){return COMPS[k].r+' '+COMPS[k].n}).join(' 또는 ')+'이(가) 있어야 만들 수 있다 — 그 직업의 동료를 먼저 데려와라.');
+    const msg=r.n+'은(는) '+r.need.map(function(k){return COMPS[k].r+' '+COMPS[k].n}).join(' 또는 ')+'이(가) 있어야 만들 수 있다 — 그 직업의 동료를 먼저 데려와라.';
+    craftNotice={ok:false,msg:msg};
+    sys(msg);
+    if(fromSheet)renderSheetContent();
     return;
   }
-  if(r.atShelter&&S.zone!=='shelter'){sys(r.n+'은(는) 은신처에서만 만들 수 있다.');return;}
-  if(r.id==='ewall'&&S.ewall){sys('전기 바리케이트는 이미 작동 중이다.');return;}
-  if(r.id==='amp'&&S.amp){sys('무전 증폭기는 이미 달려 있다.');return;}
-  if(r.gear){ if(fromSheet)renderSheet(); repairGear(); return; }
+  if(r.atShelter&&S.zone!=='shelter'){craftNotice={ok:false,msg:r.n+'은(는) 은신처에서만 만들 수 있다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
+  if(r.id==='ewall'&&S.ewall){craftNotice={ok:false,msg:'전기 바리케이트는 이미 작동 중이다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
+  if(r.id==='amp'&&S.amp){craftNotice={ok:false,msg:'무전 증폭기는 이미 달려 있다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
+  if(r.gear){ repairGear(); craftNotice={ok:true,msg:'장비 손질을 마쳤다.'}; if(fromSheet)renderSheetContent(); return; }
   if(r.tier===2&&facLevel('workbench')<1){
-    sys(r.n+'은(는) 작업대가 있어야 만들 수 있다 — 거점 탭에서 작업대를 먼저 지어라.');
+    craftNotice={ok:false,msg:r.n+'은(는) 작업대가 있어야 만들 수 있다 — 거점 탭에서 작업대를 먼저 지어라.'};
+    sys(craftNotice.msg);
+    if(fromSheet)renderSheetContent();
     return;
   }
   if(!hasAll(r.req)){
     const need=Object.keys(r.req).filter(k=>have(k)<r.req[k]).map(k=>itemName(k)+' '+(r.req[k]-have(k))+'개').join(', ');
-    sys('재료가 부족하다 — '+need);
+    craftNotice={ok:false,msg:'재료가 부족하다 — '+need};
+    sys(craftNotice.msg);
+    if(fromSheet)renderSheetContent();
     return;
   }
   let saved=[];
@@ -2037,7 +2045,8 @@ function craft(id,fromSheet){
       hit('손이 미끄러졌다 — '+itemName(k)+' 1개가 부러졌다. (작업대나 기술자 동료가 있으면 막을 수 있다)');
     }
     narr('끝을 맞추지 못했다. 다시 할 재료가 남아 있지 않다.');
-    if(fromSheet)renderSheet();
+    craftNotice={ok:false,msg:'손이 미끄러져 제작에 실패했다. (남은 재료가 반영되었다)'};
+    if(fromSheet)renderSheetContent();
     endTurn(1);
     return;
   }
@@ -2070,7 +2079,9 @@ function craft(id,fromSheet){
     if(ITEMS[r.out]&&ITEMS[r.out].k==='weapon')S.craftWeapon=(S.craftWeapon||0)+1;
     logEntry('good',r.n+' 완성.',apply({items:{[r.out]:(r.amount||1)}}));
   }
-  if(fromSheet)renderSheet();
+  const savedTxt=saved.length?' (절약: '+saved.join(', ')+')':'';
+  craftNotice={ok:true,msg:'✅ '+r.n+' 제작 완료!'+savedTxt+' — 재료가 차감되었습니다.'};
+  if(fromSheet)renderSheetContent();
   endTurn(1);
 }
 
@@ -3739,6 +3750,7 @@ function renderLog(scroll){
 let sheetKind=null;
 function openSheet(kind){
   sheetKind=kind;
+  if(kind==='craft')craftNotice=null;
   const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',base:'거점 · 시설',history:'지난 생존 기록',help:'규칙 · 목표',newgame:'새 게임 — 난이도 · 시드'};
   $('#sheetTitle').textContent=titles[kind]||'';
   renderSheetContent();
@@ -3888,6 +3900,12 @@ function renderBag(b){
 
 function renderCraft(b){
   b.innerHTML='';
+  if(craftNotice){
+    const n=document.createElement('div');
+    n.style.cssText='padding:10px 12px;margin:0 0 10px;border-radius:8px;font-size:13px;font-weight:700;line-height:1.4;'+(craftNotice.ok?'background:rgba(104,195,127,.16);border:1px solid rgba(104,195,127,.45);color:#9de8b0;':'background:rgba(217,119,6,.16);border:1px solid rgba(217,119,6,.45);color:#fbbf24;');
+    n.textContent=craftNotice.msg;
+    b.appendChild(n);
+  }
   const hint=document.createElement('p');
   hint.className='sheet-hint';
   hint.textContent='재료가 모자라면 회색으로 남는다. 거점 제작은 은신처에서만 된다. [전용] 칸은 그 직업의 동료가 이번 판 거점에 있어야 열린다.';
