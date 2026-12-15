@@ -2460,7 +2460,12 @@ function applySpec(key){
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
   if(key === 'brawl'){
     const hasFist = (S.weapon && (S.weapon.kind==='knuckle'||S.weapon.kind==='gauntlet')) || S.bag.some(function(x){ return x.kind==='knuckle'||x.kind==='gauntlet'; });
-    if(!hasFist){ S.bag.push(mkWeapon('knuckle', 1)); autoEquipBest(); }
+    if(!hasFist){
+      const tIdx = clamp(S.weapon ? (S.weapon.tier||1) : 2, 2, 3);
+      const nw = mkWeapon('knuckle', tIdx);
+      if(S.weapon) S.bag.push(S.weapon);
+      S.weapon = nw;
+    }
   }
   return sp.intro || (sp.n+'의 길에 들어섰다.');
 }
