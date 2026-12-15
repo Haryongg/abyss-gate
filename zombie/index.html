@@ -3602,7 +3602,7 @@ function renderMap(b){
     row.innerHTML='<img src="'+z.img+'" alt="">'+
       '<div class="zinfo"><div class="zn">'+z.n+(k===S.zone?' <em>현재</em>':'')+'</div>'+
       '<div class="zp">'+z.p+(z.reward?' · '+z.reward:'')+'</div>'+
-      '<div class="zmeta"><span>위험 '+z.danger+'</span><span>수색 흔적 '+(S.fatigue[k]||0)+'</span>'+(k==='shelter'?'<span>안전</span>':'')+'<span class="rk '+r.lvl+'" title="예상 위험 — '+r.tag+(r.why?' ('+r.why+')':'')+'">'+r.tag+'</span></div></div>';
+      '<div class="zmeta"><span>위험 '+z.danger+'</span><span>수색 흔적 '+(S.fatigue[k]||0)+'</span><span class="rk '+r.lvl+'" title="예상 위험 — '+r.tag+(r.why?' ('+r.why+')':'')+'">'+r.tag+'</span></div></div>';
     const btn=document.createElement('button');
     btn.className='go go-'+r.lvl;
     btn.textContent=k===S.zone?'여기':('이동 · '+r.tag);
