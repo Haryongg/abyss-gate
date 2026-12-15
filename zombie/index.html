@@ -144,7 +144,7 @@ img{display:block;max-width:100%}
 /* ---------- event card (사건) ---------- */
 .eventcard{margin:10px 12px 0;padding:10px 12px 11px;border:1px solid rgba(223,162,63,.52);border-radius:11px;
   background:linear-gradient(180deg,rgba(223,162,63,.13),rgba(9,11,10,.72));
-  max-height:min(56vh,430px);overflow-y:auto;overscroll-behavior:contain;
+  flex:0 0 auto;max-height:min(64vh,470px);overflow-y:auto;overscroll-behavior:contain;
   box-shadow:0 6px 22px rgba(0,0,0,.45);animation:evIn .22s ease-out}
 @keyframes evIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .ec-head{display:flex;align-items:center;gap:7px;margin-bottom:5px;min-width:0}
@@ -2552,7 +2552,7 @@ function renderTeam(b){
     const tb=document.createElement('button');tb.type='button';
     tb.className='carebtn'+(cd.inj>0?' on':'');
     tb.textContent=cd.inj>0?'붕대로 치료':'상처 살피기';
-    tb.disabled=have('bandage')<=0;
+    tb.disabled=have('bandage')<=0||(cd.inj<=0&&cd.hp>=80);
     tb.addEventListener('click',()=>{closeSheet();act(c.n+'를 치료한다');});
     care.appendChild(tb);
     const fb=document.createElement('button');fb.type='button';fb.className='carebtn';
