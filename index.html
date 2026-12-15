@@ -744,7 +744,7 @@ const CLASSES={
     base:{str:8,agi:8,int:8,luck:8}, mp:50, weapons:['sword','axe','staff','book','bow','crossbow','dagger'],
     skill:null, skill2:null, w0:'sword',
     desc:'맨손으로 시작. 모든 무기 착용, 전투 피해 +5. 대신 직업 스킬과 유물 칸은 없다.',
-    intro:'아무것도 고르지 않았다. 대신 마을 사람들이 모아 준 은화가 주머니에 묵직하다. 손에는 아무것도 없다. 주먹을 쥐어 보자, 이상하게도 그게 가장 잘 맞는다.' }
+    intro:'아무것도 고르지 않았다. 대신 마을 사람들이 모아 준 금화가 주머니에 묵직하다. 손에는 아무것도 없다. 주먹을 쥐어 보자, 이상하게도 그게 가장 잘 맞는다.' }
 };
 const CLASSORDER=['warrior','mage','archer','rogue','none'];
 
@@ -931,7 +931,7 @@ const ENDINGS={
     hint:'때로는 돌아가는 것도 용기다.' },
   gag:{ grade:'B', kind:'개그 엔딩', name:'던전 관광 안내원', title:'횃불 반납 담당', art:'gag',
     summary:'당신은 서고를 태웠고, 던전은 그것을 “인력 채용”으로 처리했다.',
-    epilogue:'월급은 은화 세 닢, 복지는 무제한 횃불. 오늘의 안내 코스는 — 방금 당신이 태운 서고. 관람객은 아직 없다.',
+    epilogue:'월급은 금화 세 닢, 복지는 무제한 횃불. 오늘의 안내 코스는 — 방금 당신이 태운 서고. 관람객은 아직 없다.',
     hint:'서고에 불을 낸 자에게.' },
   maze:{ grade:'C', kind:'배드 엔딩', name:'영원한 미로의 주민', title:'길 잃은 별', art:'maze',
     summary:'던전은 당신의 방향 감각을 압수했다. 같은 회랑, 같은 횃불, 같은 벽화를 아흔아홉 번.',
@@ -959,7 +959,7 @@ const ENDINGS={
     hint:'정령의 인도와 빠른 발.' },
   gold:{ grade:'B', kind:'엔딩', name:'황금의 탈주자', title:'값을 매긴 자', art:'gold',
     summary:'성화도 심연도 두고, 금화만 잔뜩 챙겨 샛길로 빠져나왔다. 심연은 처음으로 값을 잘못 계산했다.',
-    epilogue:'주머니가 무거워 계단이 느렸다. 그래도 아무도 따라오지 않았다. 다음 계절, 마을에 새 대장장이가 문을 열었다. 값은 던전에서 가져온 은화로 셌다.',
+    epilogue:'주머니가 무거워 계단이 느렸다. 그래도 아무도 따라오지 않았다. 다음 계절, 마을에 새 대장장이가 문을 열었다. 값은 던전에서 가져온 금화로 셌다.',
     hint:'금화를 잔뜩 들고 제단을 등지라.' }
 };
 const ENDLIST=['true','hidden','breaker','gambler','normal','gag','maze','ash','nameless','swordlord','sage','wind','gold'];
@@ -997,7 +997,7 @@ const LEGENDS=[
   {id:'windbow', e:'wind', n:'바람의 신궁', kind:'bow', atk:30, bonus:{agi:4},
     line:'시위를 놓지 않아도 화살이 먼저 날아간다. 바람이 대신 당겨 준다.'},
   {id:'golddagger', e:'gold', n:'황금의 단검', kind:'dagger', atk:26, bonus:{luck:3,int:1},
-    line:'값을 매길 수 없는 것을 값으로 바꾸는 날. 베면 은화 소리가 난다.'}
+    line:'값을 매길 수 없는 것을 값으로 바꾸는 날. 베면 금화 소리가 난다.'}
 ];
 function legendForEnding(k){ return LEGENDS.filter(function(L){ return L.e === k; })[0] || null; }
 function legendsUnlocked(){
@@ -1614,9 +1614,9 @@ const ENC = {
     text:['통로 옆, 누군가 급히 버린 듯한 상자가 있다. 뚜껑에 못이 빽빽하고, 틈으로 아주 가느다란 철사가 보인다.','함정이다. 아마도.'],
     choices:[
       { label:'함정을 해제하고 연다', needSkill:'trapmaster', fx:{luck:1}, gold:60, items:['weapon:dagger:2'],
-        result:'철사를 룬 각도에 맞춰 천천히 당긴다. 딸깍. 상자 안에서 은화와 단검이 나온다. 도적의 손은 역시 이런 곳에 쓰라고 있는 것이다.' },
+        result:'철사를 룬 각도에 맞춰 천천히 당긴다. 딸깍. 상자 안에서 금화와 단검이 나온다. 도적의 손은 역시 이런 곳에 쓰라고 있는 것이다.' },
       { label:'그냥 연다', check:{stat:'agi',dc:10},
-        win:{ text:'뚜껑을 열자 철사가 튕겼지만, 손은 이미 빠져나와 있다. 안에는 은화가 담겨 있다.', gold:40, items:['potion:heal'] },
+        win:{ text:'뚜껑을 열자 철사가 튕겼지만, 손은 이미 빠져나와 있다. 안에는 금화가 담겨 있다.', gold:40, items:['potion:heal'] },
         lose:{ text:'뚜껑과 함께 철사가 튀어 올랐다. 손등이 찢어지고, 상자 안은 비어 있다. 함정이 먼저였다.', fx:{hp:-18}, debuff:{k:'bleed',p:0.5} } },
       { label:'그냥 지나친다', fx:{luck:1}, result:'열지 않고 지나친다. 등 뒤에서 아주 작게 딸깍, 소리가 났다. 무시하는 편이 나았다.' }
     ]},
@@ -1661,7 +1661,7 @@ const ENC = {
     text:['책 한 권이 숨을 쉬고 있다. 표지가 아주 미세하게 부풀었다 꺼진다.','이 던전은 책까지 배가 고픈 모양이다.'],
     choices:[
       { label:'먼저 공격한다', check:{stat:'str',dc:11},
-        win:{ text:'책을 밟아 눌렀다. 종이 냄새와 함께 무언가가 터지고, 안에서 은화와 장비가 쏟아진다.', gold:50, items:['weapon:sword:2'] },
+        win:{ text:'책을 밟아 눌렀다. 종이 냄새와 함께 무언가가 터지고, 안에서 금화와 장비가 쏟아진다.', gold:50, items:['weapon:sword:2'] },
         lose:{ text:'책이 튀어 올라 이빨을 드러냈다. 팔을 물렸다가 겨우 떼어냈다.', fx:{hp:-22}, debuff:{k:'bleed',p:0.6} } },
       { label:'뒤로 물러난다', check:{stat:'agi',dc:10},
         win:{ text:'한 걸음에 물러서자 책이 아쉽다는 듯 덮였다. 무사히 지나간다.', fx:{luck:1} },
@@ -1673,7 +1673,7 @@ const ENC = {
     text:['복도 바닥의 벽돌 색이 미묘하게 다르다. 하나, 둘, 셋. 규칙적으로.','밟으면 무엇이 나올지, 던전은 말해주지 않는다.'],
     choices:[
       { label:'덫을 해제하고 지나간다', needSkill:'trapmaster', fx:{luck:1}, gold:45,
-        result:'벽돌 하나를 반쯤 돌리자 덫이 스스로 물러난다. 바닥 아래에서 은화가 굴러나온다. 함정은 도적에게 월급 같은 것이다.' },
+        result:'벽돌 하나를 반쯤 돌리자 덫이 스스로 물러난다. 바닥 아래에서 금화가 굴러나온다. 함정은 도적에게 월급 같은 것이다.' },
       { label:'뛰어넘는다', check:{stat:'agi',dc:11},
         win:{ text:'두 칸을 한 번에 뛰어넘었다. 착지 소리만 크다.', fx:{agi:1} },
         lose:{ text:'발끝이 벽돌을 눌렀다. 천장이 열리고 바닥이 꺼진다. 떨어지는 동안 벽이 두 번 스쳤다. 다시 일어났을 때 여기가 어디인지는 알 수 없다.', fx:{hp:-14}, drop:1, debuff:{k:'bleed',p:0.5} } },
@@ -1686,7 +1686,7 @@ const ENC = {
     text:['갑옷 조각과 뼈가 벽에 기대어 있다. 손에는 아직 무기가 쥐어져 있고, 반대편 손에는 접힌 편지가 있다.','던전이 이 사람을 얼마나 오래 붙잡았는지는 알 수 없다.'],
     choices:[
       { label:'유품을 챙긴다', luck:-1, gold:45, items:['weapon:2'],
-        result:'무기를 빼내고 주머니를 뒤진다. 은화가 나온다. 편지는 읽지 않는다. 아직 읽으면 안 될 것 같다.' },
+        result:'무기를 빼내고 주머니를 뒤진다. 금화가 나온다. 편지는 읽지 않는다. 아직 읽으면 안 될 것 같다.' },
       { label:'묻어 주고 편지를 읽는다', fx:{luck:2,int:1},
         result:'돌을 모아 간단히 덮어 주고 편지를 펼친다. “사흘째 같은 복도다. 누군가 이 글을 읽는다면, 왼쪽 벽을 믿지 마라.” …고맙다, 낯선 사람.' },
       { label:'지나친다', fx:{luck:1}, result:'지나간다. 등 뒤에서 아주 작게 안도의 숨소리 같은 것이 들렸다.' }
@@ -1776,7 +1776,7 @@ const ROOM_EVENTS={
   }},
   traveler:{title:'부상당한 탐험가',text:'벽 아래에 낯선 탐험가가 기대어 있다. 갑옷은 찢어졌고, 손에는 부서진 나침반이 들려 있다. “이 아래로는 길이 하나가 아니야.”',choices:function(){return [
     {label:'붕대를 나눠 준다',fx:{hp:-5,luck:1},flags:{savedTraveler:true},result:'탐험가는 고맙다는 말과 함께 숨겨진 통로의 위치를 알려 준다. 다음에 만날 누군가가 당신을 기억할지도 모른다.'},
-    {label:'주머니만 챙긴다',gold:25,fx:{luck:-1},flags:{robbedTraveler:true},result:'은화는 챙겼다. 탐험가는 아무 말도 하지 않는다. 그 침묵이 오래 따라온다.'},
+    {label:'주머니만 챙긴다',gold:25,fx:{luck:-1},flags:{robbedTraveler:true},result:'금화는 챙겼다. 탐험가는 아무 말도 하지 않는다. 그 침묵이 오래 따라온다.'},
     {label:'조용히 지나간다',result:'탐험가의 시선이 등 뒤에 남는다.'}
   ];}},
   echo:{title:'벽 너머의 속삭임',text:'벽 안쪽에서 당신의 목소리와 똑같은 소리가 들린다. 아직 하지 않은 선택을 이미 후회하는 목소리다.',choices:function(){const a=[
@@ -1788,8 +1788,8 @@ const ROOM_EVENTS={
     {label:'기억을 거부하고 물러난다',fx:{hp:8},result:'물은 잠잠해졌다. 대신 몸의 긴장이 조금 풀렸다.'}
   ];}},
   cache:{title:'바닥 아래의 숨은 상자',text:'바닥 돌 하나가 주변과 다르게 닳아 있다. 그 아래에서 금속이 부딪히는 소리가 난다.',choices:function(){const a=[
-    {label:'조심스럽게 돌을 들어 올린다',check:{stat:'agi',dc:10},win:{text:'함정 장치를 피해 상자를 꺼냈다. 안에는 은화와 물약이 있다.',gold:35,items:['potion:heal']},lose:{text:'돌이 갑자기 꺼지며 손을 찍었다. 상자는 열리지 않았다.',fx:{hp:-8}}},
-    {label:'힘으로 돌을 부순다',check:{stat:'str',dc:10},win:{text:'돌이 갈라지며 상자가 드러났다. 은화가 쏟아진다.',gold:45},lose:{text:'돌은 꿈쩍하지 않고 손만 얼얼해졌다.',fx:{hp:-4}}}
+    {label:'조심스럽게 돌을 들어 올린다',check:{stat:'agi',dc:10},win:{text:'함정 장치를 피해 상자를 꺼냈다. 안에는 금화와 물약이 있다.',gold:35,items:['potion:heal']},lose:{text:'돌이 갑자기 꺼지며 손을 찍었다. 상자는 열리지 않았다.',fx:{hp:-8}}},
+    {label:'힘으로 돌을 부순다',check:{stat:'str',dc:10},win:{text:'돌이 갈라지며 상자가 드러났다. 금화가 쏟아진다.',gold:45},lose:{text:'돌은 꿈쩍하지 않고 손만 얼얼해졌다.',fx:{hp:-4}}}
   ]; if(S.flags.heardEcho) a.unshift({label:'벽의 속삭임이 알려준 돌을 누른다',gold:30,items:['potion:luck'],fx:{luck:1},result:'속삭임이 가리킨 곳은 함정이 아니었다. 돌 아래에서 숨겨진 보상이 모습을 드러낸다.'}); return a;}},
 
   /* ---- 정면 루트(knock) 전용 ---- */
@@ -1822,7 +1822,7 @@ const ROOM_EVENTS={
       {label:'물러나 다른 길로 간다',result:'겨루지 않고 물러난다. 뒤에서 형체가 무기를 고쳐 잡는 소리만 들린다.'}
     ];
     if(S.flags.wardenLog) a.unshift({label:'기록에서 읽은 이름을 대신 부른다',gold:30,fx:{int:1},flags:{calledName:true},
-      result:'기록판에서 읽은 이름을 그대로 부른다. 형체가 굳는다. “...그 이름을 어디서.” 길이 조용히 열리고, 바닥에 은화가 놓인다.'});
+      result:'기록판에서 읽은 이름을 그대로 부른다. 형체가 굳는다. “...그 이름을 어디서.” 길이 조용히 열리고, 바닥에 금화가 놓인다.'});
     return a;
   }},
 
@@ -1840,7 +1840,7 @@ const ROOM_EVENTS={
       win:{text:'팔을 끝까지 밀어 넣자 손끝에 무언가 잡힌다. 틈은 소리 없이 들어온 자에게만 열린다.',loot:'route',fx:{agi:1}},
       lose:{text:'틈이 손목을 물었다. 팔을 빼는 데 한참 걸렸고, 팔목에 자국이 남았다.',fx:{hp:-5}}},
     {label:'천째로 조용히 빼낸다',check:{stat:'luck',dc:10},
-      win:{text:'천을 비틀어 빼자 안쪽에서 은화가 조용히 떨어졌다. 소리는 나지 않았다.',gold:35},
+      win:{text:'천을 비틀어 빼자 안쪽에서 금화가 조용히 떨어졌다. 소리는 나지 않았다.',gold:35},
       lose:{text:'천이 찢어지며 안쪽에서 돌이 굴렀다. 굴이 잠깐 조용해졌다. 아무것도 챙기지 못했다.'}},
     {label:'그대로 두고 지나간다',fx:{luck:1},result:'누가 숨긴 것은 누가 찾아오게 둔다. 틈에 천이 다시 덮인다.'}
   ];}},
@@ -1850,7 +1850,7 @@ const ROOM_EVENTS={
       win:{text:'발끝으로 두 걸음. 무기를 들어 올리는 동안 형체의 숨소리가 한 번 멈췄다가 다시 느려진다. 챙겼다.',loot:'route'},
       lose:{text:'무기를 끌어 올리다 갑옷이 부딪혔다. 형체가 눈을 뜨고, 팔이 먼저 날아왔다.',fx:{hp:-14}}},
     {label:'옆에 놓인 주머니만 가져간다',check:{stat:'luck',dc:10},
-      win:{text:'주머니는 묶지 않았을 만큼 느슨했다. 은화 냄새가 아주 짙다.',gold:25},
+      win:{text:'주머니는 묶지 않았을 만큼 느슨했다. 금화 냄새가 아주 짙다.',gold:25},
       lose:{text:'주머니 끈이 갑옷에 걸렸다. 형체의 손이 주머니를 눌렀다. 놓고 물러난다.',fx:{hp:-4}}},
     {label:'깨우지 않고 지나간다',fx:{luck:1},result:'자는 것을 지나간다. 잠입은 싸우지 않는 것이 제일이다.'}
   ];}},
@@ -1953,9 +1953,9 @@ const ROOMS = {
         win:{ text:'돌 밑에 천으로 싼 보따리가 있었다. 소리 없이 들어와야만 눈에 띄는 자리다. 끈을 풀자 안에서 값이 나온다.', loot:'route', gold:15 },
         lose:{ text:'보따리를 끌어내다 돌이 굴렀다. 굴이 잠깐 숨을 멈췄다가 다시 어두워진다. 챙긴 것은 없다.', fx:{hp:-4} } },
       { label:'횃불을 밝히고 문가를 살핀다', fx:{luck:1}, items:['key:rune'], gold:15, flags:{readRune:true},
-        result:'바닥엔 누가 떨어뜨린 은화, 그리고 손톱만 한 룬 조각. 아직 따뜻하다. 문지기의 수수께끼도 이 룬에 적혀 있었다.' },
+        result:'바닥엔 누가 떨어뜨린 금화, 그리고 손톱만 한 룬 조각. 아직 따뜻하다. 문지기의 수수께끼도 이 룬에 적혀 있었다.' },
       { label:'무너진 돌더미를 뒤진다', gold:25, items:['potion:heal','weapon:1'],
-        result:'돌 밑에서 낡은 물약 한 병과 은화가 나온다. 그리고 누군가 이 문 앞에서 버린 무기 하나. 닦아 들자 손에 붙는다.' },
+        result:'돌 밑에서 낡은 물약 한 병과 금화가 나온다. 그리고 누군가 이 문 앞에서 버린 무기 하나. 닦아 들자 손에 붙는다.' },
       { label:'아무것도 챙기지 않고 들어간다', fx:{luck:1},
         result:'손을 비우고 문을 통과한다. 던전은 당신의 예의를 기억할지도 모른다.' }
     ] },
@@ -1984,7 +1984,7 @@ const ROOMS = {
           return { text:'망치 대신 돌을 쥐고 내리친다. 무기가 조금 더 단단해지고, 손에 맞게 휘어진다.', next:'@next' };
         } },
       { label:'화로의 재를 뒤진다', hide:function(s){ return !!s.flags.ashSearched; }, flags:{ashSearched:true}, gold:60, items:['potion:heal','potion:mana'],
-        result:'재 속에서 은화와 물약 두 병이 나온다. 누군가 여기서 급히 떠났다.' },
+        result:'재 속에서 금화와 물약 두 병이 나온다. 누군가 여기서 급히 떠났다.' },
       { label:'불을 피워 잠깐 쉰다', fx:{hp:25,mp:20},
         result:'마른 장작에 불이 붙는다. 손을 녹이며 숨을 고른다. 던전에서 유일하게 따뜻한 곳이다.' },
       { label:'대장간의 룬을 읽는다', needSkill:'runelore', extraTags:[['check','법사 스킬']], items:['artifact:1'], fx:{int:1},
@@ -2063,7 +2063,7 @@ const ROOMS = {
       { label:'벽화를 읽는다', hide:function(s){ return !!s.flags.lore1; }, fx:{int:1}, flags:{lore1:true},
         result:'마지막 칸에 글이 남아 있다. “빼앗지 말고, 읽어라. 읽는 자에게만 새벽이 온다.” 그 아래, 다른 필체로 “읽는 자는 먼저 책을 찾아라.”' },
       { label:'잠긴 철문을 어깨로 부순다', needSkill:'breakthrough', hide:function(s){ return !!s.flags.doorBroken; }, flags:{doorBroken:true}, extraTags:[['check','전사 스킬']],
-        result:'철문이 경첩째 뽑혀 나간다. 안은 작은 무기고다. 먼지 쌓인 도끼와 은화가 남아 있다.', gold:50, items:['weapon:axe:2'] },
+        result:'철문이 경첩째 뽑혀 나간다. 안은 작은 무기고다. 먼지 쌓인 도끼와 금화가 남아 있다.', gold:50, items:['weapon:axe:2'] },
       { label:'횃불 하나를 떼어 들고 지나간다', fx:{luck:1},
         result:'불꽃이 손가락에 감기듯 기댄다. 회랑이 조금 밝아지고, 그림자가 조금 짧아진다.' },
       { label:'벽화 뒤의 비밀 통로를 찾는다', check:{stat:'int',dc:11}, extraTags:[['plus','지름길']],
@@ -2076,7 +2076,7 @@ const ROOMS = {
           '이 앞을 지나야 아래 심층으로 갈 수 있다.'],
     choices:[
       { label:'함정을 하나씩 해제하고 지나간다', needSkill:'trapmaster', extraTags:[['check','도적 스킬']], gold:50, fx:{luck:1},
-        result:'벽돌을 반 바퀴씩 돌리며 길을 낸다. 덫이 차례로 잠들고, 마지막 함정 아래에서 은화가 굴러나온다.' },
+        result:'벽돌을 반 바퀴씩 돌리며 길을 낸다. 덫이 차례로 잠들고, 마지막 함정 아래에서 금화가 굴러나온다.' },
       { label:'뛰어서 지나간다', check:{ stat:'agi', dc:11 },
         win:{ text:'숨을 멈추고 내달린다. 화살이 등 뒤를 스쳤지만 발은 한 번도 멈추지 않았다.', fx:{agi:1} },
         lose:{ text:'중간에 발이 미끄러졌다. 천장에서 화살 세 대가 쏟아졌고, 한 대는 종아리에 박혔다.', fx:{hp:-22}, debuff:{k:'bleed',p:0.6} } },
@@ -2130,11 +2130,11 @@ const ROOMS = {
     ] },
 
   merchant:{ type:'riddle', title:'유령 상인', art:'cross',
-    text:['좁은 굴 안에 좌판이 하나 있다. 상인은 반투명하고, 값은 은화로 받는다.',
+    text:['좁은 굴 안에 좌판이 하나 있다. 상인은 반투명하고, 값은 금화로 받는다.',
           '“물건은 좋아. 환불은 없어. 나도 오래 못 있거든.”'],
     choices:[
       { label:'회복 물약을 산다 (금화 30)', need:{ gold:30 }, gold:-30, items:['potion:heal','potion:heal'],
-        result:'은화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
+        result:'금화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
       { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, items:['weapon:2'],
         result:'상인이 천 아래에서 무기를 꺼낸다. “이건 좀 쓸 만해. 원래 주인은 필요 없어졌지.”' },
       { label:'유물을 산다 (금화 90)', need:{ gold:90 }, gold:-90, items:['artifact:1'], extraTags:[['req','법사용']],
@@ -2142,7 +2142,7 @@ const ROOMS = {
       { label:'해독제와 붕대를 산다 (금화 25)', need:{ gold:25 }, gold:-25, items:['potion:antidote','potion:bandage'], extraTags:[['plus','상태이상 해제']],
         result:'상인이 작은 병과 말린 천 뭉치를 내민다. “이건 값이 싸. 대신 안 아픈 사람은 안 사 가더라.”' },
       { label:'지름길을 산다 (금화 40)', need:{ gold:40 }, gold:-40, extraTags:[['plus','한 심층 건너뜀']],
-        drop:1, result:'상인이 손가락으로 벽의 이음새를 짚는다. “여기를 누르면 한 층은 그냥 내려갈 거야. 물건은 좋아, 환불은 없어.” 은화가 사라지고, 벽이 열린다.' },
+        drop:1, result:'상인이 손가락으로 벽의 이음새를 짚는다. “여기를 누르면 한 층은 그냥 내려갈 거야. 물건은 좋아, 환불은 없어.” 금화가 사라지고, 벽이 열린다.' },
       { label:'전직의 서를 산다 (금화 50)', hide:function(s){ return s.cls !== 'none'; },
         need:{ gold:50 }, gold:-50, items:['key:jobscroll'], extraTags:[['plus','무직 전용 · 직업 선택']],
         result:'상인이 천 아래에서 얇은 책 한 권을 꺼낸다. “이건 아직 아무것도 아닌 사람에게만 파는 거야. 스탯이 모자라도 펼치면 네 직업 중 하나를 고를 수 있어. 가방에서 펼쳐 봐. 값은 이미 받았으니까.”' },
