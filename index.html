@@ -1293,7 +1293,7 @@ function artHTML(key){
 function uid(p){ return p + Date.now().toString(36) + rnd(99999).toString(36); }
 const EL_POOL=['fire','ice','elec','earth','arcane'];
 const EL_PRE={fire:'화염의',ice:'서리의',elec:'뇌전의',earth:'대지의',arcane:'비전의'};
-function mkWeapon(kind, tierIdx, plain){
+function mkWeapon(kind, tierIdx, plain, forceEl){
   const t = TIERS[clamp(parseInt(tierIdx,10)||0, 0, 4)];
   const g = GRADES[t.g];
   const bonus = {};
@@ -1303,8 +1303,8 @@ function mkWeapon(kind, tierIdx, plain){
       bonus[pool[i]] = (bonus[pool[i]]||0) + 1 + (t.g>=2 ? 1 : 0) + (Math.random()<0.35 ? 1 : 0);
     }
   }
-  let el = null;
-  if(!plain && t.r >= 1 && Math.random() < (t.r >= 2 ? 0.72 : 0.45)){
+  let el = forceEl || null;
+  if(!el && !plain && t.r >= 1 && Math.random() < (t.r >= 2 ? 0.72 : 0.45)){
     el = pick(EL_POOL);
   }
   const atk = t.atk + (t.g>=3 ? rnd(3)+1 : (t.g>=2 ? rnd(2) : 0));
@@ -2458,14 +2458,18 @@ function applySpec(key){
   if(sp.bonus) STATKEYS.forEach(function(k){ if(sp.bonus[k]) S.perm[k] = (S.perm[k]||0) + sp.bonus[k]; });
   if(sp.hpMax){ const prev = S.hpMax; S.hpMax = Math.max(S.hpMax, sp.hpMax); S.hp = Math.min(hpMaxEff(), S.hp + (S.hpMax - prev)); }
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
-  if(key === 'brawl'){
-    const hasFist = (S.weapon && (S.weapon.kind==='knuckle'||S.weapon.kind==='gauntlet')) || S.bag.some(function(x){ return x.kind==='knuckle'||x.kind==='gauntlet'; });
-    if(!hasFist){
-      const tIdx = clamp(S.weapon ? (S.weapon.tier||1) : 2, 2, 3);
-      const nw = mkWeapon('knuckle', tIdx);
-      if(S.weapon) S.bag.push(S.weapon);
-      S.weapon = nw;
-    }
+  const SPEC_W={
+    frenzy:['axe',null], bulwark:['sword',null], spellblade:['sword','arcane'],
+    pyro:['staff','fire'], cryo:['staff','ice'], storm:['staff','elec'],
+    water:['bow','ice'], fire:['bow','fire'], ice:['bow','ice'], earth:['crossbow','earth'],
+    brawl:['knuckle',null], shuriken:['dagger',null], venom:['dagger',null]
+  };
+  const sw = SPEC_W[key];
+  if(sw){
+    const tIdx = clamp(S.weapon ? (S.weapon.tier||1) : 2, 2, 3);
+    const nw = mkWeapon(sw[0], tIdx, false, sw[1]);
+    if(S.weapon) S.bag.push(S.weapon);
+    S.weapon = nw;
   }
   return sp.intro || (sp.n+'의 길에 들어섰다.');
 }
