@@ -2064,6 +2064,8 @@ function craft(id,fromSheet){
     Object.keys(req).forEach(k=>{if(req[k]>1&&chance(saveP)){req[k]-=1;saved.push(itemName(k));}});
   }
   consume(req);
+  if(S.weapon&&!have(S.weapon)){S.weapon=null;if(S.dur)S.dur.weapon=null;}
+  if(S.armor&&!have(S.armor)){S.armor=null;if(S.dur)S.dur.armor=null;}
   // 작업대도, 기술자도 없이 급하게 만들면 손이 미끄러진다 — 엔지니어가 있으면 그 실수도 없다
   const proHand=compHas('mechanic')||compHas('engineer');
   if(!facLevel('workbench')&&!proHand&&chance(0.16)){
@@ -2105,11 +2107,24 @@ function craft(id,fromSheet){
     good('무전기가 잡음을 토해낸다. 주파수가 맞았다. 이제 구조 신호를 보낼 수 있다.');
     narr('안테나는 빗물통에 묶었다. 옥상 위로 길게 뻗은 철사가 바람에 운다.');
   }else{
-    if(ITEMS[r.out]&&ITEMS[r.out].k==='weapon')S.craftWeapon=(S.craftWeapon||0)+1;
+    const outIt=ITEMS[r.out];
+    if(outIt&&outIt.k==='weapon')S.craftWeapon=(S.craftWeapon||0)+1;
     logEntry('good',r.n+' 완성.',apply({items:{[r.out]:(r.amount||1)}}));
+    if(outIt&&outIt.k==='weapon'){
+      S.weapon=r.out;
+      if(!S.dur)S.dur={};
+      S.dur.weapon={id:r.out,cur:gearMax(r.out),max:gearMax(r.out)};
+      good(outIt.n+'을(를) 바로 장착했다.');
+    }else if(outIt&&outIt.k==='armor'){
+      S.armor=r.out;
+      if(!S.dur)S.dur={};
+      S.dur.armor={id:r.out,cur:gearMax(r.out),max:gearMax(r.out)};
+      good(outIt.n+'을(를) 바로 착용했다.');
+    }
   }
   const savedTxt=saved.length?' (절약: '+saved.join(', ')+')':'';
-  craftNotice={ok:true,msg:'✅ '+r.n+' 제작 완료!'+savedTxt+' — 재료가 차감되었습니다.'};
+  const eqTxt=(ITEMS[r.out]&&(ITEMS[r.out].k==='weapon'||ITEMS[r.out].k==='armor'))?' 자동 장착되었어요.':'';
+  craftNotice={ok:true,msg:'✅ '+r.n+' 제작 완료!'+savedTxt+' — 재료가 차감되었습니다.'+eqTxt};
   if(fromSheet)renderSheetContent();
   endTurn(1);
 }
