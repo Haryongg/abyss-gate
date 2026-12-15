@@ -71,7 +71,8 @@ html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  font-size:16px; line-height:1.66; color:var(--ink);
+  font-size:clamp(13.5px,3.6vw,15.5px); line-height:1.64; color:var(--ink);
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
   background:
     radial-gradient(120% 70% at 50% -12%, var(--amb-1), transparent 62%),
     radial-gradient(90% 60% at 105% 105%, var(--amb-2), transparent 58%),
@@ -224,7 +225,7 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .st{position:relative;min-width:0;padding:5px 6px 6px;border-radius:10px;background:var(--panel-2);border:1px solid color-mix(in srgb,var(--line-2) 45%, transparent)}
 .st-h{display:flex;align-items:center;gap:3px;font-size:10px;letter-spacing:.04em;color:var(--ink-3)}
 .st-h .ic{width:11px;height:11px;stroke-width:2}
-.st-v{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;line-height:1.1;margin-top:1px;color:var(--ink)}
+.st-v{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,4vw,17px);font-weight:700;line-height:1.1;margin-top:1px;color:var(--ink)}
 .st-v em{font-size:10px;font-style:normal;color:var(--good);margin-left:2px}
 .st-bar{height:2px;border-radius:2px;background:color-mix(in srgb,var(--line-2) 40%, transparent);margin-top:4px;overflow:hidden}
 .st-bar i{display:block;height:100%;border-radius:2px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
@@ -294,11 +295,11 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .enemy-intent b{color:var(--gold);font-size:12.5px}
 .enemy-intent span{color:var(--ink-3);font-size:11.5px}
 
-.node-title{font-family:'Hahmlet',serif;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.28}
-@media (min-width:860px){ .node-title{font-size:26px} }
+.node-title{font-family:'Hahmlet',serif;font-size:clamp(18px,5vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.28}
+@media (min-width:860px){ .node-title{font-size:25px} }
 .node-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px}
-.prose{display:flex;flex-direction:column;gap:10px;color:var(--ink-2);font-size:15px;line-height:1.72}
-.prose .epi{color:var(--ink-3);font-size:14.5px}
+.prose{display:flex;flex-direction:column;gap:10px;color:var(--ink-2);font-size:clamp(13.5px,3.6vw,15px);line-height:1.7}
+.prose .epi{color:var(--ink-3);font-size:clamp(13px,3.4vw,14.5px)}
 
 /* choices */
 .choices{display:flex;flex-direction:column;gap:9px;margin-top:2px}
@@ -313,7 +314,7 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .choice:active{transform:translateY(1px)}
 .choice .ch-mark{color:var(--ember);font-size:9px;line-height:2.1;opacity:.8;flex:0 0 auto}
 .choice .ch-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.choice .ch-label{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.45}
+.choice .ch-label{font-size:clamp(13.5px,3.6vw,15px);font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.45}
 .choice .ch-tags{display:flex;flex-wrap:wrap;gap:4px}
 .choice .ch-go{color:var(--ink-3);font-size:20px;line-height:1;align-self:center}
 .choice .ch-lock{font-size:11.5px;color:var(--bad);font-family:'JetBrains Mono',monospace}
@@ -346,7 +347,7 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .res-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
-.res-text{font-size:15px;line-height:1.74;color:var(--ink)}
+.res-text{font-size:clamp(13.5px,3.6vw,15px);line-height:1.72;color:var(--ink)}
 .roll{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);
   padding:3px 8px;border-radius:7px;border:1px solid color-mix(in srgb,var(--line-2) 60%, transparent)}
 .roll.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%, transparent)}
