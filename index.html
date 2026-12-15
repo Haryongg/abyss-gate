@@ -1253,10 +1253,24 @@ const ARTIMG = {
   throne:'ending_contract',
   breaker:'ending_hidden', gambler:'ending_hidden', dice:'ending_hidden',
   ash:'ending_ash',
-  nameless:'ending_dawn', swordlord:'ending_blade', sage:'ending_lantern', wind:'spring', gold:'treasure'
+  nameless:'ending_dawn', swordlord:'ending_blade', sage:'ending_lantern', wind:'spring', gold:'treasure',
+  /* 몬스터별 전용 삽화 — 이름과 모습에 맞춰 하나씩 */
+  mon_bat:'mon_bat', mon_slime:'mon_slime', mon_goblin:'mon_goblin', mon_spider:'mon_spider', mon_hound:'mon_hound',
+  mon_centipede:'mon_centipede', mon_mimic:'mon_mimic', mon_skeleton:'mon_skeleton', mon_shadow:'mon_shadow',
+  mon_runeguard:'mon_runeguard', mon_cgolem:'mon_cgolem', mon_bonepicker:'mon_bonepicker', mon_mimir:'mon_mimir',
+  mon_warden:'mon_warden', mon_wraith:'mon_wraith', mon_bloodknight:'mon_bloodknight', mon_reaper:'mon_reaper',
+  mon_voidseye:'mon_voidseye', mon_starhound:'mon_starhound', mon_tentacle:'mon_tentacle'
+};
+/* 몬스터 삽화 키가 아직 이미지를 못 받았거나 로드에 실패했을 때 쓸 SVG 장면 */
+const ARTSVG = {
+  mon_bat:'crevice', mon_slime:'spring', mon_goblin:'maze', mon_spider:'crevice', mon_hound:'crevice',
+  mon_centipede:'crevice', mon_mimic:'library', mon_skeleton:'library', mon_shadow:'maze',
+  mon_runeguard:'cross', mon_cgolem:'golem', mon_bonepicker:'maze', mon_mimir:'library',
+  mon_warden:'keeper', mon_wraith:'ash', mon_bloodknight:'keeper', mon_reaper:'ash',
+  mon_voidseye:'eye', mon_starhound:'crevice', mon_tentacle:'spring'
 };
 function artHTML(key){
-  const svg = ART[key] || ART.gate;
+  const svg = ART[key] || ART[ARTSVG[key]] || ART.gate;
   const img = ARTIMG[key];
   if(!img) return svg;
   return svg
@@ -2154,58 +2168,70 @@ const TRAITS={
 };
 const MONSTERS=[
   /* --- 초반 (1~4심층) --- */
-  {id:'bat', n:'동굴 박쥐', hp:14, atk:[2,4], dc:10, band:[1,4], trait:'dodge', vuln:'elec', art:'crevice', loot:'keeper',
+  {id:'bat', n:'동굴 박쥐', hp:14, atk:[2,4], dc:10, band:[1,4], trait:'dodge', vuln:'elec', art:'mon_bat', loot:'keeper',
     text:['천장에 붙어 있던 것이 번쩍 떨어졌다. 날개 소리가 들리지 않는다.',
           '작다. 대신 한 번에 여러 마리다. 가까이 붙으면 떼어내기 어렵다.']},
-  {id:'slime', n:'부식 슬라임', hp:26, atk:[3,5], dc:9, band:[1,4], trait:'armor', vuln:'fire', art:'spring', loot:'keeper', inflict:{k:'poison',p:0.22},
+  {id:'slime', n:'부식 슬라임', hp:26, atk:[3,5], dc:9, band:[1,4], trait:'armor', vuln:'fire', art:'mon_slime', loot:'keeper', inflict:{k:'poison',p:0.22},
     text:['바닥의 물기가 천천히 일어난다. 형태가 없는 것이 형태를 흉내 낸다.',
           '닿은 곳은 녹는다. 검을 넣으면 검도 녹는다.']},
-  {id:'goblin', n:'고블린 약탈자', hp:22, atk:[4,7], dc:10, band:[1,5], trait:'fast', vuln:null, art:'maze', loot:'keeper',
+  {id:'goblin', n:'고블린 약탈자', hp:22, atk:[4,7], dc:10, band:[1,5], trait:'fast', vuln:null, art:'mon_goblin', loot:'keeper',
     text:['어둠에서 키 작은 그림자가 걸어 나온다. 손에는 남의 것입니다.',
           '물러설 생각은 없는 것 같다. 대신 머리는 그리 똑똑하지 않다.']},
-  {id:'spider', n:'독니 거미', hp:18, atk:[3,5], dc:11, band:[1,5], trait:'poison', vuln:'fire', art:'crevice', loot:'keeper', inflict:{k:'poison',p:0.45},
+  {id:'spider', n:'독니 거미', hp:18, atk:[3,5], dc:11, band:[1,5], trait:'poison', vuln:'fire', art:'mon_spider', loot:'keeper', inflict:{k:'poison',p:0.45},
     text:['바위 틈에서 다리가 여러 개 나온다. 그리고 하나 더, 하나 더.',
           '물러서자 천천히 따라온다. 이빨에서 무엇인가 떨어졌다.']},
-  {id:'hound', n:'심연의 사냥개', hp:20, atk:[3,6], dc:10, band:[1,6], trait:'fast', vuln:'ice', art:'crevice', loot:'keeper',
+  {id:'hound', n:'심연의 사냥개', hp:20, atk:[3,6], dc:10, band:[1,6], trait:'fast', vuln:'ice', art:'mon_hound', loot:'keeper',
     text:['어둠에서 젖은 숨소리. 네 발이 돌을 긁는 소리가 빠르게 가까워진다.',
           '개는 눈이 없다. 대신 이빨이 아주 많다.']},
+  {id:'centipede', n:'굴지기 지네', hp:34, atk:[6,10], dc:11, band:[2,10], trait:'fast', vuln:'ice', art:'mon_centipede', loot:'keeper', inflict:{k:'poison',p:0.4},
+    text:['벽이라고 생각했던 것이 움직인다. 마디마다 다리가 붙어 있다.',
+          '뒤로 물러나도 벽은 계속 이어진다. 이 굴의 살갗을 걷는 것이 저것이다.']},
+  {id:'mimic', n:'탐욕의 궤짝', hp:36, atk:[6,10], dc:10, band:[2,9], trait:'armor', vuln:'fire', art:'mon_mimic', loot:'keeper',
+    text:['모서리가 깨진 궤짝이 놓여 있다. 뚜껑 틈으로 무엇인가 젖어 있다.',
+          '손을 대기 전에 알았어야 했다. 이 물건의 이빨은 안쪽에 있다.']},
 
   /* --- 중반 (3~9심층) --- */
-  {id:'skeleton', n:'해골 술사', hp:46, atk:[9,13], dc:11, band:[3,10], trait:'magic', vuln:'elec', art:'library', loot:'golem', inflict:{k:'burn',p:0.3},
+  {id:'skeleton', n:'해골 술사', hp:46, atk:[9,13], dc:11, band:[3,10], trait:'magic', vuln:'elec', art:'mon_skeleton', loot:'golem', inflict:{k:'burn',p:0.3},
     text:['뼈 무더기 사이에서 갈빗대가 하나씩 맞춰진다. 틈에 빛나는 것이 있다.',
           '손가락이 당신을 가리키자, 뼈가 먼저 날아온다.']},
-  {id:'shadow', n:'그림자 암살자', hp:38, atk:[10,14], dc:12, band:[3,10], trait:'dodge', vuln:'fire', art:'maze', loot:'golem', inflict:{k:'bleed',p:0.35},
+  {id:'shadow', n:'그림자 암살자', hp:38, atk:[10,14], dc:12, band:[3,10], trait:'dodge', vuln:'fire', art:'mon_shadow', loot:'golem', inflict:{k:'bleed',p:0.35},
     text:['당신의 그림자가 하나 더 생겼다. 뒤에 대고 없애기는 늦었다.',
           '곽기가 밤보다 어둡다. 숨소리도 들리지 않는다.']},
-  {id:'runeguard', n:'룬 파수꾼', hp:56, atk:[9,13], dc:11, band:[3,10], trait:'armor', vuln:'arcane', art:'cross', loot:'golem',
+  {id:'runeguard', n:'룬 파수꾼', hp:56, atk:[9,13], dc:11, band:[3,10], trait:'armor', vuln:'arcane', art:'mon_runeguard', loot:'golem',
     text:['석상의 표면에 룬이 획들이 돌며 밝아진다. 금이가는 소리 없이 일어난다.',
           '던전이 이곳을 감시하고 있었다는 것만 알겠다.']},
-  {id:'cgolem', n:'수정 골렘', hp:62, atk:[10,14], dc:11, band:[4,12], trait:'armor', vuln:'earth', art:'golem', loot:'golem',
+  {id:'cgolem', n:'수정 골렘', hp:62, atk:[10,14], dc:11, band:[4,12], trait:'armor', vuln:'earth', art:'mon_cgolem', loot:'golem',
     text:['수정 더미가 사람처럼 서 있다. 내부의 빛이 천천히 박동한다.',
           '아무리 때려도 투명한 속에서 같은 빛이 다시 돈다.']},
-  {id:'bonepicker', n:'뼈를 줍는 것', hp:48, atk:[8,12], dc:11, band:[3,12], trait:'drain', vuln:'fire', art:'maze', loot:'golem', inflict:{k:'bleed',p:0.3},
+  {id:'bonepicker', n:'뼈를 줍는 것', hp:48, atk:[8,12], dc:11, band:[3,12], trait:'drain', vuln:'fire', art:'mon_bonepicker', loot:'golem', inflict:{k:'bleed',p:0.3},
     text:['웅크린 형체가 뼈를 하나씩 모아 쌓고 있다. 아주 정성스럽게, 아주 오래.',
           '당신의 뼈도 그 목록에 들어갈 수 있다. 눈을 들면 늦다.']},
-  {id:'mimir', n:'숨 쉬는 책', hp:40, atk:[7,11], dc:11, band:[2,9], trait:'dodge', vuln:'fire', art:'library', loot:'keeper',
+  {id:'mimir', n:'숨 쉬는 책', hp:40, atk:[7,11], dc:11, band:[2,9], trait:'dodge', vuln:'fire', art:'mon_mimir', loot:'keeper',
     text:['책 한 권이 숨을 쉬고 있다. 표지가 아주 미세하게 부풀었다 꺼진다.',
           '이 굴은 책까지 배가 고픈 모양이다.']},
-  {id:'warden', n:'빈 갑옷', hp:52, atk:[8,12], dc:11, band:[3,11], trait:'armor', vuln:'elec', art:'keeper', loot:'golem',
+  {id:'warden', n:'빈 갑옷', hp:52, atk:[8,12], dc:11, band:[3,11], trait:'armor', vuln:'elec', art:'mon_warden', loot:'golem',
     text:['갑옷이 서 있다. 안에 사람은 없는데, 투구가 천천히 당신을 향한다.',
           '검을 뽑는 소리가 굴 전체에 울린다.']},
+  {id:'wraith', n:'곡소리 망령', hp:44, atk:[9,13], dc:12, band:[4,12], trait:'drain', vuln:'arcane', art:'mon_wraith', loot:'golem',
+    text:['울음소리가 먼저 온다. 그 다음에 사람의 모양이 온다. 다리는 없다.',
+          '입을 벌리는 것만으로 등잔이 하나씩 꺼진다. 이 굴에 남은 것들의 소리다.']},
 
   /* --- 심연 (7심층~) --- */
-  {id:'bloodknight', n:'혈귀 기사', hp:70, atk:[13,18], dc:12, band:[7,20], trait:'drain', vuln:'fire', art:'keeper', loot:'golem', inflict:{k:'bleed',p:0.45},
+  {id:'bloodknight', n:'혈귀 기사', hp:70, atk:[13,18], dc:12, band:[7,20], trait:'drain', vuln:'fire', art:'mon_bloodknight', loot:'golem', inflict:{k:'bleed',p:0.45},
     text:['갑옷 안에서 무엇인가 철퍽거린다. 투구 틈으로 지린 비린 것이 난다.',
           '기사가 검을 들어올리자, 바닥의 피가 그의 발끝으로 돌아간다.']},
-  {id:'reaper', n:'심연의 사신', hp:64, atk:[14,20], dc:12, band:[8,20], trait:'dodge', vuln:'arcane', art:'ash', loot:'golem', inflict:{k:'bleed',p:0.35},
+  {id:'reaper', n:'심연의 사신', hp:64, atk:[14,20], dc:12, band:[8,20], trait:'dodge', vuln:'arcane', art:'mon_reaper', loot:'golem', inflict:{k:'bleed',p:0.35},
     text:['낫이 먼저 보이고, 그 다음에 그림자가 보인다. 그림자 속에 아무도 없다.',
           '존재가 반만 있다. 반을 베면 나머지 반이 남는다.']},
-  {id:'voidseye', n:'공허의 눈', hp:58, atk:[13,19], dc:12, band:[7,20], trait:'magic', vuln:'ice', art:'eye', loot:'golem', inflict:{k:'burn',p:0.35},
+  {id:'voidseye', n:'공허의 눈', hp:58, atk:[13,19], dc:12, band:[7,20], trait:'magic', vuln:'ice', art:'mon_voidseye', loot:'golem', inflict:{k:'burn',p:0.35},
     text:['바닥에 눈 하나가 떠 있다. 감지 않고, 당신을 똑바로 본다.',
           '보는 것만으로 무엇인가가 빠져나간다.']},
-  {id:'starhound', n:'별의 포식자', hp:76, atk:[12,17], dc:11, band:[8,20], trait:'poison', vuln:'elec', art:'crevice', loot:'golem', inflict:{k:'poison',p:0.4},
+  {id:'starhound', n:'별의 포식자', hp:76, atk:[12,17], dc:11, band:[8,20], trait:'poison', vuln:'elec', art:'mon_starhound', loot:'golem', inflict:{k:'poison',p:0.4},
     text:['눈이 별처럼 많은 짐승. 숨을 쉼 때마다 별이 하나씩 깜박인다.',
-          '이발 사이에 별빛이 고여 있다. 당신의 것이었던 빛이다.']}
+          '이발 사이에 별빛이 고여 있다. 당신의 것이었던 빛이다.']},
+  {id:'tentacle', n:'검은 못의 촉수', hp:66, atk:[12,18], dc:11, band:[6,20], trait:'armor', vuln:'elec', art:'mon_tentacle', loot:'golem', inflict:{k:'poison',p:0.3},
+    text:['발밑의 물이 검다. 그 안에서 무엇인가 여러 갈래로 올라온다.',
+          '베어도 물속에서 다시 나온다. 이 굴은 이 물을 빨아먹고 산다.']}
 ];
 const MROOMS={};
 MONSTERS.forEach(function(m){
@@ -2659,7 +2685,7 @@ function activeNode(){
       }) : [];
       const eventText = event ? ['【'+event.title+'】 '+(typeof event.text === 'function' ? event.text() : event.text)] : [];
       return { act:(TYPE[S.roomType] ? TYPE[S.roomType].n : '굴'), title:r.title,
-        art:(r.type === 'combat' ? 'battle' : r.art), text:(r.text||[]).concat(eventText),
+        art:(r.type === 'combat' ? (r.art || 'battle') : r.art), text:(r.text||[]).concat(eventText),
         choices:function(){ return baseChoices.concat(eventChoices); }, fight:f, room:true };
     }
     return NODES.branch;
@@ -2986,7 +3012,8 @@ function nextFightIntent(f){
   const patterns={
     bat:['charge','normal'], slime:['heavy','normal'], goblin:['charge','normal'], spider:['poison','normal'], hound:['charge','heavy'],
     skeleton:['magic','normal'], shadow:['charge','normal'], runeguard:['heavy','normal'], cgolem:['heavy','normal'], bonepicker:['drain','normal'],
-    mimir:['magic','normal'], warden:['heavy','normal'], bloodknight:['drain','heavy'], reaper:['charge','heavy'], voidseye:['magic','poison'], starhound:['poison','charge']
+    mimir:['magic','normal'], warden:['heavy','normal'], bloodknight:['drain','heavy'], reaper:['charge','heavy'], voidseye:['magic','poison'], starhound:['poison','charge'],
+    centipede:['poison','charge'], mimic:['heavy','normal'], wraith:['drain','magic'], tentacle:['poison','heavy']
   };
   const list = patterns[f.id] || (f.trait==='magic'?['magic','normal']:(f.trait==='poison'?['poison','normal']:(f.trait==='drain'?['drain','heavy']:['heavy','normal'])));
   let type = list[rnd(list.length)];
