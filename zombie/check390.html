@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>390 check</title>
+<style>
+html,body{margin:0;background:#141714;font-family:system-ui;color:#ccc}
+.wrap{display:flex;gap:14px;padding:12px;align-items:flex-start}
+.ph{width:390px}
+.ph .cap{font-size:12px;padding:4px 2px;color:#9aa}
+iframe{width:390px;height:844px;border:1px solid #333;display:block;background:#000}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="ph"><div class="cap">390 &middot; 사건 카드 + 수분 게이지</div><iframe id="a"></iframe></div>
+  <div class="ph"><div class="cap">390 &middot; 동료 탭(부상·신뢰)</div><iframe id="b"></iframe></div>
+</div>
+<script>
+var core={day:5,turn:1,hp:62,food:34,water:18,infection:22,noise:41,zone:'shelter',barricade:48,barricadeMax:100,kills:6,looted:14,raids:1,lastRaid:4,radio:false,signal:0,fatigue:{},ending:null,started:true};
+localStorage.setItem('zs.core',JSON.stringify(core));
+localStorage.setItem('zs.bag',JSON.stringify({inv:{food:2,water:1,cloth:3,tape:2,pipe:1,plate:1,bandage:2},weapon:'bat',armor:null}));
+localStorage.setItem('zs.team',JSON.stringify({comps:['medic','mechanic'],met:{},cand:null,roles:{medic:'scout',mechanic:'craft'},cond:{medic:{hp:44,trust:38,inj:2,days:2},mechanic:{hp:100,trust:70,inj:0,days:0}}}));
+localStorage.setItem('zs.event',JSON.stringify({event:{id:'stranger',day:5,turn:1},hist:['rain','stranger'],cool:9,count:2}));
+localStorage.setItem('zs.log',JSON.stringify([]));
+var a=document.getElementById('a'),b=document.getElementById('b');
+window.__errs=[];
+b.addEventListener('load',function(){
+  try{
+    var d=b.contentDocument;
+    var tab=d.querySelector('.tab[data-tab="team"]');
+    if(tab)tab.click(); else window.__errs.push('no tab');
+  }catch(e){window.__errs.push('team '+e);}
+});
+[a,b].forEach(function(f){
+  f.addEventListener('load',function(){
+    try{
+      if(!f.contentWindow.__zs)window.__errs.push(f.id+': no __zs');
+      f.contentWindow.addEventListener('error',function(e){window.__errs.push(f.id+': '+e.message);});
+    }catch(e){window.__errs.push(f.id+' access '+e);}
+  });
+});
+var t=Date.now();
+a.src='./index.html?t='+t;
+b.src='./index.html?t='+t;
+</script>
+</body></html>
