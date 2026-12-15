@@ -2024,7 +2024,7 @@ const EVENTS=[
         apply({hp:-8,noise:6});trustAll(16);
         narr('주소를 적어 들고 다녀왔다. 돌아왔을 때 그의 손이 떨리고 있었다.');
         if(S.comps.length&&chance(0.35))injureComp(pick(S.comps),20,'계단에서 발을 헛더뎠다.');
-      },function(){return S.zone!=='shelter'||true}),
+      },function(){return true}),
       EV('조용히 자리를 비켜 준다','신뢰 +2 · 소음 -3',function(){
         trustAll(2);apply({noise:-3});
         narr('난간 쪽으로 자리를 옮겼다. 등뒤에서 아주 작은 숨소리가 들렸다.');
@@ -2637,6 +2637,7 @@ function secretReady(){
   return !!S.radio&&clueCount()>=3&&facLevel('workbench')>=1&&(S.comps||[]).length>=2;
 }
 function doSecret(){
+  if(S.signal>0){sys('이미 신호를 보냈다 — 약 '+S.signal+'턴 뒤에 도착한다. 다른 주파수는 그 뒤에 맞출 수 있다.');endTurn(0);return false;}
   if(!S.radio){sys('무전기가 없다. 세 개의 기록만으로는 주파수를 맞출 수 없다.');endTurn(0);return false;}
   if(S.zone!=='shelter'){sys('안테나는 은신처 옥상에 있다. 돌아가야 주파수를 맞출 수 있다.');endTurn(0);return false;}
   if(clueCount()<3){
@@ -3493,6 +3494,8 @@ function wire(){
   });
   $('#restart').addEventListener('click',()=>{resetGame();});
   $('#goals').addEventListener('click',()=>openSheet('help'));
+  const wxTag=$('#weatherTag');
+  if(wxTag)wxTag.addEventListener('click',()=>openSheet('base'));
   $('#bannerAction').addEventListener('click',()=>{if(bannerAct)act(bannerAct);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 }
