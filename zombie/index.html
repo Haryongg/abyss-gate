@@ -219,8 +219,9 @@ img{display:block;max-width:100%}
   display:grid;place-items:center;transition:transform .1s,background .15s;
 }
 .send:active{transform:scale(.95);background:#c98f31}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0 1px;color:var(--dim-2);font-size:10.5px;letter-spacing:.02em;transition:color .15s}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0 1px;color:var(--dim-2);font-size:9.5px;letter-spacing:.01em;transition:color .15s;min-width:0}
+.tab span{white-space:nowrap}
 .tab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--amber)}
 .tab:active{color:var(--ink)}
@@ -345,6 +346,37 @@ img{display:block;max-width:100%}
 .ending .stats .v{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:19px;line-height:1.15}
 .ending button.restart{width:100%;padding:14px;border-radius:10px;background:var(--amber);color:#141008;font-weight:700;font-size:15px}
 
+/* ---------- weather tag ---------- */
+.tag.wx{display:inline-flex;align-items:center;gap:4px;border-color:rgba(138,154,164,.5);color:#d3dcd8;white-space:nowrap}
+.tag.wx i{font-style:normal;font-size:11px;line-height:1}
+.tag.wx.clear{border-color:rgba(223,162,63,.42);color:#ecdab2}
+.tag.wx.rain{border-color:rgba(91,142,163,.75);color:#b7d8e3;background:rgba(15,38,47,.62)}
+.tag.wx.heat{border-color:rgba(224,122,58,.75);color:#f3c9a4;background:rgba(60,26,10,.55)}
+.tag.wx.cold{border-color:rgba(120,160,190,.8);color:#cfe0ee;background:rgba(16,30,45,.62)}
+.tag.wx.fog{border-color:rgba(168,176,168,.6);color:#d8ddd5;background:rgba(30,34,30,.62)}
+
+/* ---------- base facilities ---------- */
+.fac{border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:rgba(255,255,255,.015)}
+.fac.built{border-color:rgba(127,156,111,.42)}
+.fac.max{border-color:rgba(223,162,63,.46);background:rgba(223,162,63,.05)}
+.fac .ft{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fac .fn{font-size:14px;font-weight:600}
+.fac .fl{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11.5px;letter-spacing:.06em;color:var(--amber)}
+.fac .fd{font-size:11.5px;color:var(--dim-2);margin-top:3px;line-height:1.45}
+.fac .fe{font-size:11.5px;color:#c8b98d;margin-top:5px;line-height:1.45}
+.fac .mk{margin-top:8px;width:100%;padding:9px;border-radius:7px;background:var(--amber);color:#141008;font-weight:700;font-size:13px}
+.fac .mk:disabled{background:#232921;color:#5c665e;font-weight:500}
+.durbadge{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10px;letter-spacing:.03em;color:var(--dim);border:1px solid var(--line-2);border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:middle}
+.durbadge.low{color:#e0947f;border-color:#573227}
+.wxbox{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+.wxbox .wi{font-size:20px;line-height:1.1;flex:0 0 auto}
+.wxbox .wn{font-size:13px;font-weight:600}
+.wxbox .wd{font-size:11.5px;color:var(--dim);line-height:1.45;margin-top:2px}
+.omens{display:flex;gap:7px;align-items:center;border:1px solid rgba(199,74,49,.55);border-radius:8px;padding:7px 9px;margin-top:8px;background:rgba(199,74,49,.1)}
+.omens .oi{font-size:14px;flex:0 0 auto}
+.omens .ot{font-size:11.5px;line-height:1.4;color:#f2c4b6}
+.omens .ot b{color:#ffe1d6;font-weight:700}
+
 /* ---------- wide ---------- */
 @media (min-width:880px){
   html[data-wide] #app{max-width:1120px;flex-direction:row;border-left:1px solid var(--line);border-right:1px solid var(--line)}
@@ -370,6 +402,7 @@ img{display:block;max-width:100%}
       <div class="hero-scrim"></div>
       <div class="hero-top">
         <span class="tag" id="dayTag">DAY 01 · 오전</span>
+        <span class="tag wx clear" id="weatherTag" title="맑음"><i>☀</i><span id="weatherName">맑음</span></span>
         <span class="tag risk lv1" id="riskTag"><span class="rl" id="riskLabel">위험도 · 낮음</span><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span></span>
       </div>
       <div class="hero-bottom">
@@ -415,6 +448,7 @@ img{display:block;max-width:100%}
         <button class="tab" data-tab="bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>가방</span></button>
         <button class="tab" data-tab="craft"><svg viewBox="0 0 24 24"><path d="m14 4 6 6-3 3-6-6 3-3Z"/><path d="m11 7-7 7v4h4l7-7"/></svg><span>제작</span></button>
         <button class="tab" data-tab="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M18 20c0-2.2-.8-4-2-5.2"/></svg><span>동료</span></button>
+        <button class="tab" data-tab="base"><svg viewBox="0 0 24 24"><path d="M3 20V11l9-7 9 7v9"/><path d="M9 20v-6h6v6"/><path d="M3 20h18"/></svg><span>거점</span></button>
         <button class="tab" data-tab="help"><svg viewBox="0 0 24 24"><path d="M12 6c-1.6-1.3-3.6-1.7-6-1.6v13c2.4-.1 4.4.3 6 1.6 1.6-1.3 3.6-1.7 6-1.6v-13c-2.4-.1-4.4.3-6 1.6Z"/><path d="M12 6v13"/></svg><span>규칙</span></button>
       </nav>
     </footer>
@@ -478,17 +512,24 @@ const ITEMS={
   herb:{n:'약초',k:'mat',d:'해독 키트의 핵심.'},
   ammo:{n:'권총 탄약',k:'mat',d:'한 발이 한 목숨.'},
   radio_part:{n:'무전기 부품',k:'mat',d:'구조 신호를 위한 조각.'},
+  seed:{n:'씨앗',k:'mat',d:'마른 채소 씨앗. 옥상 텃밭에 심을 수 있다.'},
+  clue_med:{n:'병원 기록철',k:'clue',d:'격리 병동의 환자 기록. 표지 안쪽에 구조 주파수가 적혀 있다.'},
+  clue_pol:{n:'경찰 수사 파일',k:'clue',d:'실종자 명단과 군수 창고 위치가 표시된 지도.'},
+  clue_mil:{n:'군수 물자 대장',k:'clue',d:'보급품 목록. 마지막 장에 누군가의 손글씨 좌표가 있다.'},
   food:{n:'식량',k:'food',d:'통조림과 건빵. 하루를 버티는 단위.'},
   water:{n:'생수',k:'drink',use:'drink',d:'수분 +28 · 마시면 갈증이 가신다'},
   bandage:{n:'응급 붕대',k:'use',use:'heal',d:'체력 +25 (의료 지원 시 대폭 상승)'},
   antitox:{n:'해독 키트',k:'use',use:'antitox',d:'감염도 -35'},
   molotov:{n:'화염병',k:'use',use:'molotov',d:'전투에서 큰 피해, 소음 큼'},
   bait:{n:'소음 미끼',k:'use',use:'bait',d:'소음 -30, 좀비를 다른 데로 유인'},
-  bat:{n:'못 박힌 배트',k:'weapon',dmg:18,noise:12,d:'피해 18 · 소음 12'},
-  crowbar:{n:'개조 크로우바',k:'weapon',dmg:23,noise:6,d:'피해 23 · 소음 6'},
-  spear:{n:'사제 창',k:'weapon',dmg:14,noise:3,d:'피해 14 · 소음 3'},
-  pistol:{n:'권총',k:'weapon',dmg:32,noise:30,needAmmo:true,d:'피해 32 · 탄약 소모 · 소음 30'},
-  vest:{n:'철판 조끼',k:'armor',def:8,d:'받는 피해 -8'}
+  bat:{n:'못 박힌 배트',k:'weapon',dmg:18,noise:12,dur:34,d:'피해 18 · 소음 12'},
+  crowbar:{n:'개조 크로우바',k:'weapon',dmg:23,noise:6,dur:52,d:'피해 23 · 소음 6'},
+  spear:{n:'사제 창',k:'weapon',dmg:14,noise:3,dur:30,d:'피해 14 · 소음 3'},
+  pistol:{n:'권총',k:'weapon',dmg:32,noise:30,dur:24,needAmmo:true,d:'피해 32 · 탄약 소모 · 소음 30'},
+  crowbar2:{n:'강화 크로우바',k:'weapon',dmg:30,noise:7,dur:64,d:'피해 30 · 소음 7 · 내구 64'},
+  vest:{n:'철판 조끼',k:'armor',def:8,dur:40,d:'받는 피해 -8 · 내구 40'},
+  shield:{n:'사제 방패',k:'armor',def:12,dur:46,d:'받는 피해 -12 · 내구 46'},
+  trap:{n:'가시 함정',k:'use',use:'trap',d:'습격 때 계단에 깐다. 압박 -30 · 파상 1회 방어'}
 };
 const itemName=id=>ITEMS[id]?ITEMS[id].n:id;
 
@@ -501,7 +542,11 @@ const RECIPES=[
   {id:'bandage',out:'bandage',n:'응급 붕대',req:{cloth:2,alcohol:1},cat:'회복',d:'천을 잘라 소독하고 감는다. 두 개씩 만든다.',amount:2},
   {id:'antitox',out:'antitox',n:'해독 키트',req:{herb:2,alcohol:1},cat:'회복',d:'약초를 짓이겨 알코올에 풀었다. 쓴 냄새가 코를 찌른다.'},
   {id:'bait',out:'bait',n:'소음 미끼',req:{part:1,battery:1},cat:'도구',d:'타이머와 스피커. 반대편에서 소리를 내 줄 것이다.'},
+  {id:'trap',out:'trap',n:'가시 함정',req:{pipe:1,nail:3,tape:1},cat:'도구',d:'계단에 깔 판자와 못. 습격 파상 하나를 미리 깎는다.'},
   {id:'vest',out:'vest',n:'철판 조끼',req:{plate:2,tape:2},cat:'장비',d:'철판을 테이프로 몸에 묶는다. 무겁지만 살이 남는다.'},
+  {id:'shield',out:'shield',n:'사제 방패',req:{plate:2,tape:2,part:1},cat:'장비',tier:2,d:'철판을 겹쳐 만든 방패. 방어 12, 내구 46. 작업대가 필요하다.'},
+  {id:'crowbar2',out:'crowbar2',n:'강화 크로우바',req:{crowbar:1,plate:1,part:2},cat:'무기',tier:2,d:'크로우바 끝에 철판을 덧댔다. 피해 30, 내구 64. 작업대가 필요하다.'},
+  {id:'repair',n:'장비 수리',req:{tape:1,nail:1},cat:'장비',gear:true,d:'장착한 무기·방어구의 내구도를 되돌린다. 작업대가 있으면 더 많이 살아난다.'},
   {id:'wall',n:'바리케이드 보강',req:{plate:1,nail:2},cat:'거점',atShelter:true,d:'철판을 덧대고 못으로 고정한다. 방어 한도가 오른다.'},
   {id:'radio',n:'무전기 조립',req:{radio_part:2,part:2,battery:1},cat:'거점',atShelter:true,d:'부품을 모아 구조 주파수에 맞춘다. 이제 신호를 쏠 수 있다.'}
 ];
@@ -510,6 +555,7 @@ const RECIPES=[
 const ZONES={
   shelter:{n:'은신처',p:'5층 아파트 옥상',img:'assets/shelter.jpg',danger:0,
     sub:'불붙은 드럼통 하나, 빗물통, 그리고 너를 기다리는 사람들.',
+    reward:'식량 · 빗물 · 수리 재료',loot:['food','cloth','tape','water'],
     scenes:[
       {t:'옥상 난간 너머로 도시가 숨죽여 있다. 멀리서 유리 깨지는 소리가 한 번, 그리고 다시 조용해진다.',noise:-4},
       {t:'옥상 텃밭에 상처 몇 잎이 남아 있다. 흙을 털어 입에 넣으면 미지근하고 비린내가 난다. 그래도 배가 아니다.',items:{food:1},noise:-2},
@@ -520,6 +566,7 @@ const ZONES={
     ]},
   parking:{n:'지하주차장',p:'대형마트 B2',img:'assets/parking.jpg',danger:2,
     sub:'형광등이 한 칸씩 죽어 나간다. 차문이 열린 채 멈춘 승용차들.',
+    reward:'부품 · 배터리 · 연료 · 테이프',loot:['battery','fuel','pipe','tape','part','cloth'],
     scenes:[
       {t:'탑차 적재함 문이 반쯤 열려 있다. 안쪽에서 마른 냄새와 함께 종이 상자 더미가 쏟아진다.',items:{tape:1,cloth:1},noise:3},
       {t:'차 문 손잡이를 잡아당기는 순간, 유리창 너머로 얼굴이 천천히 올라온다.',enc:true},
@@ -531,6 +578,7 @@ const ZONES={
     ]},
   mart:{n:'식품코너',p:'대형마트 1층',img:'assets/mart.jpg',danger:3,
     sub:'쏟아진 통조림, 넘어진 진열대. 냉동고 안쪽에서 무언가 두드린다.',
+    reward:'식량 · 생수 · 알코올 · 씨앗',loot:['food','food','water','alcohol','seed','tape'],
     scenes:[
       {t:'넘어진 진열대 아래에서 통조림 세 개를 끄집어냈다. 라벨은 바랬지만 안은 멀쩡하다.',items:{food:2}},
       {t:'과자 봉지가 발밑에서 터진다. 소리가 복도 끝까지 퍼진다. 멈춰 서서 숨을 고른다.',noise:15},
@@ -542,6 +590,7 @@ const ZONES={
     ]},
   hospital:{n:'폐병동',p:'시립병원 3층',img:'assets/hospital.jpg',danger:3,
     sub:'휠체어가 복도 끝을 향해 놓여 있다. 소독약 냄새가 아직 남아 있다.',
+    reward:'의약품 · 약초 · 붕대 · 기록',loot:['herb','alcohol','cloth','bandage','antitox'],
     scenes:[
       {t:'약품 캐비닛이 잠겨 있다. 유리를 깨면 소리가 크게 난다. 손잡이를 몇 번 흔들어 봤다.',noise:9},
       {t:'수액 걸이에 매달린 봉지에서 액체가 한 방울씩 떨어진다. 소리가 유난히 크다.',items:{alcohol:1}},
@@ -553,6 +602,7 @@ const ZONES={
     ]},
   hardware:{n:'공구상가',p:'철물 골목 2층',img:'assets/hardware.jpg',danger:2,
     sub:'깨진 천장 유리로 햇빛이 떨어진다. 벽에 걸린 톱들이 조용히 반짝인다.',
+    reward:'철판 · 부품 · 못 · 군수 물자',loot:['plate','part','nail','battery','tape','pipe'],
     scenes:[
       {t:'못 박스가 쏟아졌다. 주워 담는 데 시간이 걸린다.',items:{nail:3}},
       {t:'작업대 위에 테이프가 걸려 있다. 반쯤 말라붙었지만 쓸 만하다.',items:{tape:1}},
@@ -564,6 +614,7 @@ const ZONES={
     ]},
   police:{n:'파출소',p:'김포대로 지구대',img:'assets/police.jpg',danger:4,
     sub:'무기고 문이 반쯤 열려 있다. 비에 젖은 테이프가 바닥에 나뒹군다.',
+    reward:'탄약 · 철판 · 무전기 부품',loot:['ammo','plate','radio_part','tape','part','food'],
     scenes:[
       {t:'무기고 선반은 비어 있다. 누군가 먼저 왔다. 바닥에 탄피만 굴러다닌다.',items:{ammo:1}},
       {t:'잠긴 철제 캐비닛. 지렛대나 크로우바가 있으면 열 수 있을 것 같다.',noise:4},
@@ -573,18 +624,211 @@ const ZONES={
       {t:'당직실 침상 아래에서 비상식량 상자를 찾았다.',items:{food:2}},
       {t:'무기고 안쪽 잠금장치가 반쯤 풀려 있다. 흔들자 철문이 열리고, 안쪽 선반에 권총 한 정과 탄창이 놓여 있다.',items:{pistol:1,ammo:3},noise:10},
       {t:'충전 거치대에 꽂힌 무전기 배터리 팩. 아직 살아 있다.',items:{battery:1,radio_part:1}}
+    ]},
+  residential:{n:'주택가',p:'김포 3단지 골목',img:'assets/horde.jpg',danger:3,
+    reward:'생활용품 · 식량 · 생존자 조우 · 씨앗',loot:['food','cloth','tape','seed','battery','herb'],
+    sub:'베란다마다 빨래가 그대로 걸려 있다. 계단참에는 무리가 지나간 흔적이 길게 번져 있다.',
+    scenes:[
+      {t:'잠기지 않은 현관문을 밀었다. 신발장 위에 라면 상자가 두 개 쌓여 있다. 안쪽은 아직 봉해져 있다.',items:{food:2}},
+      {t:'베란다에 널린 빨래를 걷어 왔다. 뻣뻣하지만 천으로 쓸 만하다.',items:{cloth:2}},
+      {t:'부엌 찬장에서 꿀단지와 비닐 테이프를 찾았다. 테이프는 반쯤 남았다.',items:{tape:1,food:1}},
+      {t:'화단 옆 창고에 씨앗 봉지가 버려져 있다. 물에 젖지 않은 것만 골랐다.',items:{seed:2}},
+      {t:'층계참에 무리가 몰려든 자국이 있다. 벽지가 손톱에 길게 긁혀 있다. 발소리를 죽이고 내려간다.',enc:true},
+      {t:'이웃집 거실. 식탁 위에 식사가 반쯤 남은 채 굳어 있다. 사과 상자 옆에서 약초 냄새가 난다.',items:{herb:1,food:1}},
+      {t:'옥상으로 통하는 문이 반쯤 열려 있다. 계단 난간에 걸린 손전등 하나. 배터리를 빼냈다.',items:{battery:1}}
     ]}
 };
-const ZORDER=['shelter','parking','mart','hospital','hardware','police'];
+const ZORDER=['shelter','parking','mart','hospital','hardware','police','residential'];
 
 /* ---------------------- zombies ---------------------- */
+const ZOMBIE_TYPES={normal:'일반',runner:'러너',brute:'변종',ambush:'잠복'};
 const ZOMBIES={
-  walker:{n:'좀비',hp:26,dmg:[4,9],inf:7},
-  runner:{n:'달리는 감염자',hp:32,dmg:[7,13],inf:11},
-  bloated:{n:'부푼 좀비',hp:46,dmg:[5,11],inf:17},
-  copz:{n:'경찰복 좀비',hp:52,dmg:[9,15],inf:9},
-  crawler:{n:'기어오는 것',hp:18,dmg:[3,7],inf:6}
+  walker:{n:'좀비',kind:'normal',hp:26,dmg:[4,9],inf:7,breach:1},
+  runner:{n:'달리는 감염자',kind:'runner',hp:32,dmg:[7,13],inf:11,evade:0.24,breach:1.6},
+  bloated:{n:'부푼 좀비',kind:'brute',hp:46,dmg:[5,11],inf:17,breach:1.5},
+  copz:{n:'경찰복 좀비',kind:'normal',hp:52,dmg:[9,15],inf:9,breach:1.2},
+  crawler:{n:'기어오는 것',kind:'ambush',hp:18,dmg:[3,7],inf:6,ambush:true,breach:1},
+  brute:{n:'변종 좀비',kind:'brute',hp:78,dmg:[12,19],inf:13,breach:2.4},
+  stalker:{n:'잠복 좀비',kind:'ambush',hp:30,dmg:[8,14],inf:18,ambush:true,breach:1.1}
 };
+
+/* ---------------------- 날씨 ---------------------- */
+const WEATHERS={
+  clear:{k:'clear',n:'맑음',icon:'☀',d:'특별한 영향 없음. 작업하기 좋은 날이다.',
+    line:'하늘은 회색이지만 바람이 없다. 옥상 위가 조용하다.'},
+  rain:{k:'rain',n:'폭우',icon:'☔',d:'빗물 자동 보충 · 소음 -2/턴 · 방벽 -2/일 · 비 맞으면 감염 위험',
+    line:'빗줄기가 판자를 두드린다. 빗물통이 넘칠 듯 차오르고, 발소리는 빗소리에 묻힌다.'},
+  heat:{k:'heat',n:'폭염',icon:'🔥',d:'수분 -1 추가/턴 · 수색 피로 +1 · 체력 부담',
+    line:'공기가 뜨겁다. 아스팔트 냄새가 옥상까지 올라온다. 물이 금방 준다.'},
+  cold:{k:'cold',n:'한파',icon:'❄',d:'밤에 포만감 -1 · 야외에서 밤마다 체력 -1 (은신처 휴식은 면제)',
+    line:'숨이 하얗게 된다. 손가락이 굳어 무기를 쥐기 어렵다.'},
+  fog:{k:'fog',n:'안개',icon:'🌫',d:'조우 +6% · 잠복 좀비 출현 · 은신 성공 +15%',
+    line:'안개가 골목을 삼킨다. 열 걸음 앞도 보이지 않는다. 소리만으로 거리를 가늠한다.'}
+};
+const WEATHER_KEYS=['clear','rain','heat','cold','fog'];
+function weatherInfo(){return WEATHERS[S.weather]||WEATHERS.clear}
+function setWeather(k){if(WEATHERS[k])S.weather=k;return S.weather}
+function rollWeather(){
+  if(S.day<=1)return 'clear';
+  const table=['clear','clear','rain','rain','heat','cold','fog'];
+  let w=pick(table);
+  if(w===S.weather&&chance(0.55))w=pick(table);
+  return w;
+}
+/* 날씨가 턴·행동에 주는 보정 */
+function weatherMods(){
+  const w=S.weather;
+  const m={waterDrain:0,foodDrain:0,noiseDrain:0,fatigueExtra:0,encBonus:0,hideBonus:0,nightFood:0,nightHp:0,barricadeDay:0,rainWater:0};
+  if(w==='rain'){m.noiseDrain=2;m.barricadeDay=-2;m.rainWater=1;m.infection=1;}
+  else if(w==='heat'){m.waterDrain=1;m.fatigueExtra=1;m.encBonus=0.02;}
+  else if(w==='cold'){m.nightFood=1;m.nightHp=-1;}
+  else if(w==='fog'){m.encBonus=0.06;m.hideBonus=0.15;}
+  return m;
+}
+
+/* ---------------------- 거점 시설 ---------------------- */
+const FACILITIES={
+  garden:{n:'텃밭',max:2,cat:'생활',desc:'옥상 흙상자에 씨앗을 심는다. 아침마다 식량이 조금씩 난다.',
+    cost:function(l){return {seed:l===1?2:3,tape:1}}, eff:function(l){return '매일 아침 식량 +'+l}},
+  rainbarrel:{n:'빗물 저장고',max:2,cat:'생활',desc:'빗물통을 늘리고 덮개를 단다. 비가 오면 물이 더 고인다.',
+    cost:function(l){return {plate:1,tape:l===1?2:3}}, eff:function(l){return '매일 생수 +'+l+(l>=2?' · 폭우엔 +2':'')}},
+  infirmary:{n:'의무실',max:2,cat:'의료',desc:'깨끗한 천과 소독약을 모아 상처를 치료할 자리를 만든다.',
+    cost:function(l){var c={cloth:2,alcohol:2};if(l===2)c.herb=2;return c}, eff:function(l){return '아침 체력 +'+(4*l)+' · 감염 -'+(3*l)+' · 부상 악화 완화'}},
+  workbench:{n:'작업대',max:2,cat:'제작',desc:'사각에 고정된 나무 작업대. 상위 제작과 수리가 여기서 열린다.',
+    cost:function(l){return {plate:1,nail:l===1?4:6}}, eff:function(l){return '상위 제작 해금 · 재료 절약 · 수리 효율 +'+(20*l)+'%'}},
+  tower:{n:'방어탑',max:2,cat:'방어',desc:'드럼통과 철판으로 만든 감시탑. 습격을 먼저 본다.',
+    cost:function(l){return {plate:2,nail:l===1?3:4}}, eff:function(l){return '습격 압박 -'+(6*l)+' · 파상마다 자동 방어 '+(4*l)+' · 우회 차단'}},
+  quarters:{n:'침실',max:2,cat:'생활',desc:'판자를 세워 만든 잠자리. 사람이 누울 자리가 늘어난다.',
+    cost:function(l){return {cloth:2,food:2}}, eff:function(l){return '동료 최대 '+(3+l)+'명 · 매일 신뢰 +'+l}}
+};
+const FAC_ORDER=['garden','rainbarrel','infirmary','workbench','tower','quarters'];
+function facLevel(k){return (S.facilities&&S.facilities[k])||0}
+function maxComps(){return 3+facLevel('quarters')}
+function facCost(k){
+  const f=FACILITIES[k];if(!f)return {};
+  const lv=facLevel(k);
+  return lv>=f.max?{}:f.cost(lv+1);
+}
+function canBuild(k){
+  const f=FACILITIES[k];if(!f)return false;
+  if(facLevel(k)>=f.max)return false;
+  return hasAll(facCost(k));
+}
+function buildFacility(k){
+  const f=FACILITIES[k];
+  if(!f)return false;
+  if(S.zone!=='shelter'){sys(f.n+'은(는) 은신처에서만 지을 수 있다.');return false;}
+  const lv=facLevel(k);
+  if(lv>=f.max){sys(f.n+'은(는) 이미 최대 단계다.');return false;}
+  const cost=facCost(k);
+  if(!hasAll(cost)){
+    const need=Object.keys(cost).filter(x=>have(x)<cost[x]).map(x=>itemName(x)+' '+(cost[x]-have(x))+'개').join(', ');
+    sys('재료가 부족하다 — '+need);return false;
+  }
+  consume(cost);
+  if(!S.facilities)S.facilities={};
+  S.facilities[k]=lv+1;
+  logEntry('good',f.n+' '+(lv+1)+'단계 완성 — '+f.eff(lv+1));
+  narr(pick([
+    '옥상 한쪽을 비우고 재료를 펼쳤다. 망치 소리를 빗소리에 묻어 가며 마무리했다.',
+    '손이 굳은 채로 밤을 새워 고정했다. 아침에 보니 쓸 만하다.',
+    '동료들이 번갈아 재료를 건넸다. 끝나고 나서 아무도 말하지 않았다.']));
+  endTurn(1);
+  return true;
+}
+
+/* ---------------------- 습격 패턴 ---------------------- */
+const RAID_PATTERNS={
+  frontal:{k:'frontal',n:'정면 습격',tag:'바리케이드가 첫 피해를 받는다',total:3,base:1,
+    line:'계단을 곧장 올라온다. 문이 밖에서 미린다.'},
+  flank:{k:'flank',n:'방벽 우회',tag:'경비·방어탑이 없으면 옆구리가 열린다',total:3,base:0.85,flank:true,
+    line:'발소리가 정면에서 들리지 않는다. 난간 너머에서 손이 올라온다.'},
+  ambush:{k:'ambush',n:'야간 기습',tag:'첫 파상 대응이 늦다 · 소음이 크게 오른다',total:3,base:1.05,surprise:true,
+    line:'아무 소리도 없었다. 그게 신호였다.'},
+  horde:{k:'horde',n:'대규모 군집',tag:'파상 5회 · 압박이 크게 오른다',total:5,base:1.12,
+    line:'계단이 사람으로 가득하다. 밀려오는 것이 파도 같다.'},
+  targeted:{k:'targeted',n:'동료를 노리는 습격',tag:'지목된 동료를 지켜야 한다',total:3,base:0.95,target:true,
+    line:'무리가 한 사람의 냄새를 따라 움직인다.'}
+};
+const OMEN_TIP={frontal:'바리케이드를 수리한다',flank:'바리케이드를 보강한다',ambush:'불을 낮추고 숨는다',horde:'바리케이드를 수리한다',targeted:'동료를 돌본다'};
+function raidPatternWeights(){
+  const w={frontal:3,flank:2,ambush:2,horde:1,targeted:1};
+  if(S.day>=6||S.noise>=70)w.horde+=2;
+  if(facLevel('tower')>=1)w.flank=Math.max(1,w.flank-1);
+  const weak=(S.comps||[]).filter(function(k){var c=condOf(k);return c.inj>0||c.trust<=30});
+  if(weak.length)w.targeted+=2;
+  if(S.noise>=55)w.ambush+=1;
+  if(phase()==='밤')w.ambush+=1;
+  return w;
+}
+function pickRaidPattern(){
+  const w=raidPatternWeights();
+  const keys=Object.keys(w);
+  let sum=keys.reduce(function(a,k){return a+w[k]},0);
+  let r=Math.random()*sum;
+  for(let i=0;i<keys.length;i++){r-=w[keys[i]];if(r<=0)return keys[i];}
+  return 'frontal';
+}
+function raidForecast(){
+  const w=raidPatternWeights();
+  const pri=['horde','ambush','targeted','flank','frontal'];
+  let k='frontal';
+  pri.forEach(function(x){if(w[x]>w[k])k=x;});
+  return {pattern:k,n:RAID_PATTERNS[k].n,tag:RAID_PATTERNS[k].tag};
+}
+/* 징후 — 습격이 오기 전에 보이는 신호 (공정한 대응을 위해) */
+function raidOmen(){
+  if(S.ending||S.raid)return null;
+  if(S.day-S.lastRaid<1)return null;
+  const night=phase()==='밤';
+  const high=S.noise>=50;
+  if(!high&&!(night&&S.noise>=40))return null;
+  const f=raidForecast();
+  const lv=S.noise>=70?'위험':(night?'임박':'주의');
+  return {pattern:f.pattern,n:f.n,tag:f.tag,tip:OMEN_TIP[f.pattern]||'바리케이드를 수리한다',level:lv,at:S.zone==='shelter'};
+}
+
+/* ---------------------- 장비 내구도 ---------------------- */
+function gearMax(id){const it=ITEMS[id];return (it&&it.dur)||30}
+function durOf(sl){
+  const id=sl==='weapon'?S.weapon:S.armor;
+  if(!id)return null;
+  if(!S.dur)S.dur={};
+  let d=S.dur[sl];
+  if(!d||d.id!==id)S.dur[sl]=d={id:id,cur:gearMax(id),max:gearMax(id)};
+  if(typeof d.cur!=='number')d.cur=d.max||gearMax(id);
+  if(typeof d.max!=='number')d.max=gearMax(id);
+  return d;
+}
+function wearGear(sl,n){
+  const d=durOf(sl);if(!d)return null;
+  d.cur=Math.max(0,d.cur-(n||1));
+  if(d.cur<=0){
+    const id=sl==='weapon'?S.weapon:S.armor;
+    if(sl==='weapon')S.weapon=null;else S.armor=null;
+    S.dur[sl]=null;
+    if(id)addItem(id,-1);
+    hit((id&&ITEMS[id]?ITEMS[id].n:'장비')+'이(가) 부서졌다. 손에 남은 건 파편뿐이다.');
+    return 'broken';
+  }
+  return d;
+}
+function repairGear(){
+  const slots=['weapon','armor'].filter(function(sl){return durOf(sl)});
+  if(!slots.length){sys('수리할 장비가 없다. 무기나 방어구를 먼저 장착해라.');endTurn(0);return false;}
+  const sl=slots.sort(function(a,b){return durOf(a).cur/durOf(a).max-durOf(b).cur/durOf(b).max})[0];
+  const d=durOf(sl),id=sl==='weapon'?S.weapon:S.armor;
+  if(d.cur>=d.max){sys(ITEMS[id].n+'은(는) 아직 멀짱하다.');endTurn(0);return false;}
+  const cost={tape:1,nail:1};
+  if(!hasAll(cost)){sys('수리 재료가 부족하다 — 테이프 1 · 못 1');endTurn(0);return false;}
+  consume(cost);
+  const rate=0.5+0.2*facLevel('workbench')+(compHas('mechanic')?0.15*compEff('mechanic'):0);
+  d.cur=Math.min(d.max,Math.round(d.cur+d.max*rate));
+  narr('곳곳에 테이프를 감고 못으로 고정했다. '+(facLevel('workbench')?'작업대 덕에 손이 빨랐다.':'책상 모서리에 대고 억지로 비틀었다.'));
+  logEntry('good',ITEMS[id].n+'을(를) 손봤다 — 내구 '+d.cur+'/'+d.max);
+  endTurn(1);
+  return true;
+}
 
 /* ---------------------- companions ---------------------- */
 const COMPS={
@@ -603,7 +847,11 @@ const COMPS={
   cop:{n:'이준호',r:'전직 경찰',from:'police',av:'준',
     tr:'먼저 보는 눈',trd:'사건의 함정을 먼저 알아챈다 · 사격 소음 -10',
     perk:'사격 소음 -10 · 처치 시 탄약 회수',
-    lines:['이준호: 방아쇠는 마지막에. 소리가 목숨을 부르니까.','이준호: 무전기 부품은 내가 찾던 거야. 지구대에 있었어.']}
+    lines:['이준호: 방아쇠는 마지막에. 소리가 목숨을 부르니까.','이준호: 무전기 부품은 내가 찾던 거야. 지구대에 있었어.']},
+  neighbor:{n:'최민서',r:'이웃 주민',from:'residential',av:'민',
+    tr:'동네를 아는 발',trd:'이동 소음 감소 · 주택가에서 쓸 것을 먼저 찾는다',
+    perk:'이동 소음 -3 · 주택가 수색 전리품 증가',
+    lines:['최민서: 3단지 지하에 아직 물이 있어. 내가 데려갈게.','최민서: 이 골목은 내가 열다섯 해를 걸었어. 눈 감고도 돌아.']}
 };
 
 /* ---------------------- crew roles ---------------------- */
@@ -625,7 +873,8 @@ const S={
   comps:[],met:{},cand:null,enc:null,raid:null,roles:{},cond:{},
   kills:0,looted:0,raids:0,lastRaid:-9,radio:false,signal:0,
   fatigue:{},used:{},ending:null,lastScene:{},log:[],started:false,
-  event:null,evHist:[],evCool:0,evCount:0
+  event:null,evHist:[],evCool:0,evCount:0,
+  weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false
 };
 
 const PHASES=['오전','오후','밤'];
@@ -652,9 +901,11 @@ function save(){
       day:S.day,turn:S.turn,hp:S.hp,food:S.food,water:S.water,infection:S.infection,noise:S.noise,
       zone:S.zone,barricade:S.barricade,barricadeMax:S.barricadeMax,
       kills:S.kills,looted:S.looted,raids:S.raids,lastRaid:S.lastRaid,
-      radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started
+      radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started,
+      weather:S.weather,secretCall:!!S.secretCall
     }));
     localStorage.setItem('zs.bag',JSON.stringify({inv:S.inv,weapon:S.weapon,armor:S.armor}));
+    localStorage.setItem('zs.base',JSON.stringify({facilities:S.facilities,dur:S.dur}));
     localStorage.setItem('zs.team',JSON.stringify({comps:S.comps,met:S.met,cand:S.cand,roles:S.roles,cond:S.cond}));
     localStorage.setItem('zs.event',JSON.stringify({event:S.event,hist:S.evHist,cool:S.evCool,count:S.evCount}));
     localStorage.setItem('zs.log',JSON.stringify(S.log.slice(-26)));
@@ -665,6 +916,7 @@ function load(){
   const c=readJSON('zs.core');if(!c||!c.started)return false;
   Object.assign(S,c);
   const b=readJSON('zs.bag');if(b){S.inv=b.inv||{};S.weapon=b.weapon||null;S.armor=b.armor||null;}
+  const bs=readJSON('zs.base');if(bs){S.facilities=bs.facilities||{};S.dur=bs.dur||{weapon:null,armor:null};}
   const t=readJSON('zs.team');if(t){S.comps=t.comps||[];S.met=t.met||{};S.cand=t.cand||null;S.roles=t.roles||{};S.cond=t.cond||{};}
   const e=readJSON('zs.event');if(e){S.event=e.event||null;S.evHist=Array.isArray(e.hist)?e.hist:[];S.evCool=e.cool||0;S.evCount=e.count||0;}
   const l=readJSON('zs.log');if(Array.isArray(l))S.log=l;
@@ -686,6 +938,11 @@ function migrate(){
   if(!S.fatigue||typeof S.fatigue!=='object')S.fatigue={};
   if(!S.roles||typeof S.roles!=='object')S.roles={};
   if(!Array.isArray(S.comps))S.comps=[];
+  if(!S.weather||!WEATHERS[S.weather])S.weather='clear';
+  if(!S.facilities||typeof S.facilities!=='object')S.facilities={};
+  if(!S.dur||typeof S.dur!=='object')S.dur={weapon:null,armor:null};
+  if(!('omen' in S))S.omen=null;
+  if(typeof S.secretCall!=='boolean')S.secretCall=false;
   (S.comps||[]).forEach(k=>condOf(k));
 }
 
@@ -799,7 +1056,8 @@ const ZONE_HINTS=[
   {z:'mart',re:/(마트|식품|식료품|편의점|코너)/},
   {z:'hospital',re:/(병원|병동|의료|응급실|약국)/},
   {z:'hardware',re:/(공구|철물|공구상가|상가)/},
-  {z:'police',re:/(파출소|경찰|지구대|순찰)/}
+  {z:'police',re:/(파출소|경찰|지구대|순찰)/},
+  {z:'residential',re:/(주택가|아파트|3단지|골목|동네)/}
 ];
 
 function detectZone(s){for(const h of ZONE_HINTS){if(h.re.test(s))return h.z}return null}
@@ -831,6 +1089,20 @@ function act(raw){
     return;
   }
   if(S.raid){raidAct(text);return;}
+  if(/(비밀|좌표|군수\s*문서|다른\s*주파수)/.test(text)&&S.radio&&!S.event){
+    logEntry('cmd',text,null,'무전');
+    doSecret();render();save();return;
+  }
+  if(/(시설|텃밭|빗물\s*저장|의무실|작업대|방어탑|침실).{0,6}(짓|건설|만들|올려|보강)/.test(text)||/거점\s*(공사|건설|확장)/.test(text)){
+    logEntry('cmd',text,null,'거점');
+    const k=FAC_ORDER.find(function(x){return text.indexOf(FACILITIES[x].n)>=0});
+    if(k){buildFacility(k);}else{openSheet('base');sys('거점 시설 목록을 열었다.');}
+    render();save();return;
+  }
+  if(/(장비|무기|방어구|배트|크로우바|방패|조끼).{0,5}(수리|고쳐|손봐)/.test(text)){
+    logEntry('cmd',text,null,'제작');
+    repairGear();render();save();return;
+  }
   if(/^[1-4]$/.test(text)){
     const list=suggestions();
     const t=list[Number(text)-1];
@@ -920,10 +1192,11 @@ function doSearch(){
   if(scene.items&&Object.keys(scene.items).length)good('전리품: '+Object.keys(scene.items).map(k=>itemName(k)+' ×'+scene.items[k]).join(', '));
   else if(!scene.enc&&!scene.noise)narr('손에 잡히는 건 없었다. 발소리만 복도에 남는다.');
   // fatigue & extra loot (탐색 역할 동료가 길을 짚어 준다)
-  S.fatigue[S.zone]=f+1;
+  S.fatigue[S.zone]=f+1+(weatherMods().fatigueExtra||0);
   const scouts=roleEff('scout');
   const oiled=struggle()?0.7:1;
-  if(chance(Math.min(0.95,(0.5+0.25*scouts)*oiled))){
+  const neighborBonus=(compHas('neighbor')&&S.zone==='residential')?0.15:0;
+  if(chance(Math.min(0.95,(0.5+0.25*scouts)*oiled+neighborBonus))){
     const table=z.loot&&z.loot.length?z.loot:['cloth'];
     const extra=pick(table);
     const who=scouts?firstRole('scout'):null;
@@ -933,8 +1206,19 @@ function doSearch(){
   if(S.zone!=='shelter'&&S.comps.length&&chance(0.03+z.danger*0.01)){
     injureComp(pick(S.comps),18,'무너진 선받 사이에서 발을 헛더뎠다.');
   }
+  // 단서 — 구역마다 하나, 비밀 엔딩의 재료가 된다
+  const clueMap={
+    hospital:{id:'clue_med',t:'격리 병동 캐비닛에서 환자 기록철을 꺼냈다. 표지 안쪽에 구조 주파수가 적혀 있다.'},
+    police:{id:'clue_pol',t:'상황실 서랍에서 수사 파일을 찾았다. 군수 창고 위치가 표시된 지도가 접혀 있다.'},
+    hardware:{id:'clue_mil',t:'철물 골목 창고 깊은 곳에서 군수 물자 대장을 발견했다. 마지막 장에 손글씨 좌표가 있다.'}
+  };
+  const cm=clueMap[S.zone];
+  if(cm&&have(cm.id)<=0&&chance(0.16)){
+    logEntry('good',cm.t,apply({items:{[cm.id]:1}}));
+    sys('단서를 모으면 무전기로 다른 주파수를 맞출 수 있다. (거점 탭에서 확인)');
+  }
   // encounter
-  const p=Math.min(0.5,0.06+z.danger*0.06+f*0.04+(S.noise>60?0.07:0)+struggle()*0.035);
+  const p=Math.min(0.55,0.06+z.danger*0.06+f*0.04+(S.noise>60?0.07:0)+struggle()*0.035+(weatherMods().encBonus||0));
   if(S.zone!=='shelter'&&(scene.enc||chance(p)))spawnEnc(S.zone);
   // companion candidate
   tryCandidate(S.zone);
@@ -944,27 +1228,37 @@ function doSearch(){
 const ENC_TABLE={
   parking:['walker','walker','crawler','runner'],
   mart:['walker','walker','runner','bloated'],
-  hospital:['walker','runner','bloated','crawler'],
+  hospital:['walker','runner','bloated','crawler','stalker'],
   hardware:['walker','crawler','runner'],
-  police:['copz','walker','runner','copz'],
+  police:['copz','walker','runner','copz','brute'],
+  residential:['walker','stalker','runner','walker','brute'],
   shelter:['walker']
 };
 
-function spawnEnc(zone){
+function spawnEnc(zone,opts){
+  opts=opts||{};
   const table=ENC_TABLE[zone]||['walker'];
   let n=1;
   if(S.noise>55&&chance(0.4))n=2;
   if(S.noise>80&&chance(0.35))n=3;
   const list=[];
   for(let i=0;i<n;i++){
-    const k=pick(table);
+    let k=pick(table);
+    if((S.weather==='fog')&&chance(0.38))k=pick(['stalker','crawler']);
     const b=ZOMBIES[k];
-    list.push({k:k,hp:b.hp,max:b.hp,n:b.n,dmg:b.dmg,inf:b.inf});
+    list.push({k:k,kind:b.kind,hp:b.hp,max:b.hp,n:b.n,dmg:b.dmg,inf:b.inf,evade:b.evade||0,ambush:!!b.ambush});
   }
   S.enc={list:list};
   const names=list.map(e=>e.n).join(', ');
   warn('좀비가 나타났다 — '+names+' ('+list.length+'개체).');
   if(list.length>1)warn('여럿이다. 한 번에 상대하면 몸이 남지 않는다.');
+  if(list[0].kind==='runner')narr('발이 빠르다. 거리를 벌리기 전에 붙으면 위험하다.');
+  if(list[0].kind==='brute')narr('몸집이 사람 둘은 된다. 한 대도 버티기 어렵다.');
+  const ambusher=list.filter(function(e){return e.ambush})[0];
+  if(ambusher&&(opts.surprise||chance(0.35))){
+    hit('뒤에서 손이 목덜미를 붙잡았다. '+ambusher.n+'은(는) 숨어 있었다.');
+    apply({hp:-5,infection:ambusher.inf,noise:4});
+  }
   S.noise=clamp(S.noise+6);
 }
 
@@ -1000,6 +1294,11 @@ function doAttack(text){
     apply({noise:w.noise});
     note=w.n==='맨손'?'주먹과 팔꿈치로 밀어낸다. 손등이 찢어진다.':w.n+'이 어깨를 파고든다.';
   }
+  if(!useMolotov&&S.weapon)wearGear('weapon',1);
+  if(t.kind==='runner'&&chance(t.evade||0.24)){
+    dmg=Math.max(2,Math.round(dmg*0.35));
+    narr('\uB2EC\uB9AC\uB294 \uAC10\uC5FC\uC790\uB294 \uB9DE\uAE30 \uC9C1\uC804 \uBAB8\uC744 \uBE44\uB838\uB2E4. \uC2A4\uCE58\uB294 \uD0C0\uACA9\uB9CC \uB4E4\uC5B4\uAC04\uB2E4.');
+  }
   t.hp-=dmg;
   if(compHas('firefighter'))note+=' 오세라가 옆에서 각을 잡아준다.';
   if(t.hp<=0){
@@ -1029,8 +1328,10 @@ function doAttack(text){
       if(!chance(0.5))return;
       const raw=rnd(e.dmg[0],e.dmg[1]);
       const armor=S.armor?ITEMS[S.armor].def:0;
-      const dmgN=Math.max(1,raw-armor);
+      const def=armor+facLevel('tower');
+      const dmgN=Math.max(1,raw-def);
       apply({hp:-dmgN});
+      if(armor)wearGear('armor',1);
       hit(e.n+'의 손톱이 파고든다. '+dmgN+' 피해.');
       if(chance(e.inf/100)){
         apply({infection:e.inf});
@@ -1062,7 +1363,7 @@ function doFlee(){
 function doHide(){
   apply({noise:-10});
   if(S.enc){
-    const p=0.62-(S.noise>50?0.12:0);
+    const p=0.62+(weatherMods().hideBonus||0)-(S.noise>50?0.12:0);
     if(chance(p)){
       S.enc=null;
       good(pick(['선반 뒤 틈으로 몸을 접어 넣었다. 발소리가 지나가고, 다시 조용해진다.',
@@ -1226,6 +1527,10 @@ function doCraft(text){
           (/(배트|못)/.test(text)?RECIPES.find(x=>x.id==='bat'):null)||
           (/(크로우|지렛)/.test(text)?RECIPES.find(x=>x.id==='crowbar'):null)||
           (/(무전)/.test(text)?RECIPES.find(x=>x.id==='radio'):null)||
+          (/(수리|고쳐|손봐)/.test(text)?RECIPES.find(x=>x.id==='repair'):null)||
+          (/(방패)/.test(text)?RECIPES.find(x=>x.id==='shield'):null)||
+          (/(강화 크로우|강화크로우)/.test(text)?RECIPES.find(x=>x.id==='crowbar2'):null)||
+          (/(함정|덫)/.test(text)?RECIPES.find(x=>x.id==='trap'):null)||
           (/(바리케이드|바리게이트|방벽)/.test(text)?RECIPES.find(x=>x.id==='wall'):null);
   if(r){craft(r.id);return;}
   openSheet('craft');
@@ -1236,6 +1541,11 @@ function craft(id,fromSheet){
   const r=RECIPES.find(x=>x.id===id);
   if(!r)return;
   if(r.atShelter&&S.zone!=='shelter'){sys(r.n+'은(는) 은신처에서만 만들 수 있다.');return;}
+  if(r.gear){ if(fromSheet)renderSheet(); repairGear(); return; }
+  if(r.tier===2&&facLevel('workbench')<1){
+    sys(r.n+'은(는) 작업대가 있어야 만들 수 있다 — 거점 탭에서 작업대를 먼저 지어라.');
+    return;
+  }
   if(!hasAll(r.req)){
     const need=Object.keys(r.req).filter(k=>have(k)<r.req[k]).map(k=>itemName(k)+' '+(r.req[k]-have(k))+'개').join(', ');
     sys('재료가 부족하다 — '+need);
@@ -1246,12 +1556,26 @@ function craft(id,fromSheet){
   if(compHas('mechanic')){
     Object.keys(req).forEach(k=>{if(req[k]>1&&chance(0.35*compEff('mechanic'))){req[k]-=1;saved.push(itemName(k));}});
   }
+  if(facLevel('workbench'))Object.keys(req).forEach(k=>{if(req[k]>1&&chance(0.2*facLevel('workbench'))){req[k]-=1;saved.push(itemName(k));}});
   const craftAides=roleEff('craft');
   if(craftAides){
     const saveP=0.25*Math.min(2,craftAides);
     Object.keys(req).forEach(k=>{if(req[k]>1&&chance(saveP)){req[k]-=1;saved.push(itemName(k));}});
   }
   consume(req);
+  // 작업대도, 정비공도 없이 급하게 만들면 손이 미끄러진다
+  if(!facLevel('workbench')&&!compHas('mechanic')&&chance(0.16)){
+    const left=Object.keys(req).filter(k=>req[k]>0&&have(k)>0);
+    if(left.length){
+      const k=pick(left);
+      addItem(k,-1);
+      hit('손이 미끄러졌다 — '+itemName(k)+' 1개가 부러졌다. (작업대가 있으면 막을 수 있다)');
+    }
+    narr('끝을 맞추지 못했다. 다시 할 재료가 남아 있지 않다.');
+    if(fromSheet)renderSheet();
+    endTurn(1);
+    return;
+  }
   narr(pick(['작업대 위에 재료를 펼쳤다. '+(compHas('mechanic')?'박덕수가 손을 보탰다. ':'혼자, 천천히. ')+'손끝이 굳어 못이 두 번 튀었다.',
     '쉬지 않고 손을 움직인다. 바깥이 조용할 때 끝내야 한다.']));
   if(saved.length)sys('재료를 아꺼다 — '+saved.join(', '));
@@ -1275,7 +1599,7 @@ function tryCandidate(zone){
   const entry=Object.keys(COMPS).find(k=>COMPS[k].from===zone);
   if(!entry)return;
   if(S.enc)return;
-  if(S.comps.length>=3)return;
+  if(S.comps.length>=maxComps())return;
   if(compHas(entry)||S.cand)return;
   const seen=S.met[entry]||0;
   if(!chance(seen?0.3:0.45))return;
@@ -1291,7 +1615,7 @@ function doTalk(text){
   if(S.enc){narr('말이 통하지 않는다. 그것은 대답 대신 손을 뻗는다.');return;}
   if(S.cand){
     const c=COMPS[S.cand];
-    if(S.comps.length>=3){sys('이미 세 명이다. 더는 늘릴 수 없다.');endTurn(0);return;}
+    if(S.comps.length>=maxComps()){sys('이미 '+maxComps()+'명이다. 더는 늘릴 수 없다 — 침실을 지으면 자리가 늘어난다.');endTurn(0);return;}
     const offer=/식량|먹|음식|건네|준다|나눠/.test(text)&&have('food')>0;
     if(offer)addItem('food',-1);
     let p=0.58+(S.food>55?0.12:0)+(offer?0.4:0)+(compHas('medic')?0.05:0);
@@ -1329,11 +1653,17 @@ function doRest(){
     endTurn(0);return;
   }
   narr('판자 위에 몸을 눕혔다. 천장이 천천히 흔들린다. 잠이 얕게, 아주 얕게 내려앉는다.');
-  logEntry('good','하루를 넘겼다.',apply({hp:22,noise:-25,food:-6,water:-6,infection:-8}));
+  const warm=(S.weather==='cold')?(6+2*facLevel('quarters')):0;
+  if(warm)narr('드럼통에 장작을 더 넣고 문틈을 천으로 막았다. 한파는 실내에서만 견딜 수 있다.');
+  if(S.weather==='cold'&&!facLevel('quarters'))sys('한파다 — 침실을 지으면 밤에 체력을 덜 잃는다.');
+  logEntry('good','하루를 넘겼다.',apply({hp:22+warm,noise:-25,food:-6,water:-6,infection:-8}));
   if(compHas('medic'))apply({hp:8,infection:-6});
+  if(facLevel('infirmary'))apply({hp:3*facLevel('infirmary'),infection:-2*facLevel('infirmary')});
   if(maybeRaid()){
     S.raidFrom='rest';
-    startRaid();
+    const om=raidOmen();
+    S.omen=om;
+    startRaid(om?om.pattern:null);
     render();save();
     return;
   }
@@ -1358,7 +1688,7 @@ function doTravel(zone,text){
     '벽을 따라 낮게 이동한다. '+to.n+'까지 두 블록. 숨소리를 죽인다.',
     '골목을 건너다 유리 조각을 밟았다. 멈춰 서서 주변을 살폈다.']));
   S.zone=zone;S.enc=null;S.cand=null;
-  apply({noise:4,food:-1});
+  apply({noise:Math.max(1,4-(compHas('neighbor')?3:0)),food:-1});
   const night=phase()==='밤';
   if(chance(night?0.26:0.13)){
     spawnEnc(zone);
@@ -1380,7 +1710,10 @@ function doRadio(){
     endTurn(0);return;
   }
   if(S.zone!=='shelter'){sys('안테나는 은신처 옥상에 있다. 돌아가야 신호를 쏠 수 있다.');endTurn(0);return;}
-  if(S.signal>0){sys('이미 신호를 보냈다. 헬기가 오고 있다 — 약 '+S.signal+'턴 남았다.');endTurn(0);return;}
+  if(S.signal>0){sys('이미 신호를 보냈다. 구조가 오고 있다 — 약 '+S.signal+'턴 남았다.');endTurn(0);return;}
+  if(secretReady()){
+    sys('무전기 옆에 단서 세 개를 펼쳐 두었다 — 병원 기록 · 경찰 수사 파일 · 군수 물자 대장. 구조 대역이 아닌 숫자가 하나 적혀 있다. \u201C비밀 주파수를 맞춘다\u201D로 시도할 수 있다.');
+  }
   narr('무전기 손잡이를 돌리자 잡음이 밀려온다. 주파수를 맞추고, 세 번 호출한다. \u201C여기는 민간인. 생존자 있음.\u201D');
   good('응답이 왔다. 짧고 끊긴 목소리 — \u201C...옥상... 20분...\u201D');
   S.signal=3;
@@ -1617,6 +1950,86 @@ const EVENTS=[
         logEntry('warn','아무도 너를 보지 않는다.',apply({noise:6}));
       },()=>true)
     ]},
+  {id:'doubt',n:'동료의 의심',
+    line:'불 앞에서 목소리가 낮아진다. "우리, 여기서 계속 버티는 게 맞아?"',
+    text:'신뢰가 얇아진 사람의 눈은 자꾸 문 쪽을 본다. 말로 풀 수도, 가진 것으로 증명할 수도, 모른 척할 수도 있다.',
+    when:function(){return (S.comps||[]).some(function(k){return condOf(k).trust<=40})},
+    choices:[
+      EV('새벽까지 함께 불을 지킨다','체력 -4 · 모두 신뢰 +8',function(){
+        apply({hp:-4,noise:-2});trustAll(8);
+        narr('말없이 장작을 나눠 넣었다. 새벽에 그가 먼저 입을 열었다. "...고맙다."');
+        logEntry('good','않아진 신뢰가 조금 두꺼워졌다.');
+      },function(){return true}),
+      EV('가진 것을 나눠 증명한다','식량 -1 또는 물 -1 · 신뢰 +12',function(){
+        if(have('food')>0)addItem('food',-1);
+        if(have('water')>0)addItem('water',-1);
+        trustAll(12);
+        narr('식량과 물을 상 위에 놓았다. 그는 한참을 보다가 고개를 숙였다.');
+      },function(){return have('food')>0||have('water')>0},'나눌 것이 없다'),
+      EV('아무것도 하지 않는다','신뢰 -10 · 이탈 위험',function(){
+        trustAll(-10);
+        narr('대답 대신 난간을 닦았다. 그날 밤 누군가 가방을 오래 만지작거렸다.');
+        apply({noise:4});
+      },function(){return true})
+    ]},
+  {id:'betrayal',n:'배신의 조짐',
+    line:'가방이 열린 채 놓여 있다. 식량 봉지가 하나 줄었다. 다들 서로를 본다.',
+    text:'신뢰가 바닥난 사람이 있다. 지금 문을 잠그면 그를 가두는 것이고, 내보내면 밤에 무리를 데려올 수도 있다.',
+    when:function(){return (S.comps||[]).some(function(k){return condOf(k).trust<=25})},
+    choices:[
+      EV('문을 잠그고 이야기한다','신뢰 +6 · 소음 +4',function(){
+        trustAll(6);apply({noise:4});
+        narr('철문 앞에 마주 앉았다. 그는 부정하지 않았다. "…한 번뿐이야."');
+      },function(){return true}),
+      EV('가방을 챙겨 내보낸다','동료 1명 이탈 · 신뢰 -4',function(){
+        const cands=(S.comps||[]).slice().sort(function(a,b){return condOf(a).trust-condOf(b).trust});
+        if(cands.length)crewLeave(cands[0],'스스로 짐을 쌌다. 문을 닫는 소리가 오래 남았다.');
+        trustAll(-4);
+        apply({noise:-6});
+      },function(){return (S.comps||[]).length>0},'내보낼 동료가 없다'),
+      EV('먼저 손을 잡는다','체력 -6 · 모두 신뢰 +15',function(){
+        apply({hp:-6});trustAll(15);
+        narr('먼저 손을 내밀었다. 그는 잡지 않았다. 대신 가방을 도로 열어 식량을 꺼내 놓았다.');
+        logEntry('good','믿음을 다시 걸었다. 대가는 몸이 받았다.');
+      },function(){return true})
+    ]},
+  {id:'warmth',n:'먼저 마시는 물',
+    line:'동료가 물병을 건넨다. "먼저 마셔." 별일 아니라는 얼굴이다.',
+    text:'작은 순서 하나가 사람 사이를 바꾼다. 받을 수도, 되돌려줄 수도, 지나칠 수도 있다.',
+    when:function(){return (S.comps||[]).some(function(k){return condOf(k).trust>=65})},
+    choices:[
+      EV('먼저 마신다','수분 +12 · 모두 신뢰 +6',function(){
+        apply({water:12});trustAll(6);
+        narr('한 모금만 마시고 돌려줬다. 그가 웃었다. 이 도시에서 처음 본 웃음이다.');
+      },function(){return true}),
+      EV('그에게 되돌려준다','수분 -2 · 신뢰 +10',function(){
+        apply({water:-2});trustAll(10);
+        narr('"네가 먼저." 그는 잠깐 멈칫하다 병을 받았다.');
+      },function(){return true}),
+      EV('아무 말 없이 난간을 본다','신뢰 -4 · 소음 -2',function(){
+        trustAll(-4);apply({noise:-2});
+        narr('병은 식탁 위에 남았다. 누구도 다시 권하지 않았다.');
+      },function(){return true})
+    ]},
+  {id:'keepsake',n:'동료의 사연',
+    line:'동료가 사진 한 장을 꺼내 오래 본다. 말을 걸까 망설이는 등뒤다.',
+    text:'이야기를 들으면 시간이 가고, 물건을 찾아 주면 몸이 상할 수 있다. 모른 척하는 것도 방법이다.',
+    when:function(){return (S.comps||[]).length>0},
+    choices:[
+      EV('이야기를 들어준다','시간 - · 체력 +2 · 신뢰 +9',function(){
+        trustAll(9);apply({hp:2,noise:-2});
+        narr('사진 속 얼굴 이야기를 밤이 다 갈 때까지 들었다. 이름을 처음 알았다.');
+      },function(){return true},'지금은 들을 수 없다'),
+      EV('물건을 찾아 주러 간다','체력 -8 · 부상 위험 · 신뢰 +16',function(){
+        apply({hp:-8,noise:6});trustAll(16);
+        narr('주소를 적어 들고 다녀왔다. 돌아왔을 때 그의 손이 떨리고 있었다.');
+        if(S.comps.length&&chance(0.35))injureComp(pick(S.comps),20,'계단에서 발을 헛더뎠다.');
+      },function(){return S.zone!=='shelter'||true}),
+      EV('조용히 자리를 비켜 준다','신뢰 +2 · 소음 -3',function(){
+        trustAll(2);apply({noise:-3});
+        narr('난간 쪽으로 자리를 옮겼다. 등뒤에서 아주 작은 숨소리가 들렸다.');
+      },function(){return true})
+    ]},
   {id:'rats',n:'굶주린 것들',
     line:'가방 쪽에서 부스러기가 흩날린다. 어둠 속에서 여러 개의 눈이 반짝인다.',
     text:'식량을 노리고 온다. 쫓으면 몸이 상하고, 내주면 내일이 줄어든다.',
@@ -1808,12 +2221,13 @@ function endTurn(steps=1){
   for(let i=0;i<steps;i++){
     if(S.ending)return;
     S.turn++;
-    S.food=clamp(S.food-1);
+    const wm=weatherMods();
+    S.food=clamp(S.food-1-(wm.foodDrain||0));
     if(S.food<=0){
       S.hp=clamp(S.hp-2);
       if(!hungerWarned){hungerWarned=true;warn('배가 곪신다. 식량을 찾아야 한다.');}
     }else if(S.food>15)hungerWarned=false;
-    S.water=clamp(S.water-1);
+    S.water=clamp(S.water-1-(wm.waterDrain||0));
     if(S.water<=0){
       S.hp=clamp(S.hp-2);
       if(!thirstWarned){thirstWarned=true;warn('입술이 갈라지고 머리가 무겁다. 물을 찾아야 한다.');}
@@ -1823,11 +2237,17 @@ function endTurn(steps=1){
     if(S.infection<40)sickWarned=false;
     if(S.infection>=100){endGame('mutation');return;}
     if(S.hp<=0){endGame('lastStand');return;}
-    S.noise=clamp(S.noise-2);
+    S.noise=clamp(S.noise-2-(wm.noiseDrain||0));
+    if(wm.nightFood&&phase()==='밤')S.food=clamp(S.food-wm.nightFood);
+    if(S.weather==='rain'&&phase()==='밤'){
+      S.infection=clamp(S.infection+1);
+      if(S.zone!=='shelter')S.hp=clamp(S.hp-1);
+    }
+    if(wm.nightHp&&phase()==='밤'&&S.zone!=='shelter')S.hp=clamp(S.hp+wm.nightHp);
     if(compHas('medic')&&S.hp>0)S.hp=clamp(S.hp+2);
     if(S.signal>0){
       S.signal--;
-      if(S.signal===0){endGame('escape');return;}
+      if(S.signal===0){finishRescue();return;}
       else if(S.signal===1)sys('로터 소리가 가까워진다. 옥상이다. 아직 버틸 수 있다.');
     }
     render();
@@ -1840,11 +2260,14 @@ function endTurn(steps=1){
 
 function nightfall(){
   if(S.zone==='shelter'){
-    story('해가 지고, 옥상의 공기가 무거워진다.');
-    if(maybeRaid()){startRaid();return;}
+    story('해가 지고, 옥상의 공기가 무거워진다. '+weatherInfo().line);
+    const om=raidOmen();
+    S.omen=om;
+    if(om)warn('징후 — '+om.n+' 조짐. '+om.tag+' 지금 대비할 수 있다: '+om.tip);
+    if(maybeRaid()){startRaid(om?om.pattern:null);return;}
     narr('오늘 밤은 조용하다. 멀리서 문 하나가 바람에 흔들리는 소리뿐이다.',apply({noise:-3}));
   }else{
-    story('밤이 내려왔다. 여기서 버티면 내일 아침이 없다.');
+    story('밤이 내려왔다. 여기서 버티면 내일 아침이 없다. '+weatherInfo().line);
     if(maybeRaid()){autoRaid();return;}
     narr('어둠이 복도를 삼킨다. 발소리를 낮추고 벽을 따라야 한다.');
   }
@@ -1855,18 +2278,6 @@ function maybeRaid(){
   return Math.random()<raidChance();
 }
 
-function startRaid(){
-  S.lastRaid=S.day;
-  const guards=roleEff('guard');
-  const push=Math.min(72,Math.max(8,18+S.day*2+Math.round(S.noise/6)-Math.round(3*guards)));
-  S.raid={round:1,total:3,push:push,breached:false,log:[]};
-  story('밤의 바리케이드 — 문이 밖에서 밀린다.');
-  if(guards)narr(COMPS[firstRole('guard')].n+'이(가) 난간 앞에 섰다. 오늘 밤은 혼자가 아니다.');
-  warn('좀비 무리가 은신처를 향해 몰려왔다. 방어하라.');
-  sys('행동을 골라라 — 밀어내기 · 무기로 처치 · 동료 지원 · 보강. 3번의 파상으로 끝난다.');
-  render();
-}
-
 function raidChance(){
   let p=0.10+S.noise/100*0.45;
   if(S.noise>=75)p=Math.max(p,0.62);
@@ -1874,30 +2285,102 @@ function raidChance(){
 }
 
 const RAID_ACTIONS=[
-  {k:'push',re:/(밀어|뭄|내려지|버티|쭌|막아|바리케이드)/,n:'바리케이드를 밀어낸다'},
+  {k:'guard',re:/(경비|경계|감시|횃불|불을 옮|망을)/,n:'경비를 배치한다'},
+  {k:'protect',re:/(보호|감싸|지켜낸|뒤로붙|대피|동료를지킨)/,n:'동료를 지킨다'},
+  {k:'trap',re:/(함정|덫|가시)/,n:'함정을 설치한다'},
+  {k:'wall',re:/(보강|수리|못 박|철판|강화)/,n:'바리케이드를 보강한다'},
+  {k:'push',re:/(밀어|버티|막아|어깨|뭄|쭌|바리케이드)/,n:'바리케이드를 밀어낸다'},
   {k:'strike',re:/(공격|떼|치|베|찌|쏴|내려치|무기|휘두)/,n:'무기로 처치한다'},
-  {k:'molotov',re:/(화염|불|던져|테우)/,n:'화염병을 던진다'},
+  {k:'molotov',re:/(화염|불|던져|태우)/,n:'화염병을 던진다'},
   {k:'comp',re:/(동료|맡기|지원|부탁|도움)/,n:'동료에게 맡긴다'},
-  {k:'hide',re:/(숨|은신|엄폐|조용|물러)/,n:'숨고 기다린다'},
-  {k:'wall',re:/(보강|수리|못|철판|강화)/,n:'바리케이드를 보강한다'}
+  {k:'hide',re:/(숨|은신|엄폐|조용|물러)/,n:'숨고 기다린다'}
 ];
+
+function startRaid(patternKey){
+  S.lastRaid=S.day;
+  const key=(patternKey&&RAID_PATTERNS[patternKey])?patternKey:pickRaidPattern();
+  const P=RAID_PATTERNS[key];
+  const guards=roleEff('guard');
+  const tower=facLevel('tower');
+  const push=Math.min(88,Math.max(8,Math.round(18+S.day*2+S.noise/6-3*guards+(P.base-1)*22-tower*6)));
+  const mix=raidMix(key);
+  const raid={round:1,total:P.total,push:push,breached:false,pattern:key,protect:false,target:null,tower:tower,mix:mix};
+  if(P.target){
+    const cands=(S.comps||[]).slice().sort(function(a,b){const ca=condOf(a),cb=condOf(b);return (cb.inj-ca.inj)||(ca.trust-cb.trust)});
+    raid.target=cands[0]||null;
+  }
+  S.raid=raid;
+  story('밤의 바리케이드 — '+P.n+'. '+P.line);
+  if(guards)narr(COMPS[firstRole('guard')].n+'이(가) 난간 앞에 섰다. 오늘 밤은 혼자가 아니다.');
+  if(tower)narr('방어탑 위에서 그림자가 먼저 움직인다. 파상마다 압박을 '+(4*tower)+' 깎아 준다.');
+  if(P.surprise){
+    apply({noise:12});
+    if(guards>0)logEntry('warn','경비가 먼저 움직였다 — 기습은 반쯤 막혔다.',apply({hp:-4,infection:3}));
+    else hit('기습이었다. 잠결에 어깨가 붙잡혔다.',apply({hp:-10,infection:8}));
+  }
+  sys('무리 구성 — '+raidMixText(mix));
+  if(raid.target)warn(COMPS[raid.target].n+'이(가) 표적이 되고 있다. "동료를 지킨다"로 막아야 한다.');
+  warn('좀비 무리가 은신처를 향해 몰려왔다 — '+P.n+'. '+P.tag);
+  sys('행동을 골라라 — 밀어내기 · 무기로 처치 · 경비 배치 · 동료 지원 · 보강'+(P.target?' · 동료 보호':'')+'. '+P.total+'번의 파상으로 끝난다.');
+  render();
+}
+
+function raidMix(key){
+  const base={
+    frontal:{walker:6,runner:2,brute:1,stalker:0},
+    flank:{walker:4,runner:3,brute:1,stalker:2},
+    ambush:{walker:3,runner:2,brute:1,stalker:3},
+    horde:{walker:10,runner:5,brute:3,stalker:1},
+    targeted:{walker:5,runner:3,brute:1,stalker:1}
+  }[key]||{walker:5,runner:2,brute:1,stalker:0};
+  const add=Math.floor(S.day/5);
+  const out={};
+  Object.keys(base).forEach(function(k){out[k]=base[k]+((k==='walker'||k==='runner')?add:0)});
+  return out;
+}
+function raidMixText(mix){
+  const lab={walker:'좀비',runner:'러너',brute:'변종',stalker:'잠복'};
+  return Object.keys(lab).filter(function(k){return mix[k]>0}).map(function(k){return lab[k]+' '+mix[k]}).join(' · ');
+}
 
 function raidAct(text){
   if(!S.raid)return;
   const t=String(text||'').replace(/\s/g,'');
   const hitAct=RAID_ACTIONS.find(a=>a.re.test(t));
-  var k=hitAct?hitAct.k:'push';
+  const k=hitAct?hitAct.k:'push';
   const r=S.raid;
+  const P=RAID_PATTERNS[r.pattern]||RAID_PATTERNS.frontal;
   logEntry('cmd',text||'바리케이드를 밀어낸다',null,'방어');
-  var gain=0;
-  if(k==='strike'){
+  let gain=0;
+  r.protect=false;
+  if(k==='guard'){
+    gain=14+Math.round(6*roleEff('guard'))+facLevel('tower')*4;
+    apply({noise:-4});
+    narr('난간과 계단 입구에 불을 옮기고, 그림자가 생길 만한 곳마다 눈을 붙인다.');
+    if(P.flank)gain+=10;
+  }else if(k==='protect'){
+    r.protect=true;
+    gain=10;
+    if(r.target){const c=condOf(r.target);c.trust=clamp(c.trust+8);narr(COMPS[r.target].n+'을(를) 뒤로 붙이고 그 앞에 섰다.');}
+    else narr('동료들을 문 안쪽으로 물리고 혼자 난간에 섰다.');
+    trustAll(3);
+  }else if(k==='trap'){
+    if(have('trap')>0){
+      addItem('trap',-1);gain=30;
+      narr('계단참에 가시 함정을 깔았다. 첫 발이 걸리고 무리가 엉킨다.');
+      apply({noise:2});
+    }else{
+      gain=8;narr('함정이 없다. 손에 잡히는 건 부러진 판자뿐이다.');
+    }
+  }else if(k==='strike'){
     const w=weaponStats();
-    var dmg=w.dmg+compBonusDmg();
+    let dmg=w.dmg+compBonusDmg();
     if(w.ammo&&have('ammo')<=0){dmg=10;narr('총은 비었고, 개머리판으로 때운다.');}
     else if(w.ammo)addItem('ammo',-1);
     gain=Math.round(8+dmg*0.42);
     apply({noise:w.noise});
-    narr('앞선 것을 쓰러뜨리자 뒤엌이 그것을 밟고 앞으로 나온다.');
+    if(S.weapon)wearGear('weapon',1);
+    narr('앞선 것을 쓰러뜨리자 뒤엉킨 것이 그것을 밟고 앞으로 나온다.');
     if(chance(0.4)){hit('뒤에서 손이 어깨를 잡아당긴다.');apply({hp:-rnd(5,12),infection:chance(0.35)?8:0});}
     S.kills+=chance(0.7)?1:0;
   }else if(k==='molotov'){
@@ -1923,7 +2406,7 @@ function raidAct(text){
     }
   }else if(k==='hide'){
     gain=6;
-    narr('문름에서 물러나 어둠에 몸을 접었다. 문을 두드리는 소리만 남는다.');
+    narr('문틈에서 물러나 어둠에 몸을 접었다. 문을 두드리는 소리만 남는다.');
     if(chance(0.35)){warn('안쪽에서 유리가 깨졌다. 판자 하나가 부러졌다.');apply({barricade:-12});}
   }else if(k==='wall'){
     const crafters=roleEff('craft');
@@ -1934,28 +2417,50 @@ function raidAct(text){
     narr('어깨를 대고 밀어낸다. 문이 반쯤 닫히고, 너머에서 손들이 허공을 긁는다.');
     apply({barricade:-6,noise:4});
   }
+  if(P.flank&&(k==='push'||k==='strike'||k==='molotov'))gain=Math.round(gain*((facLevel('tower')>=1)?0.85:0.6));
+  if(P.surprise&&r.round===1&&k!=='guard')gain=Math.round(gain*0.7);
   r.push=Math.max(0,r.push-gain);
-  r.push+=rnd(14,20)+Math.round(S.day*0.9);
-  // breach
+  const towerDef=facLevel('tower')*4;
+  if(towerDef)r.push=Math.max(0,r.push-towerDef);
+  r.push+=rnd(14,20)+Math.round(S.day*0.9)+(P.k==='horde'?4:0)+Math.round((r.mix?r.mix.runner:0)*0.5);
+  if(P.flank&&roleEff('guard')<=0&&facLevel('tower')<1&&chance(0.4)){
+    hit('경비도 탑도 없어 옆구리가 열렸다. 난간 아래에서 손이 올라온다.');
+    apply({barricade:-8,hp:-5});
+  }
+  if(P.target&&r.target&&!r.protect&&chance(0.55)){
+    injureComp(r.target,20,'무리가 그를 노리고 난간을 넘었다.');
+  }
   if(r.push>=100&&!r.breached){
     r.breached=true;
     const guardCut=Math.round(4*roleEff('guard'));
-    hit('문이 무너졌다. 둘러리가 옥상으로 쏟아진다.'+(guardCut?' 경비가 앞을 막아 피해를 덜었다.':''));
-    apply({hp:-(28-guardCut),barricade:-25,infection:rnd(6,14)});
-    if(S.comps.length&&chance(0.45))injureComp(pick(S.comps),26,'무너진 틈을 막다가 쓸렸다.');
+    const towerCut=facLevel('tower')*6;
+    hit('문이 무너졌다. 무리가 옥상으로 쏟아진다.'+(guardCut?' 경비가 앞을 막아 피해를 덜었다.':''));
+    const bruteAdj=(r.mix?r.mix.brute:1)*3;
+    apply({hp:-Math.max(8,28-guardCut-towerCut),barricade:-(25+bruteAdj),infection:rnd(6,14)});
+    if(S.comps.length&&chance(0.45)){
+      const tgt=(P.target&&r.target)?r.target:pick(S.comps);
+      injureComp(tgt,26,'무너진 틈을 막다가 쓸렸다.');
+    }
     S.kills+=1;
     r.push=58;
   }
   r.round++;
   if(r.round>r.total){resolveRaid();return;}
-  sys('파상 '+r.round+'/'+r.total+' — 압박 '+Math.round(r.push)+'%');
+  sys('파상 '+r.round+'/'+r.total+' — 압박 '+Math.round(r.push)+'%'+(P.k!=='frontal'?' · '+P.n:''));
   checkDeath();
   render();save();
 }
 
 function resolveRaid(){
   const r=S.raid;
+  const P=RAID_PATTERNS[r.pattern]||RAID_PATTERNS.frontal;
   S.raid=null;
+  S.omen=null;
+  if(r.breached&&S.barricade<=0){
+    warn('바리케이드가 완전히 무너졌다. 옥상에는 지킬 벽이 없다.');
+    endGame('collapse');
+    return;
+  }
   if(r.breached){
     warn('밤이 지나갔다. 바리케이드는 반이 사라졌고, 옥상은 피로 미끄럽다.');
     apply({barricade:-10,noise:-20});
@@ -1963,7 +2468,7 @@ function resolveRaid(){
     sys('방벽을 다시 세우지 않으면 다음 습격에 무너진다.');
   }else if(r.push<55){
     S.raids++;
-    good('새벽이 왔다. 문은 아직 서 있다.');
+    good('새벽이 왔다. 문은 아직 서 있다 — '+P.n+'을(를) 막아냈다.');
     narr('계단참에 쓰러진 몸들이 널려 있다. '+(S.comps.length?COMPS[S.comps[0]].n+'이(가) 팔을 짚고 앉아 피를 닦는다.':'혼자, 오래 서 있었다.'));
     apply({barricade:-8,noise:-25});
     const zl=['ammo','part','tape','food','plate'];
@@ -1985,9 +2490,12 @@ function resolveRaid(){
 
 function autoRaid(){
   S.lastRaid=S.day;
-  const dmg=rnd(22,36);
-  warn('은신처가 습격받았다. 너는 그 자리에 없었다.');
+  const key=pickRaidPattern();
+  const P=RAID_PATTERNS[key];
+  const dmg=Math.max(6,rnd(22,36)+(P.k==='horde'?12:0)+(P.flank?6:0)-facLevel('tower')*5);
+  warn('은신처가 습격받았다 — '+P.n+'. 너는 그 자리에 없었다.');
   apply({barricade:-dmg});
+  if(P.surprise)apply({hp:-5,infection:4});
   const keys=Object.keys(S.inv);
   if(keys.length&&chance(0.7)){
     const it=pick(keys);
@@ -2019,6 +2527,10 @@ function crewDawn(fed){
 
 function newDay(){
   S.day++;S.turn=0;
+  const w=rollWeather();
+  setWeather(w);
+  const wm=weatherMods();
+  S.omen=null;
   Object.keys(S.fatigue).forEach(k=>{S.fatigue[k]=Math.max(0,S.fatigue[k]-1);});
   let fedAll=true;
   if(S.comps.length){
@@ -2034,6 +2546,26 @@ function newDay(){
   }
   crewDawn(fedAll);
   narratorMorning();
+  const wInfo=weatherInfo();
+  story('날씨 — '+wInfo.icon+' '+wInfo.n+'. '+wInfo.line);
+  // 거점 시설의 아침
+  const garden=facLevel('garden'),barrel=facLevel('rainbarrel'),infirm=facLevel('infirmary');
+  if(garden)logEntry('good','텃밭에서 '+garden+'개 분량을 거뒀다.',apply({items:{food:garden}}));
+  if(barrel){
+    const wn=barrel+(w==='rain'?2:0);
+    logEntry('good','빗물 저장고에 물이 고였다.',apply({items:{water:wn}}));
+  }else if(w==='rain'){
+    logEntry('good','빗물통이 넘칠 듯 찼다.',apply({items:{water:1}}));
+  }
+  if(infirm)logEntry('good','의무실에서 상처를 소독하고 붕대를 갈았다.',apply({hp:4*infirm,infection:-3*infirm}));
+  if(wm.barricadeDay)logEntry('warn','폭우에 판자가 물을 먹고 휘었다.',apply({barricade:wm.barricadeDay}));
+  if(w==='fog')sys('안개가 골목까지 삼킨다 — 오늘은 조우와 기습이 잦고, 숨기는 쉽다.');
+  const quarters=facLevel('quarters');
+  if(quarters&&S.comps.length){trustAll(quarters);sys('침실에서 다들 한숨 돌렸다 — 신뢰 +'+quarters);}
+  if(S.zone==='shelter'&&!Object.keys(S.facilities||{}).length){
+    const canBuildNow=FAC_ORDER.filter(canBuild);
+    if(canBuildNow.length)sys('거점 탭에서 시설을 지을 수 있다 — '+canBuildNow.map(function(k){return FACILITIES[k].n}).join(' · ')+'. 재료가 모였다.');
+  }
   // 동료 역할 · 밤 사이의 일
   const guards=roleCount('guard');
   if(guards)apply({noise:-4*guards});
@@ -2075,15 +2607,52 @@ function checkDeath(){
 
 /* ---------------------- endings ---------------------- */
 const ENDINGS={
-  escape:{tag:'엔딩 A · 탈출',t:'구조 헬기',img:'assets/helicopter.jpg',
+  escape:{tag:'엔딩 A · 구조 성공',t:'구조 헬기',img:'assets/helicopter.jpg',
     sub:'로터 소리가 옥상 난간을 흔든다. 문이 열리고, 누군가 손을 내민다. 너는 뒤돌아보지 않는다.'},
-  fortress:{tag:'엔딩 B · 거점',t:'난공불락',img:'assets/shelter.jpg',
+  allAlive:{tag:'엔딩 B · 전원 생존',t:'모두의 옥상',img:'assets/shelter.jpg',
+    sub:'헬기가 한 번 더 돌아온다. 다친 사람도, 등을 돌린 사람도 없다. 문이 닫히기 전, 옥상에 남은 사람은 아무도 없다.'},
+  solo:{tag:'엔딩 C · 단독 탈출',t:'혼자 오른 하늘',img:'assets/helicopter.jpg',
+    sub:'문이 닫히는 소리가 유난히 컸다. 옆자리는 비어 있고, 아무도 그 자리를 채우지 않는다. 살아남았다는 것이 이렇게 조용할 줄은 몰랐다.'},
+  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',
     sub:'문은 아직 서 있다. 바리케이드 너머로 아무도 들어오지 못한다. 도시에서 가장 조용한 옥상은 이제 누구의 것도 아니다.'},
-  mutation:{tag:'엔딩 C · 감염',t:'변이',img:'assets/hospital.jpg',
+  collapse:{tag:'엔딩 E · 거점 붕괴',t:'무너진 옥상',img:'assets/horde.jpg',
+    sub:'마지막 판자가 부러지고, 계단이 열린다. 지킬 벽이 사라진 옥상은 더 이상 거점이 아니다. 발소리가 사방에서 올라온다.'},
+  mutation:{tag:'엔딩 F · 감염',t:'변이',img:'assets/hospital.jpg',
     sub:'손끝이 먼저 저리고, 다음엔 시야가 흐려진다. 마지막으로 본 것은 천장의 불빛 하나였다. 그리고 아무것도 아닌 것이 되었다.'},
-  lastStand:{tag:'엔딩 D · 항전',t:'최후의 항전',img:'assets/horde.jpg',
-    sub:'무릎이 먼저 바닥에 닿는다. 시야 가장자리가 어두워진다. 누운 채로 정면을 본다 — 아직 서 있는 것은 너 하나뿐이다.'}
+  lastStand:{tag:'엔딩 G · 항전',t:'최후의 항전',img:'assets/horde.jpg',
+    sub:'무릎이 먼저 바닥에 닿는다. 시야 가장자리가 어두워진다. 누운 채로 정면을 본다 — 아직 서 있는 것은 너 하나뿐이다.'},
+  secret:{tag:'엔딩 ? · 비밀',t:'좌표 너머',img:'assets/helicopter.jpg',
+    sub:'세 개의 기록이 가리킨 좌표에는 구조대가 아니라 살아 있는 사람들이 있었다. 담장 안쪽, 불이 켜진 창문. 무전기는 그쪽에서 왔다.'}
 };
+
+/* 구조가 도착했을 때 — 남은 사람에 따라 엔딩이 갈린다 */
+function finishRescue(){
+  if(S.secretCall){endGame('secret');return;}
+  if(!S.comps.length){endGame('solo');return;}
+  const allOk=S.comps.every(function(k){const c=condOf(k);return c.inj<=0&&c.trust>=65});
+  endGame(allOk?'allAlive':'escape');
+}
+function clueCount(){return ['clue_med','clue_pol','clue_mil'].filter(function(k){return have(k)>0}).length}
+function secretReady(){
+  return !!S.radio&&clueCount()>=3&&facLevel('workbench')>=1&&(S.comps||[]).length>=2;
+}
+function doSecret(){
+  if(!S.radio){sys('무전기가 없다. 세 개의 기록만으로는 주파수를 맞출 수 없다.');endTurn(0);return false;}
+  if(S.zone!=='shelter'){sys('안테나는 은신처 옥상에 있다. 돌아가야 주파수를 맞출 수 있다.');endTurn(0);return false;}
+  if(clueCount()<3){
+    sys('단서가 모자라다 — 병원 기록 · 경찰 수사 파일 · 군수 물자 대장 ('+clueCount()+'/3). 폐병동·파출소·공구상가를 뒤져라.');
+    endTurn(0);return false;
+  }
+  if(facLevel('workbench')<1){sys('좌표를 해독하려면 작업대가 필요하다 — 거점 탭에서 작업대를 지어라.');endTurn(0);return false;}
+  if((S.comps||[]).length<2){sys('혼자서는 이 주파수를 감당할 수 없다. 동료가 둘은 있어야 한다.');endTurn(0);return false;}
+  narr('무전기 다이얼을 기록에 적힌 숫자에 맞춘다. 잡음이 한 번 끊기고, 아주 가까운 목소리가 들린다. "…여기는 아직 살아 있습니다."');
+  good('좌표가 답한다. 구조 대역이 아니다 — 다른 생존자들이다.');
+  S.secretCall=true;
+  S.signal=2;
+  warn('그들이 오고 있다. 2턴 뒤 도착한다.');
+  endTurn(0);
+  return true;
+}
 
 function endGame(type){
   if(S.ending)return;
@@ -2092,6 +2661,10 @@ function endGame(type){
   try{
     const best=Number(localStorage.getItem('zs.best')||0);
     if(S.day>best)localStorage.setItem('zs.best',String(S.day));
+  }catch(e){}
+  try{
+    const got=JSON.parse(localStorage.getItem('zs.endings')||'[]');
+    if(got.indexOf(type)<0){got.push(type);localStorage.setItem('zs.endings',JSON.stringify(got));}
   }catch(e){}
   save();
   renderEnding();
@@ -2104,12 +2677,12 @@ function renderEnding(){
   $('#endTag').textContent=e.tag;
   $('#endTitle').textContent=e.t;
   let sub=e.sub;
-  if(S.ending==='escape'){
-    sub+=' '+(S.comps.length?S.comps.map(k=>COMPS[k].n).join(', ')+'도 같이 탔다.':'혼자 탔다. 문이 닫히는 소리가 유난히 컸다.');
-  }
-  if(S.ending==='fortress'){
-    sub+=' '+(S.comps.length?'옆에는 '+S.comps.map(k=>COMPS[k].n).join(', ')+'이(가) 있다.':'혼자 지켜냈다.');
-  }
+  const names=(S.comps||[]).map(function(k){return COMPS[k].n}).join(', ');
+  if(S.ending==='escape')sub+=' '+(names?names+'도 같이 탔다.':'혼자 탔다.');
+  if(S.ending==='allAlive')sub+=' 탑승 명단 — '+names+'.';
+  if(S.ending==='fortress')sub+=' '+(names?'옆에는 '+names+'이(가) 있다.':'혼자 지켜냈다.');
+  if(S.ending==='collapse')sub+=' '+(names?'함께 있던 '+names+'은(는) 그 자리에서 흩어졌다.':'혼자였다.');
+  if(S.ending==='secret')sub+=' 함께 간 사람 — '+(names||'없음')+'.';
   $('#endSub').textContent=sub;
   $('#endStats').innerHTML=
     '<div><div class="k">생존 일차</div><div class="v">'+S.day+'</div></div>'+
@@ -2138,6 +2711,14 @@ function renderHero(){
     pre.src=z.img;
   }
   $('#dayTag').textContent='DAY '+String(S.day).padStart(2,'0')+' · '+phase();
+  const wInfo=weatherInfo();
+  const wTag=$('#weatherTag');
+  if(wTag){
+    wTag.className='tag wx '+wInfo.k;
+    wTag.title=wInfo.icon+' '+wInfo.n+' — '+wInfo.d;
+    const wn=$('#weatherName');
+    if(wn)wn.textContent=wInfo.n;
+  }
   $('#zoneName').textContent=z.n;
   $('#zonePlace').textContent=S.zone==='shelter' ? (z.p+' · 바리케이드 '+Math.round(S.barricade)+'/'+S.barricadeMax) : z.p;
   $('#zoneSub').textContent=z.sub;
@@ -2208,7 +2789,12 @@ function statusWarning(){
     return {kind:'enc',text:'공격은 받고 있다 — '+S.enc.list.length+'개체. 먼저 처리해야 한다.',action:S.hp<=30?'도망친다':'공격한다',label:S.hp<=30?'도주':'전투'};
   }
   if(phase()==='밤'&&S.zone==='shelter'&&S.day-S.lastRaid>=2&&S.noise>=55){
-    return {kind:'warn',text:'밤 습격이 임박하다. 소음 '+Math.round(S.noise)+'% — 문을 보강하라.',action:'바리케이드를 수리한다',label:'방어 태세'};
+    const fc=raidForecast();
+    return {kind:'warn',text:'밤 습격이 임박하다 — '+fc.n+' 조짐. 소음 '+Math.round(S.noise)+'% · '+fc.tag,action:'바리케이드를 수리한다',label:'방어 태세'};
+  }
+  const om=raidOmen();
+  if(om){
+    return {kind:'warn',text:'습격 예고 — '+om.n+' ('+om.level+'). '+om.tag,action:om.at?om.tip:'은신처로 돌아간다',label:om.at?'대비':'귀환'};
   }
   const parts=[];
   if(S.hp<=30)parts.push('체력 '+Math.round(S.hp));
@@ -2267,7 +2853,8 @@ function renderRaid(){
   const bar=$('#raidbar');
   if(!S.raid){bar.hidden=true;return;}
   bar.hidden=false;
-  $('#raidTitle').textContent='습격 '+S.raid.round+'/'+S.raid.total;
+  const pat=RAID_PATTERNS[S.raid.pattern];
+  $('#raidTitle').textContent='습격'+(pat?' · '+pat.n:'')+' · '+S.raid.round+'/'+S.raid.total;
   const p=Math.min(100,Math.round(S.raid.push));
   $('#raidPct').textContent=p+'%';
   $('#raidFill').style.width=p+'%';
@@ -2330,7 +2917,7 @@ function renderLog(scroll){
 let sheetKind=null;
 function openSheet(kind){
   sheetKind=kind;
-  const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',history:'지난 생존 기록',help:'규칙 · 목표'};
+  const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',base:'거점 · 시설',history:'지난 생존 기록',help:'규칙 · 목표'};
   $('#sheetTitle').textContent=titles[kind]||'';
   renderSheetContent();
   $('#sheet').classList.add('open');
@@ -2350,6 +2937,7 @@ function renderSheetContent(){
   else if(sheetKind==='bag')renderBag(body);
   else if(sheetKind==='craft')renderCraft(body);
   else if(sheetKind==='team')renderTeam(body);
+  else if(sheetKind==='base')renderBase(body);
   else if(sheetKind==='history')renderHistory(body);
   else if(sheetKind==='help')renderHelp(body);
 }
@@ -2365,8 +2953,11 @@ function renderMap(b){
   b.innerHTML='';
   const top=document.createElement('div');
   top.className='zone';
+  const facTxt=FAC_ORDER.filter(function(k){return facLevel(k)>0}).map(function(k){return FACILITIES[k].n+' '+facLevel(k)}).join(' · ')||'없음';
+  const wI=weatherInfo();
   top.innerHTML='<div class="zinfo" style="padding-left:4px"><div class="zn">은신처 상태 <em>거점</em></div>'+
-    '<div class="zmeta"><span>방벽 '+Math.round(S.barricade)+' / '+S.barricadeMax+'</span><span>'+(S.radio?'무전기 있음':'무전기 없음')+'</span><span>방어 성공 '+S.raids+'회</span></div></div>';
+    '<div class="zmeta"><span>방벽 '+Math.round(S.barricade)+' / '+S.barricadeMax+'</span><span>'+(S.radio?'무전기 있음':'무전기 없음')+'</span><span>방어 성공 '+S.raids+'회</span></div>'+
+    '<div class="zmeta"><span>'+wI.icon+' '+wI.n+'</span><span>시설 '+facTxt+'</span></div></div>';
   b.appendChild(top);
   const hint=document.createElement('p');
   hint.className='sheet-hint';
@@ -2378,7 +2969,7 @@ function renderMap(b){
     row.className='zone'+(k===S.zone?' now':'');
     row.innerHTML='<img src="'+z.img+'" alt="">'+
       '<div class="zinfo"><div class="zn">'+z.n+(k===S.zone?' <em>현재</em>':'')+'</div>'+
-      '<div class="zp">'+z.p+'</div>'+
+      '<div class="zp">'+z.p+(z.reward?' · '+z.reward:'')+'</div>'+
       '<div class="zmeta"><span>위험 '+z.danger+'</span><span>수색 흔적 '+(S.fatigue[k]||0)+'</span>'+(k==='shelter'?'<span>안전</span>':'')+'</div></div>';
     const btn=document.createElement('button');
     btn.className='go';btn.textContent=k===S.zone?'여기':'이동';
@@ -2406,10 +2997,23 @@ function renderBag(b){
   eq.className='equip';
   const w=S.weapon?ITEMS[S.weapon]:null;
   const a=S.armor?ITEMS[S.armor]:null;
-  eq.innerHTML='<div class="slot"><div class="sl">무기</div><div class="sv">'+(w?w.n+' · 피해 '+w.dmg:'맨손 · 피해 8')+'</div></div>'+
-    '<div class="slot"><div class="sl">방어구</div><div class="sv">'+(a?a.n+' · 방어 '+a.def:'없음')+'</div></div>';
+  const wd=S.weapon?durOf('weapon'):null;
+  const ad=S.armor?durOf('armor'):null;
+  const db=function(d){
+    if(!d)return '';
+    return '<span class="durbadge'+(d.cur<=d.max*0.3?' low':'')+'">내구 '+d.cur+'/'+d.max+'</span>';
+  };
+  eq.innerHTML='<div class="slot"><div class="sl">무기</div><div class="sv">'+(w?w.n+' · 피해 '+w.dmg+db(wd):'맨손 · 피해 8')+'</div></div>'+
+    '<div class="slot"><div class="sl">방어구</div><div class="sv">'+(a?a.n+' · 방어 '+a.def+db(ad):'없음')+'</div></div>';
   b.appendChild(eq);
-  const groups=[['food','식량'],['drink','물 · 음용'],['use','회복 · 도구'],['weapon','무기'],['armor','방어구'],['mat','재료']];
+  if((wd&&wd.cur<wd.max)||(ad&&ad.cur<ad.max)){
+    const rbtn=document.createElement('button');
+    rbtn.className='go';rbtn.style.width='100%';rbtn.style.margin='0 0 8px';
+    rbtn.textContent='장비 수리 (테이프 1 · 못 1'+(facLevel('workbench')?' · 작업대':'')+')';
+    rbtn.addEventListener('click',()=>{closeSheet();act('장비를 수리한다');});
+    b.appendChild(rbtn);
+  }
+  const groups=[['food','식량'],['drink','물 · 음용'],['use','회복 · 도구'],['weapon','무기'],['armor','방어구'],['clue','단서'],['mat','재료']];
   groups.forEach(g=>{
     const ids=Object.keys(S.inv).filter(id=>ITEMS[id]&&ITEMS[id].k===g[0]&&S.inv[id]>0);
     if(!ids.length)return;
@@ -2426,7 +3030,16 @@ function renderBag(b){
       const btn=document.createElement('button');btn.className='use';
       if(it.k==='food'){btn.textContent='먹는다';btn.addEventListener('click',()=>{closeSheet();act('식량을 먹는다');});}
       else if(it.k==='drink'){btn.textContent='마신다';btn.addEventListener('click',()=>{closeSheet();act('물을 마신다');});}
-      else if(it.k==='use'){btn.textContent='사용';btn.addEventListener('click',()=>{closeSheet();act(it.use==='heal'?'붕대로 치료한다':it.use==='antitox'?'해독 키트로 치료한다':it.use==='bait'?'소음 미끼를 쓴다':'화염병을 던진다');});}
+      else if(it.k==='use'){
+        if(it.use==='trap'){
+          btn.textContent=S.raid?'설치':'습격 때';
+          btn.disabled=!S.raid;
+          btn.addEventListener('click',()=>{closeSheet();act('함정을 설치한다');});
+        }else{
+          btn.textContent='사용';
+          btn.addEventListener('click',()=>{closeSheet();act(it.use==='heal'?'붕대로 치료한다':it.use==='antitox'?'해독 키트로 치료한다':it.use==='bait'?'소음 미끼를 쓴다':'화염병을 던진다');});
+        }
+      }
       else if(it.k==='weapon'){
         btn.textContent=S.weapon===id?'해제':'장착';
         if(S.weapon===id)btn.classList.add('on');
@@ -2462,7 +3075,7 @@ function renderCraft(b){
       const ok=hasAll(r.req)&&(!r.atShelter||S.zone==='shelter');
       const card=document.createElement('div');card.className='recipe'+(ok?' ok':'');
       const top=document.createElement('div');top.className='rt';
-      top.innerHTML='<div><div class="rn">'+r.n+'</div>'+(r.atShelter?'<div class="tagline">은신처 전용</div>':'')+'</div>';
+      top.innerHTML='<div><div class="rn">'+r.n+'</div>'+(r.atShelter?'<div class="tagline">은신처 전용</div>':'')+(r.tier===2?'<div class="tagline">작업대 필요</div>':'')+'</div>';
       card.appendChild(top);
       const d=document.createElement('div');d.className='rd';d.textContent=r.d;card.appendChild(d);
       const reqs=document.createElement('div');reqs.className='reqs';
@@ -2566,7 +3179,90 @@ function renderTeam(b){
   });
   const foot=document.createElement('div');
   foot.className='sheet-hint';foot.style.marginTop='10px';
-  foot.textContent='동료는 하루에 식량 1개를 먹고, 부상을 두면 신뢰가 매일 떨어진다. 신뢰가 바닥나거나 상처를 계속 방치하면 떠난다. 최대 3명까지 함께할 수 있다.';
+  foot.textContent='동료는 하루에 식량 1개를 먹고, 부상을 두면 신뢰가 매일 떨어진다. 신뢰가 바닥나거나 상처를 계속 방치하면 떠난다. 지금은 최대 '+maxComps()+'명까지 함께할 수 있다 — 침실을 지으면 자리가 늘어난다.';
+  b.appendChild(foot);
+}
+
+function renderBase(b){
+  b.innerHTML='';
+  const wI=weatherInfo();
+  const wx=document.createElement('div');wx.className='wxbox';
+  wx.innerHTML='<div class="wi">'+wI.icon+'</div><div><div class="wn">'+wI.n+' · DAY '+S.day+'</div><div class="wd">'+wI.d+'</div></div>';
+  b.appendChild(wx);
+  const om=raidOmen();
+  if(om){
+    const o=document.createElement('div');o.className='omens';
+    o.innerHTML='<div class="oi">⚠</div><div class="ot"><b>습격 예고 — '+om.n+'</b> ('+om.level+')<br>'+om.tag+' · 지금 할 일: '+om.tip+'</div>';
+    b.appendChild(o);
+  }
+  const t=document.createElement('div');t.className='sect-title';t.textContent='거점 상태';b.appendChild(t);
+  const now=document.createElement('div');now.className='sheetnow';
+  now.innerHTML='<div><div class="k">방벽</div><div class="v">'+Math.round(S.barricade)+'/'+S.barricadeMax+'</div></div>'+
+    '<div><div class="k">동료 자리</div><div class="v">'+S.comps.length+'/'+maxComps()+'</div></div>'+
+    '<div><div class="k">다음 습격 조짐</div><div class="v">'+raidForecast().n+'</div></div>'+
+    '<div><div class="k">단서</div><div class="v">'+clueCount()+'/3</div></div>';
+  b.appendChild(now);
+
+  const gh=document.createElement('div');gh.className='sect-title';gh.textContent='장비 · 단서';b.appendChild(gh);
+  const gear=document.createElement('div');
+  const wd=S.weapon?durOf('weapon'):null;
+  const ad=S.armor?durOf('armor'):null;
+  const line=function(nm,id,d){
+    return '<div class="item"><div class="grow"><div class="in">'+nm+'</div><div class="id">'+(id?ITEMS[id].n+(d?' · 내구 '+d.cur+'/'+d.max:''):'없음')+'</div></div></div>';
+  };
+  gear.innerHTML=line('무기',S.weapon,wd)+line('방어구',S.armor,ad)+
+    '<div class="item"><div class="grow"><div class="in">단서 '+clueCount()+'/3</div><div class="id">'+
+    ['clue_med','clue_pol','clue_mil'].map(function(k){return (have(k)>0?'✔ ':'· ')+itemName(k)}).join(' &nbsp; ')+'</div></div></div>';
+  b.appendChild(gear);
+  if((wd&&wd.cur<wd.max)||(ad&&ad.cur<ad.max)){
+    const rb=document.createElement('button');rb.className='go';rb.style.width='100%';rb.style.margin='2px 0 10px';
+    rb.textContent='장비 수리 (테이프 1 · 못 1)';
+    rb.addEventListener('click',function(){act('장비를 수리한다');renderSheetContent();});
+    b.appendChild(rb);
+  }
+  if(secretReady()&&S.signal===0){
+    const sb=document.createElement('button');sb.className='go';sb.style.width='100%';sb.style.margin='0 0 10px';sb.style.borderColor='rgba(223,162,63,.6)';
+    sb.textContent='비밀 주파수를 맞춘다';
+    sb.addEventListener('click',function(){closeSheet();act('비밀 주파수를 맞춘다');});
+    b.appendChild(sb);
+  }
+
+  const h=document.createElement('div');h.className='sect-title';h.textContent='시설 건설';b.appendChild(h);
+  const hint=document.createElement('p');hint.className='sheet-hint';
+  hint.textContent='시설은 은신처에서만 짓는다. 단계마다 효과가 커지고, 재료는 구역에서 모은다. 작업대가 있으면 상위 제작과 수리가 열린다.';
+  b.appendChild(hint);
+  FAC_ORDER.forEach(function(k){
+    const f=FACILITIES[k],lv=facLevel(k),mx=lv>=f.max;
+    const cost=facCost(k);
+    const ok=!mx&&canBuild(k)&&S.zone==='shelter';
+    const card=document.createElement('div');
+    card.className='fac'+(mx?' max':(lv?' built':''));
+    const top=document.createElement('div');top.className='ft';
+    top.innerHTML='<div class="fn">'+f.n+'</div><div class="fl">'+(mx?'최대':'Lv '+lv+'/'+f.max)+'</div>';
+    card.appendChild(top);
+    const d=document.createElement('div');d.className='fd';d.textContent=f.desc;card.appendChild(d);
+    const e=document.createElement('div');e.className='fe';
+    e.textContent='지금: '+(lv?f.eff(lv):'없음')+(mx?'':' · 다음: '+f.eff(lv+1));
+    card.appendChild(e);
+    if(!mx){
+      const reqs=document.createElement('div');reqs.className='reqs';
+      Object.keys(cost).forEach(function(m){
+        const sp=document.createElement('b');
+        sp.textContent=itemName(m)+' '+have(m)+'/'+cost[m];
+        if(have(m)>=cost[m])sp.className='have';
+        reqs.appendChild(sp);
+      });
+      card.appendChild(reqs);
+      const btn=document.createElement('button');btn.className='mk';
+      btn.textContent=ok?('건설한다 — '+(lv+1)+'단계'):(S.zone!=='shelter'?'은신처에서만 지을 수 있다':'재료 부족');
+      btn.disabled=!ok;
+      btn.addEventListener('click',function(){buildFacility(k);renderSheetContent();});
+      card.appendChild(btn);
+    }
+    b.appendChild(card);
+  });
+  const foot=document.createElement('p');foot.className='sheet-hint';foot.style.marginTop='8px';
+  foot.textContent='텃밭·빗물 저장고는 아침마다, 의무실은 상처와 감염을, 작업대는 제작·수리를, 방어탑은 습격을, 침실은 동료 자리와 신뢰를 맡는다.';
   b.appendChild(foot);
 }
 
@@ -2590,7 +3286,7 @@ function renderHelp(b){
   const g=goalState();
   const intro=document.createElement('p');
   intro.className='sheet-hint';
-  intro.textContent='소음이 오르면 밤이 위험해진다. 포만감과 수분, 감염도는 몸을 갉아먹는다. 동료의 특성과 상처를 챙기고, 사건마다 무엇을 내줄지 고른다. 무전기로 구조를 부르거나 14일을 버틴다.';
+  intro.textContent='날씨가 매일 바뀌고, 밤에는 다섯 가지 패턴의 습격이 온다. 소음이 오르면 습격이 임박하고, 그 전에 징후가 보인다. 포만감·수분·감염도는 몸을 갉아먹는다. 거점 시설을 지어 아침마다 조금씩 나아지게 하고, 무전기로 구조를 부르거나 14일을 버틴다.';
   b.appendChild(intro);
 
   const now=document.createElement('div');now.className='rule';
@@ -2639,6 +3335,35 @@ function renderHelp(b){
       '<b>경비</b> — 밤 습격 확률 -22%, 밤마다 소음 -4, 방어 시 압박 -3.',
       '<b>탐색</b> — 수색 추가 전리품 +25%, 새벽에 자원을 물어온다.',
       '<b>제작 보조</b> — 제작 재료를 아끼고 보수·보강이 강해진다. 밤새 빗장을 조인다.'
+    ]},
+    {h:'날씨 — 다섯 가지 하늘',p:[
+      '<b>맑음</b> — 특별한 영향 없음. <b>폭우</b> — 빗물이 저절로 고이고 소음이 묻히지만, 방벽이 물을 먹고 비를 맞으면 몸이 상한다(감염 +1/턴).',
+      '<b>폭염</b> — 수분이 턴당 1 더 줄고, 수색 피로가 1 더 쌓인다. <b>한파</b> — 밤마다 포만감 -1, 야외에서는 체력 -1. 은신처 휴식과 침실이 답이다.',
+      '<b>안개</b> — 조우 +6%, 잠복 좀비가 섞여 나오지만 은신 성공률이 +15% 오른다. HUD 상단에 오늘 날씨가 표시된다.'
+    ]},
+    {h:'습격 패턴 — 다섯 가지 밤',p:[
+      '<b>정면 습격</b> — 방벽이 첫 피해를 받는다. 밀어내기·보강이 통한다.',
+      '<b>방벽 우회</b> — 압박을 깎는 행동이 절반만 먹힌다. 경비 배치와 방어탑이 없으면 옆구리가 열려 방벽과 체력이 샌다.',
+      '<b>야간 기습</b> — 첫 파상 대응이 늦고 소음이 크게 오른다. 경비를 배치하면 기습을 반쯤 막는다.',
+      '<b>대규모 군집</b> — 파상이 5회다. 압박이 쉬지 않고 올라온다. 화염병·함정을 아껴 두라.',
+      '<b>동료를 노리는 습격</b> — 가장 약한 동료가 표적이 된다. "동료를 지킨다"로 막지 않으면 다친다.',
+      '소음 45% 이상이거나 밤이면 <b>징후</b>가 뜬다 — 예상 패턴과 지금 할 일을 알려 준다.'
+    ]},
+    {h:'거점 시설 — 여섯 가지 손',p:[
+      '<b>텃밭</b> 매일 식량 · <b>빗물 저장고</b> 매일 생수(폭우엔 +2) · <b>의무실</b> 아침 체력·감염 회복, 부상 악화 완화.',
+      '<b>작업대</b> 상위 제작(사제 방패·강화 크로우바)과 수리 효율, 재료 절약. <b>방어탑</b> 습격 압박 -6, 파상마다 자동 방어, 우회 차단. <b>침실</b> 동료 자리 +1, 매일 신뢰 +1.',
+      '시설은 거점 탭에서 짓는다. 재료는 구역마다 다르다 — 씨앗(주택가·마트), 철판·못(공구상가·파출소), 천·소독약(병원·주택가).'
+    ]},
+    {h:'장비 내구도 — 쓰면 닳는다',p:[
+      '무기는 공격할 때마다, 방어구는 피해를 받을 때마다 내구도가 1씩 줄어든다. 0이 되면 부서져 가방에서 사라진다.',
+      '테이프 1 + 못 1로 수리한다. 작업대가 있으면 회복량이 늘고, 정비공 박덕수가 있으면 더 좋다. 가방·거점 탭에서 수리 버튼을 누른다.',
+      '작업대도 정비공도 없이 급히 제작하면 16% 확률로 재료가 부러진다. 상위 제작은 작업대가 필수다.'
+    ]},
+    {h:'엔딩 — 여덟 갈래',p:[
+      '<b>A 구조 성공</b> 무전기 신호로 헬기 탑승 · <b>B 전원 생존</b> 동료 모두 부상 없이 신뢰 65 이상인 채 탈출.',
+      '<b>C 단독 탈출</b> 동료 없이 신호 · <b>D 난공불락</b> 10일 이상 + 방어 3회 + 방벽 90.',
+      '<b>E 거점 붕괴</b> 습격에 방벽이 0이 된 채 뚫림 · <b>F 감염</b> 감염도 100% · <b>G 항전</b> 체력 0.',
+      '<b>? 비밀</b> 병원 기록 · 경찰 수사 파일 · 군수 물자 대장 3개 + 작업대 + 동료 2명 → 은신처에서 "비밀 주파수를 맞춘다".'
     ]}
   ];
   rules.forEach(r=>{
@@ -2669,7 +3394,15 @@ function nextZone(){
 function suggestions(){
   if(S.ending)return [];
   if(S.event)return evChoices().map(c=>c.t).slice(0,4);
-  if(S.raid)return ['바리케이드를 밀어낸다','무기로 처치한다','동료에게 맡긴다','바리케이드를 보강한다'];
+  if(S.raid){
+    const out=[];
+    if(S.raid.target)out.push('동료를 지킨다');
+    out.push('바리케이드를 밀어낸다','무기로 처치한다');
+    if(have('trap')>0)out.push('함정을 설치한다');
+    else if(!S.raid.target)out.push('경비를 배치한다');
+    out.push('바리케이드를 보강한다');
+    return out.slice(0,4);
+  }
   if(S.enc){
     const w=weaponStats();
     const a=[(w.n==='맨손'?'맨손으로 공격한다':w.n+'로 공격한다')];
@@ -2694,9 +3427,14 @@ function suggestions(){
     if(have('plate')>=1&&have('nail')>=2&&S.barricadeMax<160)base.push('바리케이드를 업그레이드한다');
     if(!S.weapon&&hasAll(RECIPES.find(r=>r.id==='bat').req))base.push('못 박힌 배트를 만든다');
     if(S.water<=30&&have('water')<1)base.push('빗물을 떠 마신다');
+    if(secretReady()&&S.signal===0)base.push('비밀 주파수를 맞춘다');
+    if(!facLevel('workbench')&&canBuild('workbench'))base.push('작업대를 짓는다');
+    const wd=durOf('weapon');
+    if(wd&&wd.cur<=wd.max*0.35&&have('tape')>0&&have('nail')>0)base.push('무기를 수리한다');
     base.push('주변을 살핀다');
   }else{
     if(S.cand)base.push('동료에게 말을 건다');
+    if(S.zone==='residential'&&!compHas('neighbor')&&!S.cand)base.push('주변을 수색한다');
     if(S.water<=30&&have('water')<1)base.push('은신처로 돌아간다');
     base.push('주변을 수색한다');
     let z=nextZone();
@@ -2714,7 +3452,9 @@ function intro(){
   S.started=true;
   story('3주 전, 도시는 조용해졌다. 지금은 사람보다 그 소리가 빠른 곳이다.');
   narr('옥상 철문에 빗장을 걸었다. 바리케이드는 어제보다 조금 약해져 있다.\n곱쇠가 바람에 울린다. 아래에서 무언가 소리를 낸다 — 낮게, 길게.');
-  sys('아래 버튼을 눌러 행동을 고르고, 하단 지도·가방·제작·동료 탭으로 살아남아라.');
+  sys('아래 버튼을 눌러 행동을 고르고, 하단 지도·가방·제작·동료·거점 탭으로 살아남아라.');
+  sys('날씨는 매일 바뀐다 — 폭우는 물을 주고, 폭염은 물을 빼앗고, 한파는 밤을 길게 만들고, 안개는 숨는 이를 돕는다.');
+  sys('밤 습격에는 다섯 가지 패턴이 있다. 소음이 오르면 징후가 먼저 보인다 — 예상 패턴을 읽고 대비하라.');
   sys('목표는 둘 — 무전기로 구조를 부르거나, 방벽을 세워 14일을 버티는 것. [규칙] 탭에 정리해 두었다.');
   sys('식량과 물은 같이 줄어든다. 생수와 통조림을 챙기고, 사건이 오면 아래 카드에서 대응을 골라라.');
   sys('동료 탭에서 역할을 주고, 다친 동료는 붕대로 치료한다. 특성은 저마다 다르다.');
@@ -2728,11 +3468,12 @@ function resetState(){
     comps:[],met:{},cand:null,enc:null,raid:null,roles:{},cond:{},
     kills:0,looted:0,raids:0,lastRaid:-9,radio:false,signal:0,
     fatigue:{},used:{},ending:null,lastScene:{},log:[],started:false,
-    event:null,evHist:[],evCool:0,evCount:0
+    event:null,evHist:[],evCool:0,evCount:0,
+    weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false
   });
 }
 function resetGame(){
-  try{['zs.core','zs.bag','zs.team','zs.log','zs.event'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+  try{['zs.core','zs.bag','zs.team','zs.log','zs.event','zs.base'].forEach(k=>localStorage.removeItem(k));}catch(e){}
   resetState();
   hungerWarned=false;tiredWarned=false;thirstWarned=false;sickWarned=false;
   $('#ending').hidden=true;
@@ -2776,7 +3517,16 @@ window.__zs={S:S,act:act,parseIntent:parseIntent,craft:craft,spawnEnc:spawnEnc,s
   triggerEvent:triggerEvent,resolveEvent:resolveEvent,maybeEvent:maybeEvent,evDef:evDef,evChoices:evChoices,evGate:evGate,
   condOf:condOf,compEff:compEff,roleEff:roleEff,injureComp:injureComp,crewLeave:crewLeave,struggle:struggle,
   doCare:doCare,doDrink:doDrink,renderEventCard:renderEventCard,renderBag:renderBag,renderHelp:renderHelp,
-  ITEMS:ITEMS,have:have,addItem:addItem};
+  ITEMS:ITEMS,have:have,addItem:addItem,
+  ZONES:ZONES,RECIPES:RECIPES,ZOMBIES:ZOMBIES,ZOMBIE_TYPES:ZOMBIE_TYPES,RAID_PATTERNS:RAID_PATTERNS,
+  WEATHERS:WEATHERS,FACILITIES:FACILITIES,ENDINGS:ENDINGS,FAC_ORDER:FAC_ORDER,
+  weatherInfo:weatherInfo,setWeather:setWeather,rollWeather:rollWeather,weatherMods:weatherMods,
+  facLevel:facLevel,facCost:facCost,canBuild:canBuild,buildFacility:buildFacility,maxComps:maxComps,
+  raidForecast:raidForecast,raidOmen:raidOmen,pickRaidPattern:pickRaidPattern,raidPatternWeights:raidPatternWeights,
+  durOf:durOf,wearGear:wearGear,repairGear:repairGear,gearMax:gearMax,
+  finishRescue:finishRescue,secretReady:secretReady,clueCount:clueCount,doSecret:doSecret,renderBase:renderBase,
+  maybeRaid:maybeRaid,resolveRaid:resolveRaid,autoRaid:autoRaid,newDay:newDay,nightfall:nightfall,
+  doAttack:doAttack,doSearch:doSearch,doHide:doHide,doDefend:doDefend,doCraft:doCraft,doRadio:doRadio,statusLine:statusLine};
 
 })();
 </script>
