@@ -2602,34 +2602,37 @@ const NODES = {
   altar:{ act:'심연의 제단', title:'새벽의 성화', art:'altar',
     text:['눈이 감기자 그 뒤에 제단이 있다. 성화가 꺼진 채 누워 있고, 뒤편엔 눈을 감은 뱀의 문양.',
           '이제 마지막 선택이다. 그리고 심연은 당신이 무엇을 고를지 이미 알고 있는 것처럼 조용하다.'],
-    choices:[
-      { label:'성화 앞에 무릎 꿇고 이름을 부른다',
-        lock:function(s){ return (hasKey(s,'tome') || eff('int')>=11) ? null : '계약 조항 또는 지능 11 필요 (현재 지능 '+eff('int')+')'; },
-        onPick:function(){ return { text:'“빼앗지 말고, 읽어라.” 문장이 손끝에서 되살아난다. 당신은 성화를 들지 않았다. 그 앞에 무릎을 꿇고, 잊힌 이름을 소리 내어 불렀다. 성화가 스스로 밝아진다. 심연이 아주 길게 숨을 내쉰다.', next:'ending_true' }; } },
-      { label:'뱀의 인장에 손을 얹는다',
-        lock:function(s){ if(!hasKey(s,'note')) return '인어의 노래가 필요하다'; return eff('luck')>=7 ? null : '운 7 필요 (현재 운 '+eff('luck')+')'; },
-        onPick:function(){ return { text:'노래를 기억하는 자만이 인장을 읽는다. 손바닥이 닿자 눈을 감았던 뱀이 눈을 뜬다. “계약서에 이름을 쓰시오. 지울 수는 없습니다.” 당신은 빈칸에 이름을 또박또박 썼다.', next:'ending_hidden' }; } },
-      { label:'성화째로 제단을 부순다',
-        lock:function(){ return eff('str')>=11 ? null : '힘 11 필요 (현재 힘 '+eff('str')+')'; },
-        onPick:function(){ return { text:'제단을 어깨로 들이받는다. 돌이 비명을 지르고 성화가 당신 손에 떨어진다. 봉인은 부서졌다. 심연이 낮게 웃는다. “...힘으로도 되는군.”', next:'ending_breaker' }; } },
-      { label:'정령에게 이름을 대신 부른다', hide:function(s){ return !s.flags.spirit; }, extraTags:[['check','정령의 인연']],
-        onPick:function(){ return { text:'어깨 위의 정령이 성화 앞으로 날아간다. 작은 목소리가 잊힌 이름을 또박또박 부른다. “이 아이는 이름을 지키고, 이름을 기억했어.” 성화가 스스로 밝아진다. 정령이 당신 손등에 아주 작게 앉았다.', next:'ending_true' }; } },
-      { label:'운명의 주사위를 굴린다', onPick:diceAltar },
-      { label:'검에 룬을 새겨 성화를 봉인한다', hide:function(s){ return s.spec !== 'spellblade'; }, extraTags:[['check','마검사']],
-        onPick:function(){ return { text:'검날을 성화에 대고 룬을 하나씩 새긴다. 베는 것과 읽는 것이 같은 동작이 된다. 문장이 검을 타고 성화로 흘러들고, 봉인이 스스로 닫힌다. 심연이 낮게 말한다. “...그런 손은 처음 본다.”', next:'ending_swordlord' }; } },
-      { label:'유물의 힘으로 심연의 문장을 다시 쓴다', hide:function(s){ return !(s.cls === 'mage' && (s.artifact || eff('int') >= 15)); }, extraTags:[['check','법사의 유물']],
-        onPick:function(){ return { text:'유물을 제단 위에 올린다. 문장이 유물을 타고 한 줄씩 다시 쓰이고, 성화는 꺼지지 않은 채 문 안쪽으로 들어간다. 문이 스스로 잠긴다. 뒤에서 아주 작게, 잠기는 소리보다 오래 남는 한숨.', next:'ending_sage' }; } },
-      { label:'정령의 바람을 따라 숨은 출구로', hide:function(s){ return !(s.flags.spirit && eff('agi') >= 12); }, extraTags:[['check','정령의 인도']],
-        onPick:function(){ return { text:'어깨 위의 빛이 제단 반대쪽 벽으로 날아간다. 바람이 벽돌 하나를 밀어내고, 그 틈으로 밤 공기가 들어온다. 성화는 뒤에 둔 채 몸을 접어 빠져나간다. 바람이 등을 민다.', next:'ending_wind' }; } },
-      { label:'맨손으로 성화를 만진다', hide:function(s){ return s.cls !== 'none'; }, extraTags:[['check','끝까지 무직']],
-        onPick:function(){ return { text:'직업도 2차 전직도 없이 여기까지 왔다. 손바닥이 성화에 닿자, 성화가 먼저 당신을 알아보고 밝아진다. “이름 없는 자가 제일 골치 아픈 법이지.” 심연이 웃는다. 문이 닫힌다.', next:'ending_nameless' }; } },
-      { label:'금화를 챙겨 샛길로 빠져나간다', hide:function(s){ return !(s.gold >= 170); }, extraTags:[['plus','주머니가 무겁다']],
-        onPick:function(){ return { text:'성화도 계약도 두고, 챙길 것만 챙긴다. 계단을 오르는 내내 주머니가 부딪히는 소리가 났다. 뒤에서 아무것도 부르지 않는다. 심연은 이번에 값을 잘못 계산했다.', next:'ending_gold' }; } },
-      { label:'제단을 등지고 탈출한다',
-        onPick:function(){ return { text:'성화를 등지고 계단을 오른다. 뒤에서 아무것도 부르지 않는다. 그게 조금 서운하다.', next:'ending_normal' }; } },
-      { label:'불을 끄고 안내판을 세운다', hide:function(s){ return !s.flags.arson; },
-        onPick:function(){ return { text:'굴 어딘가에서 옮겨 붙은 불씨를 밟아 끄고, 부서진 책상으로 안내판을 세운다. “제단 → 이쪽.” 던전이 잠시 정적에 잠기고, 어디선가 박수가 들린다. 한 명의 박수.', next:'ending_gag' }; } }
-    ] }
+    choices:function(){
+      const s = S;
+      const out = [];
+      const add = function(c){ if(out.length < 3) out.push(c); };
+      /* 1. 플레이 중 쌓인 길(직업·인연·행동)이 이끈 고유 결말 */
+      if(s.cls === 'none') add({ label:'맨손으로 성화를 만진다', extraTags:[['check','끝까지 무직']],
+        onPick:function(){ return { text:'직업도 2차 전직도 없이 여기까지 왔다. 손바닥이 성화에 닿자, 성화가 먼저 당신을 알아보고 밝아진다. “이름 없는 자가 제일 골치 아픈 법이지.” 심연이 웃는다. 문이 닫힌다.', next:'ending_nameless' }; } });
+      if(hasKey(s,'note') && eff('luck')>=7) add({ label:'뱀의 인장에 손을 얹는다', extraTags:[['check','인어의 노래 · 운']],
+        onPick:function(){ return { text:'노래를 기억하는 자만이 인장을 읽는다. 손바닥이 닿자 눈을 감았던 뱀이 눈을 뜬다. “계약서에 이름을 쓰시오. 지울 수는 없습니다.” 당신은 빈칸에 이름을 또박또박 썼다.', next:'ending_hidden' }; } });
+      if(s.spec === 'spellblade') add({ label:'검에 룬을 새겨 성화를 봉인한다', extraTags:[['check','마검사']],
+        onPick:function(){ return { text:'검날을 성화에 대고 룬을 하나씩 새긴다. 베는 것과 읽는 것이 같은 동작이 된다. 문장이 검을 타고 성화로 흘러들고, 봉인이 스스로 닫힌다. 심연이 낮게 말한다. “...그런 손은 처음 본다.”', next:'ending_swordlord' }; } });
+      if(s.cls === 'mage' && (s.artifact || eff('int') >= 15)) add({ label:'유물의 힘으로 심연의 문장을 다시 쓴다', extraTags:[['check','법사의 유물']],
+        onPick:function(){ return { text:'유물을 제단 위에 올린다. 문장이 유물을 타고 한 줄씩 다시 쓰이고, 성화는 꺼지지 않은 채 문 안쪽으로 들어간다. 문이 스스로 잠긴다. 뒤에서 아주 작게, 잠기는 소리보다 오래 남는 한숨.', next:'ending_sage' }; } });
+      if(s.flags.spirit && eff('agi') >= 12) add({ label:'정령의 바람을 따라 숨은 출구로', extraTags:[['check','정령의 인도']],
+        onPick:function(){ return { text:'어깨 위의 빛이 제단 반대쪽 벽으로 날아간다. 바람이 벽돌 하나를 밀어내고, 그 틈으로 밤 공기가 들어온다. 성화는 뒤에 둔 채 몸을 접어 빠져나간다. 바람이 등을 민다.', next:'ending_wind' }; } });
+      if(s.flags.arson) add({ label:'불을 끄고 안내판을 세운다', extraTags:[['check','서고의 불']],
+        onPick:function(){ return { text:'굴 어딘가에서 옮겨 붙은 불씨를 밟아 끄고, 부서진 책상으로 안내판을 세운다. “제단 → 이쪽.” 던전이 잠시 정적에 잠기고, 어디선가 박수가 들린다. 한 명의 박수.', next:'ending_gag' }; } });
+      if(s.gold >= 170) add({ label:'금화를 챙겨 샛길로 빠져나간다', extraTags:[['plus','주머니가 무겁다']],
+        onPick:function(){ return { text:'성화도 계약도 두고, 챙길 것만 챙긴다. 계단을 오르는 내내 주머니가 부딪히는 소리가 났다. 뒤에서 아무것도 부르지 않는다. 심연은 이번에 값을 잘못 계산했다.', next:'ending_gold' }; } });
+      if(hasKey(s,'tome') || eff('int')>=11) add({ label:'성화 앞에 무릎 꿇고 이름을 부른다', extraTags:[['check','계약 조항 · 지능']],
+        onPick:function(){ return { text:'“빼앗지 말고, 읽어라.” 문장이 손끝에서 되살아난다. 당신은 성화를 들지 않았다. 그 앞에 무릎을 꿇고, 잊힌 이름을 소리 내어 불렀다. 성화가 스스로 밝아진다. 심연이 아주 길게 숨을 내쉰다.', next:'ending_true' }; } });
+      else if(s.flags.spirit) add({ label:'정령에게 이름을 대신 부른다', extraTags:[['check','정령의 인연']],
+        onPick:function(){ return { text:'어깨 위의 정령이 성화 앞으로 날아간다. 작은 목소리가 잊힌 이름을 또박또박 부른다. “이 아이는 이름을 지키고, 이름을 기억했어.” 성화가 스스로 밝아진다. 정령이 당신 손등에 아주 작게 앉았다.', next:'ending_true' }; } });
+      if(eff('str')>=11) add({ label:'성화째로 제단을 부순다', extraTags:[['check','힘']],
+        onPick:function(){ return { text:'제단을 어깨로 들이받는다. 돌이 비명을 지르고 성화가 당신 손에 떨어진다. 봉인은 부서졌다. 심연이 낮게 웃는다. “...힘으로도 되는군.”', next:'ending_breaker' }; } });
+      /* 2. 마지막 여유(최대 3개까지): 운명의 주사위 또는 그대로 탈출 */
+      if(out.length < 3) out.push({ label:'운명의 주사위를 굴린다', onPick:diceAltar });
+      if(out.length < 3) out.push({ label:'제단을 등지고 탈출한다',
+        onPick:function(){ return { text:'성화를 등지고 계단을 오른다. 뒤에서 아무것도 부르지 않는다. 그게 조금 서운하다.', next:'ending_normal' }; } });
+      return out;
+    } }
 };
 
 /* ---------- choices & locks ---------- */
