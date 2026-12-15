@@ -2554,7 +2554,7 @@ const EVENTS=[
     text:'이야기를 들으면 시간이 가고, 물건을 찾아 주면 몸이 상할 수 있다. 모른 척하는 것도 방법이다.',
     when:function(){return (S.comps||[]).length>0},
     choices:[
-      EV('이야기를 들어준다','시간 - · 체력 +2 · 신뢰 +9',function(){
+      EV('이야기를 들어준다','1턴 소모 · 체력 +2 · 신뢰 +9',function(){
         trustAll(9);apply({hp:2,noise:-2});
         narr('사진 속 얼굴 이야기를 밤이 다 갈 때까지 들었다. 이름을 처음 알았다.');
       },function(){return true},'지금은 들을 수 없다'),
