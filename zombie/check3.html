@@ -9,11 +9,12 @@ pre{white-space:pre-wrap;margin:0}
 <div id="frames"></div>
 <pre id="out">measuring…</pre>
 <script>
+const V='d3';
 const SPECS=[{n:'mobile390',w:390,h:844},{n:'mobile360',w:360,h:780},{n:'desktop',w:1280,h:800}];
 const res={};
 const frames=SPECS.map(function(s){
   const f=document.createElement('iframe');
-  f.width=s.w;f.height=s.h;f.src='index.html';
+  f.width=s.w;f.height=s.h;f.src='index.html?v='+V;
   document.getElementById('frames').appendChild(f);
   return f;
 });
