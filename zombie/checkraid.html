@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>습격 확인</title>
+<style>
+html,body{margin:0;background:#20242a;font-family:system-ui,sans-serif;color:#9aa3ad}
+.wrap{display:flex;gap:26px;padding:18px}
+.cap{font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+iframe{width:390px;height:800px;border:1px solid #3a4048;border-radius:8px;background:#000}
+</style></head>
+<body><div class="wrap"><div>
+<div class="cap">390 × 800 · 습격 직전 세이브</div>
+<iframe id="f1" src="./index.html?raid=1"></iframe>
+</div></div>
+<script>
+try{
+  localStorage.setItem('zs.core', JSON.stringify({day:6,turn:4,hp:82,food:58,water:60,infection:12,noise:72,zone:'shelter',barricade:62,barricadeMax:100,kills:3,looted:9,raids:1,lastRaid:2,radio:false,signal:0,fatigue:{},ending:null,started:true,weather:'fog'}));
+  localStorage.setItem('zs.bag', JSON.stringify({inv:{bat:1,tape:2,nail:3,cloth:2,food:2,water:1,trap:1},weapon:'bat',armor:null}));
+  localStorage.setItem('zs.team', JSON.stringify({comps:['medic','mechanic'],met:{},cand:null,roles:{medic:'guard',mechanic:'craft'},cond:{medic:{hp:70,trust:42,inj:1,days:1},mechanic:{hp:100,trust:72,inj:0,days:0}}}));
+  localStorage.setItem('zs.base', JSON.stringify({facilities:{tower:1,garden:1},dur:{weapon:{id:'bat',cur:20,max:34},armor:null}}));
+  localStorage.setItem('zs.event', JSON.stringify({event:null,hist:[],cool:0,count:0}));
+  localStorage.setItem('zs.log', JSON.stringify([]));
+}catch(e){}
+</script>
+</body></html>
