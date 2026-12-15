@@ -740,6 +740,7 @@ const ITEMS={
   food:{n:'식량',k:'food',d:'통조림과 건빵. 하루를 버티는 단위.'},
   water:{n:'생수',k:'drink',use:'drink',d:'수분 +28 · 마시면 갈증이 가신다'},
   bandage:{n:'응급 붕대',k:'use',use:'heal',d:'체력 +25 (의료 지원 시 대폭 상승)'},
+  disinfectant:{n:'소독약',k:'use',use:'disinfectant',d:'감염도 -15 · 체력 +6 · 알코올로 상처를 소독한다'},
   antitox:{n:'해독 키트',k:'use',use:'antitox',d:'감염도 -35'},
   molotov:{n:'화염병',k:'use',use:'molotov',d:'전투에서 큰 피해, 소음 큼'},
   bait:{n:'소음 미끼',k:'use',use:'bait',d:'소음 -30, 좀비를 다른 데로 유인'},
@@ -766,6 +767,7 @@ const RECIPES=[
   {id:'spear',out:'spear',n:'사제 창',req:{pipe:1,tape:1,nail:1},cat:'무기',d:'거리를 벌려 찌를 수 있다. 힘은 약하지만 반격을 덜 받는다.'},
   {id:'molotov',out:'molotov',n:'화염병',req:{alcohol:1,cloth:1},cat:'도구',d:'병에 천을 물리고 알코올을 채운다.'},
   {id:'bandage',out:'bandage',n:'응급 붕대',req:{cloth:2,alcohol:1},cat:'회복',d:'천을 잘라 소독하고 감는다. 두 개씩 만든다.',amount:2},
+  {id:'disinfectant',out:'disinfectant',n:'간이 소독약',req:{cloth:1,alcohol:1},cat:'회복',d:'천에 알코올을 적셔 상처를 닦는다. 약초 없이도 감염도 -15 · 체력 +6.'},
   {id:'antitox',out:'antitox',n:'해독 키트',req:{herb:2,alcohol:1},cat:'회복',d:'약초를 짓이겨 알코올에 풀었다. 쓴 냄새가 코를 찌른다.'},
   {id:'bait',out:'bait',n:'소음 미끼',req:{part:1,battery:1},cat:'도구',d:'타이머와 스피커. 반대편에서 소리를 내 줄 것이다.'},
   {id:'trap',out:'trap',n:'가시 함정',req:{pipe:1,nail:3,tape:1},cat:'도구',d:'계단에 깔 판자와 못. 습격 파상 하나를 미리 깎는다.'},
@@ -831,7 +833,7 @@ const ZONES={
     ]},
   hospital:{n:'폐병동',p:'시립병원 3층',img:'assets/hospital.jpg',danger:3,
     sub:'휠체어가 복도 끝을 향해 놓여 있다. 소독약 냄새가 아직 남아 있다.',
-    reward:'의약품 · 약초 · 붕대 · 기록',loot:['herb','alcohol','cloth','bandage','antitox'],
+    reward:'의약품 · 약초 · 소독약 · 기록',loot:['herb','alcohol','cloth','bandage','disinfectant','antitox'],
     scenes:[
       {t:'약품 캐비닛이 잠겨 있다. 유리를 깨면 소리가 크게 난다. 손잡이를 몇 번 흔들어 봤다.',noise:9},
       {t:'수액 걸이에 매달린 봉지에서 액체가 한 방울씩 떨어진다. 소리가 유난히 크다.',items:{alcohol:1}},
@@ -1827,15 +1829,40 @@ function useBait(){
 }
 
 function doHeal(text){
-  const wantInf=/감염|해독|독|변이/.test(text);  if(wantInf&&have('antitox')<=0){
-    warn('해독 키트가 없다. 감염은 약초와 알코올로 만든 키트만이 늦춰 준다.');
-    sys('폐병동에서 약초를 찾아 \u201C해독 키트 제작\u201D(약초 2 + 알코올 1)으로 만든다. 휴식도 감염을 조금 낮춘다.');
+  const wantWash=/씻/.test(text);
+  if(wantWash){
+    if(have('water')<=0){
+      warn('씻어낼 생수가 없다. 마트나 빗물 저장고에서 물을 모아야 한다.');
+      endTurn(1);return;
+    }
+    addItem('water',-1);
+    narr('생수를 부어 상처 주변의 핏물과 먼지를 씻어냈다. 따갑지만 열감이 한결 가라앉는다.');
+    logEntry('good','상처를 씻어내 감염을 늦췄다.',apply({infection:-10,hp:3}));
     endTurn(1);return;
   }
+  const wantDis=/소독/.test(text);
+  if(wantDis&&have('disinfectant')>0){
+    addItem('disinfectant',-1);
+    narr('소독약을 적신 천으로 상처 부위를 눌러 닦았다. 알코올이 닿자 숨이 턱 막힌다.');
+    logEntry('good','소독으로 감염도가 내려갔다.',apply({infection:-15,hp:6}));
+    endTurn(1);return;
+  }
+  const wantInf=/감염|해독|독|변이/.test(text);
   if(wantInf&&have('antitox')>0){
     addItem('antitox',-1);
     narr('해독 키트의 내용물을 삼켰다. 목이 타고, 30초쯤 뒤 손끝의 저림이 물러간다.');
     logEntry('good','감염도가 내려갔다.',apply({infection:-35}));
+    endTurn(1);return;
+  }
+  if(wantInf&&have('disinfectant')>0){
+    addItem('disinfectant',-1);
+    narr('해독 키트 대신 간이 소독약으로 상처를 소독했다. 급한 불은 끌 수 있다.');
+    logEntry('good','소독으로 감염도가 내려갔다.',apply({infection:-15,hp:6}));
+    endTurn(1);return;
+  }
+  if(wantInf&&have('antitox')<=0){
+    warn('해독 키트가 없다. 간이 소독약(천 1 + 알코올 1)이나 생수로 상처 씻기, 휴식으로 감염을 늦출 수 있다.');
+    sys('폐병동에서 약초를 찾아 \u201C해독 키트 제작\u201D(약초 2 + 알코올 1)하거나 \u201C간이 소독약\u201D을 만들어라.');
     endTurn(1);return;
   }
   if(have('medkit')>0&&/키트/.test(text)&&!/해독/.test(text)){
@@ -1972,6 +1999,7 @@ function doDefend(text){
 function doCraft(text){
   const r=RECIPES.find(x=>text.replace(/\s/g,'').includes(x.n.replace(/\s/g,'')))||
           (/(붕대|치료)/.test(text)?RECIPES.find(x=>x.id==='bandage'):null)||
+          (/(소독)/.test(text)?RECIPES.find(x=>x.id==='disinfectant'):null)||
           (/(화염|몰로토프|불병)/.test(text)?RECIPES.find(x=>x.id==='molotov'):null)||
           (/(배트|못)/.test(text)?RECIPES.find(x=>x.id==='bat'):null)||
           (/(크로우|지렛)/.test(text)?RECIPES.find(x=>x.id==='crowbar'):null)||
@@ -2148,6 +2176,8 @@ function doRest(){
   if(S.weather==='cold'&&!facLevel('quarters'))sys('한파다 — 침실을 지으면 밤에 체력을 덜 잃는다.');
   logEntry('good','하루를 넘겼다.',apply({hp:22+warm,noise:-25,food:-6,water:-6,infection:-8}));
   if(compHas('medic'))apply({hp:8,infection:-6});
+  if(compHas('doctor'))apply({hp:10,infection:-8});
+  if(compHas('vet'))apply({hp:5,infection:-6});
   if(facLevel('infirmary'))apply({hp:3*facLevel('infirmary'),infection:-2*facLevel('infirmary')});
   if(maybeRaid()){
     S.raidFrom='rest';
@@ -3636,6 +3666,9 @@ function statusWarning(){
   else if(S.water<=25&&have('water')>0){action='물을 마신다';label='물 마시기';}
   else if(S.water<=25&&S.zone==='shelter'){action='빗물을 떠 마신다';label='빗물 마시기';}
   else if(S.infection>=50&&have('antitox')>0){action='해독 키트로 치료한다';label='해독 키트';}
+  else if(S.infection>=50&&have('disinfectant')>0){action='소독약으로 상처를 닦는다';label='소독약 사용';}
+  else if(S.infection>=50&&have('medkit')>0){action='고급 응급 키트로 치료한다';label='응급 키트';}
+  else if(S.infection>=50&&have('water')>0){action='생수로 상처를 씻는다';label='상처 씻기';}
   else if(S.barricade<=25&&S.zone==='shelter'){action='바리케이드를 수리한다';label='방벽 보수';}
   else if(S.food<=25){action='마트로 이동한다';label='식량 찾기';}
   else if(S.zone==='shelter'){action='쉰다';label='휴식';}
@@ -3875,7 +3908,7 @@ function renderBag(b){
           btn.addEventListener('click',()=>{closeSheet();act('함정을 설치한다');});
         }else{
           btn.textContent='사용';
-          btn.addEventListener('click',()=>{closeSheet();act(it.use==='heal'?'붕대로 치료한다':it.use==='antitox'?'해독 키트로 치료한다':it.use==='medkit'?'고급 응급 키트로 치료한다':it.use==='ration'?'보존 식량 팩을 먹는다':it.use==='bait'?'소음 미끼를 쓴다':'화염병을 던진다');});
+          btn.addEventListener('click',()=>{closeSheet();act(it.use==='heal'?'붕대로 치료한다':it.use==='disinfectant'?'소독약으로 상처를 닦는다':it.use==='antitox'?'해독 키트로 치료한다':it.use==='medkit'?'고급 응급 키트로 치료한다':it.use==='ration'?'보존 식량 팩을 먹는다':it.use==='bait'?'소음 미끼를 쓴다':'화염병을 던진다');});
         }
       }
       else if(it.k==='weapon'){
@@ -4563,6 +4596,8 @@ function suggestions(){
   if(S.water<=30&&have('water')>0)urgent.push('물을 마신다');
   if((S.comps||[]).some(k=>condOf(k).inj>0)&&have('bandage')>0)urgent.push('동료를 치료한다');
   if(S.infection>=45&&have('antitox')>0)urgent.push('해독 키트로 치료한다');
+  else if(S.infection>=25&&have('disinfectant')>0)urgent.push('소독약으로 상처를 닦는다');
+  else if(S.infection>=30&&have('water')>0)urgent.push('생수로 상처를 씻는다');
   const base=[];
   if(S.zone==='shelter'){
     const other=nextZone();
