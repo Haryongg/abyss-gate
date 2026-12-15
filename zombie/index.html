@@ -3158,6 +3158,8 @@ function closeSheet(){
   $('#scrim').classList.remove('open');
   const tabs=document.querySelectorAll('.tab');
   for(let i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].dataset.tab==='main');
+  /* 판이 끝난 채로 시트를 닫으면 엔딩 화면으로 돌아간다 */
+  if(S.ending){const endEl=$('#ending');if(endEl)endEl.hidden=false;}
 }
 
 function renderSheetContent(){
@@ -3734,7 +3736,7 @@ function renderNewGame(b){
     card.innerHTML='<div class="dt"><span class="dn">'+d.n+'</span><span class="dtag">'+d.tag+'</span></div>'+
       '<div class="dd">'+d.line+'</div>'+
       '<div class="dnum"><span>포만감 '+d.food+'</span><span>수분 '+d.water+'</span><span>방벽 '+d.barricade+'</span><span>좀비 ×'+d.zhp+'</span></div>';
-    card.addEventListener('click',function(){ngDiff=k;renderSheetContent();});
+    card.addEventListener('click',function(){ngDiff=k;ngArmed=false;renderSheetContent();});
     b.appendChild(card);
   });
 
@@ -3749,7 +3751,7 @@ function renderNewGame(b){
   btns.className='sbtns';
   const bNew=document.createElement('button');
   bNew.type='button';bNew.className='sbtn';bNew.textContent='다른 시드';
-  bNew.addEventListener('click',function(){ngSeed=randSeed();ngPad=false;ngTyped='';renderSheetContent();});
+  bNew.addEventListener('click',function(){ngSeed=randSeed();ngPad=false;ngTyped='';ngArmed=false;renderSheetContent();});
   const bPad=document.createElement('button');
   bPad.type='button';bPad.className='sbtn'+(ngPad?' on':'');bPad.textContent='시드 직접 입력';
   bPad.addEventListener('click',function(){ngPad=!ngPad;ngTyped='';renderSheetContent();});
@@ -3785,7 +3787,7 @@ function renderNewGame(b){
     ok.type='button';ok.className='sbtn on';ok.textContent='이 코드로';
     ok.disabled=ngTyped.length<3;
     ok.addEventListener('click',function(){
-      if(ngTyped.length>=3){ngSeed=seedLabel(ngTyped);ngPad=false;ngTyped='';renderSheetContent();}
+      if(ngTyped.length>=3){ngSeed=seedLabel(ngTyped);ngPad=false;ngTyped='';ngArmed=false;renderSheetContent();}
     });
     acts.appendChild(bk);acts.appendChild(ok);
     pad.appendChild(acts);
@@ -3802,7 +3804,7 @@ function renderNewGame(b){
     hist.forEach(function(code){
       const c=document.createElement('button');
       c.type='button';c.className='seedchip'+(ngSeed===code?' on':'');c.textContent=code;
-      c.addEventListener('click',function(){ngSeed=code;ngPad=false;ngTyped='';renderSheetContent();});
+      c.addEventListener('click',function(){ngSeed=code;ngPad=false;ngTyped='';ngArmed=false;renderSheetContent();});
       chips.appendChild(c);
     });
     b.appendChild(chips);
