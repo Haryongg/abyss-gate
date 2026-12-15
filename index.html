@@ -755,13 +755,13 @@ const CLASSES={
 const CLASSORDER=['warrior','mage','archer','rogue','none'];
 
 const SKILLS={
-  smash:{n:'강타',cls:'warrior',mp:8,stat:'str',bonus:3,dmg:7,combat:true,desc:'힘 판정 +3, 피해 +7'},
+  smash:{n:'강타',cls:'warrior',mp:6,stat:'str',bonus:3,dmg:7,combat:true,desc:'힘 판정 +3, 피해 +7'},
   breakthrough:{n:'돌파',cls:'warrior',mp:0,stat:'str',bonus:3,combat:false,desc:'힘으로 막힌 길을 부순다'},
-  ambush:{n:'은신 기습',cls:'rogue',mp:8,stat:'agi',bonus:3,dmg:8,evade:true,combat:true,desc:'민첩 판정 +3, 피해 +8, 반격 무효'},
+  ambush:{n:'은신 기습',cls:'rogue',mp:5,stat:'agi',bonus:3,dmg:8,evade:true,combat:true,desc:'민첩 판정 +3, 피해 +8, 반격 무효'},
   trapmaster:{n:'함정 해제',cls:'rogue',mp:0,stat:'agi',combat:false,desc:'함정을 안전하게 해제한다'},
-  summon:{n:'정밀 사격',cls:'archer',mp:10,stat:'agi',bonus:2,dmg:9,combat:true,desc:'급소를 노려 쏜다 (피해 +9)'},
+  summon:{n:'정밀 사격',cls:'archer',mp:7,stat:'agi',bonus:2,dmg:9,combat:true,desc:'급소를 노려 쏜다 (피해 +9)'},
   guide:{n:'예리한 시야',cls:'archer',mp:0,stat:'luck',combat:false,desc:'어둠 속에서 숨은 길과 흔적을 짚어낸다'},
-  grandmagic:{n:'대마법',cls:'mage',mp:25,stat:'int',bonus:4,dmg:16,combat:true,desc:'MP 25를 태워 큰 피해 (+16)'},
+  grandmagic:{n:'대마법',cls:'mage',mp:14,stat:'int',bonus:4,dmg:16,combat:true,desc:'MP 14를 태워 큰 피해 (+16)'},
   runelore:{n:'룬 해독',cls:'mage',mp:6,stat:'int',combat:false,desc:'고대 룬을 읽고 봉인을 푼다'},
   /* --- 2차 전직 기술 --- */
   frenzy:{n:'광폭',cls:'warrior',mp:12,stat:'str',bonus:2,dmg:15,combat:true,desc:'힘 판정 +2, 피해 +15'},
@@ -778,13 +778,13 @@ const SKILLS={
   thunderfall:{n:'뢰전',cls:'mage',mp:28,stat:'int',bonus:5,dmg:27,el:'elec',combat:true,desc:'지능 +5, 피해 +27 · 번개'},
   waterbless:{n:'물의 축복',cls:'archer',mp:12,stat:'agi',bonus:1,dmg:7,heal:16,el:'water',combat:true,desc:'피해 +7, HP 16 회복 · 물'},
   tidewhip:{n:'물의 채찍',cls:'archer',mp:10,stat:'agi',bonus:2,dmg:13,el:'water',combat:true,desc:'피해 +13 · 물'},
-  emberarrow:{n:'불화살',cls:'archer',mp:10,stat:'agi',bonus:2,dmg:15,el:'fire',combat:true,desc:'피해 +15 · 불'},
+  emberarrow:{n:'불화살',cls:'archer',mp:12,stat:'agi',bonus:2,dmg:16,el:'fire',combat:true,desc:'피해 +16 · 불'},
   phoenix:{n:'불새',cls:'archer',mp:22,stat:'agi',bonus:3,dmg:22,el:'fire',combat:true,desc:'피해 +22 · 불'},
   frostarrow:{n:'서리 화살',cls:'archer',mp:12,stat:'agi',bonus:2,dmg:13,el:'ice',evade:true,combat:true,desc:'피해 +13 · 얼음 · 반격 무효'},
   glacier:{n:'빙하',cls:'archer',mp:22,stat:'int',bonus:3,dmg:19,el:'ice',combat:true,desc:'피해 +19 · 얼음'},
   stoneguard:{n:'대지의 갑옷',cls:'archer',mp:10,stat:'agi',bonus:1,dmg:5,guard:true,el:'earth',combat:true,desc:'피해 +5, 방어 자세 · 대지'},
   quake:{n:'대지 진동',cls:'archer',mp:18,stat:'str',bonus:3,dmg:18,el:'earth',combat:true,desc:'피해 +18 · 대지'},
-  flurry:{n:'연속 격투',cls:'rogue',mp:8,stat:'agi',bonus:2,dmg:12,combat:true,desc:'피해 +12'},
+  flurry:{n:'연속 격투',cls:'rogue',mp:8,stat:'agi',bonus:2,dmg:14,combat:true,desc:'피해 +14'},
   counterstrike:{n:'반격타',cls:'rogue',mp:6,stat:'agi',bonus:1,dmg:9,evade:true,combat:true,desc:'피해 +9, 반격 무효'},
   shuriken:{n:'표창 난사',cls:'rogue',mp:8,stat:'agi',bonus:2,dmg:14,combat:true,desc:'피해 +14'},
   smokebomb:{n:'연막',cls:'rogue',mp:6,stat:'agi',bonus:0,dmg:5,evade:true,guard:true,combat:true,desc:'피해 +5, 반격 무효 · 방어'},
