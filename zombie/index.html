@@ -3215,7 +3215,7 @@ function renderEnding(){
   if(S.ending==='fortress')sub+=' '+(names?'옆에는 '+names+'이(가) 있다.':'혼자 지켜냈다.');
   if(S.ending==='collapse')sub+=' '+(names?'함께 있던 '+names+'은(는) 그 자리에서 흩어졌다.':'혼자였다.');
   if(S.ending==='secret')sub+=' 함께 간 사람 — '+(names||'없음')+'.';
-  $('#endSub').textContent=sub;
+  $('#endSub').textContent=fixJosa(sub);
   $('#endStats').innerHTML=
     '<div><div class="k">생존 일차</div><div class="v">'+S.day+'</div></div>'+
     '<div><div class="k">처치</div><div class="v">'+S.kills+'</div></div>'+
