@@ -149,7 +149,7 @@ img{display:block;max-width:100%}
 /* ---------- event card (사건) ---------- */
 .eventcard{margin:10px 12px 0;padding:10px 12px 11px;border:1px solid rgba(223,162,63,.52);border-radius:11px;
   background:linear-gradient(180deg,rgba(223,162,63,.13),rgba(9,11,10,.72));
-  flex:0 0 auto;max-height:min(64vh,470px);overflow-y:auto;overscroll-behavior:contain;
+  flex:0 1 auto;min-height:0;max-height:min(64vh,470px);overflow-y:auto;overscroll-behavior:contain;
   box-shadow:0 6px 22px rgba(0,0,0,.45);animation:evIn .22s ease-out}
 @keyframes evIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .ec-head{display:flex;align-items:center;gap:7px;margin-bottom:5px;min-width:0}
@@ -3730,7 +3730,7 @@ function renderNewGame(b){
     const d=DIFFS[k];
     const card=document.createElement('button');
     card.type='button';
-    card.className='diffcard'+k+(ngDiff===k?' on':'');
+    card.className='diffcard '+k+(ngDiff===k?' on':'');
     card.innerHTML='<div class="dt"><span class="dn">'+d.n+'</span><span class="dtag">'+d.tag+'</span></div>'+
       '<div class="dd">'+d.line+'</div>'+
       '<div class="dnum"><span>포만감 '+d.food+'</span><span>수분 '+d.water+'</span><span>방벽 '+d.barricade+'</span><span>좀비 ×'+d.zhp+'</span></div>';
