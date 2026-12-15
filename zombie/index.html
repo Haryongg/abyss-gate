@@ -3064,7 +3064,7 @@ function autoRaid(){
   S.lastRaid=S.day;
   const key=pickRaidPattern();
   const P=RAID_PATTERNS[key];
-  const dmg=Math.max(6,rnd(18,30)+(P.k==='horde'?11:0)+(P.flank?5:0)-facLevel('tower')*5);
+  const dmg=Math.max(6,rnd(18,30)+(P.k==='horde'?11:0)+(P.flank?5:0)-facLevel('tower')*5-(S.ewall?6:0));
   warn('은신처가 습격받았다 — '+P.n+'. 너는 그 자리에 없었다.');
   apply({barricade:-dmg});
   if(P.surprise)apply({hp:-5,infection:4});
