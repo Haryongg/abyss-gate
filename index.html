@@ -735,11 +735,11 @@ const CLASSES={
     skill:'grandmagic', skill2:'runelore', w0:'staff',
     desc:'지능 기반. 지팡이·마도서 전용. 대마법·룬 해독, 유물 칸이 열린다. 전직하면 최대 MP 100 (2배).',
     intro:'지팡이가 손끝에서 미세하게 떨린다. 마력이 먼저 손을 알아본다. 빌려온 고서를 펼치자, 찢긴 페이지에서 연기 같은 글자가 잠깐 떠올랐다.' },
-  archer:{ n:'궁수', tag:'정령 · 원거리', ic:'bow',
+  archer:{ n:'궁수', tag:'정밀 사격 · 원거리', ic:'bow',
     base:{str:4,agi:10,int:5,luck:5}, mp:50, hpMax:90, weapons:['bow','crossbow'],
     skill:'summon', skill2:'guide', w0:'bow',
-    desc:'민첩 기반. 활·석궁 전용. 정령 소환과 정령의 인도. 전직하면 최대 HP 90.',
-    intro:'활시위를 한 번 당겨 본다. 어둠 속에서도 조준은 가능하다. 공기가 아주 작게 떨리더니, 누군가 옆에 서는 것 같은 기척. 심연에도 정령은 있다.' },
+    desc:'민첩 기반. 활·석궁 전용. 정밀 사격과 예리한 시야. 2차 전직에서 정령과 계약한다. 전직하면 최대 HP 90.',
+    intro:'활시위를 한 번 당겨 본다. 어둠 속에서도 조준은 흔들리지 않는다. 화살촉이 공기를 가르며 멀리까지 닿는다.' },
   rogue:{ n:'도적', tag:'함정 · 기습', ic:'dagger',
     base:{str:4,agi:9,int:4,luck:7}, mp:50, hpMax:90, weapons:['dagger'],
     skill:'ambush', skill2:'trapmaster', w0:'dagger',
@@ -758,8 +758,8 @@ const SKILLS={
   breakthrough:{n:'돌파',cls:'warrior',mp:0,stat:'str',bonus:3,combat:false,desc:'힘으로 막힌 길을 부순다'},
   ambush:{n:'은신 기습',cls:'rogue',mp:8,stat:'agi',bonus:3,dmg:8,evade:true,combat:true,desc:'민첩 판정 +3, 피해 +8, 반격 무효'},
   trapmaster:{n:'함정 해제',cls:'rogue',mp:0,stat:'agi',combat:false,desc:'함정을 안전하게 해제한다'},
-  summon:{n:'정령 소환',cls:'archer',mp:10,stat:'agi',bonus:2,dmg:9,combat:true,desc:'정령이 함께 공격한다 (피해 +9)'},
-  guide:{n:'정령의 인도',cls:'archer',mp:0,stat:'luck',combat:false,desc:'정령이 안전한 길을 인도한다'},
+  summon:{n:'정밀 사격',cls:'archer',mp:10,stat:'agi',bonus:2,dmg:9,combat:true,desc:'급소를 노려 쏜다 (피해 +9)'},
+  guide:{n:'예리한 시야',cls:'archer',mp:0,stat:'luck',combat:false,desc:'어둠 속에서 숨은 길과 흔적을 짚어낸다'},
   grandmagic:{n:'대마법',cls:'mage',mp:25,stat:'int',bonus:4,dmg:16,combat:true,desc:'MP 25를 태워 큰 피해 (+16)'},
   runelore:{n:'룬 해독',cls:'mage',mp:6,stat:'int',combat:false,desc:'고대 룬을 읽고 봉인을 푼다'},
   /* --- 2차 전직 기술 --- */
@@ -2512,7 +2512,7 @@ function jobNode(){
   const defs = [
     { k:'warrior', stat:'str', em:'⚔️', text:'검을 다시 쥔다. 이번에는 손이 아니라 몸이 먼저 안다. 강타와 돌파를 깨우쳤다.' },
     { k:'mage', stat:'int', em:'🔮', text:'지팡이가 뜨거워진다. 룬이 눈앞에서 문장으로 풀린다. 법사 전용 유물 칸이 열렸다.' },
-    { k:'archer', stat:'agi', em:'🏹', text:'공기가 갈라지고, 작은 빛이 어깨에 내려앉는다. 정령이 당신을 알아봤다.' },
+    { k:'archer', stat:'agi', em:'🏹', text:'활시위가 팽팽하게 울린다. 어둠 속 표적이 선명해졌다.' },
     { k:'rogue', stat:'luck', em:'🗡', text:'발소리가 사라진다. 어둠이 조금 더 가까워진다. 함정과 급소가 보인다.' }
   ];
   const choices = defs.filter(function(o){ return open || eff(o.stat) >= 15; }).map(function(o){
