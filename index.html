@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
 b,strong{font-weight:700}
 
-.app{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 16px calc(26px + env(safe-area-inset-bottom))}
+.app{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 16px calc(72px + env(safe-area-inset-bottom))}
 
 /* ============ header ============ */
 .bar{
@@ -314,10 +314,10 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .choice:active{transform:translateY(1px)}
 .choice .ch-mark{color:var(--ember);font-size:9px;line-height:2.1;opacity:.8;flex:0 0 auto}
 .choice .ch-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.choice .ch-label{font-size:clamp(13.5px,3.6vw,15px);font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.45}
+.choice .ch-label{font-size:clamp(13.5px,3.6vw,15px);font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
 .choice .ch-tags{display:flex;flex-wrap:wrap;gap:4px}
 .choice .ch-go{color:var(--ink-3);font-size:20px;line-height:1;align-self:center}
-.choice .ch-lock{font-size:11.5px;color:var(--bad);font-family:'JetBrains Mono',monospace}
+.choice .ch-lock{font-size:11.5px;color:var(--bad);font-family:'JetBrains Mono',monospace;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
 .choice.locked{cursor:not-allowed;opacity:.72;border-style:dashed}
 .choice.locked:hover{border-color:var(--line-2);box-shadow:none}
 .choice.locked .ch-mark{color:var(--line-2)}
