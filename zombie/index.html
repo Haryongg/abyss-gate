@@ -51,7 +51,12 @@ img{display:block;max-width:100%}
 .hero-scrim{position:absolute;inset:0;background:
   linear-gradient(to top,rgba(9,11,10,.97) 2%,rgba(9,11,10,.55) 32%,rgba(9,11,10,.05) 70%),
   linear-gradient(to bottom,rgba(9,11,10,.78),rgba(9,11,10,0) 42%)}
-.hero-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 14px 0}
+.hero-top{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px;padding:10px 14px 0}
+.tag.diff{flex:0 0 auto;letter-spacing:.06em;border-color:rgba(138,154,164,.4);color:#c3ccc4}
+.tag.diff.easy{border-color:rgba(127,156,111,.6);color:#c5d6b6}
+.tag.diff.normal{border-color:rgba(223,162,63,.5);color:#ead8b2}
+.tag.diff.hard{border-color:rgba(224,122,58,.65);color:#f4c6a2}
+.tag.diff.nightmare{border-color:rgba(199,74,49,.9);color:#f7bfb2;background:rgba(73,17,11,.6)}
 .tag{
   font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink);
@@ -377,6 +382,74 @@ img{display:block;max-width:100%}
 .omens .ot{font-size:11.5px;line-height:1.4;color:#f2c4b6}
 .omens .ot b{color:#ffe1d6;font-weight:700}
 
+
+/* ---------- help tabs · achievements ---------- */
+.htabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.htab{padding:8px 6px;border:1px solid var(--line-2);border-radius:8px;font-size:12.5px;color:var(--dim);background:rgba(255,255,255,.03)}
+.htab.on{border-color:var(--amber-2);background:rgba(223,162,63,.14);color:var(--amber);font-weight:700}
+.achsum{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:4px}
+.achsum div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:rgba(255,255,255,.02)}
+.achsum .k{font-size:10.5px;color:var(--dim-2);letter-spacing:.04em}
+.achsum b{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+.ach{display:flex;gap:9px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px;background:rgba(255,255,255,.015);opacity:.62}
+.ach.on{opacity:1;border-color:rgba(223,162,63,.42);background:rgba(223,162,63,.055)}
+.ach .ai{flex:0 0 auto;width:20px;text-align:center;font-size:13px;color:var(--dim-2);line-height:1.5}
+.ach.on .ai{color:var(--amber)}
+.ach .ab{flex:1 1 auto;min-width:0}
+.ach .an{font-size:13.5px;font-weight:600;color:#e2e6da}
+.ach.on .an{color:#f0e3c4}
+.ach .an em{font-style:normal;font-size:9.5px;letter-spacing:.05em;color:var(--dim-2);border:1px solid var(--line-2);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:middle}
+.ach .ad{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.4}
+.ach .ah{font-size:11px;color:#c8b98d;margin-top:3px;line-height:1.4}
+.ach:not(.on) .ah{color:var(--dim-2)}
+.endex{display:flex;gap:9px;border:1px solid var(--line);border-radius:10px;padding:7px;margin-bottom:7px;background:rgba(255,255,255,.015);opacity:.6}
+.endex.on{opacity:1;border-color:rgba(127,156,111,.4);background:rgba(127,156,111,.05)}
+.endex img{width:52px;height:52px;object-fit:cover;border-radius:7px;flex:0 0 auto;filter:saturate(.8) brightness(.88)}
+.endex:not(.on) img{filter:grayscale(1) brightness(.5)}
+.endex .eb{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.endex .et{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2)}
+.endex.on .et{color:var(--amber)}
+.endex .en{font-size:13.5px;font-weight:600}
+.endex .eh{font-size:11px;color:var(--dim-2);line-height:1.4}
+.runrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed rgba(255,255,255,.06);padding:7px 2px}
+.runrow .rr-l b{font-size:13px;font-weight:600;display:block}
+.runrow .rr-l span{font-size:10.5px;color:var(--dim-2);font-family:'Barlow Condensed','Pretendard',sans-serif;letter-spacing:.04em}
+.runrow .rr-r{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:14px;color:var(--dim);text-align:right;white-space:nowrap}
+.runrow .rr-r span{display:block;font-size:10px;color:var(--dim-2)}
+.sheetnow .v.seedv{letter-spacing:.06em}
+
+/* ---------- new game ---------- */
+.diffcard{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px;background:rgba(255,255,255,.015);transition:border-color .15s,background .15s}
+.diffcard.on{border-color:rgba(223,162,63,.6);background:rgba(223,162,63,.08)}
+.diffcard .dt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.diffcard .dn{font-size:14.5px;font-weight:700}
+.diffcard .dtag{font-size:10.5px;color:var(--amber);letter-spacing:.03em}
+.diffcard .dd{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.45}
+.diffcard .dnum{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.diffcard .dnum span{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10.5px;letter-spacing:.03em;border:1px solid var(--line-2);border-radius:4px;padding:0 5px;color:var(--dim-2)}
+.diffcard.on .dnum span{color:var(--dim);border-color:rgba(223,162,63,.35)}
+.seedbox{border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;background:rgba(255,255,255,.02)}
+.seedbox .scode{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:26px;letter-spacing:.14em;color:#f0e3c4;line-height:1.1}
+.seedbox .shint{font-size:11px;color:var(--dim-2);line-height:1.45;margin-top:5px}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.sbtn{padding:8px 4px;border:1px solid var(--line-2);border-radius:7px;font-size:12px;color:#dfe3d7;background:rgba(255,255,255,.04)}
+.sbtn:active{transform:scale(.97)}
+.sbtn.on{border-color:var(--amber-2);background:rgba(223,162,63,.14);color:var(--amber);font-weight:700}
+.sbtn:disabled{opacity:.4}
+.seedchips{display:flex;flex-wrap:wrap;gap:6px}
+.seedchip{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12.5px;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--line-2);border-radius:6px;color:var(--dim);background:rgba(255,255,255,.03)}
+.seedchip.on{border-color:var(--amber-2);color:var(--amber)}
+.keypad{margin-top:9px;border:1px solid var(--line);border-radius:10px;padding:9px;background:rgba(0,0,0,.25)}
+.keypad .kp-show{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:22px;letter-spacing:.3em;text-align:center;color:#f0e3c4;min-height:28px}
+.kp-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:7px}
+.kp-key{padding:9px 0;border:1px solid var(--line-2);border-radius:6px;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:13px;color:#dfe3d7;background:rgba(255,255,255,.05)}
+.kp-key:active{background:rgba(223,162,63,.2);border-color:var(--amber-2)}
+.kp-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.ngstart{width:100%;margin-top:16px;padding:14px;border-radius:10px;background:var(--amber);color:#141008;font-weight:700;font-size:15px}
+.ngstart:active{background:#c98f31}
+.endach{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;letter-spacing:.06em;color:var(--dim-2)}
+.endach span{border:1px solid var(--line-2);border-radius:4px;padding:1px 6px}
+
 /* ---------- wide ---------- */
 @media (min-width:880px){
   html[data-wide] #app{max-width:1120px;flex-direction:row;border-left:1px solid var(--line);border-right:1px solid var(--line)}
@@ -402,6 +475,7 @@ img{display:block;max-width:100%}
       <div class="hero-scrim"></div>
       <div class="hero-top">
         <span class="tag" id="dayTag">DAY 01 · 오전</span>
+        <span class="tag diff" id="diffTag">보통</span>
         <span class="tag wx clear" id="weatherTag" title="맑음"><i>☀</i><span id="weatherName">맑음</span></span>
         <span class="tag risk lv1" id="riskTag"><span class="rl" id="riskLabel">위험도 · 낮음</span><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span></span>
       </div>
@@ -469,7 +543,8 @@ img{display:block;max-width:100%}
     <h2 id="endTitle">구조 헬기</h2>
     <p class="esub" id="endSub"></p>
     <div class="stats" id="endStats"></div>
-    <button class="restart" id="restart">다시, 1일차 아침</button>
+    <div class="endach" id="endAch"></div>
+    <button class="restart" id="restart">다시 시작 — 난이도 · 시드</button>
   </div>
 </div>
 
@@ -482,10 +557,70 @@ img{display:block;max-width:100%}
 
 /* ---------------------- helpers ---------------------- */
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
-const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const chance=p=>Math.random()<p;
+
+/* ---------- 시드 난수 (deterministic PRNG) ----------
+   판마다 시드 코드에서 뽑은 결정적 흐름(mulberry32)으로 날씨·사건·전리품·습격을 고른다.
+   같은 시드 + 같은 난이도면 같은 밤이 다시 열린다.
+   바깥에서 Math.random을 갈아끼우면(검증 스크립트·디버깅) 그쪽을 먼저 존중한다. */
+const NATIVE_RANDOM=Math.random;
+let RNG=null;
+const R=()=>(Math.random!==NATIVE_RANDOM)?Math.random():(RNG?RNG():NATIVE_RANDOM());
+const rnd=(a,b)=>Math.floor(R()*(b-a+1))+a;
+const pick=a=>a[Math.floor(R()*a.length)];
+const chance=p=>R()<p;
 const $=s=>document.querySelector(s);
+function mulberry32(a){
+  return function(){
+    a|=0;a=a+0x6D2B79F5|0;
+    let t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function hashSeed(str){
+  let h=2166136261>>>0;
+  const s=String(str||'');
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  return h>>>0;
+}
+const SEED_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function randSeed(){
+  let s='';
+  for(let i=0;i<6;i++)s+=SEED_CHARS[Math.floor(NATIVE_RANDOM()*SEED_CHARS.length)];
+  return 'ZMB-'+s;
+}
+/* 'ZMB-4XK9P2' · 'zmb4xk9p2' · '4XK9P2' 모두 같은 코드로 읽는다 */
+function normSeed(v){
+  const s=String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^ZMB/,'');
+  return s.slice(0,8);
+}
+const seedLabel=code=>{const c=normSeed(code);return c?'ZMB-'+c:''};
+
+/* ---------- 난이도 네 가지 ---------- */
+const DIFFS={
+  easy:{key:'easy',n:'쉬움',tag:'생존과 이야기 중심',line:'자원이 넉넉하고 몸이 덜 상한다. 좀비도 습격도 무르다.',
+    hp:100,food:82,water:78,barricade:78,noise:6,
+    inv:{food:3,water:2,cloth:3,tape:2,pipe:1,bandage:1},
+    drainFood:0,drainWater:0,infRate:0.6,hpMul:0.6,encMul:0.7,lootMul:1.3,
+    raidMul:0.55,pushAdd:-9,zhp:0.75,zdmg:0.75,evMul:0.75},
+  normal:{key:'normal',n:'보통',tag:'균형 잡힌 생존',line:'기본값. 지금까지 다듬어 온 난이도 그대로다.',
+    hp:100,food:60,water:55,barricade:55,noise:8,
+    inv:{food:2,water:1,cloth:2,tape:1,pipe:1},
+    drainFood:0,drainWater:0,infRate:1,hpMul:1,encMul:1,lootMul:1,
+    raidMul:1,pushAdd:0,zhp:1,zdmg:1,evMul:1},
+  hard:{key:'hard',n:'어려움',tag:'자원 관리와 전략',line:'시작이 가난하고 소음이 잘 오른다. 밤이 길고 습격이 잦다.',
+    hp:92,food:44,water:40,barricade:40,noise:14,
+    inv:{food:1,water:1,cloth:2,tape:1,pipe:1},
+    drainFood:0,drainWater:0,infRate:1.35,hpMul:1.35,encMul:1.3,lootMul:0.85,
+    raidMul:1.35,pushAdd:8,zhp:1.2,zdmg:1.15,evMul:1.2},
+  nightmare:{key:'nightmare',n:'악몽',tag:'극한의 자원과 강한 좀비',line:'물 한 병이 하루를 가른다. 좀비는 단단하고 밤마다 문을 두드린다.',
+    hp:80,food:30,water:26,barricade:28,noise:22,
+    inv:{food:1,water:0,cloth:1,tape:1,pipe:1},
+    drainFood:0,drainWater:1,infRate:1.8,hpMul:1.9,encMul:1.6,lootMul:0.7,
+    raidMul:1.7,pushAdd:16,zhp:1.4,zdmg:1.3,evMul:1.35}
+};
+const DIFF_ORDER=['easy','normal','hard','nightmare'];
+const D=()=>DIFFS[S.diff]||DIFFS.normal;
 /* 한국어 조사 자동 선택: '을(를)' 같은 표기를 윗글자 받침에 맞춰 처리 */
 function fixJosa(t){
   if(!t)return t;
@@ -765,7 +900,7 @@ function pickRaidPattern(){
   const w=raidPatternWeights();
   const keys=Object.keys(w);
   let sum=keys.reduce(function(a,k){return a+w[k]},0);
-  let r=Math.random()*sum;
+  let r=R()*sum;
   for(let i=0;i<keys.length;i++){r-=w[keys[i]];if(r<=0)return keys[i];}
   return 'frontal';
 }
@@ -874,7 +1009,8 @@ const S={
   kills:0,looted:0,raids:0,lastRaid:-9,radio:false,signal:0,
   fatigue:{},used:{},ending:null,lastScene:{},log:[],started:false,
   event:null,evHist:[],evCool:0,evCount:0,
-  weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false
+  weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
+  diff:'normal',seed:0,seedCode:'',craftWeapon:0,harvest:0,escaped:0
 };
 
 const PHASES=['오전','오후','밤'];
@@ -902,7 +1038,9 @@ function save(){
       zone:S.zone,barricade:S.barricade,barricadeMax:S.barricadeMax,
       kills:S.kills,looted:S.looted,raids:S.raids,lastRaid:S.lastRaid,
       radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started,
-      weather:S.weather,secretCall:!!S.secretCall,raid:S.raid
+      weather:S.weather,secretCall:!!S.secretCall,raid:S.raid,enc:S.enc,
+      diff:S.diff,seed:S.seed,seedCode:S.seedCode,
+      craftWeapon:S.craftWeapon||0,harvest:S.harvest||0
     }));
     localStorage.setItem('zs.bag',JSON.stringify({inv:S.inv,weapon:S.weapon,armor:S.armor}));
     localStorage.setItem('zs.base',JSON.stringify({facilities:S.facilities,dur:S.dur}));
@@ -921,8 +1059,10 @@ function load(){
   const e=readJSON('zs.event');if(e){S.event=e.event||null;S.evHist=Array.isArray(e.hist)?e.hist:[];S.evCool=e.cool||0;S.evCount=e.count||0;}
   const l=readJSON('zs.log');if(Array.isArray(l))S.log=l;
   migrate();
-  S.enc=null;S.used=S.used||{};S.lastScene=S.lastScene||{};
+  S.used=S.used||{};S.lastScene=S.lastScene||{};
   if(S.ending||!S.raid||typeof S.raid!=='object'||!S.raid.pattern)S.raid=null;
+  if(!S.enc||typeof S.enc!=='object'||!Array.isArray(S.enc.list)||!S.enc.list.length)S.enc=null;
+  if(!RNG){RNG=mulberry32(hashSeed((S.seedCode||'ZMB')+'|'+S.day+'|'+S.turn+'|'+(S.diff||'normal')));}
   return true;
 }
 /* 예전 세이브(물·동료 상태·사건 없음) 호환 */
@@ -944,6 +1084,14 @@ function migrate(){
   if(!S.dur||typeof S.dur!=='object')S.dur={weapon:null,armor:null};
   if(!('omen' in S))S.omen=null;
   if(typeof S.secretCall!=='boolean')S.secretCall=false;
+  if(!DIFFS[S.diff])S.diff='normal';
+  if(!S.seedCode)S.seedCode=randSeed();
+  S.seedCode=seedLabel(S.seedCode);
+  if(typeof S.seed!=='number'||!S.seed)S.seed=hashSeed(S.seedCode);
+  if(typeof S.craftWeapon!=='number')S.craftWeapon=0;
+  if(typeof S.harvest!=='number')S.harvest=0;
+  if(typeof S.escaped!=='number')S.escaped=0;
+  if(S.enc&&(typeof S.enc!=='object'||!Array.isArray(S.enc.list)||!S.enc.list.length))S.enc=null;
   if(S.raid&&typeof S.raid!=='object')S.raid=null;
   (S.comps||[]).forEach(k=>condOf(k));
 }
@@ -1175,7 +1323,7 @@ function statusLine(){
   const w=weaponStats();
   const c=S.comps.length?S.comps.map(k=>COMPS[k].n+'('+ROLES[roleOf(k)].n+')').join(', '):'없음';
   const t=threat();
-  sys(S.day+'일차 '+phase()+' · '+ZONES[S.zone].n+' · 체력 '+Math.round(S.hp)+' · 포만감 '+Math.round(S.food)+' · 수분 '+Math.round(S.water)+' · 감염 '+Math.round(S.infection)+'% · 소음 '+Math.round(S.noise)+'% · 위험도 '+t.label+' · 무기 '+w.n+' · 동료 '+c);
+  sys(S.day+'일차 '+phase()+' · '+ZONES[S.zone].n+' · 체력 '+Math.round(S.hp)+' · 포만감 '+Math.round(S.food)+' · 수분 '+Math.round(S.water)+' · 감염 '+Math.round(S.infection)+'% · 소음 '+Math.round(S.noise)+'% · 위험도 '+t.label+' · 무기 '+w.n+' · 동료 '+c+' · 난이도 '+D().n+' · 시드 '+(S.seedCode||'—'));
 }
 
 /* ---------------------- search ---------------------- */
@@ -1184,7 +1332,7 @@ function doSearch(){
   if(S.enc){sys('눈앞의 그것을 먼저 처리해야 한다.');return;}
   const f=S.fatigue[S.zone]||0;
   const pool=z.scenes.filter((s,i)=>S.lastScene[S.zone]!==i);
-  const idx=Math.floor(Math.random()*pool.length);
+  const idx=Math.floor(R()*pool.length);
   const scene=pool[idx];
   S.lastScene[S.zone]=z.scenes.indexOf(scene);
   S.used[S.zone]=(S.used[S.zone]||0)+1;
@@ -1198,7 +1346,7 @@ function doSearch(){
   const scouts=roleEff('scout');
   const oiled=struggle()?0.7:1;
   const neighborBonus=(compHas('neighbor')&&S.zone==='residential')?0.15:0;
-  if(chance(Math.min(0.95,(0.5+0.25*scouts)*oiled+neighborBonus))){
+  if(chance(Math.min(0.95,(0.5+0.25*scouts)*oiled*(D().lootMul||1)+neighborBonus))){
     const table=z.loot&&z.loot.length?z.loot:['cloth'];
     const extra=pick(table);
     const who=scouts?firstRole('scout'):null;
@@ -1220,8 +1368,8 @@ function doSearch(){
     sys('단서를 모으면 무전기로 다른 주파수를 맞출 수 있다. (거점 탭에서 확인)');
   }
   // encounter
-  const p=Math.min(0.55,0.06+z.danger*0.06+f*0.04+(S.noise>60?0.07:0)+struggle()*0.035+(weatherMods().encBonus||0));
-  if(S.zone!=='shelter'&&(scene.enc||chance(p)))spawnEnc(S.zone);
+  const p=Math.min(0.55,(0.06+z.danger*0.06+f*0.04+(S.noise>60?0.07:0)+struggle()*0.035+(weatherMods().encBonus||0))*(D().encMul||1));
+  if(S.zone!=='shelter'&&(scene.enc||chance(Math.min(0.8,p))))spawnEnc(S.zone);
   // companion candidate
   tryCandidate(S.zone);
   endTurn(1);
@@ -1239,16 +1387,20 @@ const ENC_TABLE={
 
 function spawnEnc(zone,opts){
   opts=opts||{};
+  const d=D();
   const table=ENC_TABLE[zone]||['walker'];
   let n=1;
   if(S.noise>55&&chance(0.4))n=2;
   if(S.noise>80&&chance(0.35))n=3;
+  if(d.key==='nightmare'&&chance(0.3))n=Math.min(4,n+1);
   const list=[];
   for(let i=0;i<n;i++){
     let k=pick(table);
     if((S.weather==='fog')&&chance(0.38))k=pick(['stalker','crawler']);
     const b=ZOMBIES[k];
-    list.push({k:k,kind:b.kind,hp:b.hp,max:b.hp,n:b.n,dmg:b.dmg,inf:b.inf,evade:b.evade||0,ambush:!!b.ambush});
+    const hp=Math.max(6,Math.round(b.hp*(d.zhp||1)));
+    const dm=[Math.max(1,Math.round(b.dmg[0]*(d.zdmg||1))),Math.max(1,Math.round(b.dmg[1]*(d.zdmg||1)))];
+    list.push({k:k,kind:b.kind,hp:hp,max:hp,n:b.n,dmg:dm,inf:b.inf,evade:b.evade||0,ambush:!!b.ambush});
   }
   S.enc={list:list};
   const names=list.map(e=>e.n).join(', ');
@@ -1331,7 +1483,7 @@ function doAttack(text){
       const raw=rnd(e.dmg[0],e.dmg[1]);
       const armor=S.armor?ITEMS[S.armor].def:0;
       const def=armor+facLevel('tower');
-      const dmgN=Math.max(1,raw-def);
+      const dmgN=Math.max(1,Math.round(Math.max(1,raw-def)*(D().hpMul||1)));
       apply({hp:-dmgN});
       if(armor)wearGear('armor',1);
       hit(e.n+'의 손톱이 파고든다. '+dmgN+' 피해.');
@@ -1591,6 +1743,7 @@ function craft(id,fromSheet){
     narr('안테나는 빗물통에 묶었다. 옥상 위로 길게 뻗은 철사가 바람에 운다.');
   }else{
     addItem(r.out,r.amount||1);
+    if(ITEMS[r.out]&&ITEMS[r.out].k==='weapon')S.craftWeapon=(S.craftWeapon||0)+1;
     logEntry('good',r.n+' 완성.',apply({items:{[r.out]:(r.amount||1)}}));
   }
   if(fromSheet)renderSheet();
@@ -1889,7 +2042,7 @@ const EVENTS=[
       EV('내려가 살핀다','식량 -1 · 신뢰 + 또는 다쳐서 돌아온다',()=>{
         if(have('food')>0)addItem('food',-1);
         narr('손전등 없이 계단을 내려갔다. 소리는 2층에서 멈췄다.');
-        const r=Math.random();
+        const r=R();
         if(r<0.45){
           trustAll(6);good('문 틈에 말라빠진 고양이 한 마리가 앉아 있었다. 안고 올라오자 동료들이 조금 웃었다.');
         }else if(r<0.8){
@@ -2077,7 +2230,7 @@ const EVENTS=[
     choices:[
       EV('문을 연다','보급품이 올 수도, 문이 부서질 수도',()=>{
         narr('빗장을 풀었다. 문이 열리자 젖은 냄새와 함께 무언가 밀려 들어온다.');
-        const r=Math.random();
+        const r=R();
         if(r<0.4)logEntry('good','한 남자가 식량과 부품을 바닥에 내려놓고 말없이 내려갔다.',apply({items:{food:2,part:1},noise:4}));
         else if(r<0.75){hit('사람이 아니었다.',apply({barricade:-10,hp:-8,infection:6,noise:12}));}
         else narr('바람이 문을 밀고 들어왔다. 아무도 없었다.');
@@ -2124,7 +2277,7 @@ function triggerEvent(id){
   let pool=evPool(S.evHist);
   if(!pool.length)pool=EVENTS.filter(e=>!e.when||e.when());
   if(!pool.length)return false;
-  const e=id?EVENTS.find(x=>x.id===id):pool[Math.floor(Math.random()*pool.length)];
+  const e=id?EVENTS.find(x=>x.id===id):pool[Math.floor(R()*pool.length)];
   if(!e)return false;
   if(e.when&&!e.when())return false;
   S.event={id:e.id,day:S.day,turn:S.turn};
@@ -2141,7 +2294,7 @@ function maybeEvent(why){
   if(S.ending||S.event||S.raid||S.enc)return false;
   if(S.signal>0)return false;
   if(S.evCool>0){S.evCool--;return false;}
-  const p=why==='morning'?(S.day<=2?0.8:0.6):(0.13+struggle()*0.03);
+  const p=(why==='morning'?(S.day<=2?0.8:0.6):(0.13+struggle()*0.03))*(D().evMul||1);
   if(!chance(p))return false;
   return triggerEvent();
 }
@@ -2220,21 +2373,22 @@ function renderEventCard(){
 /* ---------------------- turn / day ---------------------- */
 let hungerWarned=false,tiredWarned=false,sickWarned=false,thirstWarned=false;
 function endTurn(steps=1){
+  const d=D();
   for(let i=0;i<steps;i++){
     if(S.ending)return;
     S.turn++;
     const wm=weatherMods();
-    S.food=clamp(S.food-1-(wm.foodDrain||0));
+    S.food=clamp(S.food-1-(wm.foodDrain||0)-(d.drainFood||0));
     if(S.food<=0){
-      S.hp=clamp(S.hp-2);
+      S.hp=clamp(S.hp-Math.round(2*(d.hpMul||1)));
       if(!hungerWarned){hungerWarned=true;warn('배가 곪신다. 식량을 찾아야 한다.');}
     }else if(S.food>15)hungerWarned=false;
-    S.water=clamp(S.water-1-(wm.waterDrain||0));
+    S.water=clamp(S.water-1-(wm.waterDrain||0)-(d.drainWater||0));
     if(S.water<=0){
-      S.hp=clamp(S.hp-2);
+      S.hp=clamp(S.hp-Math.round(2*(d.hpMul||1)));
       if(!thirstWarned){thirstWarned=true;warn('입술이 갈라지고 머리가 무겁다. 물을 찾아야 한다.');}
     }else if(S.water>20)thirstWarned=false;
-    if(S.infection>0){S.infection=clamp(S.infection+(S.infection>50?1:0.4)*(compHas('medic')?0.55:1));}
+    if(S.infection>0){S.infection=clamp(S.infection+(S.infection>50?1:0.4)*(d.infRate||1)*(compHas('medic')?0.55:1));}
     if(S.infection>=60&&!sickWarned){sickWarned=true;warn('손끝이 저리다. 감염이 번지고 있다. 해독 키트나 휴식이 필요하다.');}
     if(S.infection<40)sickWarned=false;
     if(S.infection>=100){endGame('mutation');return;}
@@ -2277,13 +2431,13 @@ function nightfall(){
 
 function maybeRaid(){
   if(S.day-S.lastRaid<2)return false;
-  return Math.random()<raidChance();
+  return R()<raidChance();
 }
 
 function raidChance(){
   let p=0.10+S.noise/100*0.45;
   if(S.noise>=75)p=Math.max(p,0.62);
-  return p*Math.max(0.3,1-0.22*roleEff('guard'));
+  return clamp(p*Math.max(0.3,1-0.22*roleEff('guard'))*(D().raidMul||1),0,0.96);
 }
 
 const RAID_ACTIONS=[
@@ -2304,7 +2458,7 @@ function startRaid(patternKey){
   const P=RAID_PATTERNS[key];
   const guards=roleEff('guard');
   const tower=facLevel('tower');
-  const push=Math.min(88,Math.max(8,Math.round(18+S.day*2+S.noise/6-3*guards+(P.base-1)*22-tower*6)));
+  const push=Math.min(88,Math.max(8,Math.round(18+S.day*2+S.noise/6-3*guards+(P.base-1)*22-tower*6+(D().pushAdd||0))));
   const mix=raidMix(key);
   const raid={round:1,total:P.total,push:push,breached:false,pattern:key,protect:false,target:null,tower:tower,mix:mix};
   if(P.target){
@@ -2552,7 +2706,7 @@ function newDay(){
   story('날씨 — '+wInfo.icon+' '+wInfo.n+'. '+wInfo.line);
   // 거점 시설의 아침
   const garden=facLevel('garden'),barrel=facLevel('rainbarrel'),infirm=facLevel('infirmary');
-  if(garden)logEntry('good','텃밭에서 '+garden+'개 분량을 거뒀다.',apply({items:{food:garden}}));
+  if(garden){S.harvest=(S.harvest||0)+1;logEntry('good','텃밭에서 '+garden+'개 분량을 거뒀다.',apply({items:{food:garden}}));}
   if(barrel){
     const wn=barrel+(w==='rain'?2:0);
     logEntry('good','빗물 저장고에 물이 고였다.',apply({items:{water:wn}}));
@@ -2586,7 +2740,9 @@ function newDay(){
   if(S.day===14){
     story('14일. 도시는 여전히 조용하고, 너는 여전히 살아 있다. 누구도 이 밤을 세어 주지 않지만, 오늘 아침은 다르다.');
     good('생존 14일 이정표를 넘겼다. 이제 남은 것은 무전기 너머의 목소리뿐이다.');
+    awardCheck().forEach(function(a){good('업적 — '+a.n+'. '+a.d+'.');});
   }
+  if(!S.ending&&S.day>=14)awardCheck();
   if(S.day>=10&&S.raids>=3&&S.barricade>=90){endGame('fortress');return;}
   if(!S.ending&&!S.event&&!S.raid)maybeEvent('morning');
 }
@@ -2609,23 +2765,76 @@ function checkDeath(){
 
 /* ---------------------- endings ---------------------- */
 const ENDINGS={
-  escape:{tag:'엔딩 A · 구조 성공',t:'구조 헬기',img:'assets/helicopter.jpg',
+  escape:{tag:'엔딩 A · 구조 성공',t:'구조 헬기',img:'assets/helicopter.jpg',hint:'무전기에 답이 오면 — 옥상 위의 로터 소리',
     sub:'로터 소리가 옥상 난간을 흔든다. 문이 열리고, 누군가 손을 내민다. 너는 뒤돌아보지 않는다.'},
-  allAlive:{tag:'엔딩 B · 전원 생존',t:'모두의 옥상',img:'assets/shelter.jpg',
+  allAlive:{tag:'엔딩 B · 전원 생존',t:'모두의 옥상',img:'assets/shelter.jpg',hint:'다친 사람도, 등을 돌린 사람도 없이',
     sub:'헬기가 한 번 더 돌아온다. 다친 사람도, 등을 돌린 사람도 없다. 문이 닫히기 전, 옥상에 남은 사람은 아무도 없다.'},
-  solo:{tag:'엔딩 C · 단독 탈출',t:'혼자 오른 하늘',img:'assets/helicopter.jpg',
+  solo:{tag:'엔딩 C · 단독 탈출',t:'혼자 오른 하늘',img:'assets/helicopter.jpg',hint:'문이 닫히기 전, 옆자리가 비어 있었다',
     sub:'문이 닫히는 소리가 유난히 컸다. 옆자리는 비어 있고, 아무도 그 자리를 채우지 않는다. 살아남았다는 것이 이렇게 조용할 줄은 몰랐다.'},
-  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',
+  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',hint:'10일 · 방어 3회 · 방벽 90',
     sub:'문은 아직 서 있다. 바리케이드 너머로 아무도 들어오지 못한다. 도시에서 가장 조용한 옥상은 이제 누구의 것도 아니다.'},
-  collapse:{tag:'엔딩 E · 거점 붕괴',t:'무너진 옥상',img:'assets/horde.jpg',
+  collapse:{tag:'엔딩 E · 거점 붕괴',t:'무너진 옥상',img:'assets/horde.jpg',hint:'방벽이 0인 채로 밤을 열어 두었다',
     sub:'마지막 판자가 부러지고, 계단이 열린다. 지킬 벽이 사라진 옥상은 더 이상 거점이 아니다. 발소리가 사방에서 올라온다.'},
-  mutation:{tag:'엔딩 F · 감염',t:'변이',img:'assets/hospital.jpg',
+  mutation:{tag:'엔딩 F · 감염',t:'변이',img:'assets/hospital.jpg',hint:'감염도가 100%에 닿았다',
     sub:'손끝이 먼저 저리고, 다음엔 시야가 흐려진다. 마지막으로 본 것은 천장의 불빛 하나였다. 그리고 아무것도 아닌 것이 되었다.'},
-  lastStand:{tag:'엔딩 G · 항전',t:'최후의 항전',img:'assets/horde.jpg',
+  lastStand:{tag:'엔딩 G · 항전',t:'최후의 항전',img:'assets/horde.jpg',hint:'체력이 바닥을 만졌다',
     sub:'무릎이 먼저 바닥에 닿는다. 시야 가장자리가 어두워진다. 누운 채로 정면을 본다 — 아직 서 있는 것은 너 하나뿐이다.'},
-  secret:{tag:'엔딩 ? · 비밀',t:'좌표 너머',img:'assets/helicopter.jpg',
+  secret:{tag:'엔딩 ? · 비밀',t:'좌표 너머',img:'assets/helicopter.jpg',hint:'세 개의 기록 · 작업대 · 동료 둘',
     sub:'세 개의 기록이 가리킨 좌표에는 구조대가 아니라 살아 있는 사람들이 있었다. 담장 안쪽, 불이 켜진 창문. 무전기는 그쪽에서 왔다.'}
 };
+const ENDING_ORDER=['escape','allAlive','solo','fortress','collapse','mutation','lastStand','secret'];
+
+/* ---------------------- 업적 · 기록 ---------------------- */
+const ESCAPE_KINDS=['escape','allAlive','solo','secret'];
+const ACH=[
+  {id:'escape1',n:'첫 구조',d:'한 번이라도 탈출에 성공',h:'구조든 단독이든, 옥상을 떠났다',test:r=>r.escaped},
+  {id:'allAlive',n:'무손실 탈출',d:'동료 한 명도 다치지 않고 탈출',h:'전원이 부상 0 · 신뢰 65 이상',test:r=>r.ending==='allAlive'},
+  {id:'noWeapon',n:'맨손의 길',d:'무기를 한 번도 만들지 않고 탈출',h:'제작 없이, 주워 든 것만으로',test:r=>r.escaped&&(r.craftWeapon||0)===0},
+  {id:'farmer',n:'텃밭의 아침',d:'텃밭 수확 3번 이상으로 탈출',h:'거점에 흙을 올리고 아침을 거두었다',test:r=>r.escaped&&(r.harvest||0)>=3},
+  {id:'hard',n:'강철의 밤',d:'어려움 이상에서 살아 탈출',h:'어려움 · 악몽에서 탈출',test:r=>r.survived&&(r.diff==='hard'||r.diff==='nightmare')},
+  {id:'nightmare',n:'악몽을 걷다',d:'악몽에서 살아 탈출',h:'극한의 자원으로 해냈다',test:r=>r.survived&&r.diff==='nightmare'},
+  {id:'secretEnd',n:'좌표 너머',d:'비밀 엔딩을 보았다',h:'병원 · 파출소 · 공구상가의 기록 세 개',test:r=>r.ending==='secret'},
+  {id:'fortress',n:'난공불락',d:'거점 엔딩을 보았다',h:'10일 · 방어 3회 · 방벽 90',test:r=>r.ending==='fortress'},
+  {id:'day14',n:'14일',d:'이틀을 넘게 14일을 살아냈다',h:'14일차 아침을 맞는다',test:r=>r.day>=14},
+  {id:'dex8',n:'여덟 갈래',d:'엔딩 여덟 종을 모두 보았다',h:'도감을 다 채우면 열린다',test:r=>Object.keys(ENDINGS).every(k=>r.endings.indexOf(k)>=0)}
+];
+const achStore=()=>{const v=readJSON('zs.achievements');return (v&&typeof v==='object')?v:{}};
+const endingsOwned=()=>{const v=readJSON('zs.endings');return Array.isArray(v)?v:[]};
+const seedHistory=()=>{const v=readJSON('zs.seeds');return Array.isArray(v)?v:[]};
+const runHistory=()=>{const v=readJSON('zs.history');return Array.isArray(v)?v:[]};
+function awardCheck(){
+  const got=achStore();
+  const owned=endingsOwned();
+  const r={ending:S.ending,day:S.day||0,diff:S.diff||'normal',seed:S.seedCode||'',
+    comps:(S.comps||[]).length,kills:S.kills||0,craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,endings:owned};
+  r.escaped=ESCAPE_KINDS.indexOf(S.ending)>=0;
+  r.survived=r.escaped||S.ending==='fortress';
+  const fresh=[];
+  ACH.forEach(a=>{
+    if(got[a.id])return;
+    let ok=false;
+    try{ok=!!a.test(r)}catch(e){ok=false}
+    if(ok){got[a.id]={at:Date.now(),day:S.day||0,diff:S.diff||'normal',seed:S.seedCode||'',ending:S.ending||null};fresh.push(a);}
+  });
+  if(fresh.length){try{localStorage.setItem('zs.achievements',JSON.stringify(got))}catch(e){}}
+  return fresh;
+}
+const achCount=()=>Object.keys(achStore()).length;
+function historyPush(){
+  try{
+    const arr=runHistory();
+    arr.unshift({ending:S.ending,day:S.day,diff:S.diff||'normal',seed:S.seedCode||'',
+      kills:S.kills||0,looted:S.looted||0,raids:S.raids||0,
+      comps:(S.comps||[]).map(k=>COMPS[k].n),at:Date.now()});
+    localStorage.setItem('zs.history',JSON.stringify(arr.slice(0,40)));
+  }catch(e){}
+}
+function bestDay(){
+  let b=0;
+  try{b=Number(localStorage.getItem('zs.best')||0)||0}catch(e){}
+  runHistory().forEach(r=>{if(r&&r.day>b)b=r.day});
+  return b;
+}
 
 /* 구조가 도착했을 때 — 남은 사람에 따라 엔딩이 갈린다 */
 function finishRescue(){
@@ -2669,6 +2878,9 @@ function endGame(type){
     const got=JSON.parse(localStorage.getItem('zs.endings')||'[]');
     if(got.indexOf(type)<0){got.push(type);localStorage.setItem('zs.endings',JSON.stringify(got));}
   }catch(e){}
+  historyPush();
+  const fresh=awardCheck();
+  fresh.forEach(function(a){ good('업적 — '+a.n+'. '+a.d+'.'); });
   save();
   renderEnding();
 }
@@ -2692,6 +2904,13 @@ function renderEnding(){
     '<div><div class="k">처치</div><div class="v">'+S.kills+'</div></div>'+
     '<div><div class="k">수색</div><div class="v">'+S.looted+'</div></div>'+
     '<div><div class="k">동료</div><div class="v">'+S.comps.length+'</div></div>';
+  const ac=$('#endAch');
+  if(ac){
+    ac.innerHTML='<span>'+(DIFFS[S.diff]?DIFFS[S.diff].n:'보통')+'</span>'+
+      '<span>시드 '+(S.seedCode||'—')+'</span>'+
+      '<span>업적 '+achCount()+'/'+ACH.length+'</span>'+
+      '<span>엔딩 '+endingsOwned().length+'/8</span>';
+  }
   endEl.hidden=false;
   render();
 }
@@ -2714,6 +2933,13 @@ function renderHero(){
     pre.src=z.img;
   }
   $('#dayTag').textContent='DAY '+String(S.day).padStart(2,'0')+' · '+phase();
+  const dTag=$('#diffTag');
+  if(dTag){
+    const dInfo=D();
+    dTag.className='tag diff '+dInfo.key;
+    dTag.textContent=dInfo.n;
+    dTag.title='난이도 — '+dInfo.n+'. '+dInfo.line;
+  }
   const wInfo=weatherInfo();
   const wTag=$('#weatherTag');
   if(wTag){
@@ -2920,7 +3146,7 @@ function renderLog(scroll){
 let sheetKind=null;
 function openSheet(kind){
   sheetKind=kind;
-  const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',base:'거점 · 시설',history:'지난 생존 기록',help:'규칙 · 목표'};
+  const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',base:'거점 · 시설',history:'지난 생존 기록',help:'규칙 · 목표',newgame:'새 게임 — 난이도 · 시드'};
   $('#sheetTitle').textContent=titles[kind]||'';
   renderSheetContent();
   $('#sheet').classList.add('open');
@@ -2943,6 +3169,7 @@ function renderSheetContent(){
   else if(sheetKind==='base')renderBase(body);
   else if(sheetKind==='history')renderHistory(body);
   else if(sheetKind==='help')renderHelp(body);
+  else if(sheetKind==='newgame')renderNewGame(body);
 }
 function renderHistory(b){
   b.innerHTML='';
@@ -2985,11 +3212,8 @@ function renderMap(b){
   foot.style.marginTop='18px';foot.style.borderTop='1px solid var(--line)';foot.style.paddingTop='14px';
   foot.innerHTML='<p class="sheet-hint">아래 추천 버튼과 하단 탭(지도·가방·제작·동료)으로 진행한다. 모든 진행은 자동 저장된다.</p>';
   const reset=document.createElement('button');
-  reset.className='go';reset.style.width='100%';reset.textContent='기록 지우고 처음부터';
-  reset.addEventListener('click',()=>{
-    if(reset.dataset.arm){resetGame();closeSheet();return;}
-    reset.dataset.arm='1';reset.textContent='한 번 더 누르면 지워진다';
-  });
+  reset.className='go';reset.style.width='100%';reset.textContent='새 게임 (난이도 · 시드)';
+  reset.addEventListener('click',()=>{openNewGame(S.diff,randSeed());});
   foot.appendChild(reset);
   b.appendChild(foot);
 }
@@ -3283,10 +3507,26 @@ function statBar(label,val,hurt,kind){
 }
 
 /* ---------------------- rules sheet ---------------------- */
+let helpTab='rules';
+function setHelpTab(t){helpTab=t;if(sheetKind==='help')renderSheetContent();}
 function renderHelp(b){
   b.innerHTML='';
+  if(helpTab!=='rules'&&helpTab!=='ach')helpTab='rules';
+  const bar=document.createElement('div');
+  bar.className='htabs';
+  [['rules','규칙'],['ach','업적 · 기록']].forEach(function(pair){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='htab'+(helpTab===pair[0]?' on':'');
+    btn.textContent=pair[1];
+    btn.addEventListener('click',function(){setHelpTab(pair[0]);});
+    bar.appendChild(btn);
+  });
+  b.appendChild(bar);
+  if(helpTab==='ach'){renderAch(b);return;}
   const t=threat();
   const g=goalState();
+  const d=D();
   const intro=document.createElement('p');
   intro.className='sheet-hint';
   intro.textContent='날씨가 매일 바뀌고, 밤에는 다섯 가지 패턴의 습격이 온다. 소음이 오르면 습격이 임박하고, 그 전에 징후가 보인다. 포만감·수분·감염도는 몸을 갉아먹는다. 거점 시설을 지어 아침마다 조금씩 나아지게 하고, 무전기로 구조를 부르거나 14일을 버틴다.';
@@ -3299,10 +3539,23 @@ function renderHelp(b){
     '<div><div class="k">구조</div><div class="v">'+g.rescue.v+'</div></div>'+
     '<div><div class="k">생존</div><div class="v">'+g.survive.v+'</div></div>'+
     '<div><div class="k">거점</div><div class="v">'+g.base.v+'</div></div>'+
+    '<div><div class="k">난이도</div><div class="v">'+d.n+'</div></div>'+
+    '<div><div class="k">이번 시드</div><div class="v seedv">'+(S.seedCode||'—')+'</div></div>'+
     '</div>';
   b.appendChild(now);
 
   const rules=[
+    {h:'난이도 — 네 가지 몫',p:[
+      '<b>쉬움</b> 자원이 넉넉하고 소모·피해가 적다. 좀비가 무르고 습격이 드문다 — 생존과 이야기를 본다.',
+      '<b>보통</b> 기본 균형. <b>어려움</b> 시작이 가난하고 소음·감염·습격 압박이 세다 — 자원 관리와 전략의 난이도.',
+      '<b>악몽</b> 물이 하루에 한 병씩 모자라고 좀비가 단단하다. 정면으로 버티기보다 피하고 숨는다.',
+      '난이도는 <b>새 게임</b>에서 고른다. 진행 중에 바꿀 수 없고, 예전 세이브는 보통으로 읽힌다.'
+    ]},
+    {h:'시드 — 같은 밤을 다시',p:[
+      '모든 판에는 <b>시드 코드</b>가 있다 (예: ZMB-4XK9P2). 날씨·사건·전리품·습격이 그 시드에서 나온다.',
+      '같은 시드 + 같은 난이도로 시작하면 같은 밤이 다시 열린다. 상단 <b>규칙 · 업적</b>에서 이번 시드를 볼 수 있다.',
+      '새 게임의 [다른 시드]로 새 코드를 뽑거나, [시드 직접 입력]으로 지난 시드를 골라 쓸 수 있다.'
+    ]},
     {h:'탈출 — 무전기에서 헬기까지',p:[
       '파출소와 마트에서 <b>무전기 부품 2 · 부품 2 · 배터리 1</b>을 모아 은신처에서 조립한다.',
       '은신처 옥상에서 <b>구조 신호를 보낸다</b> → 3턴을 버티면 로터 소리가 온다. 그동안 소음을 낮추고 밤 습격을 막아야 한다.'
@@ -3367,6 +3620,10 @@ function renderHelp(b){
       '<b>C 단독 탈출</b> 동료 없이 신호 · <b>D 난공불락</b> 10일 이상 + 방어 3회 + 방벽 90.',
       '<b>E 거점 붕괴</b> 습격에 방벽이 0이 된 채 뚫림 · <b>F 감염</b> 감염도 100% · <b>G 항전</b> 체력 0.',
       '<b>? 비밀</b> 병원 기록 · 경찰 수사 파일 · 군수 물자 대장 3개 + 작업대 + 동료 2명 → 은신처에서 "비밀 주파수를 맞춘다".'
+    ]},
+    {h:'업적 — 열 가지 손',p:[
+      '판을 끝내면 <b>업적</b>과 기록이 남는다. 첫 구조 · 무손실 탈출 · 맨손의 길 · 텃밭의 아침 · 강철의 밤 · 악몽을 걷다 · 좌표 너머 · 난공불락 · 14일 · 여덟 갈래.',
+      '[업적 · 기록] 탭에서 열린 업적과 <b>엔딩 도감</b>(가린 항목은 짧은 힌트만 보인다)을 확인한다. 기록은 최근 40판까지 남는다.'
     ]}
   ];
   rules.forEach(r=>{
@@ -3380,6 +3637,194 @@ function renderHelp(b){
   tip.style.marginTop='4px';
   tip.textContent='진행은 자동 저장된다. 상단 목표줄을 눌러도 이 화면이 열린다.';
   b.appendChild(tip);
+}
+
+/* ---------------------- 업적 · 기록 ---------------------- */
+function renderAch(b){
+  const got=achStore(), owned=endingsOwned(), runs=runHistory();
+  const sum=document.createElement('div');
+  sum.className='achsum';
+  sum.innerHTML='<div><span class="k">업적</span><b>'+achCount()+' / '+ACH.length+'</b></div>'+
+    '<div><span class="k">엔딩 도감</span><b>'+owned.length+' / '+ENDING_ORDER.length+'</b></div>'+
+    '<div><span class="k">최고 생존</span><b>'+bestDay()+'일</b></div>'+
+    '<div><span class="k">남긴 판</span><b>'+runs.length+'</b></div>';
+  b.appendChild(sum);
+
+  const t1=document.createElement('div');
+  t1.className='sect-title';t1.textContent='업적 — 열 갈래';
+  b.appendChild(t1);
+  ACH.forEach(function(a){
+    const u=got[a.id];
+    const card=document.createElement('div');
+    card.className='ach'+(u?' on':'');
+    const dn=u?(DIFFS[u.diff]?DIFFS[u.diff].n:'보통'):'';
+    card.innerHTML='<div class="ai">'+(u?'★':'·')+'</div>'+
+      '<div class="ab"><div class="an">'+a.n+(u?'':' <em>미달성</em>')+'</div>'+
+      '<div class="ad">'+a.d+'</div>'+
+      '<div class="ah">'+(u?('달성 · '+dn+(u.seed?' · '+u.seed:'')+(u.day?' · '+u.day+'일차':'')):a.h)+'</div></div>';
+    b.appendChild(card);
+  });
+
+  const t2=document.createElement('div');
+  t2.className='sect-title';t2.textContent='엔딩 도감 — 여덟 갈래';
+  b.appendChild(t2);
+  const hint2=document.createElement('p');
+  hint2.className='sheet-hint';
+  hint2.textContent='가린 갈래는 짧은 힌트만 보인다. 판을 끝낼수록 도감이 채워진다.';
+  b.appendChild(hint2);
+  ENDING_ORDER.forEach(function(k){
+    const e=ENDINGS[k],on=owned.indexOf(k)>=0;
+    const row=document.createElement('div');
+    row.className='endex'+(on?' on':'');
+    row.innerHTML='<img src="'+e.img+'" alt="">'+
+      '<div class="eb"><div class="et">'+(on?e.tag:'??? · 미발견')+'</div>'+
+      '<div class="en">'+(on?e.t:'아직 열리지 않은 갈래')+'</div>'+
+      '<div class="eh">'+e.hint+'</div></div>';
+    b.appendChild(row);
+  });
+
+  const t3=document.createElement('div');
+  t3.className='sect-title';t3.textContent='최근 기록';
+  b.appendChild(t3);
+  if(!runs.length){
+    const p=document.createElement('p');
+    p.className='sheet-hint';p.textContent='아직 끝난 판이 없다. 엔딩을 하나 보면 여기에 남는다.';
+    b.appendChild(p);
+    return;
+  }
+  runs.slice(0,6).forEach(function(r){
+    const e=ENDINGS[r.ending];
+    const dn=DIFFS[r.diff]?DIFFS[r.diff].n:'보통';
+    const row=document.createElement('div');
+    row.className='runrow';
+    row.innerHTML='<div class="rr-l"><b>'+(e?e.t:'기록')+'</b><span>'+dn+' · '+(r.seed||'—')+'</span></div>'+
+      '<div class="rr-r">'+r.day+'일<span>처치 '+(r.kills||0)+'</span></div>';
+    b.appendChild(row);
+  });
+}
+
+/* ---------------------- 새 게임 (난이도 · 시드) ---------------------- */
+let ngDiff='normal',ngSeed='',ngPad=false,ngTyped='',ngArmed=false;
+function openNewGame(diff,seed){
+  ngDiff=DIFFS[diff]?diff:(S.diff||'normal');
+  ngSeed=seedLabel(seed)||S.seedCode||randSeed();
+  ngPad=false;ngTyped='';ngArmed=false;
+  openSheet('newgame');
+}
+function startNewRun(){
+  newRun(ngDiff,ngSeed);
+  helpTab='rules';
+  closeSheet();
+}
+function renderNewGame(b){
+  b.innerHTML='';
+  const lead=document.createElement('p');
+  lead.className='sheet-hint';
+  lead.textContent='난이도와 시드를 고르고 새로 시작한다. 난이도는 시작 자원·소모·좀비의 강함을 바꾸고, 시드는 날씨·사건·전리품·습격의 흐름을 정한다.';
+  b.appendChild(lead);
+
+  const t1=document.createElement('div');
+  t1.className='sect-title';t1.textContent='난이도';
+  b.appendChild(t1);
+  DIFF_ORDER.forEach(function(k){
+    const d=DIFFS[k];
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='diffcard'+k+(ngDiff===k?' on':'');
+    card.innerHTML='<div class="dt"><span class="dn">'+d.n+'</span><span class="dtag">'+d.tag+'</span></div>'+
+      '<div class="dd">'+d.line+'</div>'+
+      '<div class="dnum"><span>포만감 '+d.food+'</span><span>수분 '+d.water+'</span><span>방벽 '+d.barricade+'</span><span>좀비 ×'+d.zhp+'</span></div>';
+    card.addEventListener('click',function(){ngDiff=k;renderSheetContent();});
+    b.appendChild(card);
+  });
+
+  const t2=document.createElement('div');
+  t2.className='sect-title';t2.textContent='시드';
+  b.appendChild(t2);
+  const box=document.createElement('div');
+  box.className='seedbox';
+  box.innerHTML='<div class="scode">'+ngSeed+'</div>'+
+    '<div class="shint">같은 시드 + 같은 난이도 = 같은 밤. 코드를 적어 두면 지난 판을 다시 열 수 있다.</div>';
+  const btns=document.createElement('div');
+  btns.className='sbtns';
+  const bNew=document.createElement('button');
+  bNew.type='button';bNew.className='sbtn';bNew.textContent='다른 시드';
+  bNew.addEventListener('click',function(){ngSeed=randSeed();ngPad=false;ngTyped='';renderSheetContent();});
+  const bPad=document.createElement('button');
+  bPad.type='button';bPad.className='sbtn'+(ngPad?' on':'');bPad.textContent='시드 직접 입력';
+  bPad.addEventListener('click',function(){ngPad=!ngPad;ngTyped='';renderSheetContent();});
+  btns.appendChild(bNew);btns.appendChild(bPad);
+  box.appendChild(btns);
+  b.appendChild(box);
+
+  if(ngPad){
+    const pad=document.createElement('div');
+    pad.className='keypad';
+    const show=document.createElement('div');
+    show.className='kp-show';
+    show.textContent=(ngTyped||'______').padEnd(6,'_');
+    pad.appendChild(show);
+    const grid=document.createElement('div');
+    grid.className='kp-grid';
+    SEED_CHARS.split('').forEach(function(ch){
+      const k=document.createElement('button');
+      k.type='button';k.className='kp-key';k.textContent=ch;
+      k.addEventListener('click',function(){
+        if(ngTyped.length<6)ngTyped+=ch;
+        renderSheetContent();
+      });
+      grid.appendChild(k);
+    });
+    pad.appendChild(grid);
+    const acts=document.createElement('div');
+    acts.className='kp-acts';
+    const bk=document.createElement('button');
+    bk.type='button';bk.className='sbtn';bk.textContent='⌫ 지우기';
+    bk.addEventListener('click',function(){ngTyped=ngTyped.slice(0,-1);renderSheetContent();});
+    const ok=document.createElement('button');
+    ok.type='button';ok.className='sbtn on';ok.textContent='이 코드로';
+    ok.disabled=ngTyped.length<3;
+    ok.addEventListener('click',function(){
+      if(ngTyped.length>=3){ngSeed=seedLabel(ngTyped);ngPad=false;ngTyped='';renderSheetContent();}
+    });
+    acts.appendChild(bk);acts.appendChild(ok);
+    pad.appendChild(acts);
+    b.appendChild(pad);
+  }
+
+  const hist=seedHistory().filter(function(x){return x!==ngSeed}).slice(0,4);
+  if(hist.length){
+    const t3=document.createElement('div');
+    t3.className='sect-title';t3.textContent='지난 시드 — 눌러서 쓰기';
+    b.appendChild(t3);
+    const chips=document.createElement('div');
+    chips.className='seedchips';
+    hist.forEach(function(code){
+      const c=document.createElement('button');
+      c.type='button';c.className='seedchip'+(ngSeed===code?' on':'');c.textContent=code;
+      c.addEventListener('click',function(){ngSeed=code;ngPad=false;ngTyped='';renderSheetContent();});
+      chips.appendChild(c);
+    });
+    b.appendChild(chips);
+  }
+
+  const running=!!S.started&&!S.ending&&(S.day>1||S.turn>0||S.looted>0||S.kills>0||S.raids>0);
+  const go=document.createElement('button');
+  go.type='button';
+  go.className='ngstart';
+  go.textContent=ngArmed?'한 번 더 누르면 지금 판을 버린다':(running?'새로 시작 — 지금 판은 사라진다':'이 난이도 · 시드로 시작');
+  go.addEventListener('click',function(){
+    if(running&&!ngArmed){ngArmed=true;renderSheetContent();return;}
+    startNewRun();
+  });
+  b.appendChild(go);
+  if(running){
+    const warnP=document.createElement('p');
+    warnP.className='sheet-hint';
+    warnP.style.marginTop='8px';
+    warnP.textContent='지금 판은 '+S.day+'일차 · '+(DIFFS[S.diff]?DIFFS[S.diff].n:'보통')+' · '+S.seedCode+' 이다. 새로 시작하면 이 기록은 지워진다(업적 · 엔딩 도감은 남는다).';
+    b.appendChild(warnP);
+  }
 }
 
 /* ---------------------- suggestions ---------------------- */
@@ -3461,27 +3906,50 @@ function intro(){
   sys('목표는 둘 — 무전기로 구조를 부르거나, 방벽을 세워 14일을 버티는 것. [규칙] 탭에 정리해 두었다.');
   sys('식량과 물은 같이 줄어든다. 생수와 통조림을 챙기고, 사건이 오면 아래 카드에서 대응을 골라라.');
   sys('동료 탭에서 역할을 주고, 다친 동료는 붕대로 치료한다. 특성은 저마다 다르다.');
+  sys('이번 판 — 난이도 '+D().n+', 시드 '+(S.seedCode||'—')+'. 같은 시드로 다시 시작하면 같은 밤이 열린다.');
 }
 
 function resetState(){
+  const d=D();
   Object.assign(S,{
-    day:1,turn:0,hp:100,food:60,water:55,infection:0,noise:8,
-    zone:'shelter',barricade:55,barricadeMax:100,
-    inv:{food:2,water:1,cloth:2,tape:1,pipe:1},weapon:null,armor:null,
+    day:1,turn:0,hp:d.hp,food:d.food,water:d.water,infection:0,noise:d.noise,
+    zone:'shelter',barricade:d.barricade,barricadeMax:100,
+    inv:Object.assign({},d.inv),weapon:null,armor:null,
     comps:[],met:{},cand:null,enc:null,raid:null,roles:{},cond:{},
     kills:0,looted:0,raids:0,lastRaid:-9,radio:false,signal:0,
     fatigue:{},used:{},ending:null,lastScene:{},log:[],started:false,
     event:null,evHist:[],evCool:0,evCount:0,
-    weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false
+    weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
+    craftWeapon:0,harvest:0,escaped:0
   });
 }
-function resetGame(){
+/* 새 판 — 난이도와 시드를 정하고 1일차 아침을 연다 */
+function rememberSeed(code){
+  try{
+    const h=readJSON('zs.seeds');
+    const arr=(Array.isArray(h)?h:[]).filter(x=>x!==code);
+    arr.unshift(code);
+    localStorage.setItem('zs.seeds',JSON.stringify(arr.slice(0,6)));
+  }catch(e){}
+}
+function newRun(diff,seedCode){
+  S.diff=DIFFS[diff]?diff:'normal';
+  S.seedCode=seedLabel(seedCode)||randSeed();
+  S.seed=hashSeed(S.seedCode);
+  RNG=mulberry32(S.seed);
   try{['zs.core','zs.bag','zs.team','zs.log','zs.event','zs.base'].forEach(k=>localStorage.removeItem(k));}catch(e){}
   resetState();
   hungerWarned=false;tiredWarned=false;thirstWarned=false;sickWarned=false;
-  $('#ending').hidden=true;
+  rememberSeed(S.seedCode);
+  const endEl=$('#ending');
+  if(endEl)endEl.hidden=true;
   intro();
   render();renderLog(true);save();
+  return S.seedCode;
+}
+function resetGame(){
+  newRun(S.diff,S.seedCode);
+  closeSheet();
 }
 
 function wire(){
@@ -3494,8 +3962,13 @@ function wire(){
     if(k==='main'){closeSheet();return;}
     openSheet(k);
   });
-  $('#restart').addEventListener('click',()=>{resetGame();});
+  $('#restart').addEventListener('click',()=>{
+    const e=$('#ending');if(e)e.hidden=true;
+    openNewGame(S.diff,randSeed());
+  });
   $('#goals').addEventListener('click',()=>openSheet('help'));
+  const dTag=$('#diffTag');
+  if(dTag)dTag.addEventListener('click',()=>openSheet('help'));
   const wxTag=$('#weatherTag');
   if(wxTag)wxTag.addEventListener('click',()=>openSheet('base'));
   $('#bannerAction').addEventListener('click',()=>{if(bannerAct)act(bannerAct);});
@@ -3506,10 +3979,18 @@ function boot(){
   wire();
   const had=load();
   if(had&&S.ending){renderEnding();return;}
+  if(!had){
+    /* 첫 실행 — 시드를 뜨고 보통 난이도로 문을 열어 둔 뒤, 선택 화면을 띄운다 */
+    S.seedCode=seedLabel(S.seedCode)||randSeed();
+    S.seed=hashSeed(S.seedCode);
+    RNG=mulberry32(S.seed);
+    rememberSeed(S.seedCode);
+  }
   if(!S.log.length){intro();}
   render();
   renderLog(true);
   if(!had)save();
+  if(!had)openNewGame(S.diff,S.seedCode);
 }
 
 if(typeof document!=='undefined'&&document.getElementById('app')){
@@ -3531,7 +4012,13 @@ window.__zs={S:S,act:act,parseIntent:parseIntent,craft:craft,spawnEnc:spawnEnc,s
   durOf:durOf,wearGear:wearGear,repairGear:repairGear,gearMax:gearMax,
   finishRescue:finishRescue,secretReady:secretReady,clueCount:clueCount,doSecret:doSecret,renderBase:renderBase,
   maybeRaid:maybeRaid,resolveRaid:resolveRaid,autoRaid:autoRaid,newDay:newDay,nightfall:nightfall,
-  doAttack:doAttack,doSearch:doSearch,doHide:doHide,doDefend:doDefend,doCraft:doCraft,doRadio:doRadio,statusLine:statusLine};
+  doAttack:doAttack,doSearch:doSearch,doHide:doHide,doDefend:doDefend,doCraft:doCraft,doRadio:doRadio,statusLine:statusLine,
+  newRun:newRun,resetGame:resetGame,DIFFS:DIFFS,DIFF_ORDER:DIFF_ORDER,D:D,
+  ACH:ACH,awardCheck:awardCheck,achStore:achStore,achCount:achCount,historyPush:historyPush,runHistory:runHistory,
+  endingsOwned:endingsOwned,seedHistory:seedHistory,bestDay:bestDay,ENDING_ORDER:ENDING_ORDER,
+  randSeed:randSeed,normSeed:normSeed,seedLabel:seedLabel,hashSeed:hashSeed,mulberry32:mulberry32,
+  NATIVE_RANDOM:NATIVE_RANDOM,renderNewGame:renderNewGame,openNewGame:openNewGame,renderAch:renderAch,
+  setHelpTab:setHelpTab,openSheet:openSheet,spawnEnc:spawnEnc};
 
 })();
 </script>

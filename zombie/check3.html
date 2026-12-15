@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>stage3 layout check</title>
+<style>
+body{background:#111;color:#ddd;font:12px/1.45 monospace;margin:0;padding:10px}
+iframe{border:1px solid #444;display:block;margin:0 0 14px;background:#000}
+pre{white-space:pre-wrap;margin:0}
+</style></head>
+<body>
+<div id="frames"></div>
+<pre id="out">measuring…</pre>
+<script>
+const SPECS=[{n:'mobile390',w:390,h:844},{n:'mobile360',w:360,h:780},{n:'desktop',w:1280,h:800}];
+const res={};
+const frames=SPECS.map(function(s){
+  const f=document.createElement('iframe');
+  f.width=s.w;f.height=s.h;f.src='index.html';
+  document.getElementById('frames').appendChild(f);
+  return f;
+});
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function rect(el){const b=el.getBoundingClientRect();return {x:Math.round(b.x),y:Math.round(b.y),w:Math.round(b.width),h:Math.round(b.height),r:Math.round(b.right),b:Math.round(b.bottom)}}
+function measure(d,w){
+  const out={vw:w.innerWidth,vh:w.innerHeight};
+  const de=d.documentElement;
+  out.scrollW=de.scrollWidth;out.clientW=de.clientWidth;
+  out.hOverflow=de.scrollWidth>de.clientWidth+1;
+  const wide=[];
+  d.querySelectorAll('#app *').forEach(function(el){
+    const b=el.getBoundingClientRect();
+    if(b.width&&(b.right>w.innerWidth+1.5||b.left<-1.5))wide.push((el.id||el.className||el.tagName)+':'+Math.round(b.left)+'..'+Math.round(b.right));
+  });
+  out.outOfViewCount=wide.length;out.outOfView=wide.slice(0,8);
+  const tags=[].slice.call(d.querySelectorAll('.hero-top > .tag')).map(rect);
+  let ov=0;
+  for(let i=0;i<tags.length;i++)for(let j=i+1;j<tags.length;j++){
+    const a=tags[i],b=tags[j];
+    if(!(a.r<=b.x+1||b.r<=a.x+1||a.b<=b.y+1||b.b<=a.y+1))ov++;
+  }
+  out.tagCount=tags.length;out.tagOverlap=ov;out.tags=tags.map(function(t){return t.x+','+t.y+' '+t.w+'x'+t.h});
+  const dt=d.getElementById('diffTag');
+  out.diffTag=dt?(dt.textContent+'@'+Math.round(dt.getBoundingClientRect().x)+','+Math.round(dt.getBoundingClientRect().y)):'none';
+  out.gaugeCols=getComputedStyle(d.querySelector('.gauges')).gridTemplateColumns;
+  out.tabs=getComputedStyle(d.querySelector('.tabs')).gridTemplateColumns;
+  out.tabItems=d.querySelectorAll('.tabs .tab').length;
+  out.chipCols=getComputedStyle(d.querySelector('.chips')).gridTemplateColumns;
+  out.app=rect(d.getElementById('app'));
+  out.dockBottom=rect(d.querySelector('.dock')).b;
+  out.bodyH=d.body.scrollHeight;
+  const clip=[];
+  d.querySelectorAll('.tag,.goal .gv,.g-label,.tab span,.chip').forEach(function(el){
+    if(el.scrollWidth>el.clientWidth+2)clip.push((el.id||el.className)+'='+el.textContent.slice(0,14));
+  });
+  out.clippedCount=clip.length;out.clipped=clip.slice(0,10);
+  out.heroH=rect(d.querySelector('.hero')).h;
+  out.logH=rect(d.querySelector('.log')).h;
+  out.dayTag=d.getElementById('dayTag').textContent;
+  return out;
+}
+async function phase2(){
+  // 새 게임 화면 · 업적 화면이 좁은 화면에서 넘치지 않는지
+  for(let i=0;i<frames.length;i++){
+    const f=frames[i],sp=SPECS[i];
+    const d=f.contentDocument,w=f.contentWindow;
+    if(!d)continue;
+    const nm=sp.n;
+    try{
+      w.__zs.openNewGame('hard','ZMB-CHECK1');
+      await wait(150);
+      const body=d.getElementById('sheetBody');
+      const sheet=d.getElementById('sheet');
+      const sb=rect(sheet);
+      res[nm].sheet={w:sb.w,x:sb.x,right:sb.r,overflowX:body.scrollWidth>body.clientWidth+1,
+        scrollW:body.scrollWidth,clientW:body.clientWidth,
+        cards:d.querySelectorAll('.diffcard').length,
+        keypad:!!d.querySelector('.keypad'),
+        startBtn:!!d.querySelector('.ngstart'),
+        startText:d.querySelector('.ngstart')?d.querySelector('.ngstart').textContent:'',
+        sheetW:rect(sheet).w};
+      const dt2=d.querySelector('.diffcard.hard');
+      res[nm].sheet.hardCard=dt2?rect(dt2):null;
+    }catch(e){res[nm].sheetErr=String(e)}
+    try{
+      w.__zs.setHelpTab('ach');
+      d.querySelector('#sheetClose');
+      w.__zs.openSheet('help');
+      await wait(150);
+      const body=d.getElementById('sheetBody');
+      res[nm].ach={overflowX:body.scrollWidth>body.clientWidth+1,
+        scrollW:body.scrollWidth,clientW:body.clientWidth,
+        items:d.querySelectorAll('.ach').length,
+        ex:d.querySelectorAll('.endex').length,
+        rows:d.querySelectorAll('.runrow').length};
+    }catch(e){res[nm].achErr=String(e)}
+  }
+  res.done=true;
+  document.getElementById('out').textContent=JSON.stringify(res,null,1);
+  window.__res=res;
+}
+(async function(){
+  await wait(2600);
+  for(let i=0;i<frames.length;i++){
+    const f=frames[i],sp=SPECS[i];
+    const d=f.contentDocument,w=f.contentWindow;
+    if(!d||!d.getElementById('app')){res[sp.n]={error:'no doc'};continue;}
+    try{d.getElementById('scrim').click()}catch(e){}
+    await wait(120);
+    res[sp.n]=measure(d,w);
+  }
+  await phase2();
+})();
+</script>
+</body></html>
