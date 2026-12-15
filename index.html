@@ -3321,7 +3321,7 @@ function plate(){
     return '<span class="st2 st-'+k+'">'+STAT[k].n+'<b>'+eff(k)+'</b></span>';
   }).join('');
   const wep = S.weapon
-    ? (gradeTag(S.weapon)+'<span class="wn">'+S.weapon.name+'</span> <b>ATK '+S.weapon.atk+'</b>')
+    ? (gradeTag(S.weapon)+'<span class="wn">'+S.weapon.name+'</span>')
     : '<span class="wn empty">맨손</span>';
   const art = S.artifact ? '<span class="wt">'+artShort(S.artifact)+'</span>' : '';
   return '<div class="plate2">'
@@ -3332,7 +3332,7 @@ function plate(){
    +'</div>'
    +'<div class="srow">'+cells+'<span class="gold2">◈ '+S.gold+'</span></div>'
    +debuffRow()
-   +'<div class="wrow">'+wep+art+'</div>'
+   +'<div class="wrow" data-a="bag" role="button" tabindex="0" title="가방에서 장비 스탯 보기" style="cursor:pointer">'+wep+art+'</div>'
    +'</div>';
 }
 
@@ -3510,7 +3510,16 @@ function deltaChips(d){
 /* 직전 선택의 결과 — 새 장면 위쪽에 얹어 보여 준다 */
 function lastBox(){
   const p = last; if(!p) return '';
-  const gains = (p.gains||[]).map(function(it){ return '<span class="gain new">'+icon(it.ic)+it.name+'</span>'; }).join('');
+  const gains = (p.gains||[]).map(function(it){
+    let label = it.name;
+    if(it.type === 'weapon'){
+      const b = bonusText(it);
+      label += ' <small style="opacity:.82">(ATK '+it.atk+(b && b !== '추가 옵션 없음' ? ' · '+b : '')+')</small>';
+    } else if(it.type === 'artifact'){
+      label += ' <small style="opacity:.82">('+artDesc(it)+')</small>';
+    }
+    return '<span class="gain new">'+icon(it.ic)+label+'</span>';
+  }).join('');
   const chips = deltaChips(p.delta);
   return '<div class="result last" aria-live="polite">'
    +'<div class="res-head"><span class="res-tag">'+(p.victory?'전투 승리':'결과')+'</span>'+rollLine(p.roll)+'</div>'
