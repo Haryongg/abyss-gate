@@ -3660,11 +3660,11 @@ function statusWarning(){
   }
   if(phase()==='밤'&&S.zone==='shelter'&&S.day-S.lastRaid>=2&&S.noise>=55){
     const fc=raidForecast();
-    return {kind:'warn',text:'밤 습격이 임박하다 — '+fc.n+' 조짐. 소음 '+Math.round(S.noise)+'% · '+fc.tag,action:'바리케이드를 수리한다',label:'방어 태세'};
+    return {kind:'warn',text:'습격 위험 높음 — '+fc.n+' 조짐 (소음 '+Math.round(S.noise)+'%). 오늘 밤 확률로 덮칠 수 있습니다 — '+fc.tag,action:'바리케이드를 수리한다',label:'방어 대비'};
   }
   const om=raidOmen();
   if(om){
-    return {kind:'warn',text:'습격 예고 — '+om.n+' ('+om.level+'). '+om.tag,action:om.at?om.tip:'은신처로 돌아간다',label:om.at?'대비':'귀환'};
+    return {kind:'warn',text:'습격 징후 — '+om.n+' ('+om.level+'). 밤에 확률로 덮칠 수 있습니다 (확정 아님 · '+om.tag+')',action:om.at?om.tip:'은신처로 돌아간다',label:om.at?'대비':'귀환'};
   }
   const parts=[];
   if(S.hp<=30)parts.push('체력 '+Math.round(S.hp));
@@ -4303,7 +4303,8 @@ function renderHelp(b){
     ]},
     {h:'소음 ↔ 습격',p:[
       '수색·전투·이동은 소음을 올린다. 소음이 <b>75%</b>를 넘으면 밤 습격 확률이 크게 뛴다.',
-      '휴식, 소음 미끼, 경비 동료, 밤의 정적으로 소음을 낮춘다. 습격은 매일 오지 않는다.'
+      '휴식, 소음 미끼, 경비 동료, 밤의 정적으로 소음을 낮춘다. 습격은 매일 오지 않는다.',
+      '상단 노란 배너의 <b>‘습격 징후’</b>는 100% 확정이 아니라 그날 밤 습격이 올 수 있다는 위험 신호다. 소음을 낮추거나 경비가 있으면 그날 밤은 조용히 넘어갈 수도 있다.'
     ]},
     {h:'포만감 · 감염도',p:[
       '턴마다 포만감 -1. <b>0</b>이 되면 매 턴 체력 -2. 식량을 먹으면 +20.',
