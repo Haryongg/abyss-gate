@@ -721,9 +721,10 @@ const STATKEYS=['str','agi','int','luck'];
 
 const KIND={
   sword:{n:'검',ic:'sword'}, axe:{n:'도끼',ic:'axe'}, staff:{n:'지팡이',ic:'staff'},
-  book:{n:'마도서',ic:'book'}, bow:{n:'활',ic:'bow'}, crossbow:{n:'석궁',ic:'bow'}, dagger:{n:'단검',ic:'dagger'}
+  book:{n:'마도서',ic:'book'}, bow:{n:'활',ic:'bow'}, crossbow:{n:'석궁',ic:'bow'}, dagger:{n:'단검',ic:'dagger'},
+  knuckle:{n:'너클',ic:'dagger'}, gauntlet:{n:'건틀렛',ic:'shield'}
 };
-const KINDSTAT={ sword:'str', axe:'str', staff:'int', book:'int', bow:'agi', crossbow:'agi', dagger:'luck' };
+const KINDSTAT={ sword:'str', axe:'str', staff:'int', book:'int', bow:'agi', crossbow:'agi', dagger:'luck', knuckle:'agi', gauntlet:'agi' };
 
 const CLASSES={
   warrior:{ n:'전사', tag:'정면 돌파', ic:'sword',
@@ -833,9 +834,9 @@ const SPECS={
       intro:'발밑 돌이 숨을 쉰다. 서 있는 자리가 조금 단단해진다.'}
   ],
   rogue:[
-    {k:'brawl', n:'격투가', tag:'맨몸 · 연격', skills:['flurry','counterstrike'],
-      desc:'무기를 버리고 몸을 쓴다. 연속 격투와 반격타.',
-      intro:'단검을 벗어 던진다. 주먹이 더 정확하다. 몸이 이미 때리는 법을 알고 있다.'},
+    {k:'brawl', n:'격투가', tag:'너클 · 연격', weapons:['knuckle','gauntlet'], skills:['flurry','counterstrike'],
+      desc:'너클과 건틀렛을 쓴다. 연속 격투와 반격타.',
+      intro:'단검을 벗어 던지고 손에 쇠를 감는다. 주먹이 더 정확하다. 몸이 이미 때리는 법을 알고 있다.'},
     {k:'shuriken', n:'표창 도적', tag:'원거리 · 연사', skills:['shuriken','smokebomb'],
       desc:'표창을 던진다. 표창 난사와 연막.',
       intro:'소매 안에서 쇠붙이 네 개가 미끄러진다. 각도는 이미 계산되어 있다.'},
@@ -1650,7 +1651,8 @@ function weaponDrop(minT, maxT){
     const L = pickLegend();
     if(L) return mkLegend(L);
   }
-  const kinds = CLASSES[S.cls] ? CLASSES[S.cls].weapons : Object.keys(KIND);
+  const cw = classWeapons();
+  const kinds = cw.length ? cw : Object.keys(KIND);
   const kind = Math.random() < 0.72 ? pick(kinds) : pick(Object.keys(KIND));
   let t = rr(minT, maxT);
   if(t < 4 && maxT >= 2 && Math.random() < Math.min(0.5, lk*0.03)) t += 1;   /* 한 단계 위 등급 */
@@ -2456,6 +2458,10 @@ function applySpec(key){
   if(sp.bonus) STATKEYS.forEach(function(k){ if(sp.bonus[k]) S.perm[k] = (S.perm[k]||0) + sp.bonus[k]; });
   if(sp.hpMax){ const prev = S.hpMax; S.hpMax = Math.max(S.hpMax, sp.hpMax); S.hp = Math.min(hpMaxEff(), S.hp + (S.hpMax - prev)); }
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
+  if(key === 'brawl'){
+    const hasFist = (S.weapon && (S.weapon.kind==='knuckle'||S.weapon.kind==='gauntlet')) || S.bag.some(function(x){ return x.kind==='knuckle'||x.kind==='gauntlet'; });
+    if(!hasFist){ S.bag.push(mkWeapon('knuckle', 1)); autoEquipBest(); }
+  }
   return sp.intro || (sp.n+'의 길에 들어섰다.');
 }
 function pendingJob(){
