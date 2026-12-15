@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검증용 · 마지막 거점</title>
+<style>
+  body{margin:0;background:#111;color:#ddd;font-family:system-ui,sans-serif}
+  .row{display:flex;gap:10px;align-items:flex-start;padding:8px}
+  iframe{border:1px solid #444;background:#000}
+</style>
+</head>
+<body>
+<div class="row">
+  <iframe id="phone" src="index.html" width="390" height="844"></iframe>
+  <iframe id="desk" src="index.html" width="1280" height="800"></iframe>
+</div>
+<script>
+function q(id){ return document.getElementById(id).contentWindow; }
+window.setup = function(){
+  var w = q('phone'), z = w.__zs;
+  z.newRun('normal','ZMB-CHK001');
+  z.S.day = 5; z.S.turn = 0; z.S.zone = 'mart';
+  z.S.hp = 78; z.S.food = 41; z.S.water = 33; z.S.infection = 12; z.S.noise = 34;
+  z.S.inv = {food:2, water:1, cloth:2, tape:1, pipe:1, bandage:1, nail:3};
+  z.S.comps = ['medic','mechanic'];
+  z.render(); z.renderLog(true);
+  return true;
+};
+window.measure = function(){
+  var out = {};
+  ['phone','desk'].forEach(function(key){
+    var w = q(key), d = w.document;
+    var iw = w.innerWidth;
+    var dock = d.querySelector('.dock').getBoundingClientRect();
+    var offscreen = 0, clipped = 0;
+    d.querySelectorAll('#chips .chip, .dock .tab, .gauges .g, .hero-top .tag').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.right > iw + 1 || r.left < -1) offscreen++;
+      if (el.scrollWidth > el.clientWidth + 2) clipped++;
+    });
+    var chips = Array.prototype.map.call(d.querySelectorAll('#chips .chip'), function(b){
+      var rk = b.querySelector('.rk');
+      return {text: b.textContent.replace(/\s+/g,' ').trim(), rk: rk ? rk.textContent : null, cls: rk ? rk.className : null,
+              w: Math.round(b.getBoundingClientRect().width), sh: b.scrollWidth, ch: b.clientWidth};
+    });
+    out[key] = {innerWidth: iw, scrollWidth: d.documentElement.scrollWidth, overflow: d.documentElement.scrollWidth - iw,
+      dockBottom: Math.round(dock.bottom), viewportH: w.innerHeight, offscreen: offscreen, clipped: clipped, chips: chips};
+  });
+  return out;
+};
+window.mapRows = function(){
+  var w = q('phone'), z = w.__zs, d = w.document;
+  z.openSheet('map');
+  var rows = Array.prototype.map.call(d.querySelectorAll('#sheetBody .zone'), function(r){
+    return {zone: (r.querySelector('.zn')||{}).textContent,
+            rk: (r.querySelector('.zmeta .rk')||{}).textContent,
+            btn: (r.querySelector('.go')||{}).textContent,
+            btnW: Math.round(((r.querySelector('.go')||{getBoundingClientRect:function(){return{width:0}}}).getBoundingClientRect()).width)};
+  });
+  var body = d.querySelector('#sheetBody');
+  var over = body.scrollWidth - body.clientWidth;
+  z.closeSheet();
+  return {rows: rows, sheetOverflowX: over};
+};
+window.defeat = function(){
+  var w = q('phone'), z = w.__zs;
+  z.S.zone = 'shelter'; z.S.day = 7; z.S.turn = 7;
+  z.S.barricade = 0; z.S.hp = 26; z.S.food = 8; z.S.water = 12; z.S.infection = 61; z.S.noise = 66;
+  z.S.comps = ['medic'];
+  z.S.trace = [
+    {src:'raid:flank',label:'방벽 우회 2파상',day:7,phase:'밤',zone:'shelter',hp:41,hpLoss:19,raid:'flank'},
+    {src:'enc:runner',label:'달리는 감염자의 공격',day:7,phase:'오후',zone:'police',hp:60,hpLoss:14},
+    {src:'hunger',label:'굶주림',day:7,phase:'오후',zone:'shelter',hp:26,hpLoss:6}
+  ];
+  z.S.raid = {round:3,total:3,push:100,breached:true,pattern:'flank',protect:false,target:null,tower:0,mix:{walker:4,runner:3,brute:1,stalker:2}};
+  z.resolveRaid();
+  var box = w.document.querySelector('#endCause');
+  var end = w.document.querySelector('#ending');
+  return {hidden: box.hidden, text: box.innerText.slice(0,600),
+          boxH: Math.round(box.getBoundingClientRect().height),
+          endScrollH: end.scrollHeight, endClientH: end.clientHeight,
+          endScrollable: end.scrollHeight > end.clientHeight,
+          topVisible: end.scrollTop === 0};
+};
+window.scrollEnd = function(){ var e = q('phone').document.querySelector('#ending'); e.scrollTop = e.scrollHeight; return e.scrollTop; };
+window.ach = function(){
+  var w = q('phone'), z = w.__zs;
+  z.setHelpTab('ach'); z.openSheet('help');
+  var rows = Array.prototype.map.call(w.document.querySelectorAll('.achsum.stats2 div'), function(d){ return d.innerText.replace(/\n/g,' '); });
+  var body = w.document.querySelector('#sheetBody');
+  return {stats: rows, sheetOverflowX: body.scrollWidth - body.clientWidth};
+};
+window.bagRole = function(){
+  var w = q('phone'), z = w.__zs;
+  z.S.inv.spear = 1; z.S.inv.crowbar = 1; z.openSheet('bag');
+  var roles = Array.prototype.map.call(w.document.querySelectorAll('.item .id.role'), function(d){ return d.textContent; });
+  z.closeSheet();
+  return roles;
+};
+</script>
+</body>
+</html>
