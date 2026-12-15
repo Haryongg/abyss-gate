@@ -2470,9 +2470,15 @@ function specDue(){
 function growthNode(){
   const d = S.depth;
   const g = S.flags.growthStat;
+  const lines = [
+    '숨을 고르는 사이, 어둠 속에서 부딪힌 흔적이 몸과 감각에 스며든다.',
+    '잠깐의 정적. 다음 굴로 내려가기 전, 스스로를 다잡는다.',
+    '지나온 걸음이 헛되지 않았다. 어딘가 한 구석이 조금 더 단단해진다.',
+    '횃불이 흔들린다. 더 깊은 곳으로 가려면 무엇 하나라도 더 갈고닦아야 한다.'
+  ];
   return { act:'성장', title:'잠깐의 성장', art:'spring',
     text:['굴을 나와 잠깐 앉는다. 방금 지나온 것이 몸에 남아 있다.'+(g ? ' ('+STAT[g].n+' +1)' : ''),
-          '이 던전은 공짜로 주지 않는다. 대신 무엇이든 될 수 있게 해준다.'],
+          lines[(d||1)%lines.length]],
     choices:[
       { label:'힘을 단련한다', fx:{str:2}, result:'팔이 무거워졌다가 가벼워진다. 무게를 견디는 법을 몸이 외웠다.', next:'@next' },
       { label:'몸을 가볍게 만든다', fx:{agi:2}, result:'발목을 푼다. 돌바닥이 조금 덜 미끄럽게 느껴진다.', next:'@next' },
