@@ -2556,7 +2556,7 @@ function enterTunnel(t){
   S.enc = rollRoomEvent(t.room);
   S.seenRooms[t.room] = S.depth;
   if(t.guide){ S.flags.guided = true; }
-  if(t.label === '낡은 좌판 자리'){
+  if(t.label === '낡은 좌판 자리' && t.room !== 'merchant' && !S.enc){
     S.gold = (S.gold || 0) + 15;
     t.enter = '버려진 좌판 틈에서 누군가 남긴 15금화를 주웠다. 안쪽 벽에 무언가 새겨져 있다.';
   }
