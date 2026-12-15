@@ -675,7 +675,12 @@ const BAL={
   warriorHpMax:120     /* 전사 계열 전직 시 최대 HP */
 };
 /* 무리 조우 손잡이: 무리일 때 개체 HP 배율·공격 감소, 둘러싸였을 때 추가 피해 */
-const TUNE={ packHp2:0.52, packHp3:0.37, packAtkCut:1, packSurround:1, enrage:3, heavy:1.45 };
+const TUNE={ packHp2:0.52, packHp3:0.37, packAtkCut:1, packSurround:1, enrage:3, heavy:1.45,
+  monHp:1.2,   /* 적 생명력 배율 — 스탯 파생 효과로 늘어난 화력을 상쇄하는 손잡이 */
+  /* 스탯 파생 효과 계수 (기준 5 초과분에 곱하고, 최대치까지만) */
+  deriv:{ hpPerStr:3, capHp:18, mpPerInt:3, capMp:18, atkPerStr:0.8, capAtk:5, magicPerInt:0.9, capMagic:5,
+          dodgePerAgi:1.8, dodgeCap:18, critBase:5, critPerAgi:2.0, critCap:30,
+          critMulBase:1.5, critMulPerLuck:0.05, critMulCap:0.8, lootPerLuck:0.025, lootCap:0.35 } };
 window.TUNE = TUNE;
 
 /* ---------- icons ---------- */
@@ -1322,13 +1327,47 @@ let last = null;
 let savedRun = null;
 let restartArm = 0, startArm = 0, tapLock = 0;
 
-function eff(k){
-  let v = (S.base[k]||0) + (S.perm[k]||0);
-  if(S.weapon && S.weapon.bonus && S.weapon.bonus[k]) v += S.weapon.bonus[k];
-  if(S.artifact && S.artifact.bonus && S.artifact.bonus[k]) v += S.artifact.bonus[k];
+function effOf(st, k){
+  let v = (st.base[k]||0) + (st.perm[k]||0);
+  if(st.weapon && st.weapon.bonus && st.weapon.bonus[k]) v += st.weapon.bonus[k];
+  if(st.artifact && st.artifact.bonus && st.artifact.bonus[k]) v += st.artifact.bonus[k];
   return Math.max(0, v);
 }
-function mpMaxEff(){ return S.mpMax + (S.artifact && S.artifact.mpMax ? S.artifact.mpMax : 0); }
+function eff(k){ return effOf(S, k); }
+
+/* ---------- 4대 스탯 파생 효과 ----------
+   스탯은 판정에만 쓰이지 않는다. 기준값 5를 넘는 만큼(over)만 조금씩 붙는다.
+     힘   : 최대 HP, 평타 피해
+     민첩 : 적 공격을 흘려보낼 확률, 치명타 확률
+     지능 : 최대 MP, 스킬(마법) 피해
+     운   : 드랍·희귀도 확률, 치명타 배율
+   계수는 TUNE.deriv에 모아 두었다 — 밸런스 시뮬레이션에서 조정할 수 있다. */
+function overOf(st, k){ return Math.max(0, effOf(st, k) - 5); }
+function over(k){ return overOf(S, k); }
+function hpMaxOf(st){ return (st.hpMax || BAL.hpStart) + Math.floor(Math.min(TUNE.deriv.capHp, overOf(st, 'str') * TUNE.deriv.hpPerStr)); }
+function mpMaxOf(st){
+  const art = (st.artifact && st.artifact.mpMax) ? st.artifact.mpMax : 0;
+  return (st.mpMax || BAL.mpStart) + art + Math.floor(Math.min(TUNE.deriv.capMp, overOf(st, 'int') * TUNE.deriv.mpPerInt));
+}
+function hpMaxEff(){ return hpMaxOf(S); }
+function mpMaxEff(){ return mpMaxOf(S); }
+function strAtkBonus(){ return Math.floor(Math.min(TUNE.deriv.capAtk, over('str') * TUNE.deriv.atkPerStr)); }      /* 평타 피해 */
+function intMagicBonus(){ return Math.floor(Math.min(TUNE.deriv.capMagic, over('int') * TUNE.deriv.magicPerInt)); }  /* 스킬 피해 */
+function dodgeChance(){ return Math.min(TUNE.deriv.dodgeCap, over('agi') * TUNE.deriv.dodgePerAgi); }        /* % */
+function critChance(){ return Math.min(TUNE.deriv.critCap, TUNE.deriv.critBase + over('agi') * TUNE.deriv.critPerAgi); } /* % */
+function critMult(){ return TUNE.deriv.critMulBase + Math.min(TUNE.deriv.critMulCap, over('luck') * TUNE.deriv.critMulPerLuck); }
+function lootLuck(){ return Math.min(TUNE.deriv.lootCap, over('luck') * TUNE.deriv.lootPerLuck); }
+/* 최대치가 늘면 늘어난 만큼만 현재치가 따라 오른다(전직 보너스와 같은 규칙). */
+function vitalsNow(){ return { h:hpMaxEff(), m:mpMaxEff() }; }
+function syncVitals(pre){
+  const h = hpMaxEff(), m = mpMaxEff();
+  if(pre){
+    if(h > pre.h) S.hp = S.hp + (h - pre.h);
+    if(m > pre.m) S.mp = S.mp + (m - pre.m);
+  }
+  S.hp = Math.max(0, Math.min(S.hp, h));
+  S.mp = Math.max(0, Math.min(S.mp, m));
+}
 function artShort(it){ return it ? (it.tierName+' '+ARTIFACTS[it.kind].n) : ''; }
 function snap(){
   return { hp:S.hp, mp:S.mp, gold:S.gold, str:eff('str'), agi:eff('agi'), int:eff('int'), luck:eff('luck') };
@@ -1519,23 +1558,24 @@ function classBonus(k, t, silent){
     if(hpDelta > 0) s.hp = (s.hp || 0) + hpDelta;
     if(mpDelta > 0) s.mp = (s.mp || 0) + mpDelta;
   }
-  const mpTop = s.mpMax + (s.artifact && s.artifact.mpMax ? s.artifact.mpMax : 0);
-  s.hp = Math.max(0, Math.min(s.hp, s.hpMax));
-  s.mp = Math.max(0, Math.min(s.mp, mpTop));
+  s.hp = Math.max(0, Math.min(s.hp, hpMaxOf(s)));
+  s.mp = Math.max(0, Math.min(s.mp, mpMaxOf(s)));
 }
 
 function applyFx(fx){
   if(!fx) return;
-  if(fx === 'full'){ S.hp = S.hpMax; S.mp = mpMaxEff(); return; }
+  if(fx === 'full'){ S.hp = hpMaxEff(); S.mp = mpMaxEff(); return; }
+  const pre = vitalsNow();
   Object.keys(fx).forEach(function(k){
     const v = fx[k];
-    if(k==='hp') S.hp = clamp(S.hp+v, 0, S.hpMax);
+    if(k==='hp') S.hp = clamp(S.hp+v, 0, hpMaxEff());
     else if(k==='mp') S.mp = clamp(S.mp+v, 0, mpMaxEff());
-    else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(S.hpMax*v/100), 0, S.hpMax);
+    else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(hpMaxEff()*v/100), 0, hpMaxEff());
     else if(k==='mpPct') S.mp = clamp(S.mp + Math.round(mpMaxEff()*v/100), 0, mpMaxEff());
     else if(k==='gold') S.gold = Math.max(0, S.gold+v);
     else if(S.base[k] !== undefined) S.perm[k] = (S.perm[k]||0) + v;
   });
+  syncVitals(pre);
 }
 
 function makeItem(spec){
@@ -1560,41 +1600,48 @@ function addRewards(list){
 function rollLoot(band){
   const r = Math.random();
   const bare = !S.weapon;
+  /* 운: 금화만 나오는 자리가 가끔 아이템으로 바뀐다 */
+  function luckGold(gold, make){
+    return Math.random() < lootLuck() ? make() : gold;
+  }
   if(band === 'search'){
     if(bare || r < 0.62) return weaponDrop(1,2);
     if(r < 0.80) return mkPotion(pick(['heal','mana','str','agi','int','luck']));
     if(r < 0.92) return mkPotion(pick(['antidote','bandage','burnsalve']));
-    return { gold: rr(30,60) };
+    return luckGold({ gold: rr(30,60) }, function(){ return mkPotion(pick(['heal','mana','str','agi','int','luck'])); });
   }
   if(band === 'boss'){
     if(r < 0.3) return mkArtifact(2);
     if(r < 0.7) return weaponDrop(3,4);
     if(r < 0.84) return mkPotion(pick(['str','agi','int','luck','heal','panacea']));
     if(r < 0.92) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
-    return { gold: rr(120,180) };
+    return luckGold({ gold: rr(120,180) }, function(){ return mkPotion(pick(['str','agi','int','luck','heal','panacea'])); });
   }
   /* 서장 루트 사건의 자루·주머니: 장비가 나올 때가 있고 아닐 때가 있다 */
   if(band === 'route'){
     if(r < 0.6) return weaponDrop(1,2);
     if(r < 0.85) return mkPotion(pick(['heal','mana','luck','agi','str','int']));
-    return { gold: rr(20,45) };
+    return luckGold({ gold: rr(20,45) }, function(){ return mkPotion(pick(['heal','mana','luck','agi','str','int'])); });
   }
   const hi = band === 'golem';
   if(bare ? r < 0.8 : r < 0.58) return weaponDrop(hi?2:1, hi?4:3);
   if(r < 0.76) return mkPotion(pick(['heal','heal','mana','str','agi','int','luck']));
   if(r < 0.88) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
-  return { gold: hi ? rr(60,110) : rr(25,50) };
+  return luckGold({ gold: hi ? rr(60,110) : rr(25,50) }, function(){ return weaponDrop(hi?2:1, hi?4:3); });
 }
 function weaponDrop(minT, maxT){
+  /* 운: 높은 등급이 나올 확률과 전설 무기 확률이 조금 올라간다 */
+  const lk = over('luck');
   /* 엔딩으로 해금한 전설 무기는 높은 티어 드랍에서만 아주 낮은 확률로 나온다 */
-  if(maxT >= 3 && Math.random() < 0.12){
+  if(maxT >= 3 && Math.random() < 0.12 + Math.min(0.08, lk*0.006)){
     const L = pickLegend();
     if(L) return mkLegend(L);
   }
   const kinds = CLASSES[S.cls] ? CLASSES[S.cls].weapons : Object.keys(KIND);
   const kind = Math.random() < 0.72 ? pick(kinds) : pick(Object.keys(KIND));
   let t = rr(minT, maxT);
-  if(t >= 4 && Math.random() > 0.2) t = 3;      /* 전설은 귀하게 */
+  if(t < 4 && maxT >= 2 && Math.random() < Math.min(0.5, lk*0.03)) t += 1;   /* 한 단계 위 등급 */
+  if(t >= 4 && Math.random() > 0.2 + Math.min(0.15, lk*0.01)) t = 3;      /* 전설은 귀하게 */
   return mkWeapon(kind, t);
 }
 function applyLoot(loot){
@@ -2318,7 +2365,7 @@ function rollTunnels(d){
   }
   const types = Object.keys(POOL);
   const picked = [];
-  const hpR = S.hp / (S.hpMax || BAL.hpStart);
+  const hpR = S.hp / (hpMaxEff() || BAL.hpStart);
   const hurt = hpR < 0.45;
   const sick = debuffKeys().length > 0;
   /* 지금 상태가 갈래를 정한다: 상처가 깊으면 샘, 앓고 있으면 약이나 씻을 곳 */
@@ -2394,7 +2441,7 @@ function applySpec(key){
   (sp.skills||[]).forEach(function(id){ if(sk.indexOf(id) < 0) sk.push(id); });
   S.skills = sk;
   if(sp.bonus) STATKEYS.forEach(function(k){ if(sp.bonus[k]) S.perm[k] = (S.perm[k]||0) + sp.bonus[k]; });
-  if(sp.hpMax){ const prev = S.hpMax; S.hpMax = Math.max(S.hpMax, sp.hpMax); S.hp = Math.min(S.hpMax, S.hp + (S.hpMax - prev)); }
+  if(sp.hpMax){ const prev = S.hpMax; S.hpMax = Math.max(S.hpMax, sp.hpMax); S.hp = Math.min(hpMaxEff(), S.hp + (S.hpMax - prev)); }
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
   return sp.intro || (sp.n+'의 길에 들어섰다.');
 }
@@ -2539,7 +2586,7 @@ function branchNode(){
   const finalAt = S.finalAt || 10;
   const midAt = S.midAt || 5;
   const stateLines = [];
-  if(S.hp / (S.hpMax||BAL.hpStart) < 0.45) stateLines.push('다리에 힘이 빠진다. 물소리가 나는 쪽이 눈에 먼저 들어온다.');
+  if(S.hp / (hpMaxEff()||BAL.hpStart) < 0.45) stateLines.push('다리에 힘이 빠진다. 물소리가 나는 쪽이 눈에 먼저 들어온다.');
   if(debuffKeys().length) stateLines.push('상처가 쑤신다. 씻을 곳, 아니면 약이 필요하다.');
   if(d >= finalAt){
     return { act:'최종 보스의 문', title:'벽 전체가 눈 하나', art:'eye',
@@ -2838,7 +2885,7 @@ function combatAct(c, node){
   if(c.mp) S.mp -= c.mp;
 
   let roll = null, dmg = 0, text = '';
-  let dodged = false, elHit = false;
+  let dodged = false, elHit = false, crit = false;
   if(c.check){
     const bonus = c.bonus || 0;
     const st = eff(c.check.stat);
@@ -2853,8 +2900,12 @@ function combatAct(c, node){
       let hit = ok;
       if(f.trait === 'dodge' && Math.random() < 0.22){ hit = false; dodged = true; }
       const wAtk = (c.dmgBase !== undefined) ? c.dmgBase : (S.weapon ? S.weapon.atk : 2);
-      const base = wAtk + Math.floor(st/2) + (hit?7:2) + rnd(5) + (c.dmgBonus||0) + (c.kind==='skill' && S.artifact ? (S.artifact.power||0) : 0) + (S.cls==='none' ? 5 : 0);
+      /* 힘은 평타에, 지능은 스킬(마법)에 보탬이 된다 */
+      const statBonus = (c.kind === 'attack') ? strAtkBonus() : ((c.kind === 'skill') ? intMagicBonus() : 0);
+      const base = wAtk + Math.floor(st/2) + (hit?7:2) + rnd(5) + (c.dmgBonus||0) + statBonus + (c.kind==='skill' && S.artifact ? (S.artifact.power||0) : 0) + (S.cls==='none' ? 5 : 0);
       dmg = dodged ? 0 : (hit ? base : Math.round(base/2));
+      /* 민첩은 치명타 확률, 운은 치명타 배율 */
+      if(dmg > 0 && hit && Math.random()*100 < critChance()){ crit = true; dmg = Math.round(dmg * critMult()); }
       if(dmg > 0 && f.trait === 'armor') dmg = Math.max(1, dmg - 3);
       if(dmg > 0 && c.el && f.vuln && c.el === f.vuln){
         dmg = Math.round(dmg*1.4);
@@ -2863,16 +2914,17 @@ function combatAct(c, node){
       } else {
         text = dodged ? '적이 흐르듯 피한다.' : (hit ? c.winText : c.loseText);
       }
+      if(crit) text = '치명타! ' + text;
     }
   }
   f.hp = Math.max(0, f.hp - dmg);
 
   let healNote = 0;
   if(c.heal && S.hp > 0){
-    const b = S.hp; S.hp = Math.min(S.hpMax, S.hp + c.heal); healNote = S.hp - b;
+    const b = S.hp; S.hp = Math.min(hpMaxEff(), S.hp + c.heal); healNote = S.hp - b;
   }
 
-  let taken = 0, extra = '', newDebuff = null;
+  let taken = 0, extra = '', newDebuff = null, sideStep = false;
   if(f.hp > 0){
     const atk = f.atk || (node.fight && node.fight.atk) || [5,9];
     const enraged = f.hp <= f.max*0.35;
@@ -2897,8 +2949,12 @@ function combatAct(c, node){
       taken = Math.round(taken*(S.cls === 'mage' ? 0.45 : 0.65));
       extra += S.cls === 'mage' ? ' 마법 지식으로 주문의 핵심을 끊었다.' : ' 마법이 완성되기 전에 흐름을 끊었다.';
     }
+    /* 민첩: 방어·회피를 고르지 않은 턴에도 적의 공격을 흘려보낼 수 있다 */
+    if(!c.guard && !c.evade && taken > 0 && Math.random()*100 < dodgeChance()){
+      taken = 0; sideStep = true; extra += ' 발을 옮겨 공격을 흘려보냈다.';
+    }
     if(taken > 0 && f.trait === 'magic') taken += 1;
-    taken = Math.max(evaded ? 0 : 1, taken);
+    taken = Math.max((evaded || sideStep) ? 0 : 1, taken);
     S.hp = Math.max(0, S.hp - taken);
     if(enraged && !f.enraged){ f.enraged = true; text = '눈이 완전히 떠진다. 숨을 거칠게 몰아쉰다. ' + text; }
     if(f.trait === 'drain' && taken > 0){
@@ -2906,7 +2962,7 @@ function combatAct(c, node){
       extra += ' '+(f.name||'적')+'이(가) 그 피를 삼킨다.';
     }
     /* 룬 방벽·방어 성공·회피 시 독안개와 상태이상을 막아낸다 */
-    const debuffBlocked = evaded || (c.skill === 'runeward') || !!(c.guard && roll && roll.ok);
+    const debuffBlocked = evaded || sideStep || (c.skill === 'runeward') || !!(c.guard && roll && roll.ok);
     if(taken > 0 && !debuffBlocked && f.inflict && !(S.debuffs && S.debuffs[f.inflict.k] > 0)){
       if(inflictDebuff(f.inflict.k, f.inflict.p || 0.35)){
         newDebuff = f.inflict.k;
@@ -2965,10 +3021,12 @@ function combatAct(c, node){
   const short = [];
   if(c.kind === 'guard') short.push('방어');
   else if(dodged) short.push('벗어남');
+  else if(crit) short.push('치명타 '+dmg+' 피해');
   else if(dmg > 0) short.push(dmg+' 피해');
   if(elHit) short.push((EL[f.vuln] ? EL[f.vuln].n : '약점')+' 약점');
   if(healNote > 0) short.push('HP +'+healNote);
   if(taken > 0) short.push('반격 '+taken);
+  else if(sideStep) short.push('흘려냄');
   if(dt) short.push('상태이상');
   if(newDebuff) short.push(DEBUFFS[newDebuff].n);
   f.turn = (f.turn||0)+1;
@@ -2986,6 +3044,7 @@ function finishChoice(o){
   if(S.hp <= 0){ finishEnding('ash'); return; }
   const eq = autoEquipBest();
   if(eq) o.text += ' '+eq.name+'이(가) 손에 들어왔다.';
+  syncVitals(null);   /* 장비·스탯 변동 뒤 현재치를 최대치 안으로 맞춘다 */
   if(o.pre){ const t = tickDebuffs(o.pre); if(t) o.text += t; }
   if(S.hp <= 0){ finishEnding('ash'); return; }
   last = { text:o.text, next:o.next || null, roll:o.roll || null, gains:o.gains || [], victory:!!o.victory, delta:null };
@@ -3050,6 +3109,7 @@ function makeFight(node, id){
   /* 무리 조우: 보스가 아니면 1~3마리가 같이 나온다. 앞의 한 마리부터 상대한다. */
   const packN = (!f.boss && f.solo !== true) ? rollPack(S.depth) : 1;
   logPush('mons', { d:S.depth, id:id || null, n:(f.name || '적') + (packN > 1 ? ' ×'+packN : '') });
+  hp = Math.max(4, Math.round(hp * TUNE.monHp));
   if(packN > 1){
     /* 무리일 때는 개체당 HP와 공격을 줄인다 — 초반 맨손 구간에서 억울하게 죽지 않도록 */
     hp = Math.max(6, Math.round(hp * (packN >= 3 ? TUNE.packHp3 : TUNE.packHp2) * ((S.depth||1) <= 2 ? 0.82 : 1)));
@@ -3087,7 +3147,7 @@ function goTo(id){
         roomTitle:rr0 ? rr0.title : S.room, eventId:S.enc ? S.enc.id : null }); }
     if(S.roomType) S.flags.lastType = S.roomType;
     S.mp = Math.min(mpMaxEff(), S.mp + 10);
-    S.hp = Math.min(S.hpMax, S.hp + 8);
+    S.hp = Math.min(hpMaxEff(), S.hp + 8);
     const gmap = { combat:'str', treasure:'luck', spring:'int', riddle:'agi' };
     const gs = gmap[S.roomType] || 'luck';
     S.perm[gs] = (S.perm[gs]||0) + 1;
@@ -3230,9 +3290,10 @@ function loadRun(){
     if(o.cls === 'none' && o.mpMax < BAL.mpStart) o.mpMax = BAL.mpStart;
     if(o.cls === 'none') o.spec = null;
     if(o.spec && !specOf(o)) o.spec = null;
-    if(typeof o.hp !== 'number') o.hp = o.hpMax;
-    if(typeof o.mp !== 'number') o.mp = o.mpMax;
-    o.hp = Math.max(1, Math.min(o.hp, o.hpMax));
+    if(typeof o.hp !== 'number') o.hp = hpMaxOf(o);
+    if(typeof o.mp !== 'number') o.mp = mpMaxOf(o);
+    o.hp = Math.max(1, Math.min(o.hp, hpMaxOf(o)));
+    o.mp = Math.max(0, Math.min(o.mp, mpMaxOf(o)));
     if(o.node === 'room' && !roomOf(o.room)){ o.node = 'branch'; o.room = null; o.fight = null; }
     if(legacy){
       /* 예전(10심층 고정) 저장: 직업 보너스는 최대치만 맞춰 주고 현재치는 건드리지 않는다 */
@@ -3314,7 +3375,7 @@ function titleView(){
 }
 
 function plate(){
-  const hpPct = clamp(Math.round(S.hp/S.hpMax*100), 0, 100);
+  const hpPct = clamp(Math.round(S.hp/hpMaxEff()*100), 0, 100);
   const mMax = mpMaxEff();
   const mpPct = mMax ? clamp(Math.round(S.mp/mMax*100), 0, 100) : 0;
   const cells = STATKEYS.map(function(k){
@@ -3327,7 +3388,7 @@ function plate(){
   return '<div class="plate2">'
    +'<div class="drow"><span class="dnow">제 '+(S.depth||1)+'심층</span><span class="dmid">'+S.steps+'걸음</span><span class="dcls">'+classLabel()+'</span></div>'
    +'<div class="vrow">'
-   +'<div class="vbar2 '+(hpPct<=30?'low':'hp')+'"><span class="vk">HP</span><span class="track"><i style="width:'+hpPct+'%"></i></span><span class="vn">'+Math.round(S.hp)+'/'+S.hpMax+'</span></div>'
+   +'<div class="vbar2 '+(hpPct<=30?'low':'hp')+'"><span class="vk">HP</span><span class="track"><i style="width:'+hpPct+'%"></i></span><span class="vn">'+Math.round(S.hp)+'/'+hpMaxEff()+'</span></div>'
    +'<div class="vbar2 mp"><span class="vk">MP</span><span class="track"><i style="width:'+mpPct+'%"></i></span><span class="vn">'+Math.round(S.mp)+'/'+mMax+'</span></div>'
    +'</div>'
    +'<div class="srow">'+cells+'<span class="gold2">◈ '+S.gold+'</span></div>'
@@ -3698,11 +3759,12 @@ function openHelp(){
    +'<div class="cx"><div class="g">1</div><div class="info"><div class="n">목표</div><div class="hint">갈림길에서 방을 선택해 심층을 내려가고, 중간 보스와 최종 보스를 넘어 결말을 찾아라. 선택에 따라 '+ENDLIST.length+'가지 엔딩이 달라진다. 선택지를 누르면 바로 다음 장면으로 넘어가고, 방금 고른 결과는 화면 위쪽에 남는다.</div></div></div>'
    +'<div class="cx"><div class="g">2</div><div class="info"><div class="n">판정과 주사위</div><div class="hint">판정은 해당 스탯에 1~6 주사위 눈을 더해 계산한다. 성공인지 아닌지는 고르고 난 뒤에 주사위 눈과 함께 보여 준다. 숫자를 미리 보고 고르는 대신, 상황과 지금 빌드를 감으로 판단하면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">3</div><div class="info"><div class="n">방의 종류와 성장</div><div class="hint">전투 굴은 적과 보상, 보물 굴은 장비와 금화, 샘물 굴은 회복, 수수께끼 굴은 판정과 특별한 선택이 중심이다. 갈림길에는 전투 굴이 거의 매번 있고, 가끔은 두 갈래가 모두 전투다. 방을 마치면 성장 단계에서 스탯 또는 HP·MP를 선택할 수 있다. 갈림길에서 벽에 기대어 숨을 고르는 휴식은 한 모험에 한 번뿐이다.</div></div></div>'
-   +'<div class="cx"><div class="g">4</div><div class="info"><div class="n">전투 요령</div><div class="hint">공격은 판정에 실패해도 일부 피해를 줄 수 있다. 방어는 반격 피해를 줄이고, 직업 스킬은 MP를 사용한다. 턴마다의 결과는 전투 기록에 쌓이고, 바로 다음 행동을 고를 수 있다. 적의 약점 속성을 맞추면 피해가 증가한다. 보스가 아닌 전투 굴에서는 적이 1~3마리 무리로 나오고, 앞의 한 마리부터 상대한다. 남은 적이 많을수록 반격이 거칠어지고, 무리의 개체는 조금 약하다. 적이 다음에 무엇을 할지(강공격·돌진·마법·독안개)는 전투 화면에 미리 적혀 있으니 방어와 회피로 받아 내면 된다.</div></div></div>'
-   +'<div class="cx"><div class="g">5</div><div class="info"><div class="n">상태이상</div><div class="hint">독·화상·출혈에 걸리면 3턴 동안 턴마다 HP가 줄어든다. 상태판에 남은 턴이 뱃지로 붙고, 가방의 해독제·붕대·화상 연고·만능 해독 물약으로 풀거나 샘물에서 씻으면 된다.</div></div></div>'
-   +'<div class="cx"><div class="g">6</div><div class="info"><div class="n">직업과 2차 전직</div><div class="hint">힘·민첩·지능·운 중 하나가 15에 도달하면 직업 선택 기회가 열린다. 그 기회를 건너뛰어 무직으로 남아도, 샘물 굴에서 “샘물에 비친 운명을 받아들인다”를 고르거나 유령 상인에게서 전직의 서(금화 50)를 사 가방에서 펼치면 언제든 직업을 고를 수 있다. 직업마다 쓸 수 있는 무기와 스킬이 다르다. 2차 전직은 직업을 고른 뒤 두 겹을 더 내려오거나 주 스탯이 20에 닿으면 따로 열리며, 거기서 싸우는 방식을 정한다. 전사가 지능 10을 넘기면 마검사도 열린다. 전직하면 전사는 최대 HP 120, 법사는 최대 MP 100(2배), 궁수와 도적은 최대 HP 90이 된다. 시작 MP는 50이다.</div></div></div>'
-   +'<div class="cx"><div class="g">7</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
-   +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
+   +'<div class="cx"><div class="g">4</div><div class="info"><div class="n">스탯의 파생 효과</div><div class="hint">네 스탯은 판정에만 쓰이지 않는다. 기준값 5를 넘는 만큼 다음이 함께 붙는다. 힘 — 최대 HP가 1당 3 오르고(최대 +18), 평타 피해가 늘어난다(최대 +5). 민첩 — 적 공격을 흘려보낼 확률(최대 18%)과 치명타 확률(5%에서 시작해 최대 30%)이 오른다. 지능 — 최대 MP가 1당 3 오르고(최대 +18), 스킬 피해가 늘어난다(최대 +5). 운 — 장비 드랍과 등급이 잘 나오고, 치명타 배율이 1.5배에서 최대 2.3배까지 오른다. 치명타가 터지면 전투 기록에 “치명타!”로 표시된다.</div></div></div>'
+   +'<div class="cx"><div class="g">5</div><div class="info"><div class="n">전투 요령</div><div class="hint">공격은 판정에 실패해도 일부 피해를 줄 수 있다. 방어는 반격 피해를 줄이고, 직업 스킬은 MP를 사용한다. 턴마다의 결과는 전투 기록에 쌓이고, 바로 다음 행동을 고를 수 있다. 적의 약점 속성을 맞추면 피해가 증가한다. 보스가 아닌 전투 굴에서는 적이 1~3마리 무리로 나오고, 앞의 한 마리부터 상대한다. 남은 적이 많을수록 반격이 거칠어지고, 무리의 개체는 조금 약하다. 적이 다음에 무엇을 할지(강공격·돌진·마법·독안개)는 전투 화면에 미리 적혀 있으니 방어와 회피로 받아 내면 된다.</div></div></div>'
+   +'<div class="cx"><div class="g">6</div><div class="info"><div class="n">상태이상</div><div class="hint">독·화상·출혈에 걸리면 3턴 동안 턴마다 HP가 줄어든다. 상태판에 남은 턴이 뱃지로 붙고, 가방의 해독제·붕대·화상 연고·만능 해독 물약으로 풀거나 샘물에서 씻으면 된다.</div></div></div>'
+   +'<div class="cx"><div class="g">7</div><div class="info"><div class="n">직업과 2차 전직</div><div class="hint">힘·민첩·지능·운 중 하나가 15에 도달하면 직업 선택 기회가 열린다. 그 기회를 건너뛰어 무직으로 남아도, 샘물 굴에서 “샘물에 비친 운명을 받아들인다”를 고르거나 유령 상인에게서 전직의 서(금화 50)를 사 가방에서 펼치면 언제든 직업을 고를 수 있다. 직업마다 쓸 수 있는 무기와 스킬이 다르다. 2차 전직은 직업을 고른 뒤 두 겹을 더 내려오거나 주 스탯이 20에 닿으면 따로 열리며, 거기서 싸우는 방식을 정한다. 전사가 지능 10을 넘기면 마검사도 열린다. 전직하면 전사는 최대 HP 120, 법사는 최대 MP 100(2배), 궁수와 도적은 최대 HP 90이 된다. 시작 MP는 50이다.</div></div></div>'
+   +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
+   +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
    +'</div><div class="sheet-foot"><button class="btn primary wide" data-a="close">'+((view === 'play' && S.steps > 0) ? '알겠어, 계속한다' : '알겠어, 모험 시작!')+'</button></div>';
   $('modal').hidden = false;
 }
@@ -3718,6 +3780,7 @@ function equipItem(uid){
     S.bag.splice(i,1);
     if(S.artifact) S.bag.push(S.artifact);
     S.artifact = it;
+    S.hp = Math.min(S.hp, hpMaxEff());
     S.mp = Math.min(S.mp, mpMaxEff());
     if(S.mp === 0) S.mp = Math.min(20, mpMaxEff());
     saveRun(); openBag(); render(); toast(artShort(it)+' 장착');
@@ -3727,6 +3790,8 @@ function equipItem(uid){
   S.bag.splice(i,1);
   if(S.weapon) S.bag.push(S.weapon);
   S.weapon = it;
+  /* 장비 스탯이 빠지면 최대치가 내려간다 — 현재치는 최대치까지만 남긴다 */
+  S.hp = Math.min(S.hp, hpMaxEff()); S.mp = Math.min(S.mp, mpMaxEff());
   saveRun(); openBag(); render(); toast(it.name+' 장착');
 }
 function usePotion(uid){
@@ -3735,14 +3800,14 @@ function usePotion(uid){
   const it = S.bag[i];
   if(it.type !== 'potion') return;
   const p = POTION[it.kind] || {};
-  if(p.stat){ S.perm[p.stat] = (S.perm[p.stat]||0)+1; toast(STAT[p.stat].n+' +1 · 영구'); }
-  else if(it.kind === 'heal'){ const b = S.hp; S.hp = clamp(S.hp+40, 0, S.hpMax); toast('HP +'+(S.hp-b)); }
+  if(p.stat){ const pre = vitalsNow(); S.perm[p.stat] = (S.perm[p.stat]||0)+1; syncVitals(pre); toast(STAT[p.stat].n+' +1 · 영구'); }
+  else if(it.kind === 'heal'){ const b = S.hp; S.hp = clamp(S.hp+40, 0, hpMaxEff()); toast('HP +'+(S.hp-b)); }
   else if(it.kind === 'mana'){ const b = S.mp; S.mp = clamp(S.mp+30, 0, mpMaxEff()); toast('MP +'+(S.mp-b)); }
   else if(p.debuff || p.all){
     const cured = p.all ? cureAllDebuffs() : (cureDebuff(p.debuff) ? [p.debuff] : []);
     if(!cured.length){ toast('지금은 '+p.n+'이(가) 필요 없다'); return; }   /* 효과가 없으면 쓰지 않는다 */
     let msg = cured.map(function(k){ return DEBUFFS[k].n; }).join(' · ')+' 해제';
-    if(p.hp){ const b = S.hp; S.hp = clamp(S.hp+p.hp, 0, S.hpMax); msg += ' · HP +'+(S.hp-b); }
+    if(p.hp){ const b = S.hp; S.hp = clamp(S.hp+p.hp, 0, hpMaxEff()); msg += ' · HP +'+(S.hp-b); }
     toast(msg);
   }
   S.bag.splice(i,1);
@@ -3938,6 +4003,8 @@ try{
     get S(){ return S; }, get last(){ return last; }, get view(){ return view; },
     set view(v){ view = v; },
     choose: choose, goto: goto, newRun: newRun, setClass: setClass, eff: eff,
+    hpMaxEff: hpMaxEff, mpMaxEff: mpMaxEff, over: over, strAtkBonus: strAtkBonus, intMagicBonus: intMagicBonus,
+    dodgeChance: dodgeChance, critChance: critChance, critMult: critMult, lootLuck: lootLuck, syncVitals: syncVitals,
     nodeChoices: nodeChoices, lockReason: lockReason, NODES: NODES, ENDINGS: ENDINGS, ENDLIST: ENDLIST, artHTML: artHTML,
     activeNode: activeNode, ENC: ENC, ROOMS: ROOMS, codexGet: codexGet, codexCount: codexCount,
     finishEnding: finishEnding, render: render, shareText: shareText,
