@@ -1732,7 +1732,7 @@ function craft(id,fromSheet){
   }
   narr(pick(['작업대 위에 재료를 펼쳤다. '+(compHas('mechanic')?'박덕수가 손을 보탰다. ':'혼자, 천천히. ')+'손끝이 굳어 못이 두 번 튀었다.',
     '쉬지 않고 손을 움직인다. 바깥이 조용할 때 끝내야 한다.']));
-  if(saved.length)sys('재료를 아꺼다 — '+saved.join(', '));
+  if(saved.length)sys('재료를 아꼈다 — '+saved.join(', '));
   if(r.id==='wall'){
     S.barricadeMax=Math.min(160,S.barricadeMax+20);
     S.barricade=clamp(S.barricade+15,0,S.barricadeMax);
@@ -2471,7 +2471,7 @@ function startRaid(patternKey){
   if(tower)narr('방어탑 위에서 그림자가 먼저 움직인다. 파상마다 압박을 '+(4*tower)+' 깎아 준다.');
   if(P.surprise){
     apply({noise:12});
-    if(guards>0)logEntry('warn','경비가 먼저 움직였다 — 기습은 반쯤 막혔다.',apply({hp:-4,infection:3}));
+    if(guards>0)logEntry('warn',COMPS[firstRole('guard')].n+'이(가) 먼저 움직였다 — 기습은 반쯤 막혔다.',apply({hp:-4,infection:3}));
     else hit('기습이었다. 잠결에 어깨가 붙잡혔다.',apply({hp:-10,infection:8}));
   }
   sys('무리 구성 — '+raidMixText(mix));
@@ -2590,7 +2590,7 @@ function raidAct(text){
     r.breached=true;
     const guardCut=Math.round(4*roleEff('guard'));
     const towerCut=facLevel('tower')*6;
-    hit('문이 무너졌다. 무리가 옥상으로 쏟아진다.'+(guardCut?' 경비가 앞을 막아 피해를 덜었다.':''));
+    hit('문이 무너졌다. 무리가 옥상으로 쏟아진다.'+(guardCut?' '+COMPS[firstRole('guard')].n+'이(가) 앞을 막아 피해를 덜었다.':''));
     const bruteAdj=(r.mix?r.mix.brute:1)*3;
     apply({hp:-Math.max(8,28-guardCut-towerCut),barricade:-(25+bruteAdj),infection:rnd(6,14)});
     if(S.comps.length&&chance(0.45)){
@@ -2735,7 +2735,7 @@ function newDay(){
   }
   const craftAides=roleCount('craft');
   if(craftAides&&S.barricade<S.barricadeMax){
-    logEntry('good','제작 보조가 밤새 빗장을 조였다.',apply({barricade:4*craftAides}));
+    logEntry('good',COMPS[firstRole('craft')].n+'이(가) 밤새 빗장을 조였다.',apply({barricade:4*craftAides}));
   }
   if(S.day===14){
     story('14일. 도시는 여전히 조용하고, 너는 여전히 살아 있다. 누구도 이 밤을 세어 주지 않지만, 오늘 아침은 다르다.');
