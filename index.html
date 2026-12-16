@@ -720,13 +720,13 @@ const STAT={ str:{n:'힘'}, agi:{n:'민첩'}, int:{n:'지능'}, luck:{n:'운'} }
 const STATKEYS=['str','agi','int','luck'];
 
 const KIND={
-  sword:{n:'검',ic:'sword'}, greatsword:{n:'대검',ic:'sword'}, axe:{n:'도끼',ic:'axe'},
+  sword:{n:'검',ic:'sword'}, greatsword:{n:'대검',ic:'sword'}, axe:{n:'도끼',ic:'axe'}, shield:{n:'방패',ic:'shield'},
   staff:{n:'지팡이',ic:'staff'}, book:{n:'마도서',ic:'book'}, orb:{n:'보주',ic:'star'},
   bow:{n:'활',ic:'bow'}, crossbow:{n:'석궁',ic:'bow'}, longbow:{n:'장궁',ic:'bow'},
   dagger:{n:'단검',ic:'dagger'}, shuriken:{n:'표창',ic:'dagger'}, twinblade:{n:'쌍검',ic:'sword'},
   knuckle:{n:'너클',ic:'dagger'}, gauntlet:{n:'건틀렛',ic:'shield'}
 };
-const KINDSTAT={ sword:'str', greatsword:'str', axe:'str', staff:'int', book:'int', orb:'int', bow:'agi', crossbow:'agi', longbow:'agi', dagger:'luck', shuriken:'agi', twinblade:'luck', knuckle:'agi', gauntlet:'agi' };
+const KINDSTAT={ sword:'str', greatsword:'str', axe:'str', shield:'str', staff:'int', book:'int', orb:'int', bow:'agi', crossbow:'agi', longbow:'agi', dagger:'luck', shuriken:'agi', twinblade:'luck', knuckle:'agi', gauntlet:'agi' };
 
 const CLASSES={
   warrior:{ n:'전사', tag:'정면 돌파', ic:'sword',
@@ -750,7 +750,7 @@ const CLASSES={
     desc:'운·민첩 기반. 단검·표창·쌍검 전용. 은신 기습과 함정 해제. 전직하면 최대 HP 90.',
     intro:'단검은 소리 없이 손바닥에 붙는다. 주머니 속 주사위가 한 번 구르는 소리가 났다. 필요한 건 용기지 숫자가 아니라고, 스스로에게 말해 본다.' },
   none:{ n:'무직', tag:'올라운드', ic:'class',
-    base:{str:8,agi:8,int:8,luck:8}, mp:50, weapons:['sword','greatsword','axe','staff','book','orb','bow','crossbow','longbow','dagger','shuriken','twinblade','knuckle','gauntlet'],
+    base:{str:8,agi:8,int:8,luck:8}, mp:50, weapons:['sword','greatsword','axe','shield','staff','book','orb','bow','crossbow','longbow','dagger','shuriken','twinblade','knuckle','gauntlet'],
     skill:null, skill2:null, w0:'sword',
     desc:'맨손으로 시작. 모든 무기 착용, 전투 피해 +5. 대신 직업 스킬과 유물 칸은 없다.',
     intro:'아무것도 고르지 않았다. 대신 마을 사람들이 모아 준 금화가 주머니에 묵직하다. 손에는 아무것도 없다. 주먹을 쥐어 보자, 이상하게도 그게 가장 잘 맞는다.' }
@@ -802,9 +802,9 @@ const SPECS={
     {k:'frenzy', n:'광전사', tag:'대검 · 폭주', bonus:{str:2}, onlyWeapons:['greatsword','axe'], skills:['frenzy','thirst'],
       desc:'대검과 도끼를 휘두르며 힘을 밀어붙인다. 광폭과 피의 갈증. 대신 버티기는 약하다.',
       intro:'숨을 몰아쉬는 법을 잊는다. 대신 심장이 아주 빨라진다. 이제 아픈 만큼 세게 때리면 된다.'},
-    {k:'bulwark', n:'철벽 전사', tag:'검 · 방패', bonus:{str:1,agi:1}, onlyWeapons:['sword'], skills:['shieldwall','riposte'],
-      desc:'검으로 버티며 반격한다. 방패 벽과 반격. 죽지 않는 쪽으로 강해진다.',
-      intro:'검을 조금 낮게 쥔다. 맞을 것을 먼저 계산하는 자세. 상처는 견디는 것이 아니라 쓰는 것이다.'},
+    {k:'bulwark', n:'방패 전사', tag:'방패 · 반격', bonus:{str:1,agi:1}, onlyWeapons:['shield','sword'], skills:['shieldwall','riposte'],
+      desc:'방패를 들어 버티며 반격한다. 방패 벽과 반격. 죽지 않는 쪽으로 강해진다.',
+      intro:'큰 방패를 팔에 걸고 검을 낮게 쥔다. 맞을 것을 먼저 계산하는 자세. 상처는 견디는 것이 아니라 쓰는 것이다.'},
     {k:'spellblade', n:'마검사', tag:'검 + 지팡이', req:{int:10}, bonus:{str:1,int:2}, onlyWeapons:['sword','staff'],
       skills:['manaslash','runeward'],
       desc:'검에 마력을 입힌다. 마력 베기와 룬 방벽. 검과 지팡이를 함께 쓸 수 있다.',
@@ -979,6 +979,8 @@ const ENDLIST=['true','hidden','breaker','gambler','normal','gag','maze','ash','
 const LEGENDS=[
   {id:'gateblade', base:true, n:'문지기의 낡은 검', kind:'sword', atk:24, bonus:{str:2},
     line:'심연의 문을 지키다 버려진 검. 날은 무뎠지만 무게가 정직하다.'},
+  {id:'aegisshield', base:true, n:'성채의 대방패', kind:'shield', atk:24, bonus:{str:2,agi:1},
+    line:'무너지지 않던 성문에서 떼어 온 방패. 막는 힘으로 그대로 밀어붙인다.'},
   {id:'ashdagger', base:true, n:'잿더미의 단검', kind:'dagger', atk:22, bonus:{luck:1,agi:1},
     line:'재만 남은 자리에서 주워진 단검. 손에 쥐면 아직 미지근하다.'},
   {id:'starorb', base:true, n:'별빛의 보주', kind:'orb', atk:23, el:'arcane', bonus:{int:2},
@@ -2485,7 +2487,7 @@ function applySpec(key){
   if(sp.hpMax){ const prev = S.hpMax; S.hpMax = Math.max(S.hpMax, sp.hpMax); S.hp = Math.min(hpMaxEff(), S.hp + (S.hpMax - prev)); }
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
   const SPEC_W={
-    frenzy:['greatsword',null], bulwark:['sword',null], spellblade:['sword','arcane'],
+    frenzy:['greatsword',null], bulwark:['shield',null], spellblade:['sword','arcane'],
     pyro:['staff','fire'], cryo:['orb','ice'], storm:['staff','elec'],
     water:['longbow','ice'], fire:['bow','fire'], ice:['bow','ice'], earth:['crossbow','earth'],
     brawl:['knuckle',null], shuriken:['shuriken',null], venom:['dagger',null]
