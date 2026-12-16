@@ -2867,27 +2867,52 @@ function branchNode(){
   if(S.hp / (hpMaxEff()||BAL.hpStart) < 0.45) stateLines.push('다리에 힘이 빠진다. 물소리가 나는 쪽이 눈에 먼저 들어온다.');
   if(debuffKeys().length) stateLines.push('상처가 쑤신다. 씻을 곳, 아니면 약이 필요하다.');
   if(d >= finalAt){
+  if(d >= finalAt && !S.flags.endDone && !S.flags.inDetour){
+    const endUsed = S.flags.endFarmUsed || 0;
+    const endLeft = Math.max(0, 5 - endUsed);
+    const ch = [
+      { label:'문을 밀고 들어간다', extraTags:[['check','최종 보스']],
+        onPick:function(){ return { text:'발을 들여놓자 문이 등 뒤에서 닫힌다. 눈이 완전히 떠진다.', next:'finalboss' }; } },
+      { label:'문 앞에서 숨을 고른다', hide:function(s){ return !!s.flags.restEnd; }, flags:{restEnd:true}, fx:{hp:22,mp:14},
+        result:'차가운 벽에 등을 대고 숨을 세 번 고른다. 손끝의 떨림이 멈춘다.' }
+    ];
+    if(endLeft > 0){
+      ch.push({ label:'주변 샛길로 돌아 파밍한다 (남은 '+endLeft+'/5턴)', extraTags:[['plus','장비·물약 준비']],
+        onPick:function(){
+          S.flags.endFarmUsed = endUsed + 1;
+          S.flags.inDetour = true;
+          S.tunnels = rollTunnels(d);
+          return { text:'눈이 감긴 틈을 타 문 옆 어두운 샛길로 발을 돌린다. (파밍 '+(endUsed+1)+'/5턴)', next:'branch' };
+        } });
+    }
     return { act:'최종 보스의 문', title:'벽 전체가 눈 하나', art:'eye',
       text:['문을 넘자 벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.',
             '“이름을 가진 자는 지나가지 못한다.” 문이 스스로 열린다.',
-            '여기까지 오면서 몇 번이나 길이 갈라졌는지 이제는 셀 수 없다. 이 문 너머가 끝이다.'],
-      choices:[
-        { label:'문을 밀고 들어간다', extraTags:[['check','최종 보스']],
-          onPick:function(){ return { text:'발을 들여놓자 문이 등 뒤에서 닫힌다. 눈이 완전히 떠진다.', next:'finalboss' }; } },
-        { label:'문 앞에서 숨을 고른다', hide:function(s){ return !!s.flags.restEnd; }, flags:{restEnd:true}, fx:{hp:22,mp:14},
-          result:'차가운 벽에 등을 대고 숨을 세 번 고른다. 손끝의 떨림이 멈춘다.' }
-      ] };
+            '여기까지 오면서 몇 번이나 길이 갈라졌는지 이제는 셀 수 없다. 이 문 너머가 끝이다.' + (endLeft === 0 ? ' 더 돌아갈 샛길은 없다 — 이제 들어가야 한다.' : '')],
+      choices:ch };
   }
-  if(d >= midAt && !S.flags.midDone){
+  if(d >= midAt && !S.flags.midDone && !S.flags.inDetour){
+    const midUsed = S.flags.midFarmUsed || 0;
+    const midLeft = Math.max(0, 5 - midUsed);
+    const ch = [
+      { label:'철문을 연다', extraTags:[['check','중간 보스']],
+        onPick:function(){ return { text:'문이 무겁게 열린다. 돌로 된 거인이 앉아 있고, 손에는 낡은 빗자루가 들려 있다.', next:'golem' }; } },
+      { label:'문 앞에서 숨을 고른다', hide:function(s){ return !!s.flags.restMid; }, flags:{restMid:true}, fx:{hp:18,mp:10},
+        result:'문에 손을 대고 숨을 고른다. 심장 소리가 당신 박자에 맞춰 느려진다.' }
+    ];
+    if(midLeft > 0){
+      ch.push({ label:'주변 샛길로 돌아 파밍한다 (남은 '+midLeft+'/5턴)', extraTags:[['plus','장비·물약 준비']],
+        onPick:function(){
+          S.flags.midFarmUsed = midUsed + 1;
+          S.flags.inDetour = true;
+          S.tunnels = rollTunnels(d);
+          return { text:'철문 옆 좁은 샛길로 빠져나와 필요한 것을 더 모은다. (파밍 '+(midUsed+1)+'/5턴)', next:'branch' };
+        } });
+    }
     return { act:'중간 보스의 문', title:'느린 심장', art:'golem',
       text:['굴이 넓어지고, 철문 하나가 남는다. 안쪽에서 느린 심장 소리.',
-            '모든 길이 여기로 모이는 것 같다. 이 문을 지나야 아래로 내려갈 수 있다.'].concat(S.cls === 'none' ? ['아직 직업이 없다. 이름 없는 자에게 이 문은 무겁다 — 성장으로 스탯 하나를 15까지 올려 직업을 고르거나, 샘물 굴에서 샘물에 비친 운명을 받아들이거나, 유령 상인의 전직의 서를 가방에서 펼치는 것도 방법이다.'] : []),
-      choices:[
-        { label:'철문을 연다', extraTags:[['check','중간 보스']],
-          onPick:function(){ return { text:'문이 무겁게 열린다. 돌로 된 거인이 앉아 있고, 손에는 낡은 빗자루가 들려 있다.', next:'golem' }; } },
-        { label:'문 앞에서 숨을 고른다', hide:function(s){ return !!s.flags.restMid; }, flags:{restMid:true}, fx:{hp:18,mp:10},
-          result:'문에 손을 대고 숨을 고른다. 심장 소리가 당신 박자에 맞춰 느려진다.' }
-      ] };
+            '모든 길이 여기로 모이는 것 같다. 이 문을 지나야 아래로 내려갈 수 있다.' + (midLeft === 0 ? ' 주변 샛길은 다 훑었다 — 이제 철문을 열어야 한다.' : '')].concat(S.cls === 'none' ? ['아직 직업이 없다. 이름 없는 자에게 이 문은 무겁다 — 성장으로 스탯 하나를 15까지 올려 직업을 고르거나, 샘물 굴에서 샘물에 비친 운명을 받아들이거나, 유령 상인의 전직의 서를 가방에서 펼치는 것도 방법이다.'] : []),
+      choices:ch };
   }
   const tun = S.tunnels || [];
   const choices = tun.map(function(t){
@@ -3466,6 +3491,11 @@ function goTo(id){
     }
     /* 2차 전직은 1차 직업을 고른 자리에서 바로 열지 않는다: 두 겹 더 내려왔거나 주 스탯이 20에 닿았을 때 */
     if(specDue()){ S.node = 'spec'; view = 'play'; return; }
+    if(S.flags.inDetour){
+      delete S.flags.inDetour;
+      S.room = null; S.roomType = null; S.fight = null; S.enc = null; S.tunnels = null;
+      S.node = 'branch'; view = 'play'; return;
+    }
     S.depth = Math.min(29, S.depth + 1);
     S.room = null; S.roomType = null; S.fight = null; S.enc = null; S.tunnels = null;
     const finalAt = S.finalAt || 10;
@@ -3487,7 +3517,7 @@ function goTo(id){
     logPush('events', { d:S.depth, n:NODE_EVENT[id] });
   }
   if(id === 'branch'){
-    S.tunnels = gateDepth(S.depth) ? null : (S.tunnels || rollTunnels(S.depth));
+    S.tunnels = (gateDepth(S.depth) && !S.flags.inDetour) ? null : (S.tunnels || rollTunnels(S.depth));
   }
   if(id === 'room' && S.room){
     const r = roomOf(S.room);
