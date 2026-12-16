@@ -2070,7 +2070,7 @@ function craft(id,fromSheet){
   if(S.armor&&!have(S.armor)){S.armor=null;if(S.dur)S.dur.armor=null;}
   // 작업대도, 기술자도 없이 급하게 만들면 손이 미끄러진다 — 엔지니어가 있으면 그 실수도 없다
   const proHand=compHas('mechanic')||compHas('engineer');
-  if(!facLevel('workbench')&&!proHand&&chance(0.16)){
+  if(r.id!=='radio'&&!facLevel('workbench')&&!proHand&&chance(0.16)){
     const left=Object.keys(req).filter(k=>req[k]>0&&have(k)>0);
     if(left.length){
       const k=pick(left);
@@ -2115,8 +2115,8 @@ function craft(id,fromSheet){
     if(!compHas('engineer')&&chance(0.25)){
       const breakKey=chance(0.5)?'radio_part':'part';
       const refund={};
-      Object.keys(r.req).forEach(k=>{
-        const q=r.req[k]-(k===breakKey?1:0);
+      Object.keys(req).forEach(k=>{
+        const q=req[k]-(k===breakKey?1:0);
         if(q>0)refund[k]=q;
       });
       if(Object.keys(refund).length)apply({items:refund});
