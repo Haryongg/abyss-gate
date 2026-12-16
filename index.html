@@ -1070,13 +1070,22 @@ function legendsUnlocked(){
   return out;
 }
 function pickLegend(){
-  const list = legendsUnlocked(); if(!list.length) return null;
-  let pool = list;
-  if(S.cls && S.cls !== 'none'){
-    const eq = list.filter(function(L){ return classWeapons().indexOf(L.kind) >= 0; });
-    if(eq.length) pool = eq;
+  const owned = {};
+  if(S.weapon && S.weapon.legend) owned[S.weapon.legend] = true;
+  if(S.bag) S.bag.forEach(function(x){ if(x.legend) owned[x.legend] = true; });
+  const list = legendsUnlocked();
+  const allowed = (S.cls && S.cls !== 'none') ? classWeapons() : null;
+  if(allowed){
+    const eqNew = list.filter(function(L){ return allowed.indexOf(L.kind) >= 0 && !owned[L.id]; });
+    if(eqNew.length) return pick(eqNew);
+    const anyClassNew = LEGENDS.filter(function(L){ return allowed.indexOf(L.kind) >= 0 && !owned[L.id]; });
+    if(anyClassNew.length) return pick(anyClassNew);
+    const eq = list.filter(function(L){ return allowed.indexOf(L.kind) >= 0; });
+    if(eq.length) return pick(eq);
   }
-  return pick(pool);
+  const listNew = list.filter(function(L){ return !owned[L.id]; });
+  if(listNew.length) return pick(listNew);
+  return list.length ? pick(list) : pick(LEGENDS);
 }
 function mkLegend(L){
   if(!L) return null;
