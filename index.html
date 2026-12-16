@@ -540,10 +540,10 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
   .vital .vn{min-width:56px;font-size:10px}
 }
 /* ============ v5 compact play ============ */
-:root{--gr-c:#7f858f;--gr-r:#3f6fbf;--gr-h:#8755c0;--gr-l:#a97c1f;--save:#2f6b46}
-@media (prefers-color-scheme:dark){:root{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c06a;--save:#7ad29a}}
-html[data-theme="light"]{--gr-c:#7f858f;--gr-r:#3f6fbf;--gr-h:#8755c0;--gr-l:#a97c1f;--save:#2f6b46}
-html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c06a;--save:#7ad29a}
+:root{--gr-c:#7f858f;--gr-r:#3f6fbf;--gr-h:#8755c0;--gr-l:#a97c1f;--save:#2f6b46;--def:#5b6b7c}
+@media (prefers-color-scheme:dark){:root{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c06a;--save:#7ad29a;--def:#a7b8cb}}
+html[data-theme="light"]{--gr-c:#7f858f;--gr-r:#3f6fbf;--gr-h:#8755c0;--gr-l:#a97c1f;--save:#2f6b46;--def:#5b6b7c}
+html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c06a;--save:#7ad29a;--def:#a7b8cb}
 
 @media (min-width:860px){
   .play{grid-template-columns:minmax(0,1fr);max-width:700px;margin:14px auto 0}
@@ -581,6 +581,9 @@ html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c
 .wrow .wn.empty{opacity:.65;font-style:italic}
 .wrow b{font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:600}
 .wrow .wt{color:var(--int)}
+.wrow .wlab{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:var(--ink-3);opacity:.85}
+.wrow .wsep{width:1px;height:11px;background:color-mix(in srgb,var(--line-2) 60%, transparent)}
+.st2.st-def b{color:var(--def)}
 
 .dbfs{display:flex;flex-wrap:wrap;gap:5px;margin-top:-2px}
 .dfb{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
@@ -734,7 +737,8 @@ const ICONS={
   skull:'<path d="M12 3a7 7 0 00-4 12.7V20h8v-4.3A7 7 0 0012 3z"/><circle cx="9.5" cy="11" r="1.2"/><circle cx="14.5" cy="11" r="1.2"/>',
   class:'<path d="M12 3l3 1.5v5L12 11 9 9.5v-5z"/><path d="M12 11v7l3 3"/><path d="M12 11L9 21"/>',
   eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-  star:'<path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.7 6.4 20l1.5-6.2L3 9.6l6.4-.5z"/>'
+  star:'<path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.7 6.4 20l1.5-6.2L3 9.6l6.4-.5z"/>',
+  armor:'<path d="M9 3l3 2.5L15 3l4 1.8-1.4 4.6-1.6-.5V21H8V8.9l-1.6.5L5 4.8z"/><path d="M12 9.5v5"/>'
 };
 function icon(n, cls){ return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'; }
 
@@ -1368,6 +1372,90 @@ function mkWeapon(kind, tierIdx, plain, forceEl){
   return { uid:uid('w'), type:'weapon', kind:kind, tier:t.r, tierName:t.n, grade:g.k, gradeN:g.n, atk:atk, el:el, bonus:bonus,
     name: (el ? t.n+' '+baseName : baseName) + (tail ? ' ['+tail+']' : ''), ic:KIND[kind].ic };
 }
+/* ---------- armor (갑옷) ----------
+   모든 직업이 함께 입는 공용 장비이고, 슬롯은 하나뿐이다(S.armor).
+   티어마다 여러 벌의 갑옷이 섞여 나오고, 등급(일반·희귀·영웅)이 오르면
+   방어력(DEF)과 추가 스탯이 함께 오른다. 전설 등급은 전설 갑옷 몫이다. */
+const ARMOR_TIERS=[
+  {n:'낡은',   def:2,  opts:0, g:0},
+  {n:'단단한', def:4,  opts:1, g:0},
+  {n:'강철',   def:6,  opts:1, g:1},
+  {n:'룬',     def:8,  opts:2, g:2},
+  {n:'심연',   def:11, opts:2, g:2}
+];
+/* bias: 그 옷이 잘 붙는 스탯 (로브=지능, 망토·가죽=민첩, 판금=힘, 외투=운) */
+const ARMOR_STYLES=[
+  [ {n:'낡은 가죽 조끼',bias:'agi'}, {n:'때묻은 누더기 덧옷',bias:'str'},
+    {n:'여행자의 낡은 외투',bias:'luck'}, {n:'수습생의 로브',bias:'int'} ],
+  [ {n:'단단한 사슬 갑옷',bias:'str'}, {n:'사냥꾼의 가죽옷',bias:'agi'},
+    {n:'견습 마법사의 로브',bias:'int'}, {n:'비늘 조끼',bias:'str'},
+    {n:'여행자의 두꺼운 외투',bias:'luck'} ],
+  [ {n:'강철 흉갑',bias:'str'}, {n:'그림자 망토',bias:'agi'},
+    {n:'룬 직조 로브',bias:'int'}, {n:'비늘 갑주',bias:'agi'},
+    {n:'기사단 사슬갑옷',bias:'str'}, {n:'별읽는 외투',bias:'luck'} ],
+  [ {n:'룬 수호 갑주',bias:'str'}, {n:'밤그림자 망토',bias:'agi'},
+    {n:'은빛 비늘 갑주',bias:'agi'}, {n:'현자의 로브',bias:'int'},
+    {n:'순례자의 별빛 외투',bias:'luck'} ],
+  [ {n:'심연의 판금갑',bias:'str'}, {n:'심연의 비단 로브',bias:'int'},
+    {n:'심연의 비늘갑',bias:'agi'}, {n:'별빛 외투',bias:'luck'},
+    {n:'심연의 뼈 갑주',bias:'str'} ]
+];
+const ARMOR_GRADE_UP={ common:{def:0,opts:0}, rare:{def:2,opts:1}, hero:{def:4,opts:2} };
+const LEGEND_ARMORS=[
+  {id:'bastion',    n:'성채의 수호 갑옷',   def:14, bonus:{str:2},         line:'성을 세 번 버틴 판금. 이음새마다 그때의 손길이 남아 있다.'},
+  {id:'frostheart', n:'서리심장 외투',      def:12, bonus:{int:2},         line:'입으면 숨이 하얗게 맺힌다. 주문이 먼저 얼어붙는다.'},
+  {id:'shadowshell',n:'그림자 껍질 망토',   def:12, bonus:{agi:2,luck:1},  line:'빛이 닿지 않는 곳에서만 두께가 생긴다.'},
+  {id:'sunfire',    n:'태양불꽃 흉갑',      def:15, bonus:{str:2,luck:1},  line:'한낮의 열을 그대로 식혀 두었다. 손댈 때마다 미지근하다.'},
+  {id:'moonveil',   n:'달빛 비단 로브',     def:13, bonus:{int:2,agi:1},   line:'달이 기울 때마다 실이 한 올씩 늘어난다.'},
+  {id:'ironvow',    n:'서약의 흑철 갑주',   def:14, bonus:{str:1,int:1,agi:1}, line:'맹세를 어긴 자는 이 무게를 들 수 없다.'},
+  {id:'starfall',   n:'별떨기 비늘갑',      def:13, bonus:{agi:2,str:1},   line:'떨어지는 별의 비늘을 주워 엮었다. 밤에만 조금 따뜻하다.'}
+];
+function mkArmor(tierIdx, opts){
+  opts = opts || {};
+  const ti = clamp(parseInt(tierIdx,10)||0, 0, 4);
+  const t = ARMOR_TIERS[ti];
+  const styles = ARMOR_STYLES[ti] || ARMOR_STYLES[0];
+  const st = (opts.style && styles.filter(function(x){ return x.n === opts.style; })[0]) || pick(styles);
+  /* 등급: 티어의 기본 등급에서, 운이 좋으면 한 단계 올라간다 */
+  let gi = t.g;
+  if(gi < 2 && Math.random() < Math.min(0.30, 0.12 + over('luck')*0.02)) gi += 1;
+  if(opts.gradeUp) gi = clamp(gi + opts.gradeUp, 0, 2);
+  const g = GRADES[gi];
+  const up = ARMOR_GRADE_UP[g.k] || ARMOR_GRADE_UP.common;
+  const def = t.def + up.def + ((up.def > 0 && Math.random() < 0.5) ? 1 : 0);
+  const pts = t.opts + up.opts;
+  const bonus = {};
+  if(pts > 0){
+    bonus[st.bias] = 1;
+    const others = STATKEYS.filter(function(k){ return k !== st.bias; });
+    for(let i=1;i<pts;i++){ const k = pick(others); bonus[k] = (bonus[k]||0) + 1; }
+  }
+  return { uid:uid('m'), type:'armor', kind:'armor', tier:ti, tierName:t.n, grade:g.k, gradeN:g.n,
+    style:st.n, def:def, bonus:bonus, ic:'armor', name:st.n };
+}
+function mkLegendArmor(L){
+  if(!L) return null;
+  const bonus = Object.assign({}, L.bonus || {});
+  return { uid:uid('m'), type:'armor', kind:'armor', tier:4, tierName:'전설', grade:'legend', gradeN:'전설',
+    style:L.n, def:L.def, bonus:bonus, legendArmor:L.id, lore:L.line, ic:'armor', name:'[전설] '+L.n };
+}
+function pickLegendArmor(){ return pick(LEGEND_ARMORS); }
+/* 장착 비교용 점수: 방어력이 먼저, 추가 스탯이 뒤를 받친다 */
+function armorScore(a){
+  if(!a) return 0;
+  let b = 0;
+  if(a.bonus) STATKEYS.forEach(function(k){ b += (a.bonus[k]||0); });
+  return (a.def||0) + b*0.5;
+}
+/* 녹일 때 받는 금화 */
+function meltValue(it){
+  if(!it) return 0;
+  if(it.type === 'artifact') return 40 + (it.tier||0)*20;
+  /* 전설 갑옷은 실수로 녹여도 손해가 크지 않게 값을 쳐 준다 */
+  if(it.type === 'armor') return 25 + (it.tier||0)*12 + (it.grade === 'legend' ? 60 : 0);
+  return 20 + (it.tier||0)*10;
+}
+
 function mkPotion(kind){
   const p = POTION[kind] || POTION.heal;
   return { uid:uid('p'), type:'potion', kind:kind, name:p.n, ic:p.ic, desc:p.desc };
@@ -1382,7 +1470,7 @@ function freshRun(){
   return { cls:null, spec:null, node:'origin', steps:0, jobDepth:1,
     base:{str:0,agi:0,int:0,luck:0}, perm:{str:0,agi:0,int:0,luck:0},
     hp:BAL.hpStart, hpMax:BAL.hpStart, mp:BAL.mpStart, mpMax:BAL.mpStart, gold:0,
-    bag:[], weapon:null, artifact:null, skills:[], flags:{}, fight:null, enc:null, ending:null,
+    bag:[], weapon:null, artifact:null, armor:null, skills:[], flags:{}, fight:null, enc:null, ending:null,
     debuffs:{}, seenRooms:{}, seenMons:{}, log:emptyLog(),
     depth:1, route:[], room:null, roomType:null, tunnels:null, dungeon:null, midAt:5, finalAt:10 };
 }
@@ -1398,6 +1486,7 @@ function effOf(st, k){
   let v = (st.base[k]||0) + (st.perm[k]||0);
   if(st.weapon && st.weapon.bonus && st.weapon.bonus[k]) v += st.weapon.bonus[k];
   if(st.artifact && st.artifact.bonus && st.artifact.bonus[k]) v += st.artifact.bonus[k];
+  if(st.armor && st.armor.bonus && st.armor.bonus[k]) v += st.armor.bonus[k];
   return Math.max(0, v);
 }
 function eff(k){ return effOf(S, k); }
@@ -1428,6 +1517,7 @@ function defPower(){
   let d = 0;
   if(S.spec === 'bulwark') d += 4;
   if(S.weapon && S.weapon.kind === 'shield') d += 3 + Math.min(4, S.weapon.tier || 0);
+  if(S.armor && S.armor.def) d += S.armor.def;
   return d;
 }
 /* 최대치가 늘면 늘어난 만큼만 현재치가 따라 오른다(전직 보너스와 같은 규칙). */
@@ -1513,11 +1603,21 @@ function logPush(kind, entry){
   if(arr.length > 60) arr.shift();
 }
 function uniq(a){ const out=[]; (a||[]).forEach(function(x){ if(out.indexOf(x) < 0) out.push(x); }); return out; }
+/* 받침이 있는 글자로 끝나는지 (을/를 고를 때) */
+function hasBatchim(s){
+  const t = String(s||'').trim(); if(!t) return false;
+  const c = t.charAt(t.length-1), code = c.charCodeAt(0);
+  if(code < 0xac00 || code > 0xd7a3) return false;
+  return ((code - 0xac00) % 28) !== 0;
+}
 /* 희귀·영웅·전설 장비는 모험 기록에 남긴다 */
 function logRare(it){
   if(!it) return;
   if(it.type === 'weapon' && (it.grade === 'rare' || it.grade === 'hero' || it.grade === 'legend')){
     const nm = it.legend ? it.name : ((gradeOf(it) ? gradeOf(it).n : '') + ' ' + (it.tierName||'') + ' ' + (KIND[it.kind] ? KIND[it.kind].n : ''));
+    logPush('rare', { d:S.depth, n:nm });
+  } else if(it.type === 'armor' && (it.grade === 'rare' || it.grade === 'hero' || it.grade === 'legend')){
+    const nm = it.grade === 'legend' ? it.name : (gradeOf(it).n + ' ' + it.name);
     logPush('rare', { d:S.depth, n:nm });
   } else if(it.type === 'artifact' && (it.tier || 0) >= 1){
     logPush('rare', { d:S.depth, n:artShort(it) });
@@ -1664,6 +1764,10 @@ function makeItem(spec){
     if(!isNaN(wt)) return weaponDrop(wt, wt);
   }
   if(p[0]==='artifact') return mkArtifact(parseInt(p[1]||'0',10));
+  if(p[0]==='armor'){
+    const at = parseInt(p[1]||'1',10);
+    return armorDrop(isNaN(at)?1:at, isNaN(at)?1:at);
+  }
   return null;
 }
 function addRewards(list){
@@ -1679,29 +1783,31 @@ function rollLoot(band){
     return Math.random() < lootLuck() ? make() : gold;
   }
   if(band === 'search'){
-    if(bare || r < 0.62) return weaponDrop(1,2);
+    if(bare) return weaponDrop(1,2);
+    if(r < 0.62) return gearDrop(1,2);
     if(r < 0.80) return mkPotion(pick(['heal','mana','str','agi','int','luck']));
     if(r < 0.92) return mkPotion(pick(['antidote','bandage','burnsalve']));
     return luckGold({ gold: rr(30,60) }, function(){ return mkPotion(pick(['heal','mana','str','agi','int','luck'])); });
   }
   if(band === 'boss'){
     if(r < 0.3) return mkArtifact(2);
-    if(r < 0.7) return weaponDrop(3,4);
+    if(r < 0.7) return gearDrop(3,4);
     if(r < 0.84) return mkPotion(pick(['str','agi','int','luck','heal','panacea']));
     if(r < 0.92) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
     return luckGold({ gold: rr(120,180) }, function(){ return mkPotion(pick(['str','agi','int','luck','heal','panacea'])); });
   }
   /* 서장 루트 사건의 자루·주머니: 장비가 나올 때가 있고 아닐 때가 있다 */
   if(band === 'route'){
-    if(r < 0.6) return weaponDrop(1,2);
+    if(r < 0.6) return gearDrop(1,2);
     if(r < 0.85) return mkPotion(pick(['heal','mana','luck','agi','str','int']));
     return luckGold({ gold: rr(20,45) }, function(){ return mkPotion(pick(['heal','mana','luck','agi','str','int'])); });
   }
   const hi = band === 'golem';
-  if(bare ? r < 0.8 : r < 0.58) return weaponDrop(hi?2:1, hi?4:3);
+  if(bare) return weaponDrop(hi?2:1, hi?4:3);
+  if(r < 0.58) return gearDrop(hi?2:1, hi?4:3);
   if(r < 0.76) return mkPotion(pick(['heal','heal','mana','str','agi','int','luck']));
   if(r < 0.88) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
-  return luckGold({ gold: hi ? rr(60,110) : rr(25,50) }, function(){ return weaponDrop(hi?2:1, hi?4:3); });
+  return luckGold({ gold: hi ? rr(60,110) : rr(25,50) }, function(){ return gearDrop(hi?2:1, hi?4:3); });
 }
 function weaponDrop(minT, maxT){
   /* 운: 높은 등급이 나올 확률과 전설 무기 확률이 조금 올라간다 */
@@ -1719,6 +1825,21 @@ function weaponDrop(minT, maxT){
   if(t < 4 && maxT >= 2 && Math.random() < Math.min(0.5, lk*0.03)) t += 1;   /* 한 단계 위 등급 */
   if(t >= 4 && Math.random() > 0.2 + Math.min(0.15, lk*0.01)) t = 3;      /* 전설은 귀하게 */
   return mkWeapon(kind, t);
+}
+function armorDrop(minT, maxT){
+  /* 운: 등급과 전설 갑옷 확률이 조금 올라간다 */
+  const lk = over('luck');
+  if(maxT >= 3 && Math.random() < 0.10 + Math.min(0.08, lk*0.006)){
+    return mkLegendArmor(pickLegendArmor());
+  }
+  let t = rr(minT, maxT);
+  if(t < 4 && maxT >= 2 && Math.random() < Math.min(0.5, lk*0.03)) t += 1;   /* 한 단계 위 등급 */
+  if(t >= 4 && Math.random() > 0.25) t = 3;
+  return mkArmor(t);
+}
+/* 장비 드랍: 무기와 갑옷이 7:3쯤으로 섞인다 */
+function gearDrop(minT, maxT){
+  return Math.random() < 0.30 ? armorDrop(minT, maxT) : weaponDrop(minT, maxT);
 }
 function applyLoot(loot){
   if(!loot) return { gains:[], gold:0 };
@@ -2269,6 +2390,14 @@ const ROOMS = {
         result:'금화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
       { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, items:['weapon:2'],
         result:'상인이 천 아래에서 무기를 꺼낸다. “이건 좀 쓸 만해. 원래 주인은 필요 없어졌지.”' },
+      { label:'갑옷을 산다 (금화 70)', need:{ gold:70 }, gold:-70, items:['armor:2'],
+        result:'상인이 천 아래에서 갑옷 한 벌을 꺼내 먼지를 털어 준다. “이 정도면 웬만한 이빨은 막아. 값은 바가지가 아니야.”' },
+      { label:'전설 갑옷을 산다 (금화 200)', hide:function(s){ return (s.depth||1) < 4; },
+        need:{ gold:200 }, gold:-200, extraTags:[['plus','전설 갑옷 · 가방으로']],
+        onPick:function(){
+          const A = pickLegendArmor();
+          return { text:'상인이 좌판 밑에서 두꺼운 보자기를 꺼내 한 겹씩 열어 보인다. “이건 안 보여 주는 물건인데, 오늘은 봐줄게.” '+A.n+(hasBatchim(A.n)?'이':'가')+' 나온다.', items:[mkLegendArmor(A)] };
+        } },
       { label:'유물을 산다 (금화 90)', need:{ gold:90 }, gold:-90, items:['artifact:1'], extraTags:[['req','법사용']],
         result:'상인이 유물 하나를 내민다. 법사가 아니면 무게만 무겁다. “법사한테 팔면 되지 뭐.”' },
       { label:'해독제와 붕대를 산다 (금화 25)', need:{ gold:25 }, gold:-25, items:['potion:antidote','potion:bandage'], extraTags:[['plus','상태이상 해제']],
@@ -2285,13 +2414,12 @@ const ROOMS = {
           if(!L) return { text:'상인이 어깨를 으쓱한다. “아직 그런 물건은 없어. 결말을 하나 보고 오라고.”' };
           return { text:'상인이 천 아래에서 천을 한 겹 더 걷어 낸다. “이게 진짜야. 값은 비싸지만, 이런 건 자주 안 나와.” '+L.n+'을(를) 받아 든다.', items:[mkLegend(L)] };
         } },
-      { label:'가방의 남는 장비를 판다', hide:function(){ return !S.bag.some(function(x){ return x.type==='weapon'||x.type==='artifact'; }); },
+      { label:'가방의 남는 장비를 판다', hide:function(){ return !S.bag.some(function(x){ return x.type==='weapon'||x.type==='armor'||x.type==='artifact'; }); },
         extraTags:[['plus','녹이기보다 1.5배 금화']],
         onPick:function(){
           let tot = 0, cnt = 0;
           S.bag = S.bag.filter(function(x){
-            if(x.type==='weapon'){ tot += 30 + (x.tier||0)*15; cnt++; return false; }
-            if(x.type==='artifact'){ tot += 60 + (x.tier||0)*30; cnt++; return false; }
+            if(x.type==='weapon' || x.type==='armor' || x.type==='artifact'){ tot += Math.round(meltValue(x)*1.5); cnt++; return false; }
             return true;
           });
           S.gold += tot;
@@ -2512,14 +2640,24 @@ function startRun(){
   S.midAt = 5; S.finalAt = 10 + rnd(3);   /* 이 던전이 몇 겹인지는 처음에 아무도 모른다 */
 }
 function autoEquipBest(){
+  let out = null;
   let best = -1;
   S.bag.forEach(function(it, i){ if(it.type === 'weapon' && canEquip(it) && (best < 0 || it.atk > S.bag[best].atk)) best = i; });
-  if(best < 0) return null;
-  if(S.weapon && S.bag[best].atk <= S.weapon.atk) return null;
-  const nextW = S.bag.splice(best,1)[0];
-  if(S.weapon) S.bag.push(S.weapon);
-  S.weapon = nextW;
-  return S.weapon;
+  if(best >= 0 && (!S.weapon || S.bag[best].atk > S.weapon.atk)){
+    const nextW = S.bag.splice(best,1)[0];
+    if(S.weapon) S.bag.push(S.weapon);
+    S.weapon = nextW;
+    out = nextW;
+  }
+  /* 갑옷: 비어 있거나 지금 입은 것보다 단단한 것이 있으면 걸친다 */
+  let ba = -1;
+  S.bag.forEach(function(it, i){ if(it.type === 'armor' && (ba < 0 || armorScore(it) > armorScore(S.bag[ba]))) ba = i; });
+  if(ba >= 0 && armorScore(S.bag[ba]) > armorScore(S.armor)){
+    const nextA = S.bag.splice(ba,1)[0];
+    if(S.armor) S.bag.push(S.armor);
+    S.armor = nextA;
+  }
+  return out;
 }
 function promote(k){
   const c = CLASSES[k]; if(!c) return;
@@ -3198,7 +3336,7 @@ function finishChoice(o){
   S.steps++;
   if(S.hp <= 0){ finishEnding('ash'); return; }
   const eq = autoEquipBest();
-  if(eq) o.text += ' '+eq.name+'이(가) 손에 들어왔다.';
+  if(eq) o.text += ' ' + eq.name + (eq.type === 'armor' ? ((hasBatchim(eq.name) ? '을' : '를') + ' 걸쳤다.') : '이(가) 손에 들어왔다.');
   syncVitals(null);   /* 장비·스탯 변동 뒤 현재치를 최대치 안으로 맞춘다 */
   if(o.pre){ const t = tickDebuffs(o.pre); if(t) o.text += t; }
   if(S.hp <= 0){ finishEnding('ash'); return; }
@@ -3437,6 +3575,7 @@ function loadRun(){
     if(!o || !o.node) return null;
     if(!NODES[o.node] && !PLAY_NODES[o.node]) return null;
     o.bag = o.bag || []; o.flags = o.flags || {}; o.skills = o.skills || [];
+    o.armor = (o.armor && o.armor.type === 'armor') ? o.armor : null;   /* 갑옷 슬롯은 나중에 생겼다 */
     o.debuffs = o.debuffs || {};
     Object.keys(o.debuffs).forEach(function(k){ if(!DEBUFFS[k] || !(o.debuffs[k] > 0)) delete o.debuffs[k]; });
     o.seenRooms = o.seenRooms || {}; o.seenMons = o.seenMons || {};
@@ -3554,15 +3693,18 @@ function plate(){
     ? (gradeTag(S.weapon)+'<span class="wn">'+S.weapon.name+'</span>')
     : '<span class="wn empty">맨손</span>';
   const art = S.artifact ? '<span class="wt">'+artShort(S.artifact)+'</span>' : '';
+  const arm = S.armor
+    ? (gradeTag(S.armor)+'<span class="wn">'+S.armor.name+'</span>')
+    : '<span class="wn empty">없음</span>';
   return '<div class="plate2">'
    +'<div class="drow"><span class="dnow">제 '+(S.depth||1)+'심층</span><span class="dmid">'+S.steps+'걸음</span><span class="dcls">'+classLabel()+'</span></div>'
    +'<div class="vrow">'
    +'<div class="vbar2 '+(hpPct<=30?'low':'hp')+'"><span class="vk">HP</span><span class="track"><i style="width:'+hpPct+'%"></i></span><span class="vn">'+Math.round(S.hp)+'/'+hpMaxEff()+'</span></div>'
    +'<div class="vbar2 mp"><span class="vk">MP</span><span class="track"><i style="width:'+mpPct+'%"></i></span><span class="vn">'+Math.round(S.mp)+'/'+mMax+'</span></div>'
    +'</div>'
-   +'<div class="srow">'+cells+'<span class="gold2">◈ '+S.gold+'</span></div>'
+   +'<div class="srow">'+cells+'<span class="st2 st-def" title="방어력 · 받는 피해를 이만큼 줄인다">DEF<b>'+defPower()+'</b></span><span class="gold2">◈ '+S.gold+'</span></div>'
    +debuffRow()
-   +'<div class="wrow" data-a="bag" role="button" tabindex="0" title="가방에서 장비 스탯 보기" style="cursor:pointer">'+wep+art+'</div>'
+   +'<div class="wrow" data-a="bag" role="button" tabindex="0" title="가방에서 장비 스탯 보기" style="cursor:pointer">'+wep+art+'<span class="wsep" aria-hidden="true"></span><span class="wlab">갑옷</span>'+arm+'</div>'
    +'</div>';
 }
 
@@ -3784,6 +3926,9 @@ function lastBox(){
     if(it.type === 'weapon'){
       const b = bonusText(it);
       label += ' <small style="opacity:.82">(ATK '+it.atk+(b && b !== '추가 옵션 없음' ? ' · '+b : '')+')</small>';
+    } else if(it.type === 'armor'){
+      const b = bonusText(it);
+      label += ' <small style="opacity:.82">(DEF '+it.def+(b && b !== '추가 옵션 없음' ? ' · '+b : '')+')</small>';
     } else if(it.type === 'artifact'){
       label += ' <small style="opacity:.82">('+artDesc(it)+')</small>';
     }
@@ -3910,6 +4055,12 @@ function itemRow(it, equipped){
       + '<div class="act">'+(equipped ? '<span class="tg">장착 중</span>'
         : ((ok ? '<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button> ' : '')
           + '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">녹이기 (+'+(20+it.tier*10)+'금화)</button>'))+'</div>';
+  } else if(it.type === 'armor'){
+    body = '<div class="d">'+gradeTag(it)+'갑옷 · DEF '+it.def+' · '+bonusText(it)+'</div>'
+      + (it.lore ? '<div class="lore">'+it.lore+'</div>' : '')
+      + '<div class="act">'+(equipped ? '<span class="tg">장착 중</span>'
+        : ('<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button> '
+          + '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">녹이기 (+'+meltValue(it)+'금화)</button>'))+'</div>';
   } else if(it.type === 'artifact'){
     const ok = S.cls === 'mage';
     body = '<div class="d">'+artDesc(it)
@@ -3931,6 +4082,7 @@ function itemRow(it, equipped){
 function openBag(){
   const artifacts = S.bag.filter(function(i){ return i.type==='artifact'; });
   const weapons = S.bag.filter(function(i){ return i.type==='weapon'; });
+  const armors = S.bag.filter(function(i){ return i.type==='armor'; });
   const potions = S.bag.filter(function(i){ return i.type==='potion'; });
   const keys = S.bag.filter(function(i){ return i.type==='key'; });
   const skills = (S.skills||[]).map(function(id){
@@ -3946,6 +4098,9 @@ function openBag(){
    +(S.weapon ? itemRow(S.weapon, true) : '<p class="empty-note">맨손</p>')
    +(S.artifact ? itemRow(S.artifact, true)
       : '<p class="empty-note">'+(S.cls==='mage'?'유물 칸 비어 있음 (법사 전용)':'유물 칸 잠김 — 법사 전용')+'</p>')
+   +(S.armor ? itemRow(S.armor, true) : '<p class="empty-note">갑옷 칸 비어 있음 — 뭘 입어야 할지 모른다</p>')
+   +'<div class="sechead">갑옷 ('+armors.length+')</div>'
+   +(armors.length ? '<div class="baglist">'+armors.map(function(i){ return itemRow(i,false); }).join('')+'</div>' : '<p class="empty-note">없음</p>')
    +'<div class="sechead">유물 ('+artifacts.length+')</div>'
    +(S.cls!=='mage' ? '<p class="empty-note">법사만 장착할 수 있는 유물입니다.</p>' : '')
    +(artifacts.length ? '<div class="baglist">'+artifacts.map(function(i){ return itemRow(i,false); }).join('')+'</div>' : '<p class="empty-note">없음</p>')
@@ -3971,7 +4126,7 @@ function openHelp(){
    +'<div class="cx"><div class="g">5</div><div class="info"><div class="n">전투 요령</div><div class="hint">공격은 판정에 실패해도 일부 피해를 줄 수 있다. 방어는 반격 피해를 줄이고, 직업 스킬은 MP를 사용한다. 턴마다의 결과는 전투 기록에 쌓이고, 바로 다음 행동을 고를 수 있다. 적의 약점 속성을 맞추면 피해가 증가한다. 보스가 아닌 전투 굴에서는 적이 1~3마리 무리로 나오고, 앞의 한 마리부터 상대한다. 남은 적이 많을수록 반격이 거칠어지고, 무리의 개체는 조금 약하다. 적이 다음에 무엇을 할지(강공격·돌진·마법·독안개)는 전투 화면에 미리 적혀 있으니 방어와 회피로 받아 내면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">6</div><div class="info"><div class="n">상태이상</div><div class="hint">독·화상·출혈에 걸리면 3턴 동안 턴마다 HP가 줄어든다. 상태판에 남은 턴이 뱃지로 붙고, 가방의 해독제·붕대·화상 연고·만능 해독 물약으로 풀거나 샘물에서 씻으면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">7</div><div class="info"><div class="n">직업과 2차 전직</div><div class="hint">힘·민첩·지능·운 중 하나가 15에 도달하면 직업 선택 기회가 열린다. 그 기회를 건너뛰어 무직으로 남아도, 샘물 굴에서 “샘물에 비친 운명을 받아들인다”를 고르거나 유령 상인에게서 전직의 서(금화 50)를 사 가방에서 펼치면 언제든 직업을 고를 수 있다. 직업마다 쓸 수 있는 무기와 스킬이 다르다. 2차 전직은 직업을 고른 뒤 두 겹을 더 내려오거나 주 스탯이 20에 닿으면 따로 열리며, 거기서 싸우는 방식을 정한다. 전사가 지능 10을 넘기면 마검사도 열린다. 전직하면 전사는 최대 HP 120, 법사는 최대 MP 100(2배), 궁수와 도적은 최대 HP 90이 된다. 시작 MP는 50이다.</div></div></div>'
-   +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
+   +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기와 갑옷 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 갑옷은 직업을 가리지 않고 누구나 한 벌만 입을 수 있으며, 갑옷의 방어력(DEF)만큼 적에게 받는 피해가 줄어든다. 더 단단한 갑옷을 주우면 자동으로 갈아입고, 필요 없는 무기·갑옷·유물은 녹여 금화로 바꿀 수 있다(유령 상인에게 팔면 1.5배). 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
    +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
    +'</div><div class="sheet-foot"><button class="btn primary wide" data-a="close">'+((view === 'play' && S.steps > 0) ? '알겠어, 계속한다' : '알겠어, 모험 시작!')+'</button></div>';
   $('modal').hidden = false;
@@ -3983,6 +4138,15 @@ function equipItem(uid){
   const i = S.bag.findIndex(function(x){ return x.uid === uid; });
   if(i < 0) return;
   const it = S.bag[i];
+  /* 갑옷: 모든 직업 공용. 입고 있던 갑옷은 가방으로 돌린다 */
+  if(it.type === 'armor'){
+    S.bag.splice(i,1);
+    if(S.armor) S.bag.push(S.armor);
+    S.armor = it;
+    S.hp = Math.min(S.hp, hpMaxEff()); S.mp = Math.min(S.mp, mpMaxEff());
+    saveRun(); openBag(); render(); toast(it.name+' 착용 · DEF '+it.def);
+    return;
+  }
   if(it.type === 'artifact'){
     if(S.cls !== 'mage'){ toast('법사 전용 유물이다'); return; }
     S.bag.splice(i,1);
@@ -4042,6 +4206,12 @@ function meltItem(uid){
     const g = 40 + it.tier*20;
     S.bag.splice(i,1); S.gold += g;
     saveRun(); openBag(); render(); toast('유물을 녹여 금화 +'+g);
+    return;
+  }
+  if(it.type === 'armor'){
+    const g = meltValue(it);
+    S.bag.splice(i,1); S.gold += g;
+    saveRun(); openBag(); render(); toast('갑옷을 녹여 금화 +'+g);
     return;
   }
   if(it.type !== 'weapon') return;
@@ -4207,7 +4377,7 @@ boot();
 /* test hook */
 try{
   window.__dungeon = {
-    get S(){ return S; }, get last(){ return last; }, get view(){ return view; },
+    get S(){ return S; }, get last(){ return last; }, set last(v){ last = v; }, get view(){ return view; },
     set view(v){ view = v; },
     choose: choose, goto: goto, newRun: newRun, setClass: setClass, eff: eff,
     hpMaxEff: hpMaxEff, mpMaxEff: mpMaxEff, over: over, strAtkBonus: strAtkBonus, intMagicBonus: intMagicBonus,
@@ -4234,6 +4404,10 @@ try{
     addRewards: addRewards, makeItem: makeItem, applyLoot: applyLoot, logPush: logPush,
     LEGENDS: LEGENDS, legendsUnlocked: legendsUnlocked, legendForEnding: legendForEnding,
     mkLegend: mkLegend, pickLegend: pickLegend, weaponDrop: weaponDrop, openCodex: openCodex,
+    mkArmor: mkArmor, armorDrop: armorDrop, gearDrop: gearDrop, armorScore: armorScore,
+    mkLegendArmor: mkLegendArmor, pickLegendArmor: pickLegendArmor, LEGEND_ARMORS: LEGEND_ARMORS,
+    ARMOR_TIERS: ARMOR_TIERS, ARMOR_STYLES: ARMOR_STYLES, meltValue: meltValue, defPower: defPower,
+    autoEquipBest: autoEquipBest, equipItem: equipItem, meltItem: meltItem,
     rollPack: rollPack, TUNE: TUNE,
     logRare: logRare,
     get saveInfo(){ return saveInfo; }, chooseIdx: choose, startRun: startRun, promote: promote, applySpec: applySpec
