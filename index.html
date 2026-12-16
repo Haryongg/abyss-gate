@@ -1678,7 +1678,8 @@ function weaponDrop(minT, maxT){
   }
   const cw = classWeapons();
   const kinds = cw.length ? cw : Object.keys(KIND);
-  const kind = Math.random() < 0.72 ? pick(kinds) : pick(Object.keys(KIND));
+  const clsRate = (S.cls && S.cls !== 'none') ? (S.spec ? 0.95 : 0.90) : 0.72;
+  const kind = Math.random() < clsRate ? pick(kinds) : pick(Object.keys(KIND));
   let t = rr(minT, maxT);
   if(t < 4 && maxT >= 2 && Math.random() < Math.min(0.5, lk*0.03)) t += 1;   /* 한 단계 위 등급 */
   if(t >= 4 && Math.random() > 0.2 + Math.min(0.15, lk*0.01)) t = 3;      /* 전설은 귀하게 */
