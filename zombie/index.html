@@ -857,7 +857,7 @@ const ZONES={
     ]},
   police:{n:'파출소',p:'김포대로 지구대',img:'assets/police.jpg',danger:4,
     sub:'무기고 문이 반쯤 열려 있다. 비에 젖은 테이프가 바닥에 나뒹군다.',
-    reward:'탄약 · 철판 · 무전기 부품',loot:['ammo','plate','radio_part','tape','part','food'],
+    reward:'탄약 · 철판 · 통신 장비 흔적',loot:['ammo','plate','tape','part','food','ammo'],
     scenes:[
       {t:'무기고 선반은 비어 있다. 누군가 먼저 왔다. 바닥에 탄피만 굴러다닌다.',items:{ammo:1}},
       {t:'잠긴 철제 캐비닛. 지렛대나 크로우바가 있으면 열 수 있을 것 같다.',noise:4},
@@ -866,7 +866,7 @@ const ZONES={
       {t:'유리창 밖으로 인영이 지나간다. 발소리가 여럿이다. 문 쪽으로 시선이 쏠린다.',enc:true},
       {t:'당직실 침상 아래에서 비상식량 상자를 찾았다.',items:{food:2}},
       {t:'무기고 안쪽 잠금장치가 반쯤 풀려 있다. 흔들자 철문이 열리고, 안쪽 선반에 권총 한 정과 탄창이 놓여 있다.',items:{pistol:1,ammo:3},noise:10},
-      {t:'충전 거치대에 꽂힌 무전기 배터리 팩. 아직 살아 있다.',items:{battery:1,radio_part:1}}
+      {t:'충전 거치대에 꽂힌 무전기 배터리 팩. 아직 살아 있다.',items:{battery:1,part:1}}
     ]},
   residential:{n:'주택가',p:'김포 3단지 골목',img:'assets/horde.jpg',danger:3,
     reward:'생활용품 · 식량 · 생존자 조우 · 씨앗',loot:['food','cloth','tape','seed','battery','herb'],
@@ -2103,9 +2103,22 @@ function craft(id,fromSheet){
     good('무전 증폭기가 걸렸다 — 구조 신호를 보내면 기다리는 시간이 3턴에서 2턴으로 줄어든다.');
     narr('안테나에 동축을 덧감았다. 잡음이 반듯하게 깎이고, 먼 목소리가 또렷해졌다.');
   }else if(r.id==='radio'){
-    S.radio=true;
-    good('무전기가 잡음을 토해낸다. 주파수가 맞았다. 이제 구조 신호를 보낼 수 있다.');
-    narr('안테나는 빗물통에 묶었다. 옥상 위로 길게 뻗은 철사가 바람에 운다.');
+    if(!compHas('engineer')&&chance(0.25)){
+      const breakKey=chance(0.5)?'radio_part':'part';
+      const refund={};
+      Object.keys(r.req).forEach(k=>{
+        const q=r.req[k]-(k===breakKey?1:0);
+        if(q>0)refund[k]=q;
+      });
+      if(Object.keys(refund).length)apply({items:refund});
+      craftNotice={ok:false,msg:'조립 실수 — '+itemName(breakKey)+' 1개 파손'};
+      warn('조립 실수 — 납땜 중 손이 미끄러져 '+itemName(breakKey)+' 1개가 부서졌다! 부품을 다시 구해와야 한다.');
+      narr('부러진 단자가 바닥으로 떨어졌다. 엔지니어가 있었더라면 실수하지 않았을 텐데.');
+    }else{
+      S.radio=true;
+      good('무전기가 잡음을 토해낸다. 주파수가 맞았다. 이제 구조 신호를 보낼 수 있다.');
+      narr('안테나는 빗물통에 묶었다. 옥상 위로 길게 뻗은 철사가 바람에 운다.');
+    }
   }else{
     const outIt=ITEMS[r.out];
     if(outIt&&outIt.k==='weapon')S.craftWeapon=(S.craftWeapon||0)+1;
@@ -2251,6 +2264,12 @@ function doRadio(){
   if(S.signal>0){sys('이미 신호를 보냈다. 구조가 오고 있다 — 약 '+S.signal+'턴 남았다.');endTurn(0);return;}
   if(secretReady()){
     sys('무전기 옆에 단서 세 개를 펼쳐 두었다 — 병원 기록 · 경찰 수사 파일 · 군수 물자 대장. 구조 대역이 아닌 숫자가 하나 적혀 있다. \u201C비밀 주파수를 맞춘다\u201D로 시도할 수 있다.');
+  }
+  if((S.weather==='rain'&&chance(0.5))||(S.weather==='fog'&&chance(0.25))){
+    narr('무전기 손잡이를 돌렸지만 지직거리는 잡음만 안테나를 타고 돌아온다.');
+    warn(S.weather==='rain'?'폭우로 전파가 꺾여 구조 신호가 잡히지 않았다! 날씨가 개거나 다시 시도해야 한다.':'짙은 안개에 전파가 흩어져 구조 신호가 닿지 않았다. 다시 시도해야 한다.');
+    apply({noise:8});
+    endTurn(1);return;
   }
   narr('무전기 손잡이를 돌리자 잡음이 밀려온다. 주파수를 맞추고, 세 번 호출한다. \u201C여기는 민간인. 생존자 있음.\u201D');
   good('응답이 왔다. 짧고 끊긴 목소리 — \u201C...옥상... 20분...\u201D');
@@ -3838,30 +3857,24 @@ function renderRescue(b){
   top.innerHTML='<div><div class="card-t">📻 현재 진행 상태</div><div class="card-d">'+status+'</div></div>';
   b.appendChild(top);
   const rows=[
-    {n:'무전기 부품',have:rp,need:2,where:'파출소 수색(상황실·거치대) · 옥상 무전기·연기 사건 · 이준호(경찰)'},
-    {n:'고철 부품',have:pt,need:2,where:'공구상가 · 파출소 · 지하주차장 · 폐병동'},
-    {n:'배터리',have:bt,need:1,where:'마트 · 공구상가 · 파출소 · 지하주차장'}
+    {n:'무전기 부품',have:rp,need:2,where:'통신 장비·무전기 본체가 남아 있을 법한 곳이나 옥상 주파수 흔적'},
+    {n:'고철 부품',have:pt,need:2,where:'공구·철제 선반, 차량이나 기계가 남아 있는 곳'},
+    {n:'배터리',have:bt,need:1,where:'비상 전원이 살아 있는 차량·매장·보안실 주변'}
   ];
   rows.forEach(r=>{
     const ok=r.have>=r.need;
     const c=document.createElement('div');c.className='card';
-    c.innerHTML='<div><div class="card-t">'+(ok?'✅ ':'🔍 ')+r.n+' ('+Math.min(r.have,r.need)+'/'+r.need+', 보유 '+r.have+'개)</div><div class="card-d">파밍 장소: '+r.where+'</div></div>';
+    c.innerHTML='<div><div class="card-t">'+(ok?'✅ ':'🔍 ')+r.n+' ('+Math.min(r.have,r.need)+'/'+r.need+', 보유 '+r.have+'개)</div><div class="card-d">힌트: '+r.where+'</div></div>';
     b.appendChild(c);
   });
   if(!S.radio){
     const ready=rp>=2&&pt>=2&&bt>=1;
     const actCard=document.createElement('div');actCard.className='card';
-    actCard.innerHTML='<div><div class="card-t">'+(ready?'부품이 다 모였습니다!':'빠른 이동')+'</div><div class="card-d">'+(ready?'제작 탭에서 무전기 조립을 바로 진행하세요.':'부족한 부품이 잘 나오는 구역으로 이동해 수색할 수 있습니다.')+'</div></div>';
+    actCard.innerHTML='<div><div class="card-t">'+(ready?'부품이 다 모였습니다!':'탐색 준비')+'</div><div class="card-d">'+(ready?'제작 탭에서 무전기 조립을 진행할 수 있습니다. (조립 시 실수로 부품이 부서질 수도 있으니 주의!)':'힌트를 참고해 지도로 구역을 옮겨 수색해 보세요.')+'</div></div>';
     const btn=document.createElement('button');btn.type='button';btn.className='sbtn'+(ready?' go':'');
     if(ready){
       btn.textContent='제작 열기';
       btn.addEventListener('click',()=>openSheet('craft'));
-    }else if(rp<2&&S.zone!=='police'){
-      btn.textContent='파출소로 이동';
-      btn.addEventListener('click',()=>{closeSheet();goZone('police');});
-    }else if((pt<2||bt<1)&&S.zone!=='hardware'){
-      btn.textContent='공구상가로 이동';
-      btn.addEventListener('click',()=>{closeSheet();goZone('hardware');});
     }else{
       btn.textContent='지도 보기';
       btn.addEventListener('click',()=>openSheet('map'));
