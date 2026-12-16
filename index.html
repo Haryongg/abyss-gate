@@ -4034,6 +4034,7 @@ function playView(){
 function topToolsRow(){
   return '<div class="tools">'
    +'<button class="tool" data-a="bag">가방 <b>'+S.bag.length+'</b></button>'
+   +'<button class="tool" data-a="gacha">🎲 뽑기</button>'
    +'<button class="tool" data-a="route">지나온 길</button>'
    +'<button class="tool" data-a="codex">도감</button>'
    +'<button class="tool" data-a="history">기록</button>'
@@ -4427,6 +4428,38 @@ function useHiddenRelic(uid){
  if(!k)return;
  unlockHidden(k);S.bag.splice(i,1);hiddenPromote(k);saveRun();$('modal').hidden=true;render();toast(msg);
 }
+function openGacha(drawn){
+  const cost = 70;
+  const inFight = !!S.fight;
+  const lack = (S.gold||0) < cost;
+  const dis = inFight || lack;
+  const note = inFight ? '전투 중에는 뽑기를 돌릴 수 없다.' : (lack ? '금화가 부족하다 (70 금화 필요).' : '무기 · 갑옷 · 유물 중 1종이 랜덤으로 나온다. (낮은 확률로 전설!)');
+  $('sheet').innerHTML = '<div class="sheet-head"><h3>🎲 랜덤 장비 뽑기</h3><span class="cnt">◈ '+(S.gold||0)+'</span></div>'
+   +'<p class="sheet-sub">'+note+'</p>'
+   +(drawn ? '<div class="sechead">뽑기 결과</div><div class="baglist">'+itemRow(drawn, false)+'</div>' : '')
+   +'<div class="sheet-foot" style="display:flex;gap:8px">'
+     +'<button class="btn wide" data-a="gacharoll" '+(dis?'disabled':'')+'>🎲 뽑기 (금화 '+cost+')</button>'
+     +'<button class="btn" data-a="close">닫기</button>'
+   +'</div>';
+  $('modal').hidden = false;
+}
+function rollGacha(){
+  const cost = 70;
+  if(S.fight){ toast('전투 중에는 뽑을 수 없다'); return; }
+  if((S.gold||0) < cost){ toast('금화가 부족하다'); return; }
+  S.gold -= cost;
+  const d = S.depth || 1;
+  const minT = d >= 10 ? 2 : 1;
+  const maxT = d >= 20 ? 4 : (d >= 6 ? 3 : 2);
+  const r = Math.random();
+  let it = null;
+  if(r < 0.55) it = weaponDrop(minT, maxT);
+  else if(r < 0.90) it = armorDrop(minT, maxT);
+  else it = mkArtifact(d >= 10 ? 2 : 1);
+  if(it){ S.bag.push(it); logRare(it); }
+  saveRun(); render(); openGacha(it);
+  if(it) toast(it.name+' 획득!');
+}
 function useStatReset(uid){
  const i=S.bag.findIndex(function(x){return x.uid===uid;});if(i<0)return;
  S.bag.splice(i,1);beginStatReallocation('스탯 초기화권');
@@ -4561,6 +4594,8 @@ document.addEventListener('click', function(e){
   else if(a === 'ghost'){ openGhostSpectate(); }
   else if(a === 'help'){ openHelp(); }
   else if(a === 'bag'){ openBag(); }
+  else if(a === 'gacha'){ openGacha(null); }
+  else if(a === 'gacharoll'){ rollGacha(); }
   else if(a === 'route'){ openRoute(); }
   else if(a === 'savetitle'){ saveAndTitle(); }
   else if(a === 'restore'){ restorePrev(); }
