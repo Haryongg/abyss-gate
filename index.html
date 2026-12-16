@@ -834,7 +834,7 @@ const SPECS={
       intro:'발밑 돌이 숨을 쉰다. 서 있는 자리가 조금 단단해진다.'}
   ],
   rogue:[
-    {k:'brawl', n:'격투가', tag:'너클 · 연격', weapons:['knuckle','gauntlet'], skills:['flurry','counterstrike'],
+    {k:'brawl', n:'격투가', tag:'너클 · 연격', onlyWeapons:['knuckle','gauntlet'], skills:['flurry','counterstrike'],
       desc:'너클과 건틀렛을 쓴다. 연속 격투와 반격타.',
       intro:'단검을 벗어 던지고 손에 쇠를 감는다. 주먹이 더 정확하다. 몸이 이미 때리는 법을 알고 있다.'},
     {k:'shuriken', n:'표창 도적', tag:'원거리 · 연사', skills:['shuriken','smokebomb'],
@@ -1519,8 +1519,9 @@ function specOf(s){
 function classWeapons(st){
   const s = st || S;
   if(!s.cls || !CLASSES[s.cls]) return [];
-  const w = CLASSES[s.cls].weapons.slice();
   const sp = specOf(s);
+  if(sp && sp.onlyWeapons) return sp.onlyWeapons.slice();
+  const w = CLASSES[s.cls].weapons.slice();
   if(sp && sp.weapons) sp.weapons.forEach(function(k){ if(w.indexOf(k) < 0) w.push(k); });
   return w;
 }
