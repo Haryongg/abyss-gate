@@ -1803,8 +1803,8 @@ function rollLoot(band){
     return luckGold({ gold: rr(20,45) }, function(){ return mkPotion(pick(['heal','mana','luck','agi','str','int'])); });
   }
   const hi = band === 'golem';
-  if(bare) return weaponDrop(hi?2:1, hi?4:3);
-  if(r < 0.58) return gearDrop(hi?2:1, hi?4:3);
+  if(bare && r < 0.8) return weaponDrop(hi?2:1, hi?4:3);
+  if(!bare && r < 0.58) return gearDrop(hi?2:1, hi?4:3);
   if(r < 0.76) return mkPotion(pick(['heal','heal','mana','str','agi','int','luck']));
   if(r < 0.88) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
   return luckGold({ gold: hi ? rr(60,110) : rr(25,50) }, function(){ return gearDrop(hi?2:1, hi?4:3); });
