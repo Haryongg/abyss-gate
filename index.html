@@ -981,8 +981,16 @@ const LEGENDS=[
     line:'심연의 문을 지키다 버려진 검. 날은 무뎠지만 무게가 정직하다.'},
   {id:'ashdagger', base:true, n:'잿더미의 단검', kind:'dagger', atk:22, bonus:{luck:1,agi:1},
     line:'재만 남은 자리에서 주워진 단검. 손에 쥐면 아직 미지근하다.'},
-  {id:'dawnblade', e:'true', n:'성화의 대검', kind:'sword', atk:34, el:'fire', bonus:{str:3,luck:2},
-    line:'꺼졌던 성화의 심지가 검날을 따라 붉게 든다. 빼앗지 않고 부른 자의 손에서만 잡힌다.'},
+  {id:'starorb', base:true, n:'별빛의 보주', kind:'orb', atk:23, el:'arcane', bonus:{int:2},
+    line:'어둠 속에서도 작은 별빛 하나가 안쪽에서 맴도는 수정 보주.'},
+  {id:'guardlongbow', base:true, n:'파수꾼의 장궁', kind:'longbow', atk:23, bonus:{agi:2},
+    line:'문 앞 망루에 걸려 있던 장궁. 시위가 아직 팽팽하다.'},
+  {id:'moonshuriken', base:true, n:'초승달 표창', kind:'shuriken', atk:22, bonus:{agi:1,luck:1},
+    line:'날 끝이 달처럼 휘어 있어 어둠 속에서도 궤적이 꺾인다.'},
+  {id:'ancientgauntlet', base:true, n:'고대의 건틀렛', kind:'gauntlet', atk:24, bonus:{str:1,agi:1},
+    line:'이름 모를 무도가가 남긴 철갑. 주먹을 쥐면 관절에 힘이 붙는다.'},
+  {id:'dawnblade', e:'true', n:'성화의 대검', kind:'greatsword', atk:34, el:'fire', bonus:{str:3,luck:2},
+    line:'꺼졌던 성화의 심지가 대검 날을 따라 붉게 든다. 빼앗지 않고 부른 자의 손에서만 잡힌다.'},
   {id:'frostblade', e:'hidden', n:'심연의 서리검', kind:'sword', atk:32, el:'ice', bonus:{int:2,agi:2},
     line:'계약서의 빈칸에서 길어 올린 얼음. 이름을 지운 자리를 검날이 대신 기억한다.'},
   {id:'breakeraxe', e:'breaker', n:'부순 어깨의 대부', kind:'axe', atk:33, el:'earth', bonus:{str:2,agi:1},
@@ -1006,7 +1014,17 @@ const LEGENDS=[
   {id:'windbow', e:'wind', n:'바람의 신궁', kind:'bow', atk:30, el:'elec', bonus:{agi:4},
     line:'시위를 놓지 않아도 화살이 먼저 날아간다. 바람이 대신 당겨 준다.'},
   {id:'golddagger', e:'gold', n:'황금의 단검', kind:'dagger', atk:26, bonus:{luck:3,int:1},
-    line:'값을 매길 수 없는 것을 값으로 바꾸는 날. 베면 금화 소리가 난다.'}
+    line:'값을 매길 수 없는 것을 값으로 바꾸는 날. 베면 금화 소리가 난다.'},
+  {id:'frostbow', e:'hidden', n:'서리 정령의 장궁', kind:'longbow', atk:31, el:'ice', bonus:{agi:3,int:1},
+    line:'시위를 당기면 숨결이 얼어붙고, 화살은 얼음 결정을 남기며 날아간다.'},
+  {id:'dawnbow', e:'normal', n:'여명의 활', kind:'bow', atk:31, el:'fire', bonus:{agi:3,str:1},
+    line:'성화를 되찾고 나온 날의 첫 햇살을 시위에 감은 활.'},
+  {id:'shadowtwin', e:'breaker', n:'파쇄의 쌍검', kind:'twinblade', atk:30, el:'earth', bonus:{agi:2,luck:2},
+    line:'두 자루가 번갈아 틈을 비집는다. 막아도 다음 날이 곧바로 들어온다.'},
+  {id:'shortcutknuckle', e:'gag', n:'지름길의 강철 너클', kind:'knuckle', atk:30, el:'elec', bonus:{agi:3,luck:2},
+    line:'돌아가는 법을 모르는 주먹. 문도 벽도 한 번에 뚫고 지나간다.'},
+  {id:'abyssknuckle', e:'hidden', n:'심연의 파쇄 너클', kind:'knuckle', atk:31, el:'arcane', bonus:{agi:3,luck:2},
+    line:'계약의 이면에서 건져 올린 검은 너클. 닿는 자리마다 룬이 깨진다.'}
 ];
 function legendForEnding(k){ return LEGENDS.filter(function(L){ return L.e === k; })[0] || null; }
 function legendsUnlocked(){
