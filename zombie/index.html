@@ -3463,7 +3463,10 @@ function buildCause(type,info){
   const raidP=patKey?RAID_PATTERNS[patKey]:null;
   const zoneN=(ZONES[S.zone]||{}).n||S.zone;
   let direct='';
-  if(type==='mutation'){
+  if(DEFEAT_ENDINGS.indexOf(type)<0){
+    /* 이긴 판 — 사망 원인이 아니다 */
+    direct=ENDINGS[type]?(ENDINGS[type].t+' — '+S.day+'일'):('생존 '+S.day+'일');
+  }else if(type==='mutation'){
     direct='감염도 100% — ' + (S.infSrc&&S.infSrc.label?S.infSrc.label+'에서':'번진 상처가') + ' 몸을 넘어쳤다';
   }else if(type==='collapse'){
     direct='방벽 0 — '+(raidP?raidP.n:'습격')+'에 옥상이 뚫렸다';
