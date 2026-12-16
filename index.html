@@ -2383,8 +2383,9 @@ const ROOMS = {
     ] },
 
   merchant:{ type:'riddle', title:'유령 상인', art:'cross',
-    text:['좁은 굴 안에 좌판이 하나 있다. 상인은 반투명하고, 값은 금화로 받는다.',
-          '“물건은 좋아. 환불은 없어. 나도 오래 못 있거든.”'],
+    text:function(){ return ['좁은 굴 안에 좌판이 하나 있다. 상인은 반투명하고, 값은 금화로 받는다.',
+          '“물건은 좋아. 환불은 없어. 나도 오래 못 있거든.”',
+          '💰 현재 보유 금화: '+(S.gold||0)+' 금화']; },
     choices:[
       { label:'회복 물약을 산다 (금화 30)', need:{ gold:30 }, gold:-30, items:['potion:heal','potion:heal'],
         result:'금화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
@@ -3008,8 +3009,10 @@ function activeNode(){
         return copy;
       }) : [];
       const eventText = event ? ['【'+event.title+'】 '+(typeof event.text === 'function' ? event.text() : event.text)] : [];
-      return { act:(TYPE[S.roomType] ? TYPE[S.roomType].n : '굴'), title:r.title,
-        art:(r.type === 'combat' ? (r.art || 'battle') : r.art), text:(r.text||[]).concat(eventText),
+      const baseText = typeof r.text === 'function' ? r.text() : (r.text||[]);
+      const actLabel = S.room === 'merchant' ? ('유령 상인 · 보유 '+(S.gold||0)+' 금화') : (TYPE[S.roomType] ? TYPE[S.roomType].n : '굴');
+      return { act:actLabel, title:r.title,
+        art:(r.type === 'combat' ? (r.art || 'battle') : r.art), text:baseText.concat(eventText),
         choices:function(){ return baseChoices.concat(eventChoices); }, fight:f, room:true };
     }
     return NODES.branch;
