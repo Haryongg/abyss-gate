@@ -989,6 +989,8 @@ const LEGENDS=[
     line:'날 끝이 달처럼 휘어 있어 어둠 속에서도 궤적이 꺾인다.'},
   {id:'ancientgauntlet', base:true, n:'고대의 건틀렛', kind:'gauntlet', atk:24, bonus:{str:1,agi:1},
     line:'이름 모를 무도가가 남긴 철갑. 주먹을 쥐면 관절에 힘이 붙는다.'},
+  {id:'ironfistgauntlet', base:true, n:'무쇠의 파쇄 건틀렛', kind:'gauntlet', atk:25, el:'earth', bonus:{str:2},
+    line:'망치 대신 주먹으로 돌을 깨던 무도가의 건틀렛. 묵직하게 꽂힌다.'},
   {id:'dawnblade', e:'true', n:'성화의 대검', kind:'greatsword', atk:34, el:'fire', bonus:{str:3,luck:2},
     line:'꺼졌던 성화의 심지가 대검 날을 따라 붉게 든다. 빼앗지 않고 부른 자의 손에서만 잡힌다.'},
   {id:'frostblade', e:'hidden', n:'심연의 서리검', kind:'sword', atk:32, el:'ice', bonus:{int:2,agi:2},
@@ -1024,7 +1026,9 @@ const LEGENDS=[
   {id:'shortcutknuckle', e:'gag', n:'지름길의 강철 너클', kind:'knuckle', atk:30, el:'elec', bonus:{agi:3,luck:2},
     line:'돌아가는 법을 모르는 주먹. 문도 벽도 한 번에 뚫고 지나간다.'},
   {id:'abyssknuckle', e:'hidden', n:'심연의 파쇄 너클', kind:'knuckle', atk:31, el:'arcane', bonus:{agi:3,luck:2},
-    line:'계약의 이면에서 건져 올린 검은 너클. 닿는 자리마다 룬이 깨진다.'}
+    line:'계약의 이면에서 건져 올린 검은 너클. 닿는 자리마다 룬이 깨진다.'},
+  {id:'stormknuckle', e:'wind', n:'질풍의 번개 너클', kind:'knuckle', atk:31, el:'elec', bonus:{agi:3,luck:2},
+    line:'바람보다 먼저 주먹이 닿는다. 스치는 순간 작은 번개가 튄다.'}
 ];
 function legendForEnding(k){ return LEGENDS.filter(function(L){ return L.e === k; })[0] || null; }
 function legendsUnlocked(){
