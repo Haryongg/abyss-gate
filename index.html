@@ -2399,8 +2399,12 @@ const ROOMS = {
     choices:[
       { label:'회복 물약을 산다 (금화 30)', need:{ gold:30 }, gold:-30, items:['potion:heal','potion:heal'], next:'room',
         result:'금화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
-      { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, items:['weapon:2'], next:'room',
-        result:'상인이 천 아래에서 무기를 꺼낸다. “이건 좀 쓸 만해. 원래 주인은 필요 없어졌지.”' },
+      { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, next:'room',
+        onPick:function(){
+          const cw = classWeapons();
+          const k = cw.length ? pick(cw) : pick(Object.keys(KIND));
+          return { text:'상인이 천 아래에서 무기를 꺼낸다. “이건 좀 쓸 만해. 원래 주인은 필요 없어졌지.”', items:[mkWeapon(k, 2)] };
+        } },
       { label:'갑옷을 산다 (금화 70)', need:{ gold:70 }, gold:-70, items:['armor:2'], next:'room',
         result:'상인이 천 아래에서 갑옷 한 벌을 꺼내 먼지를 털어 준다. “이 정도면 웬만한 이빨은 막아. 값은 바가지가 아니야.”' },
       { label:'전설 갑옷을 산다 (금화 200)', hide:function(s){ return (s.depth||1) < 4; },
