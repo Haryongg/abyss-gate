@@ -1447,13 +1447,14 @@ function armorScore(a){
   if(a.bonus) STATKEYS.forEach(function(k){ b += (a.bonus[k]||0); });
   return (a.def||0) + b*0.5;
 }
-/* 녹일 때 받는 금화 */
+/* 녹일 때 받는 금화 — 등급(일반·희귀·영웅·전설)마다 차등 (상인 판매는 1.5배) */
 function meltValue(it){
   if(!it) return 0;
-  if(it.type === 'artifact') return 40 + (it.tier||0)*20;
-  /* 전설 갑옷은 실수로 녹여도 손해가 크지 않게 값을 쳐 준다 */
-  if(it.type === 'armor') return 25 + (it.tier||0)*12 + (it.grade === 'legend' ? 60 : 0);
-  return 20 + (it.tier||0)*10;
+  const g = (it.legend || it.grade === 'legend') ? 'legend' : (it.grade || 'common');
+  const gb = g === 'legend' ? 80 : (g === 'epic' ? 35 : (g === 'rare' ? 15 : 0));
+  if(it.type === 'artifact') return 40 + (it.tier||0)*20 + gb;
+  if(it.type === 'armor') return 25 + (it.tier||0)*12 + gb;
+  return 20 + (it.tier||0)*10 + gb;
 }
 
 function mkPotion(kind){
