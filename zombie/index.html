@@ -756,7 +756,7 @@ const ITEMS={
   ebat:{n:'전기 배트',k:'weapon',dmg:26,noise:11,dur:44,shock:0.32,role:'둔기 · 감전 — 맞은 것이 굳는다 · 소리 조금 큼',d:'피해 26 · 감전 · 소음 11'},
   tacvest:{n:'전술 전투 조끼',k:'armor',def:14,dur:56,ward:0.3,flank:0.5,role:'몸통 방어 · 받는 피해 -14 · 감염과 옆구리를 막는다',d:'받는 피해 -14 · 내구 56'},
   medkit:{n:'고급 응급 키트',k:'use',use:'medkit',d:'체력 +45 · 감염 -20 (의사·수의사의 손)'},
-  ration:{n:'보존 식량 팩',k:'use',use:'ration',d:'포만감 +30 · 수분 +15 · 체력 +6'}
+  ration:{n:'보존 식량 팩',k:'use',use:'ration',d:'포만감 +55 · 수분 +20 · 체력 +12'}
 };
 const itemName=id=>ITEMS[id]?ITEMS[id].n:id;
 
@@ -784,8 +784,8 @@ const RECIPES=[
     d:'습격 파상마다 압박 감소 · 돌파 피해 -6. 철판에 전류를 흘려 계단을 막는다.'},
   {id:'medkit',out:'medkit',n:'고급 응급 키트',ic:'🩺',need:['doctor','vet'],req:{bandage:2,herb:2,alcohol:1},cat:'전용',
     d:'체력 +45 · 감염도 -20. 의사나 수의사가 있어야 조합할 수 있다.'},
-  {id:'ration',out:'ration',n:'보존 식량 팩',ic:'🥫',need:['chef'],req:{food:3,tape:1,alcohol:1},cat:'전용',
-    d:'포만감 +30 · 수분 +15 · 체력 +6. 식량을 압착해 밀봉했다.'},
+  {id:'ration',out:'ration',n:'보존 식량 팩',ic:'🥫',need:['chef'],req:{food:2,tape:1},cat:'전용',
+    d:'포만감 +55 · 수분 +20 · 체력 +12. 식량 2개를 압착해 효율을 끌어올렸다.'},
   {id:'tacvest',out:'tacvest',n:'전술 전투 조끼',ic:'🎯',need:['sfs'],req:{plate:3,cloth:2,tape:2},cat:'전용',tier:2,
     d:'받는 피해 -14 · 내구 56 · 감염 방어 30% · 옆구리 습격 피해 반감. 작업대 필요.'},
   {id:'amp',n:'무전 증폭기',ic:'📡',need:['engineer'],req:{radio_part:1,part:2,battery:1},cat:'전용',atShelter:true,
@@ -1893,7 +1893,7 @@ function doEat(text){
   if(have('ration')>0&&/보존|식량\s*팩/.test(t)){
     addItem('ration',-1);
     narr('보존 식량 팩의 봉인을 뜯었다. 압착된 한 끼가 생각보다 묵직하다. 물 한 모금과 함께 넘기면 배가 오래 간다.');
-    logEntry('good','한 끼가 아주 길게 간다.',apply({food:30,water:15,hp:6}));
+    logEntry('good','한 끼가 아주 길게 간다.',apply({food:55,water:20,hp:12}));
     endTurn(1);return;
   }
   if(have('food')<=0){narr('가방을 뒤졌다. 부스러기만 손에 묻는다. 식량이 떨어졌다.');apply({hp:-2});endTurn(1);return;}
@@ -4289,7 +4289,7 @@ function renderHelp(b){
       '<b>엔지니어 윤서진</b> — 📡 무전 증폭기(구조 신호 대기 3턴 → 2턴). 시설 재료 절약, 제작 실수 없음.',
       '<b>특전사 백승우</b> — 🎯 전술 전투 조끼(방어 14). 습격 시작 압박 -8, 기습 피해 반감.',
       '<b>외과의 도현우 · 수의사 송유진</b> — 🩺 고급 응급 키트(체력 +45 · 감염 -20).',
-      '<b>요리사 정하은</b> — 🥫 보존 식량 팩(포만감 +30 · 수분 +15). 동료 식량 하루 -1.',
+      '<b>요리사 정하은</b> — 🥫 보존 식량 팩(포만감 +55 · 수분 +20 · 체력 +12). 동료 식량 하루 -1.',
       '<b>목수 임성민</b> — 🔨 강화 버팀목(방벽 한도 +30). 방벽 보강·수리 +80%.',
       '제작 탭 맨 위 [전용] 칸에 잠금이 보인다 — 필요한 직업과 이름이 같이 적혀 있다.'
     ]},
