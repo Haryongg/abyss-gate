@@ -3280,8 +3280,8 @@ function newDay(){
     story(PACING.late.line);
     sys('19일차부터는 연속된 밤에도 습격이 온다. 안개·한파와 겹치면 위험도가 크게 오른다. 구조를 부를 시점을 정하라.');
   }
-  /* 30일을 채웠다 — 버티기 엔딩 */
-  if(S.day>=SURVIVE_DAYS){
+  /* 30일을 채웠다 — 버티기 엔딩 (구조 신호가 이미 떠 있으면 헬기 착륙을 기다린다) */
+  if(S.day>=SURVIVE_DAYS&&S.signal<=0){
     story('서른 번째 아침. 도시는 여전히 조용하고, 너는 여전히 살아 있다. 누구도 이 밤을 세어 주지 않았지만 오늘 아침은 다르다.');
     good('생존 '+SURVIVE_DAYS+'일을 채웠다 — 버텨 낸 사람의 옥상.');
     endGame('endure');
