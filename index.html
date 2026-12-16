@@ -220,6 +220,19 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .vital.hp .vbar i{background:linear-gradient(90deg, color-mix(in srgb,var(--hp) 70%, #000 10%), var(--hp))}
 .vital.mp .vbar i{background:linear-gradient(90deg, color-mix(in srgb,var(--mp) 70%, #000 10%), var(--mp))}
 .vital .vn{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-2);min-width:64px;text-align:right;flex:0 0 auto}
+.sticky-hud{position:sticky;top:6px;z-index:30;display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:11px;
+  background:color-mix(in srgb,var(--panel) 92%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid color-mix(in srgb,var(--gold) 40%, var(--line));box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.sh-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.sh-bar{display:flex;align-items:center;gap:6px;min-width:0}
+.sh-bar .vk{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--ink-3);flex:0 0 auto}
+.sh-bar .vbar{height:6px}
+.sh-bar .vn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-1);flex:0 0 auto}
+.sh-foe{display:flex;align-items:center;gap:6px;padding-top:3px;border-top:1px dashed color-mix(in srgb,var(--line-2) 55%, transparent)}
+.sh-foe .fn{font-size:11px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%}
+.sh-foe .vbar{height:6px}
+.sh-foe .vbar i{background:linear-gradient(90deg, #b83b3b, #e06a4a)}
+.sh-foe .vn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-2);flex:0 0 auto}
 .vital.low .vn{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .st{position:relative;min-width:0;padding:5px 6px 6px;border-radius:10px;background:var(--panel-2);border:1px solid color-mix(in srgb,var(--line-2) 45%, transparent)}
@@ -3539,12 +3552,29 @@ function dungeonBanner(){
   return '<div class="dungeon-banner"><span aria-hidden="true">✦</span><span><b>'+d.name+'</b><small>'+d.tag+' · '+d.effect+'</small></span></div>';
 }
 
+function stickyHud(){
+  if(!S.fight) return '';
+  const f = S.fight;
+  const hm = hpMaxEff(), mm = mpMaxEff();
+  const hpP = clamp(Math.round((S.hp / Math.max(1,hm)) * 100), 0, 100);
+  const mpP = clamp(Math.round((S.mp / Math.max(1,mm)) * 100), 0, 100);
+  const foP = clamp(Math.round((f.hp / Math.max(1,f.hpMax)) * 100), 0, 100);
+  return '<div class="sticky-hud" aria-label="전투 상태 고정 바">'
+    +'<div class="sh-row">'
+      +'<div class="sh-bar vital hp"><span class="vk">HP</span><span class="vbar"><i style="width:'+hpP+'%"></i></span><span class="vn">'+S.hp+'/'+hm+'</span></div>'
+      +'<div class="sh-bar vital mp"><span class="vk">MP</span><span class="vbar"><i style="width:'+mpP+'%"></i></span><span class="vn">'+S.mp+'/'+mm+'</span></div>'
+    +'</div>'
+    +'<div class="sh-foe"><span class="fn">'+f.name+'</span><span class="vbar"><i style="width:'+foP+'%"></i></span><span class="vn">'+Math.max(0,f.hp)+'/'+f.hpMax+'</span></div>'
+  +'</div>';
+}
+
 function playView(){
   const node = activeNode();
   const fightOn = !!(S.fight && S.fight.log && S.fight.log.length);
   const tex = (node.text||[]).map(function(t){ return '<p>'+t+'</p>'; }).join('');
   return '<section class="play">'
    +'<div class="panel play-panel">'
+   +(S.fight ? stickyHud() : '')
    +plate()
    +topToolsRow()
    +dungeonBanner()
