@@ -2888,7 +2888,8 @@ function branchNode(){
     return { act:'최종 보스의 문', title:'벽 전체가 눈 하나', art:'eye',
       text:['문을 넘자 벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.',
             '“이름을 가진 자는 지나가지 못한다.” 문이 스스로 열린다.',
-            '여기까지 오면서 몇 번이나 길이 갈라졌는지 이제는 셀 수 없다. 이 문 너머가 끝이다.' + (endLeft === 0 ? ' 더 돌아갈 샛길은 없다 — 이제 들어가야 한다.' : '')],
+            '여기까지 오면서 몇 번이나 길이 갈라졌는지 이제는 셀 수 없다. 이 문 너머가 끝이다.' + (endLeft === 0 ? ' 더 돌아갈 샛길은 없다 — 이제 들어가야 한다.' : '')]
+           .concat(endUsed > 0 ? ['⚠️ 파밍 '+endUsed+'턴 동안 문 너머의 기운이 짙어졌다 — 보스 체력 +'+(endUsed*6)+'% · 공격력 +'+endUsed] : []),
       choices:ch };
   }
   if(d >= midAt && !S.flags.midDone && !S.flags.inDetour){
@@ -2912,7 +2913,9 @@ function branchNode(){
     }
     return { act:'중간 보스의 문', title:'느린 심장', art:'golem',
       text:['굴이 넓어지고, 철문 하나가 남는다. 안쪽에서 느린 심장 소리.',
-            '모든 길이 여기로 모이는 것 같다. 이 문을 지나야 아래로 내려갈 수 있다.' + (midLeft === 0 ? ' 주변 샛길은 다 훑었다 — 이제 철문을 열어야 한다.' : '')].concat(S.cls === 'none' ? ['아직 직업이 없다. 이름 없는 자에게 이 문은 무겁다 — 성장으로 스탯 하나를 15까지 올려 직업을 고르거나, 샘물 굴에서 샘물에 비친 운명을 받아들이거나, 유령 상인의 전직의 서를 가방에서 펼치는 것도 방법이다.'] : []),
+            '모든 길이 여기로 모이는 것 같다. 이 문을 지나야 아래로 내려갈 수 있다.' + (midLeft === 0 ? ' 주변 샛길은 다 훑었다 — 이제 철문을 열어야 한다.' : '')]
+           .concat(midUsed > 0 ? ['⚠️ 파밍 '+midUsed+'턴 동안 문 너머의 기운이 짙어졌다 — 보스 체력 +'+(midUsed*6)+'% · 공격력 +'+midUsed] : [])
+           .concat(S.cls === 'none' ? ['아직 직업이 없다. 이름 없는 자에게 이 문은 무겁다 — 성장으로 스탯 하나를 15까지 올려 직업을 고르거나, 샘물 굴에서 샘물에 비친 운명을 받아들이거나, 유령 상인의 전직의 서를 가방에서 펼치는 것도 방법이다.'] : []),
       choices:ch };
   }
   const tun = S.tunnels || [];
@@ -3415,6 +3418,12 @@ function makeFight(node, id){
   let a0 = (f.atk ? f.atk[0] : 4) + bonus;
   let a1 = (f.atk ? f.atk[1] : 8) + bonus;
   if(f.trait === 'fast'){ a0 += 2; a1 += 2; }
+  const bossFarm = id === 'golem' ? ((S.flags && S.flags.midFarmUsed) || 0) : (id === 'finalboss' ? ((S.flags && S.flags.endFarmUsed) || 0) : 0);
+  if(bossFarm > 0){
+    hp = Math.round(hp * (1 + bossFarm * 0.06));
+    a0 += bossFarm;
+    a1 += bossFarm;
+  }
   /* 보스가 아닌 전투는 매번 같은 싸움이 아니게: 기습·수호자·정예·엇박 전장 */
   let encounter = 'normal';
   if(!f.boss){
