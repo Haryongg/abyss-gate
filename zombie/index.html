@@ -1210,7 +1210,7 @@ const S={
   fatigue:{},used:{},ending:null,lastScene:{},log:[],started:false,
   event:null,evHist:[],evCool:0,evCount:0,
   weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
-  ewall:false,amp:false,
+  ewall:0,amp:false,
   diff:'normal',seed:0,seedCode:'',craftWeapon:0,harvest:0,escaped:0
 };
 
@@ -1285,7 +1285,7 @@ function save(){
       kills:S.kills,looted:S.looted,raids:S.raids,lastRaid:S.lastRaid,
       radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started,
       weather:S.weather,secretCall:!!S.secretCall,raid:S.raid,enc:S.enc,
-      diff:S.diff,seed:S.seed,seedCode:S.seedCode,ewall:!!S.ewall,amp:!!S.amp,
+      diff:S.diff,seed:S.seed,seedCode:S.seedCode,ewall:Number(S.ewall)||0,amp:!!S.amp,
       craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,lastCause:S.lastCause||null,replayRun:!!S.replayRun,escape:S.escaped||0
     }));
     localStorage.setItem('zs.bag',JSON.stringify({inv:S.inv,weapon:S.weapon,armor:S.armor}));
@@ -1330,7 +1330,8 @@ function migrate(){
   if(!S.dur||typeof S.dur!=='object')S.dur={weapon:null,armor:null};
   if(!('omen' in S))S.omen=null;
   if(typeof S.secretCall!=='boolean')S.secretCall=false;
-  if(typeof S.ewall!=='boolean')S.ewall=false;
+  if(S.ewall===true)S.ewall=1;
+  else if(typeof S.ewall!=='number')S.ewall=0;
   if(typeof S.amp!=='boolean')S.amp=false;
   if(!DIFFS[S.diff])S.diff='normal';
   if(!S.seedCode)S.seedCode=randSeed();
@@ -2033,8 +2034,9 @@ function craft(id,fromSheet){
     return;
   }
   if(r.atShelter&&S.zone!=='shelter'){craftNotice={ok:false,msg:r.n+'은(는) 은신처에서만 만들 수 있다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
-  if(r.id==='ewall'&&S.ewall){craftNotice={ok:false,msg:'전기 바리케이트는 이미 작동 중이다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
+  if(r.id==='ewall'&&(Number(S.ewall)||0)>=3){craftNotice={ok:false,msg:'전기 바리케이트는 이미 최대 강화(Lv.3) 상태다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
   if(r.id==='amp'&&S.amp){craftNotice={ok:false,msg:'무전 증폭기는 이미 달려 있다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
+  if(r.id==='radio'&&S.radio){craftNotice={ok:false,msg:'무전기는 이미 조립됐다.'};sys(craftNotice.msg);if(fromSheet)renderSheetContent();return;}
   if(r.gear){ repairGear(); craftNotice={ok:true,msg:'장비 손질을 마쳤다.'}; if(fromSheet)renderSheetContent(); return; }
   if(r.tier===2&&facLevel('workbench')<1){
     craftNotice={ok:false,msg:r.n+'은(는) 작업대가 있어야 만들 수 있다 — 거점 탭에서 작업대를 먼저 지어라.'};
@@ -2095,9 +2097,16 @@ function craft(id,fromSheet){
     good('버팀목을 세워 방벽 한도가 '+before+' → '+S.barricadeMax+' 이 되었다.');
     narr('힘을 받는 각도를 아는 손이었다. 판자가 더는 휘지 않는다.');
   }else if(r.id==='ewall'){
-    S.ewall=true;
-    good('전기 바리케이트가 살아났다 — 계단에 전류가 흐른다. 습격마다 웨이브가 무너지고, 뚫려도 피해가 줄어든다.');
-    narr('강태호가 마지막 스위치를 올렸다. 철판에서 낮은 웅웅거림이 시작된다.');
+    S.ewall=(Number(S.ewall)||0)+1;
+    if(S.ewall===1){
+      good('전기 바리케이트(Lv.1)가 살아났다 — 계단에 전류가 흐른다. 습격마다 웨이브가 무너지고, 뚫려도 피해가 줄어든다.');
+      narr('강태호가 마지막 스위치를 올렸다. 철판에서 낮은 웅웅거림이 시작된다.');
+    }else{
+      S.barricadeMax=Math.min(220,S.barricadeMax+10);
+      S.barricade=clamp(S.barricade+15,0,S.barricadeMax);
+      good('전기 바리케이트 Lv.'+S.ewall+' 업그레이드 완료! 방벽 한도 +10 · 방벽 +15 · 전기 저지가 더 강해졌다.');
+      narr('철판에 고압 코일을 덧감았다. 계단을 짚는 것들이 더 멀리 튕겨 나간다.');
+    }
   }else if(r.id==='amp'){
     S.amp=true;
     good('무전 증폭기가 걸렸다 — 구조 신호를 보내면 기다리는 시간이 3턴에서 2턴으로 줄어든다.');
@@ -3063,9 +3072,10 @@ function raidAct(text){
   if(towerDef)r.push=Math.max(0,r.push-towerDef);
   /* 전기 바리케이트 — 웨이브마다 계단에서 무리가 굳는다 */
   if(S.ewall){
-    const cut=6+Math.round(3*compEff('electrician'));
+    const elv=S.ewall===true?1:(Number(S.ewall)||0);
+    const cut=2+elv*4+Math.round(3*compEff('electrician'));
     r.push=Math.max(0,r.push-cut);
-    if(chance(0.3))narr('전기 바리케이트가 짧게 파열음을 토한다. 철판을 짚은 것들이 뒤로 물러난다.');
+    if(chance(0.3+elv*0.1))narr('전기 바리케이트(Lv.'+elv+')가 파열음을 토하며 무리를 튕겨 냈다. (압박 -'+cut+')');
   }
   r.push+=rnd(14,20)+Math.round(S.day*0.9)+(P.k==='horde'?4:0)+Math.round((r.mix?r.mix.runner:0)*0.5);
   if(P.flank&&roleEff('guard')<=0&&facLevel('tower')<1&&chance(0.4)){
@@ -3083,7 +3093,8 @@ function raidAct(text){
     hit('문이 무너졌다. 무리가 옥상으로 쏟아진다.'+(guardCut?' '+COMPS[firstRole('guard')].n+'이(가) 앞을 막아 피해를 덜었다.':''));
     const bruteAdj=(r.mix?r.mix.brute:1)*3;
     const shieldCut=(S.armor==='shield')?6:0;
-    const ewallCut=S.ewall?6:0;
+    const elv=S.ewall===true?1:(Number(S.ewall)||0);
+    const ewallCut=elv*5;
     apply({hp:-Math.max(8,28-guardCut-towerCut-shieldCut-ewallCut),barricade:-(25+bruteAdj),infection:rnd(6,14)});
     if(S.comps.length&&chance(0.45)){
       const tgt=(P.target&&r.target)?r.target:pick(S.comps);
@@ -3140,7 +3151,8 @@ function autoRaid(){
   S.lastRaid=S.day;
   const key=pickRaidPattern();
   const P=RAID_PATTERNS[key];
-  const dmg=Math.max(6,rnd(18,30)+(P.k==='horde'?11:0)+(P.flank?5:0)-facLevel('tower')*5-(S.ewall?6:0));
+  const elv=S.ewall===true?1:(Number(S.ewall)||0);
+  const dmg=Math.max(6,rnd(18,30)+(P.k==='horde'?11:0)+(P.flank?5:0)-facLevel('tower')*5-elv*5);
   warn('은신처가 습격받았다 — '+P.n+'. 너는 그 자리에 없었다.');
   apply({barricade:-dmg});
   if(P.surprise)apply({hp:-5,infection:4});
@@ -4023,15 +4035,19 @@ function renderCraft(b){
     rs.forEach(r=>{
       const needOk=needMet(r.need);
       const tierOk=!(r.tier===2&&facLevel('workbench')<1);
-      const ok=needOk&&tierOk&&hasAll(r.req)&&(!r.atShelter||S.zone==='shelter');
+      const elv=r.id==='ewall'?(S.ewall===true?1:(Number(S.ewall)||0)):0;
+      const done=(r.id==='ewall'&&elv>=3)||(r.id==='amp'&&S.amp)||(r.id==='radio'&&S.radio);
+      const ok=!done&&needOk&&tierOk&&hasAll(r.req)&&(!r.atShelter||S.zone==='shelter');
+      const rName=r.id==='ewall'&&elv>0?(elv>=3?'전기 바리케이트 (Lv.3 최대)':'전기 바리케이트 업그레이드 (Lv.'+(elv+1)+')'):r.n;
+      const rDesc=r.id==='ewall'&&elv>0?(elv>=3?'최대 강화 완료 · 웨이브마다 압박 -14 · 돌파 피해 -15.':('방벽 한도 +10 · 방벽 +15 · 웨이브 압박 -'+(6+elv*4)+' · 돌파 피해 -'+((elv+1)*5)+'.')):r.d;
       const card=document.createElement('div');card.className='recipe'+(ok?' ok':'')+(needOk?'':' locked');
       const top=document.createElement('div');top.className='rt';
-      top.innerHTML='<div><div class="rn">'+(r.ic?r.ic+' ':'')+r.n+'</div>'+
+      top.innerHTML='<div><div class="rn">'+(r.ic?r.ic+' ':'')+rName+'</div>'+
         (r.atShelter?'<div class="tagline">은신처 전용</div>':'')+
         (r.tier===2?'<div class="tagline">작업대 필요</div>':'')+
         (r.need?'<div class="tagline need '+(needOk?'on':'off')+'">'+(needOk?'✔ ':'🔒 ')+r.need.map(function(k){return COMPS[k].r+' '+COMPS[k].n}).join(' / ')+(needOk?' 합류':' 필요')+'</div>':'')+'</div>';
       card.appendChild(top);
-      const d=document.createElement('div');d.className='rd';d.textContent=r.d;card.appendChild(d);
+      const d=document.createElement('div');d.className='rd';d.textContent=rDesc;card.appendChild(d);
       const reqs=document.createElement('div');reqs.className='reqs';
       Object.keys(r.req).forEach(k=>{
         const span=document.createElement('b');
@@ -4042,7 +4058,7 @@ function renderCraft(b){
       card.appendChild(reqs);
       const btn=document.createElement('button');
       btn.className='mk';
-      btn.textContent=!needOk?'동료 필요':(!tierOk?'작업대 필요':(ok?'제작한다':'재료 부족'));
+      btn.textContent=done?(r.id==='ewall'?'최대 강화':(r.id==='radio'?'조립 완료':'설치 완료')):(!needOk?'동료 필요':(!tierOk?'작업대 필요':(ok?(r.id==='ewall'&&elv>0?'업그레이드':'제작한다'):'재료 부족')));
       btn.disabled=!ok;
       btn.addEventListener('click',()=>{craft(r.id,true);});
       card.appendChild(btn);
@@ -4176,7 +4192,7 @@ function renderBase(b){
     '<div><div class="k">동료 자리</div><div class="v">'+S.comps.length+'/'+maxComps()+'</div></div>'+
     '<div><div class="k">다음 습격 조짐</div><div class="v">'+raidForecast().n+'</div></div>'+
     '<div><div class="k">단서</div><div class="v">'+clueCount()+'/3</div></div>'+
-    '<div><div class="k">전기 바리케이트</div><div class="v">'+(S.ewall?'작동 중':'없음')+'</div></div>'+
+    '<div><div class="k">전기 바리케이트</div><div class="v">'+(S.ewall?'Lv.'+(S.ewall===true?1:S.ewall)+' 작동 중':'없음')+'</div></div>'+
     '<div><div class="k">무전 증폭기</div><div class="v">'+(S.amp?'연결됨':'없음')+'</div></div>';
   b.appendChild(now);
 
@@ -4729,7 +4745,7 @@ function resetState(){
     fatigue:{},used:{},ending:null,lastScene:{},log:[],started:false,
     event:null,evHist:[],evCool:0,evCount:0,
     weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
-    ewall:false,amp:false,
+    ewall:0,amp:false,
     trace:[],lastCause:null,infSrc:null,
     craftWeapon:0,harvest:0,escaped:0
   });
