@@ -1451,7 +1451,7 @@ function armorScore(a){
 function meltValue(it){
   if(!it) return 0;
   const g = (it.legend || it.grade === 'legend') ? 'legend' : (it.grade || 'common');
-  const gb = g === 'legend' ? 80 : (g === 'epic' ? 35 : (g === 'rare' ? 15 : 0));
+  const gb = g === 'legend' ? 100 : (g === 'epic' ? 55 : (g === 'rare' ? 35 : 0));
   if(it.type === 'artifact') return 40 + (it.tier||0)*20 + gb;
   if(it.type === 'armor') return 25 + (it.tier||0)*12 + gb;
   return 20 + (it.tier||0)*10 + gb;
