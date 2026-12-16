@@ -751,7 +751,7 @@ const ITEMS={
   crowbar2:{n:'강화 크로우바',k:'weapon',dmg:30,noise:7,dur:64,role:'둔기 · 기복 없는 확실한 한 방',stable:true,d:'피해 30 · 소음 7 · 내구 64'},
   vest:{n:'철판 조끼',k:'armor',def:8,dur:40,role:'몸통 방어 · 받는 피해 -8',d:'받는 피해 -8 · 내구 40'},
   shield:{n:'사제 방패',k:'armor',def:12,dur:46,role:'방패 · 받는 피해 -12 · 감염과 옆구리 습격을 막는다',ward:0.45,flank:0.5,d:'받는 피해 -12 · 내구 46'},
-  trap:{n:'가시 함정',k:'use',use:'trap',d:'습격 때 계단에 깐다. 압박 -30 · 파상 1회 방어'},
+  trap:{n:'가시 함정',k:'use',use:'trap',d:'습격 때 계단에 깐다. 압박 -30 · 1웨이브 방어'},
   /* ---------- 직업 전용 제작품 (5차) ---------- */
   ebat:{n:'전기 배트',k:'weapon',dmg:26,noise:11,dur:44,shock:0.32,role:'둔기 · 감전 — 맞은 것이 굳는다 · 소리 조금 큼',d:'피해 26 · 감전 · 소음 11'},
   tacvest:{n:'전술 전투 조끼',k:'armor',def:14,dur:56,ward:0.3,flank:0.5,role:'몸통 방어 · 받는 피해 -14 · 감염과 옆구리를 막는다',d:'받는 피해 -14 · 내구 56'},
@@ -770,7 +770,7 @@ const RECIPES=[
   {id:'disinfectant',out:'disinfectant',n:'간이 소독약',req:{cloth:1,alcohol:1},cat:'회복',d:'감염도 -15 · 체력 +6. 약초 없이도 천에 알코올을 적셔 상처를 닦는다.'},
   {id:'antitox',out:'antitox',n:'해독 키트',req:{herb:2,alcohol:1},cat:'회복',d:'감염도 -35. 약초를 짓이겨 알코올에 풀었다.'},
   {id:'bait',out:'bait',n:'소음 미끼',req:{part:1,battery:1},cat:'도구',d:'소음 -30. 타이머와 스피커로 반대편에서 소리를 낸다.'},
-  {id:'trap',out:'trap',n:'가시 함정',req:{pipe:1,nail:3,tape:1},cat:'도구',d:'습격 압박 -30 · 파상 1회 방어. 계단에 깔 판자와 못.'},
+  {id:'trap',out:'trap',n:'가시 함정',req:{pipe:1,nail:3,tape:1},cat:'도구',d:'습격 압박 -30 · 1웨이브 방어. 계단에 깔 판자와 못.'},
   {id:'vest',out:'vest',n:'철판 조끼',req:{plate:2,tape:2},cat:'장비',d:'받는 피해 -8 · 내구 40. 철판을 테이프로 몸에 묶는다.'},
   {id:'shield',out:'shield',n:'사제 방패',req:{plate:2,tape:2,part:1},cat:'장비',tier:2,d:'받는 피해 -12 · 내구 46 · 감염 방어 45% · 옆구리 습격 피해 반감. 작업대 필요.'},
   {id:'crowbar2',out:'crowbar2',n:'강화 크로우바',req:{crowbar:1,plate:1,part:2},cat:'무기',tier:2,d:'피해 30 · 소음 7 · 내구 64 · 기복 없음. 작업대 필요.'},
@@ -781,7 +781,7 @@ const RECIPES=[
   {id:'ebat',out:'ebat',n:'전기 배트',ic:'⚡',need:['electrician'],req:{bat:1,battery:1,part:1},cat:'전용',
     d:'피해 26 · 소음 11 · 내구 44 · 감전 32% (전기기술자 있으면 확률·피해 상승).'},
   {id:'ewall',n:'전기 바리케이트',ic:'⚡',need:['electrician'],req:{plate:2,part:2,battery:1},cat:'전용',atShelter:true,
-    d:'습격 파상마다 압박 감소 · 돌파 피해 -6. 철판에 전류를 흘려 계단을 막는다.'},
+    d:'습격 웨이브마다 압박 감소 · 돌파 피해 -6. 철판에 전류를 흘려 계단을 막는다.'},
   {id:'medkit',out:'medkit',n:'고급 응급 키트',ic:'🩺',need:['doctor','vet'],req:{bandage:2,herb:2,alcohol:1},cat:'전용',
     d:'체력 +45 · 감염도 -20. 의사나 수의사가 있어야 조합할 수 있다.'},
   {id:'ration',out:'ration',n:'보존 식량 팩',ic:'🥫',need:['chef'],req:{food:2,water:1},cat:'전용',
@@ -940,7 +940,7 @@ const FACILITIES={
   workbench:{n:'작업대',max:2,cat:'제작',desc:'사각에 고정된 나무 작업대. 상위 제작과 수리가 여기서 열린다.',
     cost:function(l){return {plate:1,nail:l===1?4:6}}, eff:function(l){return '상위 제작 해금 · 재료 절약 · 수리 효율 +'+(20*l)+'%'}},
   tower:{n:'방어탑',max:2,cat:'방어',desc:'드럼통과 철판으로 만든 감시탑. 습격을 먼저 본다.',
-    cost:function(l){return {plate:2,nail:l===1?3:4}}, eff:function(l){return '습격 압박 -'+(6*l)+' · 파상마다 자동 방어 '+(4*l)+' · 우회 차단'}},
+    cost:function(l){return {plate:2,nail:l===1?3:4}}, eff:function(l){return '습격 압박 -'+(6*l)+' · 웨이브마다 자동 방어 '+(4*l)+' · 우회 차단'}},
   quarters:{n:'침실',max:2,cat:'생활',desc:'판자를 세워 만든 잠자리. 사람이 누울 자리가 늘어난다.',
     cost:function(l){return {cloth:2,food:2}}, eff:function(l){return '동료 최대 '+(3+l)+'명 · 매일 신뢰 +'+l}}
 };
@@ -989,9 +989,9 @@ const RAID_PATTERNS={
     line:'계단을 곧장 올라온다. 문이 밖에서 미린다.'},
   flank:{k:'flank',n:'방벽 우회',tag:'경비·방어탑이 없으면 옆구리가 열린다',total:3,base:0.85,flank:true,
     line:'발소리가 정면에서 들리지 않는다. 난간 너머에서 손이 올라온다.'},
-  ambush:{k:'ambush',n:'야간 기습',tag:'첫 파상 대응이 늦다 · 소음이 크게 오른다',total:3,base:1.05,surprise:true,
+  ambush:{k:'ambush',n:'야간 기습',tag:'첫 웨이브 대응이 늦다 · 소음이 크게 오른다',total:3,base:1.05,surprise:true,
     line:'아무 소리도 없었다. 그게 신호였다.'},
-  horde:{k:'horde',n:'대규모 군집',tag:'파상 5회 · 압박이 크게 오른다',total:5,base:1.12,
+  horde:{k:'horde',n:'대규모 군집',tag:'5웨이브 · 압박이 크게 오른다',total:5,base:1.12,
     line:'계단이 사람으로 가득하다. 밀려오는 것이 파도 같다.'},
   targeted:{k:'targeted',n:'동료를 노리는 습격',tag:'지목된 동료를 지켜야 한다',total:3,base:0.95,target:true,
     line:'무리가 한 사람의 냄새를 따라 움직인다.'}
@@ -1237,7 +1237,7 @@ const hit=t=>logEntry('hit',t);
 function sourceNow(){
   if(S.raid){
     const P=RAID_PATTERNS[S.raid.pattern];
-    return {src:'raid:'+S.raid.pattern,label:(P?P.n:'습격')+' '+S.raid.round+'파상'};
+    return {src:'raid:'+S.raid.pattern,label:(P?P.n:'습격')+' '+S.raid.round+'웨이브'};
   }
   if(S.enc&&S.enc.list&&S.enc.list.length){
     const e=S.enc.list[0];
@@ -1715,7 +1715,7 @@ function doAttack(text){
     note=w.n==='맨손'?'주먹과 팔꿈치로 밀어낸다. 손등이 찢어진다.':(stable?w.n+'이 기복 없이 정확히 들어간다.':w.n+'이 어깨를 파고든다.');
   }
   if(!useMolotov&&S.weapon)wearGear('weapon',1);
-  /* 전기 배트 — 감전하면 그 파상은 반격하지 못한다 */
+  /* 전기 배트 — 감전하면 그 웨이브는 반격하지 못한다 */
   let shocked=false;
   if(!useMolotov&&S.weapon&&ITEMS[S.weapon]&&ITEMS[S.weapon].shock){
     const p=ITEMS[S.weapon].shock+(compHas('electrician')?0.12*compEff('electrician'):0);
@@ -2096,7 +2096,7 @@ function craft(id,fromSheet){
     narr('힘을 받는 각도를 아는 손이었다. 판자가 더는 휘지 않는다.');
   }else if(r.id==='ewall'){
     S.ewall=true;
-    good('전기 바리케이트가 살아났다 — 계단에 전류가 흐른다. 습격마다 파상이 무너지고, 뚫려도 피해가 줄어든다.');
+    good('전기 바리케이트가 살아났다 — 계단에 전류가 흐른다. 습격마다 웨이브가 무너지고, 뚫려도 피해가 줄어든다.');
     narr('강태호가 마지막 스위치를 올렸다. 철판에서 낮은 웅웅거림이 시작된다.');
   }else if(r.id==='amp'){
     S.amp=true;
@@ -2928,7 +2928,7 @@ function startRaid(patternKey){
   S.raid=raid;
   story('밤의 바리케이드 — '+P.n+'. '+P.line);
   if(guards)narr(COMPS[firstRole('guard')].n+'이(가) 난간 앞에 섰다. 오늘 밤은 혼자가 아니다.');
-  if(tower)narr('방어탑 위에서 그림자가 먼저 움직인다. 파상마다 압박을 '+(4*tower)+' 깎아 준다.');
+  if(tower)narr('방어탑 위에서 그림자가 먼저 움직인다. 웨이브마다 압박을 '+(4*tower)+' 깎아 준다.');
   if(compHas('sfs'))narr(COMPS.sfs.n+'이(가) 계단 입구 쪽 판자를 먼저 밀어 놓았다 — 무리가 설 자리가 좁아졌다.'+(S.ewall?' 전기 바리케이트의 웅웅거림이 그 뒤를 받친다.':''));
   else if(S.ewall)narr('계단 철판에서 낮은 전류음이 올라온다. 손을 짚는 것들이 먼저 굳는다.');
   if(P.surprise){
@@ -2940,7 +2940,7 @@ function startRaid(patternKey){
   sys('무리 구성 — '+raidMixText(mix));
   if(raid.target)warn(COMPS[raid.target].n+'이(가) 표적이 되고 있다. "동료를 지킨다"로 막아야 한다.');
   warn('좀비 무리가 은신처를 향해 몰려왔다 — '+P.n+'. '+P.tag);
-  sys('행동을 골라라 — 밀어내기 · 무기로 처치 · 경비 배치 · 동료 지원 · 보강'+(P.target?' · 동료 보호':'')+'. '+P.total+'번의 파상으로 끝난다.');
+  sys('행동을 골라라 — 밀어내기 · 무기로 처치 · 경비 배치 · 동료 지원 · 보강'+(P.target?' · 동료 보호':'')+'. '+P.total+'번의 웨이브로 끝난다.');
   render();
 }
 
@@ -3042,7 +3042,7 @@ function raidAct(text){
   r.push=Math.max(0,r.push-gain);
   const towerDef=facLevel('tower')*4;
   if(towerDef)r.push=Math.max(0,r.push-towerDef);
-  /* 전기 바리케이트 — 파상마다 계단에서 무리가 굳는다 */
+  /* 전기 바리케이트 — 웨이브마다 계단에서 무리가 굳는다 */
   if(S.ewall){
     const cut=6+Math.round(3*compEff('electrician'));
     r.push=Math.max(0,r.push-cut);
@@ -3075,7 +3075,7 @@ function raidAct(text){
   }
   r.round++;
   if(r.round>r.total){resolveRaid();return;}
-  sys('파상 '+r.round+'/'+r.total+' — 압박 '+Math.round(r.push)+'%'+(P.k!=='frontal'?' · '+P.n:''));
+  sys('웨이브 '+r.round+'/'+r.total+' — 압박 '+Math.round(r.push)+'%'+(P.k!=='frontal'?' · '+P.n:''));
   checkDeath();
   render();save();
 }
@@ -3375,7 +3375,7 @@ function buildCause(type,info){
     direct='방벽 0 — '+(raidP?raidP.n:'습격')+'에 옥상이 뚫렸다';
   }else if(last&&last.src.indexOf('raid:')===0){
     const p=RAID_PATTERNS[last.src.slice(5)];
-    direct='체력 0 — '+(p?p.n:'습격')+' 파상에 밀렸다 (방벽 '+Math.round(last.barricade)+')';
+    direct='체력 0 — '+(p?p.n:'습격')+' 웨이브에 밀렸다 (방벽 '+Math.round(last.barricade)+')';
   }else if(last&&last.src.indexOf('enc:')===0){
     direct='체력 0 — '+last.label+' (체력 '+last.hp+')';
   }else if(S.food<=0){
@@ -3653,7 +3653,7 @@ let bannerAct=null;
 function statusWarning(){
   if(S.ending)return null;
   if(S.raid){
-    return {kind:'raid',text:'좀비 무리가 문을 밀고 있다. 파상마다 압박이 오른다.',action:'바리케이드를 밀어낸다',label:'방어 태세'};
+    return {kind:'raid',text:'좀비 무리가 문을 밀고 있다. 웨이브마다 압박이 오른다.',action:'바리케이드를 밀어낸다',label:'방어 태세'};
   }
   if(S.enc){
     return {kind:'enc',text:'공격은 받고 있다 — '+S.enc.list.length+'개체. 먼저 처리해야 한다.',action:S.hp<=30?'도망친다':'공격한다',label:S.hp<=30?'도주':'전투'};
@@ -3800,7 +3800,7 @@ let sheetKind=null;
 function openSheet(kind){
   sheetKind=kind;
   if(kind==='craft')craftNotice=null;
-  const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',base:'거점 · 시설',history:'지난 생존 기록',help:'규칙 · 목표',newgame:'새 게임 — 난이도 · 시드'};
+  const titles={map:'지도 · 이동',bag:'가방',craft:'제작',team:'동료 · 역할',base:'거점 · 시설',rescue:'구조 부품 · 탈출 안내',history:'지난 생존 기록',help:'규칙 · 목표',newgame:'새 게임 — 난이도 · 시드'};
   $('#sheetTitle').textContent=titles[kind]||'';
   renderSheetContent();
   $('#sheet').classList.add('open');
@@ -3823,9 +3823,52 @@ function renderSheetContent(){
   else if(sheetKind==='craft')renderCraft(body);
   else if(sheetKind==='team')renderTeam(body);
   else if(sheetKind==='base')renderBase(body);
+  else if(sheetKind==='rescue')renderRescue(body);
   else if(sheetKind==='history')renderHistory(body);
   else if(sheetKind==='help')renderHelp(body);
   else if(sheetKind==='newgame')renderNewGame(body);
+}
+function renderRescue(b){
+  b.innerHTML='';
+  const rp=have('radio_part'), pt=have('part'), bt=have('battery');
+  const status=S.signal>0?'구조 신호 송신 중 — '+S.signal+'턴 남음 (은신처에서 버티면 헬기 탈출!)':
+    (S.radio?'무전기 조립 완료! 은신처에서 [구조 신호를 보낸다]를 누르면 됩니다.':
+    '아래 부품 3종(총 5개)을 모아 은신처에서 [무전기 조립]을 만들면 구조 신호를 보낼 수 있습니다.');
+  const top=document.createElement('div');top.className='card';
+  top.innerHTML='<div><div class="card-t">📻 현재 진행 상태</div><div class="card-d">'+status+'</div></div>';
+  b.appendChild(top);
+  const rows=[
+    {n:'무전기 부품',have:rp,need:2,where:'파출소 수색(상황실·거치대) · 옥상 무전기·연기 사건 · 이준호(경찰)'},
+    {n:'고철 부품',have:pt,need:2,where:'공구상가 · 파출소 · 지하주차장 · 폐병동'},
+    {n:'배터리',have:bt,need:1,where:'마트 · 공구상가 · 파출소 · 지하주차장'}
+  ];
+  rows.forEach(r=>{
+    const ok=r.have>=r.need;
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML='<div><div class="card-t">'+(ok?'✅ ':'🔍 ')+r.n+' ('+Math.min(r.have,r.need)+'/'+r.need+', 보유 '+r.have+'개)</div><div class="card-d">파밍 장소: '+r.where+'</div></div>';
+    b.appendChild(c);
+  });
+  if(!S.radio){
+    const ready=rp>=2&&pt>=2&&bt>=1;
+    const actCard=document.createElement('div');actCard.className='card';
+    actCard.innerHTML='<div><div class="card-t">'+(ready?'부품이 다 모였습니다!':'빠른 이동')+'</div><div class="card-d">'+(ready?'제작 탭에서 무전기 조립을 바로 진행하세요.':'부족한 부품이 잘 나오는 구역으로 이동해 수색할 수 있습니다.')+'</div></div>';
+    const btn=document.createElement('button');btn.type='button';btn.className='sbtn'+(ready?' go':'');
+    if(ready){
+      btn.textContent='제작 열기';
+      btn.addEventListener('click',()=>openSheet('craft'));
+    }else if(rp<2&&S.zone!=='police'){
+      btn.textContent='파출소로 이동';
+      btn.addEventListener('click',()=>{closeSheet();goZone('police');});
+    }else if((pt<2||bt<1)&&S.zone!=='hardware'){
+      btn.textContent='공구상가로 이동';
+      btn.addEventListener('click',()=>{closeSheet();goZone('hardware');});
+    }else{
+      btn.textContent='지도 보기';
+      btn.addEventListener('click',()=>openSheet('map'));
+    }
+    actCard.appendChild(btn);
+    b.appendChild(actCard);
+  }
 }
 function renderHistory(b){
   b.innerHTML='';
@@ -4259,7 +4302,7 @@ function renderHelp(b){
       '<b>사제 창</b> — 조용하고 가벼움. 반격(반사 피해) 확률이 낮아 러너·잠복에 안전하다.',
       '<b>개조 크로우바 · 강화 크로우바</b> — 둔기. 피해 기복이 없어 계속 안정적으로 때린다.',
       '<b>못 박힌 배트</b> — 한 방은 크지만 소음 12로 무리를 부른다. <b>권총</b> — 최고 공격력 32, 대신 소음 30과 탄약 소모.',
-      '<b>전기 배트</b> — 전기기술자가 만든다. 피해 26에 감전 확률 32% — 맞은 것이 굳으면 그 파상은 반격하지 못한다.',
+      '<b>전기 배트</b> — 전기기술자가 만든다. 피해 26에 감전 확률 32% — 맞은 것이 굳으면 그 웨이브는 반격하지 못한다.',
       '<b>철판 조끼 · 사제 방패 · 전술 전투 조끼</b> — 방패는 받는 피해를 줄이고 감염·옆구리 습격을 받아 넘는다. 전술 조끼는 방어 14로 가장 두껍다.'
     ]},
     {h:'사망 원인과 다음 판 팁',p:[
@@ -4285,7 +4328,7 @@ function renderHelp(b){
       '다른 구역에 도착하면 누군가 지나간 흔적(전선·판자 자국 같은)을 한 번 보게 된다.'
     ]},
     {h:'직업 전용 제작 — 동료가 열어 주는 것',p:[
-      '<b>전기기술자 강태호</b> — ⚡ 전기 배트(감전) · 전기 바리케이트(습격 파상마다 압박 -).',
+      '<b>전기기술자 강태호</b> — ⚡ 전기 배트(감전) · 전기 바리케이트(습격 웨이브마다 압박 -).',
       '<b>엔지니어 윤서진</b> — 📡 무전 증폭기(구조 신호 대기 3턴 → 2턴). 시설 재료 절약, 제작 실수 없음.',
       '<b>특전사 백승우</b> — 🎯 전술 전투 조끼(방어 14). 습격 시작 압박 -8, 기습 피해 반감.',
       '<b>외과의 도현우 · 수의사 송유진</b> — 🩺 고급 응급 키트(체력 +45 · 감염 -20).',
@@ -4338,14 +4381,14 @@ function renderHelp(b){
     {h:'습격 패턴 — 다섯 가지 밤',p:[
       '<b>정면 습격</b> — 방벽이 첫 피해를 받는다. 밀어내기·보강이 통한다.',
       '<b>방벽 우회</b> — 압박을 깎는 행동이 절반만 먹힌다. 경비 배치와 방어탑이 없으면 옆구리가 열려 방벽과 체력이 샌다.',
-      '<b>야간 기습</b> — 첫 파상 대응이 늦고 소음이 크게 오른다. 경비를 배치하면 기습을 반쯤 막는다.',
-      '<b>대규모 군집</b> — 파상이 5회다. 압박이 쉬지 않고 올라온다. 화염병·함정을 아껴 두라.',
+      '<b>야간 기습</b> — 첫 웨이브 대응이 늦고 소음이 크게 오른다. 경비를 배치하면 기습을 반쯤 막는다.',
+      '<b>대규모 군집</b> — 웨이브가 5회다. 압박이 쉬지 않고 올라온다. 화염병·함정을 아껴 두라.',
       '<b>동료를 노리는 습격</b> — 가장 약한 동료가 표적이 된다. "동료를 지킨다"로 막지 않으면 다친다.',
       '소음 45% 이상이거나 밤이면 <b>징후</b>가 뜬다 — 예상 패턴과 지금 할 일을 알려 준다.'
     ]},
     {h:'거점 시설 — 여섯 가지 손',p:[
       '<b>텃밭</b> 매일 식량 · <b>빗물 저장고</b> 매일 생수(폭우엔 +2) · <b>의무실</b> 아침 체력·감염 회복, 부상 악화 완화.',
-      '<b>작업대</b> 상위 제작(사제 방패·강화 크로우바)과 수리 효율, 재료 절약. <b>방어탑</b> 습격 압박 -6, 파상마다 자동 방어, 우회 차단. <b>침실</b> 동료 자리 +1, 매일 신뢰 +1.',
+      '<b>작업대</b> 상위 제작(사제 방패·강화 크로우바)과 수리 효율, 재료 절약. <b>방어탑</b> 습격 압박 -6, 웨이브마다 자동 방어, 우회 차단. <b>침실</b> 동료 자리 +1, 매일 신뢰 +1.',
       '시설은 거점 탭에서 짓는다. 재료는 구역마다 다르다 — 씨앗(주택가·마트), 철판·못(공구상가·파출소), 천·소독약(병원·주택가).'
     ]},
     {h:'장비 내구도 — 쓰면 닳는다',p:[
@@ -4726,7 +4769,12 @@ function wire(){
     const e=$('#ending');if(e)e.hidden=true;
     openNewGame(S.diff,randSeed());
   });
-  $('#goals').addEventListener('click',()=>openSheet('help'));
+  $('#goals').addEventListener('click',e=>{
+    const g=e.target.closest('.goal');
+    if(g&&g.dataset.k==='rescue'){openSheet('rescue');return;}
+    if(g&&g.dataset.k==='base'){openSheet('base');return;}
+    openSheet('help');
+  });
   const dTag=$('#diffTag');
   if(dTag)dTag.addEventListener('click',()=>openSheet('help'));
   const wxTag=$('#weatherTag');

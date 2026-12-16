@@ -1873,7 +1873,7 @@ const POOL={
   combat:['hound'],
   treasure:['chest','rubble','forge','bones_cache'],
   spring:['spring','spring2','spring3'],
-  riddle:['rune','spirit','trapdoor','hall','trap','merchant','scriptorium','siren','abyss_gap']
+  riddle:['rune','spirit','trapdoor','hall','trap','merchant','merchant','merchant','scriptorium','siren','abyss_gap']
 };
 
 /* ---------- run variety: 이번 모험의 던전 성격 & 방 사건 ---------- */
@@ -2127,7 +2127,10 @@ const ROOMS = {
       { label:'샘물에 비친 운명을 받아들인다 (직업 선택)', hide:function(s){ return s.cls !== 'none'; },
         lock:function(){ return jobOffer() ? null : '힘·민첩·지능·운 하나가 15에 닿아야 한다 (지금 최고 '+topStat()+')'; },
         extraTags:[['check','무직 전용']],
-        onPick:function(){ return jobSelectFrom('spring', '물이 갈라지고, 수면 아래에서 몇 개의 모습이 떠오른다. 아직 아무것도 아닌 자에게만 보이는 풍경이다. “하나를 골라라. 미루던 것을 여기서 정하면 된다.”'); } }
+        onPick:function(){ return jobSelectFrom('spring', '물이 갈라지고, 수면 아래에서 몇 개의 모습이 떠오른다. 아직 아무것도 아닌 자에게만 보이는 풍경이다. “하나를 골라라. 미루던 것을 여기서 정하면 된다.”'); } },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+        extraTags:[['check','2차 전직']],
+        onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
     ] },
 
   spring2:{ type:'spring', title:'고대의 샘', art:'spring',
@@ -2143,7 +2146,10 @@ const ROOMS = {
       { label:'샘물에 비친 운명을 받아들인다 (직업 선택)', hide:function(s){ return s.cls !== 'none'; },
         lock:function(){ return jobOffer() ? null : '힘·민첩·지능·운 하나가 15에 닿아야 한다 (지금 최고 '+topStat()+')'; },
         extraTags:[['check','무직 전용']],
-        onPick:function(){ return jobSelectFrom('spring', '물은 거의 말랐지만 반사만은 선명하다. 수면에 비친 얼굴이 천천히 다른 얼굴로 바뀐다. “마지막 물이다. 여기서 정하자.”'); } }
+        onPick:function(){ return jobSelectFrom('spring', '물은 거의 말랐지만 반사만은 선명하다. 수면에 비친 얼굴이 천천히 다른 얼굴로 바뀐다. “마지막 물이다. 여기서 정하자.”'); } },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+        extraTags:[['check','2차 전직']],
+        onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
     ] },
 
   spring3:{ type:'spring', title:'서린 물', art:'spring',
@@ -2160,7 +2166,10 @@ const ROOMS = {
       { label:'샘물에 비친 운명을 받아들인다 (직업 선택)', hide:function(s){ return s.cls !== 'none'; },
         lock:function(){ return jobOffer() ? null : '힘·민첩·지능·운 하나가 15에 닿아야 한다 (지금 최고 '+topStat()+')'; },
         extraTags:[['check','무직 전용']],
-        onPick:function(){ return jobSelectFrom('spring', '서린 물이 발목을 잡아당긴다. 물속에서 몇 갈래 길이 겹쳐 보인다. “무엇을 잊고 무엇을 얻을지, 여기서 정해라.”'); } }
+        onPick:function(){ return jobSelectFrom('spring', '서린 물이 발목을 잡아당긴다. 물속에서 몇 갈래 길이 겹쳐 보인다. “무엇을 잊고 무엇을 얻을지, 여기서 정해라.”'); } },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+        extraTags:[['check','2차 전직']],
+        onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
     ] },
 
   /* ---- 수수께끼 굴 ---- */
@@ -2282,6 +2291,9 @@ const ROOMS = {
           S.gold += tot;
           return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+tot+'을(를) 받았다.' };
         } },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+        extraTags:[['check','2차 전직']],
+        onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'상인이 좌판 너머로 고개를 끄덕인다. “마음먹었으면 지금 정해 봐.”', next:'spec' }; } },
       { label:'지나친다', result:'상인이 아쉬운 듯 손을 흔든다. 좌판이 굴 안으로 천천히 사라진다.' }
     ] }
 };
@@ -2556,7 +2568,7 @@ function pendingJob(){
 /* 2차 전직을 열 시점인가: 1차 직업을 고른 심층(jobDepth)에서 두 겹을 더 내려왔거나,
    주 스탯이 20에 닿았을 때. 직업을 고른 그 자리(직후)에는 열지 않는다. */
 function specDue(){
-  if(!S.cls || S.cls === 'none' || S.spec) return false;
+  if(!S.cls || S.cls === 'none' || S.spec || S.flags.specSkipped) return false;
   const base = S.jobDepth || 1;
   if((S.depth || 1) <= base) return false;      /* 1차 전직을 한 그 심층에서는 열지 않는다 */
   if((S.depth || 1) >= base + 2) return true;
@@ -2659,9 +2671,12 @@ function specNode(){
       onPick: function(){ const t = applySpec(sp.k); return { text: t + ' — ' + sp.n, next:jobReturnNext() }; }
     };
   });
-  if(!choices.length){
+  if(!S.spec){
+    choices.push({ label:'아직 고르지 않고 지나간다', note:'나중에 샘물이나 유령 상인을 만나면 다시 2차 전직 가능',
+      onPick:function(){ S.flags.specSkipped = true; return { text:'지금은 2차 전직을 고르지 않고 지나간다. 나중에 샘물이나 유령 상인을 만나면 다시 고를 수 있다.', next:jobReturnNext() }; } });
+  } else if(!choices.length){
     choices.push({ label:'지금 그대로 간다', onPick:function(){ return { text:'2차 전직을 하지 않고 계속 걷는다.', next:jobReturnNext() }; } });
-  } else if(S.spec){
+  } else {
     choices.push({ label:'지금 2차 전직을 그대로 둔다', note:classLabel(),
       onPick:function(){ return { text:'전직을 바꾸지 않는다. 익숙한 손으로 계속 간다.', next:jobReturnNext() }; } });
   }
@@ -3284,7 +3299,15 @@ function goTo(id){
     if(specDue()){ S.node = 'spec'; view = 'play'; return; }
     S.depth = Math.min(29, S.depth + 1);
     S.room = null; S.roomType = null; S.fight = null; S.enc = null; S.tunnels = null;
-    id = 'branch';
+    const finalAt = S.finalAt || 10;
+    if(S.depth >= 2 && S.depth < finalAt && !gateDepth(S.depth) && !S.flags.lastMerchant && Math.random() < 0.22){
+      S.flags.lastMerchant = true;
+      S.room = 'merchant'; S.roomType = 'riddle';
+      id = 'room';
+    } else {
+      delete S.flags.lastMerchant;
+      id = 'branch';
+    }
   }
   const prev = S.node;
   if(id !== prev){ S.fight = null; }
