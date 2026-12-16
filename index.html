@@ -2387,33 +2387,33 @@ const ROOMS = {
           '“물건은 좋아. 환불은 없어. 나도 오래 못 있거든.”',
           '💰 현재 보유 금화: '+(S.gold||0)+' 금화']; },
     choices:[
-      { label:'회복 물약을 산다 (금화 30)', need:{ gold:30 }, gold:-30, items:['potion:heal','potion:heal'],
+      { label:'회복 물약을 산다 (금화 30)', need:{ gold:30 }, gold:-30, items:['potion:heal','potion:heal'], next:'room',
         result:'금화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
-      { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, items:['weapon:2'],
+      { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, items:['weapon:2'], next:'room',
         result:'상인이 천 아래에서 무기를 꺼낸다. “이건 좀 쓸 만해. 원래 주인은 필요 없어졌지.”' },
-      { label:'갑옷을 산다 (금화 70)', need:{ gold:70 }, gold:-70, items:['armor:2'],
+      { label:'갑옷을 산다 (금화 70)', need:{ gold:70 }, gold:-70, items:['armor:2'], next:'room',
         result:'상인이 천 아래에서 갑옷 한 벌을 꺼내 먼지를 털어 준다. “이 정도면 웬만한 이빨은 막아. 값은 바가지가 아니야.”' },
       { label:'전설 갑옷을 산다 (금화 200)', hide:function(s){ return (s.depth||1) < 4; },
         need:{ gold:200 }, gold:-200, extraTags:[['plus','전설 갑옷 · 가방으로']],
         onPick:function(){
           const A = pickLegendArmor();
-          return { text:'상인이 좌판 밑에서 두꺼운 보자기를 꺼내 한 겹씩 열어 보인다. “이건 안 보여 주는 물건인데, 오늘은 봐줄게.” '+A.n+(hasBatchim(A.n)?'이':'가')+' 나온다.', items:[mkLegendArmor(A)] };
+          return { text:'상인이 좌판 밑에서 두꺼운 보자기를 꺼내 한 겹씩 열어 보인다. “이건 안 보여 주는 물건인데, 오늘은 봐줄게.” '+A.n+(hasBatchim(A.n)?'이':'가')+' 나온다.', items:[mkLegendArmor(A)], next:'room' };
         } },
-      { label:'유물을 산다 (금화 90)', need:{ gold:90 }, gold:-90, items:['artifact:1'], extraTags:[['req','법사용']],
+      { label:'유물을 산다 (금화 90)', need:{ gold:90 }, gold:-90, items:['artifact:1'], extraTags:[['req','법사용']], next:'room',
         result:'상인이 유물 하나를 내민다. 법사가 아니면 무게만 무겁다. “법사한테 팔면 되지 뭐.”' },
-      { label:'해독제와 붕대를 산다 (금화 25)', need:{ gold:25 }, gold:-25, items:['potion:antidote','potion:bandage'], extraTags:[['plus','상태이상 해제']],
+      { label:'해독제와 붕대를 산다 (금화 25)', need:{ gold:25 }, gold:-25, items:['potion:antidote','potion:bandage'], extraTags:[['plus','상태이상 해제']], next:'room',
         result:'상인이 작은 병과 말린 천 뭉치를 내민다. “이건 값이 싸. 대신 안 아픈 사람은 안 사 가더라.”' },
       { label:'지름길을 산다 (금화 40)', need:{ gold:40 }, gold:-40, extraTags:[['plus','한 심층 건너뜀']],
         drop:1, result:'상인이 손가락으로 벽의 이음새를 짚는다. “여기를 누르면 한 층은 그냥 내려갈 거야. 물건은 좋아, 환불은 없어.” 금화가 사라지고, 벽이 열린다.' },
       { label:'전직의 서를 산다 (금화 50)', hide:function(s){ return s.cls !== 'none'; },
-        need:{ gold:50 }, gold:-50, items:['key:jobscroll'], extraTags:[['plus','무직 전용 · 직업 선택']],
+        need:{ gold:50 }, gold:-50, items:['key:jobscroll'], extraTags:[['plus','무직 전용 · 직업 선택']], next:'room',
         result:'상인이 천 아래에서 얇은 책 한 권을 꺼낸다. “이건 아직 아무것도 아닌 사람에게만 파는 거야. 스탯이 모자라도 펼치면 네 직업 중 하나를 고를 수 있어. 가방에서 펼쳐 봐. 값은 이미 받았으니까.”' },
       { label:'전설 무기를 산다 (금화 200)', hide:function(){ return !legendsUnlocked().length; },
         need:{ gold:200 }, gold:-200, extraTags:[['plus','엔딩 해금 · 가방으로']],
         onPick:function(){
           const L = pickLegend();
-          if(!L) return { text:'상인이 어깨를 으쓱한다. “아직 그런 물건은 없어. 결말을 하나 보고 오라고.”' };
-          return { text:'상인이 천 아래에서 천을 한 겹 더 걷어 낸다. “이게 진짜야. 값은 비싸지만, 이런 건 자주 안 나와.” '+L.n+'을(를) 받아 든다.', items:[mkLegend(L)] };
+          if(!L) return { text:'상인이 어깨를 으쓱한다. “아직 그런 물건은 없어. 결말을 하나 보고 오라고.”', next:'room' };
+          return { text:'상인이 천 아래에서 천을 한 겹 더 걷어 낸다. “이게 진짜야. 값은 비싸지만, 이런 건 자주 안 나와.” '+L.n+'을(를) 받아 든다.', items:[mkLegend(L)], next:'room' };
         } },
       { label:'가방의 남는 장비를 판다', hide:function(){ return !S.bag.some(function(x){ return x.type==='weapon'||x.type==='armor'||x.type==='artifact'; }); },
         extraTags:[['plus','녹이기보다 1.5배 금화']],
@@ -2424,12 +2424,12 @@ const ROOMS = {
             return true;
           });
           S.gold += tot;
-          return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+tot+'을(를) 받았다.' };
+          return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+tot+'을(를) 받았다.', next:'room' };
         } },
       { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'상인이 좌판 너머로 고개를 끄덕인다. “마음먹었으면 지금 정해 봐.”', next:'spec' }; } },
-      { label:'지나친다', result:'상인이 아쉬운 듯 손을 흔든다. 좌판이 굴 안으로 천천히 사라진다.' }
+      { label:'거래를 마치고 지나간다', result:'상인이 아쉬운 듯 손을 흔든다. 좌판이 굴 안으로 천천히 사라진다.' }
     ] }
 };
 
