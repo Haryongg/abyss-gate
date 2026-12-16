@@ -47,31 +47,34 @@ img{display:block;max-width:100%}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:#050606}
-.hero-img{width:100%;height:clamp(132px,23vh,230px);object-fit:cover;filter:saturate(.86) contrast(1.04) brightness(.92);transition:opacity .35s ease}
+.hero-img{width:100%;height:clamp(112px,19vh,206px);object-fit:cover;filter:saturate(.86) contrast(1.04) brightness(.92);transition:opacity .35s ease}
 .hero-scrim{position:absolute;inset:0;background:
   linear-gradient(to top,rgba(9,11,10,.97) 2%,rgba(9,11,10,.55) 32%,rgba(9,11,10,.05) 70%),
   linear-gradient(to bottom,rgba(9,11,10,.78),rgba(9,11,10,0) 42%)}
-.hero-top{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px;padding:10px 14px 0}
+.hero-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:9px 12px 0}
+.hero-top .ht{display:flex;gap:5px;min-width:0;overflow:hidden}
+.hero-top .ht.r{justify-content:flex-end}
 .tag.diff{flex:0 0 auto;letter-spacing:.06em;border-color:rgba(138,154,164,.4);color:#c3ccc4}
 .tag.diff.easy{border-color:rgba(127,156,111,.6);color:#c5d6b6}
 .tag.diff.normal{border-color:rgba(223,162,63,.5);color:#ead8b2}
 .tag.diff.hard{border-color:rgba(224,122,58,.65);color:#f4c6a2}
 .tag.diff.nightmare{border-color:rgba(199,74,49,.9);color:#f7bfb2;background:rgba(73,17,11,.6)}
 .tag{
-  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink);
+  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;letter-spacing:.08em;
+  color:var(--ink);white-space:nowrap;
   background:rgba(9,11,10,.62);border:1px solid rgba(223,162,63,.45);
-  padding:3px 8px 2px;border-radius:3px;backdrop-filter:blur(4px);
+  padding:2px 7px;border-radius:4px;backdrop-filter:blur(4px);
 }
+.tag.diff{letter-spacing:.02em;font-weight:600}
 .tag.live{border-color:rgba(199,74,49,.7);color:#f0c2b6}
 .hero-bottom{position:absolute;left:0;right:0;bottom:0;padding:0 14px 10px}
 .zone-name{
   font-family:'Do Hyeon','Pretendard',sans-serif;font-weight:400;
-  font-size:23px;line-height:1.15;margin:0;letter-spacing:-.01em;
+  font-size:22px;line-height:1.15;margin:0;letter-spacing:-.01em;
   text-shadow:0 2px 10px rgba(0,0,0,.8);
 }
 .zone-place{font-size:11.5px;color:var(--amber);letter-spacing:.06em;margin:2px 0 0;font-weight:600}
-.zone-sub{margin:5px 0 0;font-size:12.5px;color:#c3c9bf;line-height:1.45;max-width:34em;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.zone-sub{margin:4px 0 0;font-size:12px;color:#c3c9bf;line-height:1.45;max-width:34em;text-shadow:0 1px 6px rgba(0,0,0,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pips{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}
 .pips i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
 .pips i.on{background:var(--blood);box-shadow:0 0 6px rgba(199,74,49,.6)}
@@ -85,23 +88,48 @@ img{display:block;max-width:100%}
 .tag.risk.lv3 .pips i.on{background:#e07a3a}
 .tag.risk.lv4 .pips i.on{background:#e0563a}
 
-/* ---------- goal strip ---------- */
-.goals{display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:left;background:var(--panel);border-bottom:1px solid var(--line);transition:background .15s}
+/* ---------- goal strip (한 줄 요약 + 살아남은 날 진행 바) ---------- */
+.goals{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;background:var(--panel);border-bottom:1px solid var(--line);padding:7px 12px 8px;transition:background .15s}
 .goals:active{background:rgba(223,162,63,.07)}
-.goal{padding:6px 9px 7px;border-right:1px solid var(--line);min-width:0}
-.goal:last-child{border-right:none}
-.goal .gl{display:block;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);line-height:1.2}
-.goal .gv{display:block;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d0c4;margin-top:1px}
-.goal .gb{display:block;height:3px;border-radius:2px;background:#222a24;margin-top:4px;overflow:hidden}
-.goal .gb b{display:block;height:100%;width:0;background:var(--dim);transition:width .3s}
-.goal[data-k="survive"] .gl{color:#7f9c6f}
-.goal[data-k="survive"] .gb b{background:var(--moss)}
-.goal[data-k="rescue"] .gl{color:#8a9aa4}
-.goal[data-k="rescue"] .gb b{background:var(--steel)}
-.goal[data-k="base"] .gl{color:#8d6a2b}
-.goal[data-k="base"] .gb b{background:var(--amber-2)}
+.goals-line{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden}
+.goal{display:flex;align-items:baseline;gap:4px;min-width:0}
+.goal .gl{flex:0 0 auto;font-size:10px;letter-spacing:.02em;color:var(--dim-2);line-height:1.2}
+.goal .gv{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d0c4}
+.goal-sep{flex:0 0 auto;color:var(--line-2);font-size:10px}
+.goal .gb{display:none}
+.gbar{display:block;height:3px;border-radius:2px;background:#222a24;overflow:hidden}
+.gbar b{display:block;height:100%;width:0;background:var(--moss);transition:width .3s}
+.goal[data-k="survive"] .gl{color:#8fae7c}
+.goal[data-k="rescue"] .gl{color:#9aa9b1}
+.goal[data-k="base"] .gl{color:#a8843f}
 .goal.ready .gv{color:#dfe6d4}
-.goal.ready .gb b{background:#a9c096}
+.goal.ready .gl{color:#a9c096}
+
+/* ---------- 지금 할 일 한 줄 ---------- */
+.nowhint{align-self:stretch;display:flex;align-items:center;gap:7px;margin:8px 12px 0;padding:7px 9px 7px 10px;border:1px solid rgba(223,162,63,.3);border-radius:9px;background:rgba(223,162,63,.055);text-align:left;min-width:0;transition:background .15s,border-color .15s}
+.nowhint:active{background:rgba(223,162,63,.13)}
+.nowhint .nh-i{flex:0 0 auto;font-size:12.5px;line-height:1}
+.nowhint .nh-t{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.35;color:#e7dcc2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nowhint .nh-a{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#150f06;background:var(--amber);border-radius:6px;padding:3px 7px;letter-spacing:.01em}
+.nowhint.steady{border-color:rgba(127,156,111,.32);background:rgba(127,156,111,.055)}
+.nowhint.steady .nh-t{color:#cfd9bf}
+.nowhint.steady .nh-a{background:#7f9c6f;color:#0d130c}
+.nowhint.warn{border-color:rgba(199,74,49,.5);background:linear-gradient(180deg,rgba(199,74,49,.15),rgba(199,74,49,.04))}
+.nowhint.warn .nh-t{color:#f4cabb}
+.nowhint.warn .nh-a{background:var(--blood);color:#fdeee9}
+
+/* ---------- 처음 3줄 안내 ---------- */
+.guide{margin:8px 12px 0;padding:10px 11px 9px;border:1px solid rgba(223,162,63,.42);border-radius:11px;background:linear-gradient(180deg,rgba(223,162,63,.1),rgba(9,11,10,.5));box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.gd-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.gd-tt{font-size:11.5px;font-weight:700;color:#f0dcb2;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-x{flex:0 0 auto;font-size:13px;color:var(--dim);padding:0 2px;line-height:1}
+.gd-list{margin:0;padding:0;list-style:none}
+.gd-list li{display:flex;gap:6px;align-items:baseline;font-size:11.8px;line-height:1.5;color:#d7d3c4;padding:2px 0}
+.gd-list li b{flex:0 0 30px;font-size:10.5px;font-weight:700;color:var(--amber);letter-spacing:.02em}
+.gd-list li span{flex:1 1 auto;min-width:0}
+.gd-list li em{font-style:normal;color:#f0e3c4;font-weight:600}
+.gd-ok{width:100%;margin-top:8px;padding:8px;border-radius:8px;background:rgba(223,162,63,.16);border:1px solid rgba(223,162,63,.5);color:#f2dfb6;font-weight:700;font-size:12px}
+.gd-ok:active{background:rgba(223,162,63,.26)}
 
 /* ---------- status banner ---------- */
 .statusbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 12px 0;padding:9px 11px;border-radius:9px;border:1px solid rgba(199,74,49,.55);background:linear-gradient(180deg,rgba(199,74,49,.18),rgba(199,74,49,.05))}
@@ -180,7 +208,7 @@ img{display:block;max-width:100%}
   background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:999px;
   color:var(--dim);font-size:11.5px;padding:4px 10px;cursor:pointer;
 }
-.entry{position:relative;padding:4px 0 10px;font-size:14.5px;line-height:1.6;color:#d8dcd2}
+.entry{position:relative;padding:6px 0 12px;font-size:14px;line-height:1.66;color:#d8dcd2}
 .entry p{margin:0}
 .entry.narr p{white-space:pre-wrap}
 .entry.cmd{margin:0 0 10px;padding:7px 11px;border-left:2px solid var(--amber-2);background:rgba(223,162,63,.06);border-radius:0 6px 6px 0;font-size:13px;color:#d6d9cf}
@@ -189,9 +217,9 @@ img{display:block;max-width:100%}
 .entry.warn p{color:#f0bda8}
 .entry.good p{color:#cfd9bf}
 .entry.hit p{color:#f0a08c}
-.entry.story p{font-family:'Hahmlet','Pretendard',serif;font-size:15px;line-height:1.68;color:#e5e0cf}
-.entry + .entry{border-top:1px dashed rgba(255,255,255,.06);padding-top:10px}
-.dl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.entry.story p{font-family:'Hahmlet','Pretendard',serif;font-size:14.5px;line-height:1.74;color:#e5e0cf}
+.entry + .entry{border-top:1px dashed rgba(255,255,255,.055);padding-top:12px}
+.dl{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 .dl span{
   font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;letter-spacing:.03em;
   padding:1px 6px;border:1px solid var(--line-2);border-radius:4px;color:var(--dim);
@@ -513,10 +541,8 @@ img{display:block;max-width:100%}
       <img class="hero-img" id="heroImg" src="assets/shelter.jpg" alt="은신처 옥상의 야경" decoding="async">
       <div class="hero-scrim"></div>
       <div class="hero-top">
-        <span class="tag" id="dayTag">DAY 01 · 오전</span>
-        <span class="tag diff" id="diffTag">보통</span>
-        <span class="tag wx clear" id="weatherTag" title="맑음"><i>☀</i><span id="weatherName">맑음</span></span>
-        <span class="tag risk lv1" id="riskTag"><span class="rl" id="riskLabel">위험도 · 낮음</span><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span></span>
+        <div class="ht l"><span class="tag" id="dayTag">DAY 01 · 오전</span><span class="tag diff" id="diffTag">보통</span></div>
+        <div class="ht r"><span class="tag wx clear" id="weatherTag" title="맑음"><i>☀</i><span id="weatherName">맑음</span></span><span class="tag risk lv1" id="riskTag"><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span><span class="rl" id="riskLabel">낮음</span></span></div>
       </div>
       <div class="hero-bottom">
         <h1 class="zone-name" id="zoneName">은신처</h1>
@@ -528,17 +554,36 @@ img{display:block;max-width:100%}
       <div class="g" data-k="hp"><div class="g-top"><span class="g-label">체력</span><span class="g-val" id="vHp">100</span></div><div class="segs" id="sHp"></div></div>
       <div class="g" data-k="food"><div class="g-top"><span class="g-label">포만감</span><span class="g-val" id="vFood">60</span></div><div class="segs" id="sFood"></div></div>
       <div class="g" data-k="water"><div class="g-top"><span class="g-label">수분</span><span class="g-val" id="vWater">55</span></div><div class="segs" id="sWater"></div></div>
-      <div class="g" data-k="infection"><div class="g-top"><span class="g-label">감염도</span><span class="g-val" id="vInf">0<span>%</span></span></div><div class="segs" id="sInf"></div></div>
       <div class="g" data-k="noise"><div class="g-top"><span class="g-label">소음</span><span class="g-val" id="vNoise">8<span>%</span></span></div><div class="segs" id="sNoise"></div></div>
+      <div class="g" data-k="infection" hidden><div class="g-top"><span class="g-label">감염도</span><span class="g-val" id="vInf">0<span>%</span></span></div><div class="segs" id="sInf"></div></div>
     </section>
     <button class="goals" id="goals" type="button" aria-label="목표 진행도와 규칙 열기">
-      <span class="goal" data-k="survive"><span class="gl">생존</span><span class="gv" id="goalSurvive">D-14 · 1일</span><span class="gb"><b id="goalSurviveBar"></b></span></span>
-      <span class="goal" data-k="rescue"><span class="gl">구조</span><span class="gv" id="goalRescue">부품 0/5</span><span class="gb"><b id="goalRescueBar"></b></span></span>
-      <span class="goal" data-k="base"><span class="gl">거점</span><span class="gv" id="goalBase">방벽 60</span><span class="gb"><b id="goalBaseBar"></b></span></span>
+      <span class="goals-line">
+        <span class="goal" data-k="survive"><span class="gl">생존</span><span class="gv" id="goalSurvive">D-30 · 1일</span></span>
+        <span class="goal-sep">·</span>
+        <span class="goal" data-k="rescue"><span class="gl">구조</span><span class="gv" id="goalRescue">부품 0/5</span></span>
+        <span class="goal-sep">·</span>
+        <span class="goal" data-k="base"><span class="gl">거점</span><span class="gv" id="goalBase">방벽 60</span></span>
+      </span>
+      <span class="gbar"><b id="goalSurviveBar"></b></span>
     </button>
   </div>
 
   <div class="col-b">
+    <div class="guide" id="guideCard" hidden>
+      <div class="gd-top"><span class="gd-tt">🧟 처음이라면 — 3줄이면 충분해</span><button class="gd-x" id="guideClose" type="button" aria-label="안내 닫기">✕</button></div>
+      <ol class="gd-list">
+        <li><b>목표</b><span><em>30일 버티기</em>, 또는 <em>무전기 조립</em>(부품 5개)으로 탈출</span></li>
+        <li><b>하루</b><span>낮엔 밖에서 <em>식량·물·부품·동료 수색</em>, 밤엔 은신처에서 <em>방벽 수리·제작·휴식</em></span></li>
+        <li><b>주의</b><span><em>소음</em>이 높으면 밤에 습격이 온다 · <em>감염 100%</em> 또는 <em>체력 0</em>이면 끝</span></li>
+      </ol>
+      <button class="gd-ok" id="guideOk" type="button">알겠어, 시작할게</button>
+    </div>
+    <button class="nowhint" id="nowHint" type="button" hidden>
+      <span class="nh-i">💡</span>
+      <span class="nh-t" id="nowText">지금 할 일</span>
+      <span class="nh-a" id="nowAction" hidden>실행</span>
+    </button>
     <div class="statusbanner" id="statusBanner" hidden>
       <span class="sbt" id="bannerText">상태 경고</span>
       <button class="sba" id="bannerAction" type="button" hidden>방어 태세</button>
@@ -672,21 +717,27 @@ const TURNS_PER_DAY=TURNS_PER_PHASE*3;
 const NIGHT_AT=TURNS_PER_PHASE*2;
 const TURN_DRAIN=0.6;
 
+/* ---------- 생존 목표 30일 ----------
+   버티기 목표. 무전기 조립 탈출은 이 날짜를 기다리지 않고 언제든 가능하다. */
+const SURVIVE_DAYS=30;
+
 /* ---------- 3단계 페이싱 ----------
-   1~3일 적응 · 4~8일 압박 · 9~14일 위기.
+   1~5일 적응 · 6~18일 압박 · 19~30일 위기.
    난이도를 좀비 체력으로만 올리지 않고, 위기의 종류와 시점으로 만든다. */
+const PACE_INTRO_END=5;
+const PACE_MID_END=18;
 const PACING={
   intro:{k:'intro',n:'적응',raidMul:0.4,eventMul:0.8,surprise:false,horde:false,
-    line:'1~3일차 — 적응 구간. 습격이 드물고 변종·잠복은 나오지 않는다. 탐험·제작·동료를 익혀라.'},
+    line:'1~5일차 — 적응 구간. 습격이 드물고 변종·잠복은 나오지 않는다. 탐험·제작·동료를 익혀라.'},
   mid:{k:'mid',n:'압박',raidMul:1,eventMul:1,surprise:true,horde:true,
-    line:'4~8일차 — 압박 구간. 자원이 빨리 줄고 좀비가 다양해진다. 방벽을 60 위로 올려라.'},
+    line:'6~18일차 — 압박 구간. 자원이 빨리 줄고 좀비가 다양해진다. 방벽을 60 위로 올려라.'},
   late:{k:'late',n:'위기',raidMul:1.18,eventMul:1.1,surprise:true,horde:true,
-    line:'9일차부터 — 위기 구간. 강한 습격과 돌발 사건이 이어진다. 구조를 부를 시점을 정해야 한다.'}
+    line:'19일차부터 — 위기 구간. 강한 습격과 돌발 사건이 이어진다. 구조를 부를 시점을 정해야 한다.'}
 };
 function pacing(){
   const d=S.day||1;
-  if(d<=3)return PACING.intro;
-  if(d<=8)return PACING.mid;
+  if(d<=PACE_INTRO_END)return PACING.intro;
+  if(d<=PACE_MID_END)return PACING.mid;
   return PACING.late;
 }
 /* 적응 구간의 관용은 난이도마다 다르다 — 쉬움은 거의 조용하고, 악몽은 처음부터 날이 서 있다 */
@@ -1211,7 +1262,7 @@ const S={
   event:null,evHist:[],evCool:0,evCount:0,
   weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
   ewall:0,amp:false,
-  diff:'normal',seed:0,seedCode:'',craftWeapon:0,harvest:0,escaped:0
+  diff:'normal',seed:0,seedCode:'',craftWeapon:0,harvest:0,escaped:0,guideSeen:false
 };
 
 const PHASES=['오전','오후','밤'];
@@ -1286,7 +1337,7 @@ function save(){
       radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started,
       weather:S.weather,secretCall:!!S.secretCall,raid:S.raid,enc:S.enc,
       diff:S.diff,seed:S.seed,seedCode:S.seedCode,ewall:Number(S.ewall)||0,amp:!!S.amp,
-      craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,lastCause:S.lastCause||null,replayRun:!!S.replayRun,escape:S.escaped||0
+      craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,lastCause:S.lastCause||null,replayRun:!!S.replayRun,escape:S.escaped||0,guideSeen:!!S.guideSeen
     }));
     localStorage.setItem('zs.bag',JSON.stringify({inv:S.inv,weapon:S.weapon,armor:S.armor}));
     localStorage.setItem('zs.base',JSON.stringify({facilities:S.facilities,dur:S.dur}));
@@ -1299,6 +1350,8 @@ function readJSON(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):
 function load(){
   const c=readJSON('zs.core');if(!c||!c.started)return false;
   Object.assign(S,c);
+  /* 처음 안내를 저장하지 않던 세이브 — 이미 하고 있는 판은 안내를 다시 띄우지 않는다 */
+  if(!('guideSeen' in c))S.guideSeen=true;
   const b=readJSON('zs.bag');if(b){S.inv=b.inv||{};S.weapon=b.weapon||null;S.armor=b.armor||null;}
   const bs=readJSON('zs.base');if(bs){S.facilities=bs.facilities||{};S.dur=bs.dur||{weapon:null,armor:null};}
   const t=readJSON('zs.team');if(t){S.comps=t.comps||[];S.met=t.met||{};S.cand=t.cand||null;S.roles=t.roles||{};S.cond=t.cond||{};}
@@ -3159,7 +3212,7 @@ function autoRaid(){
   const key=pickRaidPattern();
   const P=RAID_PATTERNS[key];
   const elv=S.ewall===true?1:(Number(S.ewall)||0);
-  const dmg=Math.max(6,rnd(18,30)+(P.k==='horde'?11:0)+(P.flank?5:0)-facLevel('tower')*5-elv*5);
+  const dmg=Math.max(6,rnd(18,30)+(P.k==='horde'?11:0)+(P.flank?5:0)-facLevel('tower')*5-elv*6);
   warn('은신처가 습격받았다 — '+P.n+'. 너는 그 자리에 없었다.');
   apply({barricade:-dmg});
   if(P.surprise)apply({hp:-5,infection:4});
@@ -3219,13 +3272,20 @@ function newDay(){
   const wInfo=weatherInfo();
   story('날씨 — '+wInfo.icon+' '+wInfo.n+'. '+wInfo.line);
   /* 단계가 바뀌는 날에는 무엇이 달라지는지 먼저 알려 준다 */
-  if(S.day===4){
+  if(S.day===PACE_INTRO_END+1){
     story(PACING.mid.line);
     sys('변종·잠복이 섞여 나오고, 밤 습격이 잦아진다. 방벽을 60 위로 올려라.');
   }
-  if(S.day===9){
+  if(S.day===PACE_MID_END+1){
     story(PACING.late.line);
-    sys('9일차부터는 연속된 밤에도 습격이 온다. 안개·한파와 겹치면 위험도가 크게 오른다. 구조를 부를 시점을 정하라.');
+    sys('19일차부터는 연속된 밤에도 습격이 온다. 안개·한파와 겹치면 위험도가 크게 오른다. 구조를 부를 시점을 정하라.');
+  }
+  /* 30일을 채웠다 — 버티기 엔딩 */
+  if(S.day>=SURVIVE_DAYS){
+    story('서른 번째 아침. 도시는 여전히 조용하고, 너는 여전히 살아 있다. 누구도 이 밤을 세어 주지 않았지만 오늘 아침은 다르다.');
+    good('생존 '+SURVIVE_DAYS+'일을 채웠다 — 버텨 낸 사람의 옥상.');
+    endGame('endure');
+    return;
   }
   // 거점 시설의 아침
   const garden=facLevel('garden'),barrel=facLevel('rainbarrel'),infirm=facLevel('infirmary');
@@ -3263,13 +3323,7 @@ function newDay(){
   if(craftAides&&S.barricade<S.barricadeMax){
     logEntry('good',COMPS[firstRole('craft')].n+'이(가) 밤새 방벽을 수리했다.',apply({barricade:4*craftAides}));
   }
-  if(S.day===14){
-    story('14일. 도시는 여전히 조용하고, 너는 여전히 살아 있다. 누구도 이 밤을 세어 주지 않지만, 오늘 아침은 다르다.');
-    good('생존 14일 이정표를 넘겼다. 이제 남은 것은 무전기 너머의 목소리뿐이다.');
-    awardCheck().forEach(function(a){good('업적 — '+a.n+'. '+a.d+'.');});
-  }
-  if(!S.ending&&S.day>=14)awardCheck();
-  if(S.day>=10&&S.raids>=3&&S.barricade>=90){endGame('fortress');return;}
+  if(S.day>=20&&S.raids>=3&&S.barricade>=90){endGame('fortress');return;}
   if(!S.ending&&!S.event&&!S.raid)maybeEvent('morning');
 }
 
@@ -3297,8 +3351,10 @@ const ENDINGS={
     sub:'헬기가 한 번 더 돌아온다. 다친 사람도, 등을 돌린 사람도 없다. 문이 닫히기 전, 옥상에 남은 사람은 아무도 없다.'},
   solo:{tag:'엔딩 C · 단독 탈출',t:'혼자 오른 하늘',img:'assets/helicopter.jpg',hint:'문이 닫히기 전, 옆자리가 비어 있었다',
     sub:'문이 닫히는 소리가 유난히 컸다. 옆자리는 비어 있고, 아무도 그 자리를 채우지 않는다. 살아남았다는 것이 이렇게 조용할 줄은 몰랐다.'},
-  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',hint:'10일 · 방어 3회 · 방벽 90',
+  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',hint:'20일 · 방어 3회 · 방벽 90',
     sub:'문은 아직 서 있다. 바리케이드 너머로 아무도 들어오지 못한다. 도시에서 가장 조용한 옥상은 이제 누구의 것도 아니다.'},
+  endure:{tag:'엔딩 H · 30일',t:'서른 번째 아침',img:'assets/shelter.jpg',hint:'무전기 없이 30일을 버티면',
+    sub:'서른 번째 아침이 왔다. 난간 너머로 도시는 여전히 숨죽여 있고, 너는 여전히 서 있다. 버티는 것도 하나의 탈출이었다.'},
   collapse:{tag:'엔딩 E · 거점 붕괴',t:'무너진 옥상',img:'assets/horde.jpg',hint:'방벽이 0인 채로 밤을 열어 두었다',
     sub:'마지막 판자가 부러지고, 계단이 열린다. 지킬 벽이 사라진 옥상은 더 이상 거점이 아니다. 발소리가 사방에서 올라온다.'},
   mutation:{tag:'엔딩 F · 감염',t:'변이',img:'assets/hospital.jpg',hint:'감염도가 100%에 닿았다',
@@ -3308,7 +3364,7 @@ const ENDINGS={
   secret:{tag:'엔딩 ? · 비밀',t:'좌표 너머',img:'assets/helicopter.jpg',hint:'세 개의 기록 · 작업대 · 동료 둘',
     sub:'세 개의 기록이 가리킨 좌표에는 구조대가 아니라 살아 있는 사람들이 있었다. 담장 안쪽, 불이 켜진 창문. 무전기는 그쪽에서 왔다.'}
 };
-const ENDING_ORDER=['escape','allAlive','solo','fortress','collapse','mutation','lastStand','secret'];
+const ENDING_ORDER=['escape','allAlive','solo','fortress','endure','collapse','mutation','lastStand','secret'];
 
 /* ---------------------- 업적 · 기록 ---------------------- */
 const ESCAPE_KINDS=['escape','allAlive','solo','secret'];
@@ -3320,9 +3376,9 @@ const ACH=[
   {id:'hard',n:'강철의 밤',d:'어려움 이상에서 살아 탈출',h:'어려움 · 악몽에서 탈출',test:r=>r.survived&&(r.diff==='hard'||r.diff==='nightmare')},
   {id:'nightmare',n:'악몽을 걷다',d:'악몽에서 살아 탈출',h:'극한의 자원으로 해냈다',test:r=>r.survived&&r.diff==='nightmare'},
   {id:'secretEnd',n:'좌표 너머',d:'비밀 엔딩을 보았다',h:'병원 · 파출소 · 공구상가의 기록 세 개',test:r=>r.ending==='secret'},
-  {id:'fortress',n:'난공불락',d:'거점 엔딩을 보았다',h:'10일 · 방어 3회 · 방벽 90',test:r=>r.ending==='fortress'},
-  {id:'day14',n:'14일',d:'이틀을 넘게 14일을 살아냈다',h:'14일차 아침을 맞는다',test:r=>r.day>=14},
-  {id:'dex8',n:'여덟 갈래',d:'엔딩 여덟 종을 모두 보았다',h:'도감을 다 채우면 열린다',test:r=>Object.keys(ENDINGS).every(k=>r.endings.indexOf(k)>=0)}
+  {id:'fortress',n:'난공불락',d:'거점 엔딩을 보았다',h:'20일 · 방어 3회 · 방벽 90',test:r=>r.ending==='fortress'},
+  {id:'day30',n:'한 달',d:'30일을 채워 버텨냈다',h:'30일차 아침을 맞는다',test:r=>r.day>=30},
+  {id:'dex9',n:'아홉 갈래',d:'엔딩 아홉 갈래를 모두 보았다',h:'도감을 다 채우면 열린다',test:r=>Object.keys(ENDINGS).every(k=>r.endings.indexOf(k)>=0)}
 ];
 const achStore=()=>{const v=readJSON('zs.achievements');return (v&&typeof v==='object')?v:{}};
 const endingsOwned=()=>{const v=readJSON('zs.endings');return Array.isArray(v)?v:[]};
@@ -3334,7 +3390,7 @@ function awardCheck(){
   const r={ending:S.ending,day:S.day||0,diff:S.diff||'normal',seed:S.seedCode||'',
     comps:(S.comps||[]).length,kills:S.kills||0,craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,endings:owned};
   r.escaped=ESCAPE_KINDS.indexOf(S.ending)>=0;
-  r.survived=r.escaped||S.ending==='fortress';
+  r.survived=r.escaped||S.ending==='fortress'||S.ending==='endure';
   const fresh=[];
   ACH.forEach(a=>{
     if(got[a.id])return;
@@ -3428,13 +3484,13 @@ function buildCause(type,info){
   if(type==='mutation'||(S.infSrc&&S.infection>=50))push('감염 50%를 넘기기 전에 해독 키트를 쓴다 — 약초 2 + 알코올 1, 약초는 폐병동에서 나온다.');
   if(type==='collapse'||(last&&last.src.indexOf('raid:')===0))push('방벽을 60 아래로 두지 않는다 — 아침마다 테이프·철판·못으로 손보고, 동료 한 명은 경비로 둔다.');
   if(type==='collapse')push('소음이 75를 넘으면 습격 확률이 크게 올라간다 — 미끼로 -30, 밤에는 불을 낮춰라.');
-  if(S.food<=0)push('4일차 전에 마트에서 식량 3~4개를 채우고, 텃밭 1단계를 지어 아침 수급을 만든다.');
+  if(S.food<=0)push('6일차 전에 마트에서 식량 3~4개를 채우고, 텃밭 1단계를 지어 아침 수급을 만든다.');
   if(S.water<=0)push('수분은 25 아래로 두지 않는다 — 은신처 빗물통과 빗물 저장고가 가장 싸다.');
   if(last&&last.src.indexOf('enc:')===0)push('전투 중에는 소음이 크면 무리를 부른다 — 러너에는 조용한 사제 창, 변종에는 화염병·함정이 답이다.');
   if(S.barricade<=25&&type!=='collapse')push('방벽 25 이하 경고가 떴을 때 바로 보수했어야 했다 — 철판 1+못 2면 20이 올라간다.');
   if((S.comps||[]).length&&((S.comps||[]).some(k=>condOf(k).inj>0)))push('다친 동료는 붕대로 치료하라 — 방치하면 신뢰가 매일 떨어지고 결국 떠난다.');
   if(tips.length<2)push('은신처 밖으로 나갈 때는 체력 55 이상을 유지하고, 낮에 수색·밤에 보수로 리듬을 잡는다.');
-  if(tips.length<3)push('4~8일차에는 변종·잠복이 섞여 나온다 — 4일 전에 무기 하나와 방벽 60을 맞춰 둔다.');
+  if(tips.length<3)push('6~18일차에는 변종·잠복이 섞여 나온다 — 6일 전에 무기 하나와 방벽 60을 맞춰 두고, 19일부터 오는 연속 밤을 대비하라.');
   return {
     ending:type,
     direct:direct,
@@ -3502,6 +3558,7 @@ function renderEnding(){
   if(S.ending==='escape')sub+=' '+(names?names+'도 같이 탔다.':'혼자 탔다.');
   if(S.ending==='allAlive')sub+=' 탑승 명단 — '+names+'.';
   if(S.ending==='fortress')sub+=' '+(names?'옆에는 '+names+'이(가) 있다.':'혼자 지켜냈다.');
+  if(S.ending==='endure')sub+=' '+(names?'옆에는 '+names+'이(가) 남아 있다.':'혼자 버텨냈다.');
   if(S.ending==='collapse')sub+=' '+(names?'함께 있던 '+names+'은(는) 그 자리에서 흩어졌다.':'혼자였다.');
   if(S.ending==='secret')sub+=' 함께 간 사람 — '+(names||'없음')+'.';
   $('#endSub').textContent=fixJosa(sub);
@@ -3516,7 +3573,7 @@ function renderEnding(){
     ac.innerHTML='<span>'+(DIFFS[S.diff]?DIFFS[S.diff].n:'보통')+'</span>'+
       '<span>시드 '+(S.seedCode||'—')+'</span>'+
       '<span>업적 '+achCount()+'/'+ACH.length+'</span>'+
-      '<span>엔딩 '+endingsOwned().length+'/8</span>';
+      '<span>엔딩 '+endingsOwned().length+'/'+ENDING_ORDER.length+'</span>';
   }
   endEl.hidden=false;
   render();
@@ -3552,7 +3609,7 @@ function renderCause(type){
 /* ---------------------- render ---------------------- */
 const IMG_CACHE={};
 function render(){
-  renderHero();renderGauges();renderGoals();renderStatusBanner();renderEventCard();renderChips();renderRaid();
+  renderHero();renderGauges();renderGoals();renderNowHint();renderGuide();renderStatusBanner();renderEventCard();renderChips();renderRaid();
   if(sheetKind)renderSheetContent();
 }
 
@@ -3587,7 +3644,7 @@ function renderHero(){
   $('#zonePlace').textContent=S.zone==='shelter' ? (z.p+' · 바리케이드 '+Math.round(S.barricade)+'/'+S.barricadeMax) : z.p;
   $('#zoneSub').textContent=z.sub;
   const t=threat();
-  $('#riskLabel').textContent='위험도 · '+t.label;
+  $('#riskLabel').textContent=t.label;
   const pips=$('#pips').querySelectorAll('i');
   pips.forEach((p,i)=>p.className=i<t.tier?'on':'');
   const rt=$('#riskTag');
@@ -3665,12 +3722,12 @@ function goalState(){
   if(S.signal>0){rescue='도착 D-'+S.signal;rescueSub='신호 발신 · 옥상 사수';rescuePct=100;rescueReady=true;}
   else if(S.radio){rescue='신호 가능';rescueSub='은신처에서 구조 신호를 보낸다';rescuePct=100;rescueReady=true;}
   else{rescue='부품 '+got+'/'+need;rescueSub='파출소·마트에서 부품 · 은신처에서 조립';rescuePct=Math.round(got/need*100);}
-  const baseReady=S.raids>=3&&S.barricade>=90;
-  const survPct=Math.min(100,Math.round(S.day/14*100));
+  const baseReady=S.raids>=3&&S.barricade>=90&&S.day>=20;
+  const survPct=Math.min(100,Math.round(S.day/SURVIVE_DAYS*100));
   return {
-    survive:{v:'D-14 · '+S.day+'일',pct:survPct,ready:S.day>=14,sub:S.day>=14?'14일 생존 달성':'14일까지 '+(14-S.day)+'일'},
+    survive:{v:'D-'+SURVIVE_DAYS+' · '+S.day+'일',pct:survPct,ready:S.day>=SURVIVE_DAYS,sub:S.day>=SURVIVE_DAYS?(SURVIVE_DAYS+'일 생존 달성'):(SURVIVE_DAYS+'일까지 '+(SURVIVE_DAYS-S.day)+'일')},
     rescue:{v:rescue,pct:rescuePct,ready:rescueReady,sub:rescueSub},
-    base:{v:'방벽 '+Math.round(S.barricade)+'/'+S.barricadeMax,pct:Math.round(S.barricade/S.barricadeMax*100),ready:baseReady,sub:'방어 '+S.raids+'/3 · 방벽 90'}
+    base:{v:'방벽 '+Math.round(S.barricade)+'/'+S.barricadeMax,pct:Math.round(S.barricade/S.barricadeMax*100),ready:baseReady,sub:'방어 '+S.raids+'/3 · 방벽 90 · 20일 이상'}
   };
 }
 
@@ -3698,11 +3755,11 @@ function statusWarning(){
   }
   if(phase()==='밤'&&S.zone==='shelter'&&S.day-S.lastRaid>=2&&S.noise>=55){
     const fc=raidForecast();
-    return {kind:'warn',text:'습격 위험 높음 — '+fc.n+' 조짐 (소음 '+Math.round(S.noise)+'%). 오늘 밤 확률로 덮칠 수 있습니다 — '+fc.tag,action:'바리케이드를 수리한다',label:'방어 대비'};
+    return {kind:'omen',text:'습격 징후 — '+fc.n+' 조짐 (소음 '+Math.round(S.noise)+'%). 오늘 밤 확률로 덮칠 수 있다 — '+fc.tag,action:'바리케이드를 수리한다',label:'방어 대비'};
   }
   const om=raidOmen();
   if(om){
-    return {kind:'warn',text:'습격 징후 — '+om.n+' ('+om.level+'). 밤에 확률로 덮칠 수 있습니다 (확정 아님 · '+om.tag+')',action:om.at?om.tip:'은신처로 돌아간다',label:om.at?'대비':'귀환'};
+    return {kind:'omen',text:'습격 징후 — '+om.n+' ('+om.level+'). 밤에 확률로 덮칠 수 있다 (확정 아님 · '+om.tag+')',action:om.at?om.tip:'은신처로 돌아간다',label:om.at?'대비':'귀환'};
   }
   const parts=[];
   if(S.hp<=30)parts.push('체력 '+Math.round(S.hp));
@@ -3727,15 +3784,97 @@ function statusWarning(){
   else if(S.food<=25){action='마트로 이동한다';label='식량 찾기';}
   else if(S.zone==='shelter'){action='쉰다';label='휴식';}
   else{action='은신처로 돌아간다';label='은신처로';}
-  return {kind:'warn',text:'경고: '+parts.join(' · '),action:action,label:label};
+  return {kind:'need',text:'경고: '+parts.join(' · '),action:action,label:label};
+}
+
+/* ---------------------- 지금 할 일 한 줄 ----------------------
+   초보자가 "다음에 뭘 하지"를 고민하지 않게, 지금 상황에 맞는 한 줄과 버튼 하나만 보여 준다.
+   위험(습격 징후)은 배너가, 자원·몸 상태는 이 줄이, 진행 중인 습격·조우는 선택지와 습격 바가 맡는다. */
+function shortHint(t){
+  const s=String(t||'').replace(/^경고:\s*/,'');
+  if(s.length<=30)return s;
+  const cut=s.split(' · ')[0];
+  return (cut.length<=32?cut+' …':cut.slice(0,31)+'…');
+}
+/* 위급할 때의 한 줄 — 상태 경고를 초보자가 바로 알아듣는 말로 */
+const NEED_HINT={
+  '붕대로 치료한다':'체력이 낮다 — 붕대로 치료해야 한다',
+  '식량을 먹는다':'포만감이 낮다 — 식량을 먹어야 한다',
+  '동료를 치료한다':'다친 동료가 있다 — 붕대로 치료하자',
+  '물을 마신다':'수분이 낮다 — 물을 마셔야 한다',
+  '빗물을 떠 마신다':'수분이 낮다 — 옥상 빗물을 떠 마셔라',
+  '해독 키트로 치료한다':'감염이 높다 — 해독 키트를 써야 한다',
+  '소독약으로 상처를 닦는다':'감염이 오른다 — 소독약으로 닦아라',
+  '고급 응급 키트로 치료한다':'감염이 높다 — 응급 키트를 써야 한다',
+  '생수로 상처를 씻는다':'감염이 오른다 — 생수로 상처를 씻어라',
+  '바리케이드를 수리한다':'방벽이 얇다 — 지금 보수해야 한다',
+  '마트로 이동한다':'식량이 떨어졌다 — 마트로 가야 한다',
+  '쉰다':'지금은 몸을 쉬어야 한다',
+  '은신처로 돌아간다':'위험하다 — 은신처로 돌아가라'
+};
+function nowWhat(){
+  if(S.ending)return null;
+  if(S.raid||S.event)return null;
+  if(S.enc){
+    const n=S.enc.list.length;
+    const flee=S.hp<=30;
+    return {text:'좀비와 맞닥뜨렸다 ('+n+'개체) — '+(flee?'지금은 도망칠 때다':'먼저 처리해야 한다'),action:flee?'도망친다':'공격한다',label:flee?'도주':'전투',tone:'warn'};
+  }
+  const w=statusWarning();
+  if(w&&w.kind==='need')return {text:NEED_HINT[w.action]||shortHint(w.text),action:w.action,label:w.label,tone:'warn'};
+  if(w&&w.kind==='omen')return null;
+  const atHome=S.zone==='shelter',night=phase()==='밤';
+  const radioReq=RECIPES.find(r=>r.id==='radio').req;
+  if(S.signal>0)return {text:'구조가 '+S.signal+'턴 뒤 도착 — 소음을 낮추고 옥상을 지켜라',action:'조용히 숨는다',label:'숨기'};
+  if(secretReady())return {text:'단서 세 개가 모였다 — 비밀 주파수를 맞출 수 있다',action:'비밀 주파수를 맞춘다',label:'시도'};
+  if(!S.radio&&hasAll(radioReq))return atHome
+    ?{text:'무전기 부품이 다 모였다 — 조립하면 구조 신호를 보낼 수 있다',action:'무전기 조립한다',label:'조립'}
+    :{text:'부품이 다 모였다 — 은신처로 돌아가 무전기를 조립하라',action:'은신처로 돌아간다',label:'귀환'};
+  if(S.radio&&!atHome)return {text:'무전기는 옥상에 있다 — 은신처로 돌아가 신호를 보내라',action:'은신처로 돌아간다',label:'귀환'};
+  if(S.radio)return {text:'무전기 준비 완료 — 구조 신호를 보내면 헬기가 온다',action:'구조 신호를 보낸다',label:'송신'};
+  if(S.noise>=60)return {text:'소음 '+Math.round(S.noise)+'% — 미끼나 은신으로 낮춰야 밤 습격을 피한다',action:have('bait')>0?'소음 미끼를 쓴다':'조용히 숨는다',label:have('bait')>0?'미끼':'숨기',tone:'warn'};
+  if(night&&!atHome)return {text:'밤이다 — 은신처로 돌아가 문을 지켜라',action:'은신처로 돌아간다',label:'귀환'};
+  if(night)return {text:'밤이다 — 방벽을 손보거나 쉬어서 소음을 낮춰라',action:S.barricade<S.barricadeMax-5?'바리케이드를 수리한다':'쉰다',label:S.barricade<S.barricadeMax-5?'보수':'휴식'};
+  if(atHome){
+    if(!S.weapon&&hasAll(RECIPES.find(r=>r.id==='bat').req))return {text:'무기가 없다 — 못 박힌 배트를 만들면 훨씬 안전하다',action:'못 박힌 배트를 만든다',label:'제작'};
+    const z=nextZone();
+    return {text:'낮이다 — '+ZONES[z].n+'로 나가 수색하라',action:ZONES[z].n+'로 이동한다',label:'이동'};
+  }
+  return {text:'수색해서 식량과 부품을 찾아라',action:'주변을 수색한다',label:'수색'};
+}
+let nowAct=null;
+function renderNowHint(){
+  const el=$('#nowHint');
+  if(!el)return;
+  const n=nowWhat();
+  nowAct=n?n.action:null;
+  if(!n){el.hidden=true;return;}
+  el.hidden=false;
+  el.className='nowhint '+(n.tone||'steady');
+  const t=$('#nowText');if(t)t.textContent=n.text;
+  const a=$('#nowAction');
+  if(a){a.hidden=!n.action;a.textContent=n.label||'바로';}
+}
+
+function renderGuide(){
+  const g=$('#guideCard');
+  if(!g)return;
+  g.hidden=!!S.guideSeen||!!S.ending;
+}
+function dismissGuide(){
+  S.guideSeen=true;
+  renderGuide();
+  save();
 }
 
 function renderStatusBanner(){
   const wrap=$('#statusBanner');
   const w=statusWarning();
-  bannerAct=w?w.action:null;
-  if(!w){if(wrap)wrap.hidden=true;return;}
-  if(wrap){wrap.hidden=false;wrap.className='statusbanner '+(w.kind==='raid'?'raid':w.kind);}
+  /* 배너는 '습격 징후'만 — 진행 중인 습격은 습격 바가, 조우는 선택지가 이미 알려 준다 */
+  const show=!!(w&&w.kind==='omen');
+  bannerAct=show?w.action:null;
+  if(!show){if(wrap)wrap.hidden=true;return;}
+  if(wrap){wrap.hidden=false;wrap.className='statusbanner warn';}
   const t=$('#bannerText');
   if(t)t.textContent=w.text;
   const b=$('#bannerAction');
@@ -3756,6 +3895,9 @@ function renderGauges(){
   $('#vInf').innerHTML=Math.round(S.infection)+'<span>%</span>';
   $('#vNoise').innerHTML=Math.round(S.noise)+'<span>%</span>';
   segs('sHp',S.hp);segs('sFood',S.food);segs('sWater',S.water);segs('sInf',S.infection);segs('sNoise',S.noise);
+  /* 감염도는 0일 때 숨긴다 — 지금 상관없는 숫자를 줄인다 */
+  const infCell=$('.g[data-k="infection"]');
+  if(infCell)infCell.hidden=S.infection<=0;
   $('.g[data-k="hp"]').classList.toggle('low',S.hp<=30);
   $('.g[data-k="water"]').classList.toggle('dry',S.water<=20);
   $('.g[data-k="infection"]').classList.toggle('sick',S.infection>=40);
@@ -4302,8 +4444,22 @@ function renderHelp(b){
   const d=D();
   const intro=document.createElement('p');
   intro.className='sheet-hint';
-  intro.textContent='날씨가 매일 바뀌고, 밤에는 다섯 가지 패턴의 습격이 온다. 소음이 오르면 습격이 임박하고, 그 전에 징후가 보인다. 포만감·수분·감염도는 몸을 갉아먹는다. 거점 시설을 지어 아침마다 조금씩 나아지게 하고, 무전기로 구조를 부르거나 14일을 버틴다.';
+  intro.textContent='날씨가 매일 바뀌고, 밤에는 다섯 가지 패턴의 습격이 온다. 소음이 오르면 습격이 임박하고, 그 전에 징후가 보인다. 포만감·수분·감염도는 몸을 갉아먹는다. 거점 시설을 지어 아침마다 조금씩 나아지게 하고, 무전기로 구조를 부르거나 '+SURVIVE_DAYS+'일을 버틴다.';
   b.appendChild(intro);
+
+  /* 3줄 요약 — 처음 안내를 다시 보고 싶을 때 */
+  const first=document.createElement('div');
+  first.className='rule';
+  first.innerHTML='<h3>먼저 — 3줄 요약</h3>'+
+    '<p><b>목표</b> — <b>'+SURVIVE_DAYS+'일 버티기</b>, 또는 <b>무전기 조립</b>(부품 5개)으로 구조 신호를 보내 탈출.</p>'+
+    '<p><b>하루</b> — 낮엔 밖에서 식량·물·부품·동료 수색, 밤엔 은신처에서 방벽 수리·제작·휴식.</p>'+
+    '<p><b>주의</b> — 소음이 높으면 밤에 습격이 온다. 감염 100% 또는 체력 0이면 끝.</p>';
+  const gbtn=document.createElement('button');
+  gbtn.type='button';gbtn.className='sbtn';gbtn.style.width='100%';gbtn.style.marginTop='8px';
+  gbtn.textContent='처음 안내 카드 다시 보기';
+  gbtn.addEventListener('click',function(){S.guideSeen=false;save();closeSheet();render();});
+  first.appendChild(gbtn);
+  b.appendChild(first);
 
   const now=document.createElement('div');now.className='rule';
   now.innerHTML='<h3>지금 목표</h3>'+
@@ -4324,9 +4480,9 @@ function renderHelp(b){
       '음식·물은 턴당 0.6씩 줄어든다(하루 약 5~6). 하루가 길어진 만큼 턴당 소모를 낮춰, 하루 총 소모는 예전과 비슷하다.'
     ]},
     {h:'세 구간의 페이싱 — 적응 · 압박 · 위기',p:[
-      '<b>1~3일 적응</b> — 습격이 드물고(첫 밤은 거의 오지 않는다), 변종·잠복·군집은 나오지 않는다. 탐험·제작·동료를 익혀라.',
-      '<b>4~8일 압박</b> — 자원이 빨리 줄고 러너·변종·잠복과 대규모 군집이 섞여 나온다. 아침마다 방벽을 60 위로 본다.',
-      '<b>9~14일 위기</b> — 연속된 밤에도 습격이 오고, 강한 패턴·돌발 사건이 몰린다. 무전기의 구조 제안을 받아들일지 결정해야 한다.',
+      '<b>1~5일 적응</b> — 습격이 드물고(첫 밤은 거의 오지 않는다), 변종·잠복·군집은 나오지 않는다. 탐험·제작·동료를 익혀라.',
+      '<b>6~18일 압박</b> — 자원이 빨리 줄고 러너·변종·잠복과 대규모 군집이 섞여 나온다. 아침마다 방벽을 60 위로 본다.',
+      '<b>19~30일 위기</b> — 연속된 밤에도 습격이 오고, 강한 패턴·돌발 사건이 몰린다. 무전기의 구조 제안을 받아들일지 결정해야 한다.',
       '난이도는 좀비 체력만 올리지 않는다. 위기의 종류·시점·선택지로 어려움을 만든다.'
     ]},
     {h:'예상 위험도 — 안전 · 주의 · 위험',p:[
@@ -4377,7 +4533,7 @@ function renderHelp(b){
       '은신처 옥상에서 <b>구조 신호를 보낸다</b> → 3턴을 버티면 로터 소리가 온다. 그동안 소음을 낮추고 밤 습격을 막아야 한다.'
     ]},
     {h:'거점 — 난공불락',p:[
-      '<b>10일 이상 · 방어 성공 3회 · 방벽 90 이상</b>이면 옥상이 요새가 된다.',
+      '<b>20일 이상 · 방어 성공 3회 · 방벽 90 이상</b>이면 옥상이 요새가 된다 — 그 순간 거점 엔딩으로 마무리된다.',
       '방벽은 수리·보강(철판+못)·업그레이드로 오르고, 습격과 방치로 깎인다.'
     ]},
     {h:'소음 ↔ 습격',p:[
@@ -4432,14 +4588,15 @@ function renderHelp(b){
       '테이프 1 + 못 1로 수리한다. 작업대가 있으면 회복량이 늘고, 정비공 박덕수가 있으면 더 좋다. 가방·거점 탭에서 수리 버튼을 누른다.',
       '작업대도 정비공도 없이 급히 제작하면 16% 확률로 재료가 부러진다. 상위 제작은 작업대가 필수다.'
     ]},
-    {h:'엔딩 — 여덟 갈래',p:[
+    {h:'엔딩 — 아홉 갈래',p:[
       '<b>A 구조 성공</b> 무전기 신호로 헬기 탑승 · <b>B 전원 생존</b> 동료 모두 부상 없이 신뢰 65 이상인 채 탈출.',
-      '<b>C 단독 탈출</b> 동료 없이 신호 · <b>D 난공불락</b> 10일 이상 + 방어 3회 + 방벽 90.',
+      '<b>C 단독 탈출</b> 동료 없이 신호 · <b>D 난공불락</b> 20일 이상 + 방어 3회 + 방벽 90.',
+      '<b>H 30일 버티기</b> 무전기 없이 서른 번째 아침을 맞는다 — 버티는 것도 하나의 탈출이다.',
       '<b>E 거점 붕괴</b> 습격에 방벽이 0이 된 채 뚫림 · <b>F 감염</b> 감염도 100% · <b>G 항전</b> 체력 0.',
       '<b>? 비밀</b> 병원 기록 · 경찰 수사 파일 · 군수 물자 대장 3개 + 작업대 + 동료 2명 → 은신처에서 "비밀 주파수를 맞춘다".'
     ]},
     {h:'업적 — 열 가지 손',p:[
-      '판을 끝내면 <b>업적</b>과 기록이 남는다. 첫 구조 · 무손실 탈출 · 맨손의 길 · 텃밭의 아침 · 강철의 밤 · 악몽을 걷다 · 좌표 너머 · 난공불락 · 14일 · 여덟 갈래.',
+      '판을 끝내면 <b>업적</b>과 기록이 남는다. 첫 구조 · 무손실 탈출 · 맨손의 길 · 텃밭의 아침 · 강철의 밤 · 악몽을 걷다 · 좌표 너머 · 난공불락 · 한 달 · 아홉 갈래.',
       '[업적 · 기록] 탭에서 열린 업적과 <b>엔딩 도감</b>(가린 항목은 짧은 힌트만 보인다)을 확인한다. 기록은 최근 40판까지 남는다.'
     ]}
   ];
@@ -4493,7 +4650,7 @@ function renderAch(b){
   });
 
   const t2=document.createElement('div');
-  t2.className='sect-title';t2.textContent='엔딩 도감 — 여덟 갈래';
+  t2.className='sect-title';t2.textContent='엔딩 도감 — 아홉 갈래';
   b.appendChild(t2);
   const hint2=document.createElement('p');
   hint2.className='sheet-hint';
@@ -4729,15 +4886,7 @@ function intro(){
   S.started=true;
   story('3주 전, 도시는 조용해졌다. 지금은 사람보다 그 소리가 빠른 곳이다.');
   narr('옥상 철문에 빗장을 걸었다. 바리케이드는 어제보다 조금 약해져 있다.\n곱쇠가 바람에 울린다. 아래에서 무언가 소리를 낸다 — 낮게, 길게.');
-  sys('아래 버튼을 눌러 행동을 고르고, 하단 지도·가방·제작·동료·거점 탭으로 살아남아라.');
-  sys('날씨는 매일 바뀐다 — 폭우는 물을 주고, 폭염은 물을 빼앗고, 한파는 밤을 길게 만들고, 안개는 숨는 이를 돕는다.');
-  sys('하루는 오전·오후·밤 각 3번, 모두 9행동이다. 낮에만 6행동 — 이동 1턴을 빼도 예전보다 한 번 더 뒤질 수 있다.');
-  sys('1~3일차는 적응 구간이다 — 습격이 드물고 변종·잠복은 나오지 않는다. 수색과 제작에 시간을 써라.');
-  sys('밤 습격에는 다섯 가지 패턴이 있다. 소음이 오르면 징후가 먼저 보인다 — 예상 패턴을 읽고 대비하라.');
-  sys('목표는 둘 — 무전기로 구조를 부르거나, 방벽을 세워 14일을 버티는 것. [규칙] 탭에 정리해 두었다.');
-  sys('식량과 물은 같이 줄어든다. 생수와 통조림을 챙기고, 사건이 오면 아래 카드에서 대응을 골라라.');
-  sys('동료 탭에서 역할을 주고, 다친 동료는 붕대로 치료한다. 특성은 저마다 다르다.');
-  sys('동료는 직업 12인. 판마다 시드가 6구역에 다른 얼굴을 세운다 — 동료 탭 맨 위 [이번 판 생존자]를 보라. 직업에 따라 전용 제작이 열린다.');
+  sys('위의 💡 지금 할 일을 따라가면 된다. 아래 버튼은 그때 고를 수 있는 행동이고, 자세한 규칙은 [규칙] 탭에 있다.');
   sys('이번 판 — 난이도 '+D().n+', 시드 '+(S.seedCode||'—')+'. 같은 시드로 다시 시작하면 같은 밤이 열린다.');
 }
 
@@ -4754,7 +4903,7 @@ function resetState(){
     weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
     ewall:0,amp:false,
     trace:[],lastCause:null,infSrc:null,
-    craftWeapon:0,harvest:0,escaped:0
+    craftWeapon:0,harvest:0,escaped:0,guideSeen:false
   });
 }
 /* 새 판 — 난이도와 시드를 정하고 1일차 아침을 연다 */
@@ -4816,6 +4965,11 @@ function wire(){
   const wxTag=$('#weatherTag');
   if(wxTag)wxTag.addEventListener('click',()=>openSheet('base'));
   $('#bannerAction').addEventListener('click',()=>{if(bannerAct)act(bannerAct);});
+  const gOk=$('#guideOk'),gX=$('#guideClose');
+  if(gOk)gOk.addEventListener('click',dismissGuide);
+  if(gX)gX.addEventListener('click',dismissGuide);
+  const nh=$('#nowHint');
+  if(nh)nh.addEventListener('click',()=>{if(nowAct)act(nowAct);else openSheet('help');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 }
 
@@ -4867,6 +5021,8 @@ window.__zs={S:S,act:act,parseIntent:parseIntent,craft:craft,spawnEnc:spawnEnc,s
   setHelpTab:setHelpTab,openSheet:openSheet,spawnEnc:spawnEnc,
   TURNS_PER_DAY:TURNS_PER_DAY,TURNS_PER_PHASE:TURNS_PER_PHASE,NIGHT_AT:NIGHT_AT,TURN_DRAIN:TURN_DRAIN,
   pacing:pacing,PACING:PACING,firstNightGrace:firstNightGrace,riskOf:riskOf,RISK_TAG:RISK_TAG,
+  SURVIVE_DAYS:SURVIVE_DAYS,PACE_INTRO_END:PACE_INTRO_END,PACE_MID_END:PACE_MID_END,
+  nowWhat:nowWhat,renderNowHint:renderNowHint,renderGuide:renderGuide,dismissGuide:dismissGuide,shortHint:shortHint,
   buildCause:buildCause,renderCause:renderCause,traceEvent:traceEvent,DEFEAT_ENDINGS:DEFEAT_ENDINGS,
   prevEvents:prevEvents,rememberEvents:rememberEvents,statsStore:statsStore,statsAdd:statsAdd};
 
