@@ -822,12 +822,12 @@ const SKILLS={
 const EL={fire:{n:'불',ic:'🔥'}, ice:{n:'얼음',ic:'❄️'}, elec:{n:'번개',ic:'⚡'}, water:{n:'물',ic:'💧'}, earth:{n:'대지',ic:'🪨'}, arcane:{n:'마력',ic:'✦'}};
 const SPECS={
   warrior:[
-    {k:'frenzy', n:'광전사', tag:'대검 · 폭주', bonus:{str:2}, onlyWeapons:['greatsword','axe'], skills:['frenzy','thirst'],
-      desc:'대검과 도끼를 휘두르며 힘을 밀어붙인다. 광폭과 피의 갈증. 대신 버티기는 약하다.',
-      intro:'숨을 몰아쉬는 법을 잊는다. 대신 심장이 아주 빨라진다. 이제 아픈 만큼 세게 때리면 된다.'},
-    {k:'bulwark', n:'방패 전사', tag:'방패 · 반격', bonus:{str:1,agi:1}, onlyWeapons:['shield','sword'], skills:['shieldwall','riposte'],
-      desc:'방패를 들어 버티며 반격한다. 방패 벽과 반격. 죽지 않는 쪽으로 강해진다.',
-      intro:'큰 방패를 팔에 걸고 검을 낮게 쥔다. 맞을 것을 먼저 계산하는 자세. 상처는 견디는 것이 아니라 쓰는 것이다.'},
+    {k:'frenzy', n:'광전사', tag:'대검 · 폭주 · 흡혈', bonus:{str:2}, hpDelta:-15, onlyWeapons:['greatsword','axe'], skills:['frenzy','thirst'],
+      desc:'대검·도끼 전용. 최대 HP가 15 줄지만 공격력 +20%와 때릴 때마다 흡혈을 얻는다.',
+      intro:'숨을 몰아쉬는 법을 잊는다. 대신 심장이 아주 빨라진다. 이제 아픈 만큼 세게 때리고 피를 마시면 된다.'},
+    {k:'bulwark', n:'방패 전사', tag:'방패 · 철벽', bonus:{str:1,agi:1}, hpDelta:30, onlyWeapons:['shield','sword'], skills:['shieldwall','riposte'],
+      desc:'방패·검 전용. 공격력은 조금 낮지만 최대 HP +30과 높은 방어력(피해 감소)을 얻는다.',
+      intro:'큰 방패를 팔에 걸고 검을 낮게 쥔다. 맞을 것을 먼저 계산하는 자세. 상처는 견디는 것이 아니라 튕겨 내는 것이다.'},
     {k:'spellblade', n:'마검사', tag:'검 + 지팡이', req:{int:10}, bonus:{str:1,int:2}, onlyWeapons:['sword','staff'],
       skills:['manaslash','runeward'],
       desc:'검에 마력을 입힌다. 마력 베기와 룬 방벽. 검과 지팡이를 함께 쓸 수 있다.',
@@ -1424,6 +1424,12 @@ function dodgeChance(){ return Math.min(TUNE.deriv.dodgeCap, over('agi') * TUNE.
 function critChance(){ return Math.min(TUNE.deriv.critCap, TUNE.deriv.critBase + over('agi') * TUNE.deriv.critPerAgi); } /* % */
 function critMult(){ return TUNE.deriv.critMulBase + Math.min(TUNE.deriv.critMulCap, over('luck') * TUNE.deriv.critMulPerLuck); }
 function lootLuck(){ return Math.min(TUNE.deriv.lootCap, over('luck') * TUNE.deriv.lootPerLuck); }
+function defPower(){
+  let d = 0;
+  if(S.spec === 'bulwark') d += 4;
+  if(S.weapon && S.weapon.kind === 'shield') d += 3 + Math.min(4, S.weapon.tier || 0);
+  return d;
+}
 /* 최대치가 늘면 늘어난 만큼만 현재치가 따라 오른다(전직 보너스와 같은 규칙). */
 function vitalsNow(){ return { h:hpMaxEff(), m:mpMaxEff() }; }
 function syncVitals(pre){
@@ -2528,7 +2534,17 @@ function applySpec(key){
   const sp = list.filter(function(x){ return x.k === key; })[0];
   if(!sp) return '아무 일도 일어나지 않는다.';
   const c = CLASSES[base];
+  const prevSpec = S.spec;
+  if(prevSpec){
+    const psp = list.filter(function(x){ return x.k === prevSpec; })[0];
+    if(psp && psp.hpDelta) S.hpMax = (S.hpMax || BAL.hpStart) - psp.hpDelta;
+  }
   S.spec = key;
+  if(sp.hpDelta){
+    S.hpMax = Math.max(40, (S.hpMax || BAL.hpStart) + sp.hpDelta);
+    if(sp.hpDelta > 0) S.hp = Math.min(hpMaxEff(), S.hp + sp.hpDelta);
+    else S.hp = Math.min(S.hp, hpMaxEff());
+  }
   const sk = [];
   if(c.skill) sk.push(c.skill);
   if(c.skill2) sk.push(c.skill2);
@@ -3032,6 +3048,8 @@ function combatAct(c, node){
       dmg = dodged ? 0 : (hit ? base : Math.round(base/2));
       /* 민첩은 치명타 확률, 운은 치명타 배율 */
       if(dmg > 0 && hit && Math.random()*100 < critChance()){ crit = true; dmg = Math.round(dmg * critMult()); }
+      if(dmg > 0 && S.spec === 'bulwark') dmg = Math.max(1, Math.round(dmg * 0.85));
+      if(dmg > 0 && S.spec === 'frenzy') dmg = Math.round(dmg * 1.2);
       if(dmg > 0 && f.trait === 'armor') dmg = Math.max(1, dmg - 3);
       if(dmg > 0 && c.el && f.vuln && c.el === f.vuln){
         dmg = Math.round(dmg*1.4);
@@ -3051,6 +3069,12 @@ function combatAct(c, node){
   }
 
   let taken = 0, extra = '', newDebuff = null, sideStep = false;
+  if(S.spec === 'frenzy' && dmg > 0 && S.hp > 0){
+    const vamp = clamp(Math.round(dmg * 0.18), 2, 7);
+    const bh = S.hp; S.hp = Math.min(hpMaxEff(), S.hp + vamp);
+    const vh = S.hp - bh;
+    if(vh > 0){ healNote += vh; extra += ' 피의 갈망으로 HP '+vh+' 흡수.'; }
+  }
   if(f.hp > 0){
     const atk = f.atk || (node.fight && node.fight.atk) || [5,9];
     const enraged = f.hp <= f.max*0.35;
@@ -3080,6 +3104,11 @@ function combatAct(c, node){
       taken = 0; sideStep = true; extra += ' 발을 옮겨 공격을 흘려보냈다.';
     }
     if(taken > 0 && f.trait === 'magic') taken += 1;
+    const def = defPower();
+    if(taken > 0 && def > 0){
+      const red = Math.min(taken - 1, def);
+      if(red > 0){ taken -= red; extra += ' 방어력('+def+')으로 '+red+' 막아냄.'; }
+    }
     taken = Math.max((evaded || sideStep) ? 0 : 1, taken);
     S.hp = Math.max(0, S.hp - taken);
     if(enraged && !f.enraged){ f.enraged = true; text = '눈이 완전히 떠진다. 숨을 거칠게 몰아쉰다. ' + text; }
