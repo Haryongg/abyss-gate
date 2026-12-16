@@ -2876,12 +2876,13 @@ function branchNode(){
         result:'차가운 벽에 등을 대고 숨을 세 번 고른다. 손끝의 떨림이 멈춘다.' }
     ];
     if(endLeft > 0){
-      ch.push({ label:'주변 샛길로 돌아 파밍한다 (남은 '+endLeft+'/5턴)', extraTags:[['plus','장비·물약 준비']],
+      ch.push({ label:'주변 샛길로 돌아 파밍한다 (남은 턴 '+endLeft+'번)', extraTags:[['plus','장비·물약 준비']],
         onPick:function(){
           S.flags.endFarmUsed = endUsed + 1;
           S.flags.inDetour = true;
           S.tunnels = rollTunnels(d);
-          return { text:'눈이 감긴 틈을 타 문 옆 어두운 샛길로 발을 돌린다. (파밍 '+(endUsed+1)+'/5턴)', next:'branch' };
+          const rem = 5 - (endUsed + 1);
+          return { text:'눈이 감긴 틈을 타 문 옆 어두운 샛길로 발을 돌린다. ('+(rem>0?'남은 턴 '+rem+'번':'마지막 파밍 턴')+')', next:'branch' };
         } });
     }
     return { act:'최종 보스의 문', title:'벽 전체가 눈 하나', art:'eye',
@@ -2900,12 +2901,13 @@ function branchNode(){
         result:'문에 손을 대고 숨을 고른다. 심장 소리가 당신 박자에 맞춰 느려진다.' }
     ];
     if(midLeft > 0){
-      ch.push({ label:'주변 샛길로 돌아 파밍한다 (남은 '+midLeft+'/5턴)', extraTags:[['plus','장비·물약 준비']],
+      ch.push({ label:'주변 샛길로 돌아 파밍한다 (남은 턴 '+midLeft+'번)', extraTags:[['plus','장비·물약 준비']],
         onPick:function(){
           S.flags.midFarmUsed = midUsed + 1;
           S.flags.inDetour = true;
           S.tunnels = rollTunnels(d);
-          return { text:'철문 옆 좁은 샛길로 빠져나와 필요한 것을 더 모은다. (파밍 '+(midUsed+1)+'/5턴)', next:'branch' };
+          const rem = 5 - (midUsed + 1);
+          return { text:'철문 옆 좁은 샛길로 빠져나와 필요한 것을 더 모은다. ('+(rem>0?'남은 턴 '+rem+'번':'마지막 파밍 턴')+')', next:'branch' };
         } });
     }
     return { act:'중간 보스의 문', title:'느린 심장', art:'golem',
