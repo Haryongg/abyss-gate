@@ -862,7 +862,7 @@ const ZONES={
       {t:'무기고 선반은 비어 있다. 누군가 먼저 왔다. 바닥에 탄피만 굴러다닌다.',items:{ammo:1}},
       {t:'잠긴 철제 캐비닛. 지렛대나 크로우바가 있으면 열 수 있을 것 같다.',noise:4},
       {t:'순찰차 트렁크에서 방탄 조끼 조각과 테이프를 꺼냈다.',items:{plate:1,tape:1}},
-      {t:'상황실 무전기 본체가 뒤집혀 있다. 안테나와 부품을 뜯어낼 수 있겠다.',items:{radio_part:1,part:1}},
+      {t:'상황실 무전기 본체가 뒤집혀 있다. 안테나와 부품을 뜯어낼 수 있겠다.',items:{radio_part:()=>chance(0.3)?2:1,part:1}},
       {t:'유리창 밖으로 인영이 지나간다. 발소리가 여럿이다. 문 쪽으로 시선이 쏠린다.',enc:true},
       {t:'당직실 침상 아래에서 비상식량 상자를 찾았다.',items:{food:2}},
       {t:'무기고 안쪽 잠금장치가 반쯤 풀려 있다. 흔들자 철문이 열리고, 안쪽 선반에 권총 한 정과 탄창이 놓여 있다.',items:{pistol:1,ammo:3},noise:10},
@@ -1432,7 +1432,7 @@ function apply(d){
     if(d.infection>0&&S.infection>b)noteInfection(S.infection-b);}
   if(d.noise){const b=S.noise;S.noise=clamp(S.noise+d.noise);put('소음',S.noise-b,'%');}
   if(d.barricade){const b=S.barricade;S.barricade=clamp(S.barricade+d.barricade,0,S.barricadeMax);put('방벽',S.barricade-b);}
-  if(d.items){Object.keys(d.items).forEach(k=>{const n=d.items[k];if(!n)return;addItem(k,n);out.push({t:itemName(k)+' '+(n>0?'+':'')+n,up:n>0});});}
+  if(d.items){Object.keys(d.items).forEach(k=>{const raw=d.items[k];const n=typeof raw==='function'?raw():raw;if(!n)return;addItem(k,n);out.push({t:itemName(k)+' '+(n>0?'+':'')+n,up:n>0});});}
   return out.map(o=>({t:o.t,up:o.up}));
 }
 
@@ -2417,7 +2417,7 @@ const EVENTS=[
       EV('지나친다','소음 -4 · 아무것도 얻지 않는다',()=>{
         apply({noise:-4});
         if(compHas('cop')){
-          logEntry('good','이준호가 난간에 묶인 표식을 알아봤다 — 지구대 순찰 표시다. 그 옆에서 무전기 부품을 떼어냈다.',apply({items:{radio_part:1}}));
+          logEntry('good','이준호가 난간에 묶인 표식을 알아봤다 — 지구대 순찰 표시다. 그 옆에서 무전기 부품을 떼어냈다.',apply({items:{radio_part:chance(0.3)?2:1}}));
         }else{
           narr('상자를 그대로 지나쳤다. 등 뒤에서 철컥, 하는 소리가 한 번 났다. 돌아보지 않았다.');
         }
@@ -2430,7 +2430,7 @@ const EVENTS=[
       EV('응답한다','부품을 얻거나, 누군가를 불러들인다(소음 +18)',()=>{
         narr('손잡이를 돌려 주파수를 맞췄다. \u201C여기는 옥상. 들리나.\u201D 잡음만 돌아온다.');
         if(chance(0.5)){
-          logEntry('good','한참 뒤, 낮은 목소리가 부품 위치를 불러줬다. 함정은 아닌 것 같다.',apply({items:{radio_part:1}}));
+          logEntry('good','한참 뒤, 낮은 목소리가 부품 위치를 불러줬다. 함정은 아닌 것 같다.',apply({items:{radio_part:chance(0.3)?2:1}}));
         }else{
           apply({noise:18});
           warn('잡음이 갑자기 커지고, 골목 쪽에서 발소리가 여럿 방향을 틀었다.');
@@ -2438,7 +2438,7 @@ const EVENTS=[
       },()=>true),
       EV('잠시 듣기만 한다','정보가 될 수도(부품 +1) · 대가는 없다',()=>{
         narr('무전기를 끄지 않은 채 볼륨만 낮췄다. 숫자를 세는 목소리가 반복된다.');
-        if(chance(0.4))logEntry('good','어느 순간 좌표처럼 들리는 숫자가 흘러나왔다. 그 자리에서 부품을 찾았다.',apply({items:{radio_part:1}}));
+        if(chance(0.4))logEntry('good','어느 순간 좌표처럼 들리는 숫자가 흘러나왔다. 그 자리에서 부품을 찾았다.',apply({items:{radio_part:chance(0.3)?2:1}}));
         else logEntry('sys','끝내 알아들을 수 없었다. 잡음만 남았다.',apply({noise:2}));
       },()=>true),
       EV('주파수를 끊는다','소음 -6 · 안전',()=>{
@@ -2663,7 +2663,7 @@ const EVENTS=[
     choices:[
       EV('신호를 보낸다','소음 +14 · 부품을 얻거나 무리를 부른다',()=>{
         narr('천을 태워 연기를 크게 만들었다. 잠시 뒤 저쪽에서도 같은 방식으로 답이 왔다.');
-        if(chance(0.45))logEntry('good','한참 뒤 계단참에서 부품 꾸러미가 발견됐다. 누군가 두고 갔다.',apply({items:{radio_part:1,part:1},noise:14}));
+        if(chance(0.45))logEntry('good','한참 뒤 계단참에서 부품 꾸러미가 발견됐다. 누군가 두고 갔다.',apply({items:{radio_part:chance(0.3)?2:1,part:1},noise:14}));
         else{warn('연기 쪽에서 발소리가 여럿 내려온다.');apply({noise:14,infection:2});}
       },()=>true),
       EV('지켜본다','체력 +2 · 소음 -2 · 지형을 익힌다',()=>{
