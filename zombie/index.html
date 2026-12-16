@@ -3861,8 +3861,13 @@ function renderGuide(){
   if(!g)return;
   g.hidden=!!S.guideSeen||!!S.ending;
 }
+/* 한 번 접으면 이 기기에서는 새 판에도 접어 둔다 — 다시 보기는 규칙 탭에서 */
+function guidePref(){
+  try{return localStorage.getItem('zs.guide')==='1'}catch(e){return false}
+}
 function dismissGuide(){
   S.guideSeen=true;
+  try{localStorage.setItem('zs.guide','1')}catch(e){}
   renderGuide();
   save();
 }
@@ -4457,7 +4462,7 @@ function renderHelp(b){
   const gbtn=document.createElement('button');
   gbtn.type='button';gbtn.className='sbtn';gbtn.style.width='100%';gbtn.style.marginTop='8px';
   gbtn.textContent='처음 안내 카드 다시 보기';
-  gbtn.addEventListener('click',function(){S.guideSeen=false;save();closeSheet();render();});
+  gbtn.addEventListener('click',function(){S.guideSeen=false;try{localStorage.removeItem('zs.guide')}catch(e){}save();closeSheet();render();});
   first.appendChild(gbtn);
   b.appendChild(first);
 
@@ -4926,6 +4931,7 @@ function newRun(diff,seedCode){
   RNG=mulberry32(S.seed);
   try{['zs.core','zs.bag','zs.team','zs.log','zs.event','zs.base'].forEach(k=>localStorage.removeItem(k));}catch(e){}
   resetState();
+  if(guidePref())S.guideSeen=true;
   CLUE_SEEN={};
   hungerWarned=false;tiredWarned=false;thirstWarned=false;sickWarned=false;barWarned=false;
   rememberSeed(S.seedCode);
