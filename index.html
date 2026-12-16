@@ -2247,6 +2247,18 @@ const ROOMS = {
           if(!L) return { text:'상인이 어깨를 으쓱한다. “아직 그런 물건은 없어. 결말을 하나 보고 오라고.”' };
           return { text:'상인이 천 아래에서 천을 한 겹 더 걷어 낸다. “이게 진짜야. 값은 비싸지만, 이런 건 자주 안 나와.” '+L.n+'을(를) 받아 든다.', items:[mkLegend(L)] };
         } },
+      { label:'가방의 남는 장비를 판다', hide:function(){ return !S.bag.some(function(x){ return x.type==='weapon'||x.type==='artifact'; }); },
+        extraTags:[['plus','녹이기보다 1.5배 금화']],
+        onPick:function(){
+          let tot = 0, cnt = 0;
+          S.bag = S.bag.filter(function(x){
+            if(x.type==='weapon'){ tot += 30 + (x.tier||0)*15; cnt++; return false; }
+            if(x.type==='artifact'){ tot += 60 + (x.tier||0)*30; cnt++; return false; }
+            return true;
+          });
+          S.gold += tot;
+          return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+tot+'을(를) 받았다.' };
+        } },
       { label:'지나친다', result:'상인이 아쉬운 듯 손을 흔든다. 좌판이 굴 안으로 천천히 사라진다.' }
     ] }
 };
@@ -3774,15 +3786,15 @@ function itemRow(it, equipped){
       + (ok ? '' : '<br><span class="no">'+classLabel()+'은(는) '+KIND[it.kind].n+'을 쓸 수 없다</span>')+'</div>'
       + (it.lore ? '<div class="lore">'+it.lore+'</div>' : '')
       + '<div class="act">'+(equipped ? '<span class="tg">장착 중</span>'
-        : (ok ? '<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button>'
-              : '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">높이기 (+'+(20+it.tier*10)+'금화)</button>'))+'</div>';
+        : ((ok ? '<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button> ' : '')
+          + '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">녹이기 (+'+(20+it.tier*10)+'금화)</button>'))+'</div>';
   } else if(it.type === 'artifact'){
     const ok = S.cls === 'mage';
     body = '<div class="d">'+artDesc(it)
       + (ok ? '' : '<br><span class="no">법사 전용 유물</span>')+'</div>'
       + '<div class="act">'+(equipped ? '<span class="tg">장착 중</span>'
-        : (ok ? '<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button>'
-              : '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">녹이기 (+'+(40+it.tier*20)+'금화)</button>'))+'</div>';
+        : ((ok ? '<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button> ' : '')
+          + '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">녹이기 (+'+(40+it.tier*20)+'금화)</button>'))+'</div>';
   } else if(it.type === 'potion'){
     body = '<div class="d">'+it.desc+'</div><div class="act"><button class="btn sm" data-a="use" data-uid="'+it.uid+'">사용</button></div>';
   } else {
@@ -3905,13 +3917,12 @@ function meltItem(uid){
   if(i < 0) return;
   const it = S.bag[i];
   if(it.type === 'artifact'){
-    if(S.cls === 'mage') return;
     const g = 40 + it.tier*20;
     S.bag.splice(i,1); S.gold += g;
     saveRun(); openBag(); render(); toast('유물을 녹여 금화 +'+g);
     return;
   }
-  if(it.type !== 'weapon' || canEquip(it)) return;
+  if(it.type !== 'weapon') return;
   const g = 20 + it.tier*10;
   S.bag.splice(i,1); S.gold += g;
   saveRun(); openBag(); render(); toast('녹여서 금화 +'+g);
