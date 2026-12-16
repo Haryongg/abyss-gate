@@ -813,7 +813,7 @@ const ZONES={
     scenes:[
       {t:'탑차 적재함 문이 반쯤 열려 있다. 안쪽에서 마른 냄새와 함께 종이 상자 더미가 쏟아진다.',items:{tape:1,cloth:1},noise:3},
       {t:'차 문 손잡이를 잡아당기는 순간, 유리창 너머로 얼굴이 천천히 올라온다.',enc:true},
-      {t:'배터리 단자가 살아 있는 승용차를 찾았다. 후드는 아직 미지근하다.',items:{battery:1,fuel:1}},
+      {t:'배터리 단자가 살아 있는 승용차를 찾았다. 후드는 아직 미지근하다.',items:{battery:()=>chance(0.25)?2:1,fuel:1}},
       {t:'기둥마다 붙은 주차 안내도. 비상계단 위치가 아직 읽힌다. 다음 이동이 조금 수월하겠다.',noise:-2},
       {t:'카트가 줄지어 서 있다. 그 사이에서 무언가 기어가는 소리가 멈췄다. 숨을 죽이면 다시 들린다.',enc:true},
       {t:'바닥에 기름이 길게 번져 있다. 여기서 뭐든 태우면 한 번에 정리될 것 같다.',items:{fuel:1}},
@@ -849,7 +849,7 @@ const ZONES={
     scenes:[
       {t:'못 박스가 쏟아졌다. 주워 담는 데 시간이 걸린다.',items:{nail:3}},
       {t:'작업대 위에 테이프가 걸려 있다. 반쯤 말라붙었지만 쓸 만하다.',items:{tape:1}},
-      {t:'전동 드릴 배터리가 벽 충전기에 꽂힌 채다. 아직 초록불이 들어와 있다.',items:{battery:1,part:1}},
+      {t:'전동 드릴 배터리가 벽 충전기에 꽂힌 채다. 아직 초록불이 들어와 있다.',items:{battery:()=>chance(0.25)?2:1,part:()=>chance(0.25)?2:1}},
       {t:'철판 몇 장이 세워져 있다. 들고 나르기엔 무겁지만 바리케이드에는 최고다.',items:{plate:1}},
       {t:'사다리를 타고 올라가니 천장 환풍구가 열려 있다. 안쪽에서 무언가 움직인다.',enc:true},
       {t:'공구 걸이에서 쇠파이프를 하나 빼냈다. 끝이 납작하게 닳아 있다.',items:{pipe:1}},
@@ -862,11 +862,11 @@ const ZONES={
       {t:'무기고 선반은 비어 있다. 누군가 먼저 왔다. 바닥에 탄피만 굴러다닌다.',items:{ammo:1}},
       {t:'잠긴 철제 캐비닛. 지렛대나 크로우바가 있으면 열 수 있을 것 같다.',noise:4},
       {t:'순찰차 트렁크에서 방탄 조끼 조각과 테이프를 꺼냈다.',items:{plate:1,tape:1}},
-      {t:'상황실 무전기 본체가 뒤집혀 있다. 안테나와 부품을 뜯어낼 수 있겠다.',items:{radio_part:()=>chance(0.3)?2:1,part:1}},
+      {t:'상황실 무전기 본체가 뒤집혀 있다. 안테나와 부품을 뜯어낼 수 있겠다.',items:{radio_part:()=>chance(0.3)?2:1,part:()=>chance(0.25)?2:1}},
       {t:'유리창 밖으로 인영이 지나간다. 발소리가 여럿이다. 문 쪽으로 시선이 쏠린다.',enc:true},
       {t:'당직실 침상 아래에서 비상식량 상자를 찾았다.',items:{food:2}},
       {t:'무기고 안쪽 잠금장치가 반쯤 풀려 있다. 흔들자 철문이 열리고, 안쪽 선반에 권총 한 정과 탄창이 놓여 있다.',items:{pistol:1,ammo:3},noise:10},
-      {t:'충전 거치대에 꽂힌 무전기 배터리 팩. 아직 살아 있다.',items:{battery:1,part:1}}
+      {t:'충전 거치대에 꽂힌 무전기 배터리 팩. 아직 살아 있다.',items:{battery:()=>chance(0.25)?2:1,part:()=>chance(0.25)?2:1}}
     ]},
   residential:{n:'주택가',p:'김포 3단지 골목',img:'assets/horde.jpg',danger:3,
     reward:'생활용품 · 식량 · 생존자 조우 · 씨앗',loot:['food','cloth','tape','seed','battery','herb'],
@@ -878,7 +878,7 @@ const ZONES={
       {t:'화단 옆 창고에 씨앗 봉지가 버려져 있다. 물에 젖지 않은 것만 골랐다.',items:{seed:2}},
       {t:'층계참에 무리가 몰려든 자국이 있다. 벽지가 손톱에 길게 긁혀 있다. 발소리를 죽이고 내려간다.',enc:true},
       {t:'이웃집 거실. 식탁 위에 식사가 반쯤 남은 채 굳어 있다. 사과 상자 옆에서 약초 냄새가 난다.',items:{herb:1,food:1}},
-      {t:'옥상으로 통하는 문이 반쯤 열려 있다. 계단 난간에 걸린 손전등 하나. 배터리를 빼냈다.',items:{battery:1}}
+      {t:'옥상으로 통하는 문이 반쯤 열려 있다. 계단 난간에 걸린 손전등 하나. 배터리를 빼냈다.',items:{battery:()=>chance(0.25)?2:1}}
     ]}
 };
 const ZORDER=['shelter','parking','mart','hospital','hardware','police','residential'];
@@ -2113,7 +2113,8 @@ function craft(id,fromSheet){
     narr('안테나에 동축을 덧감았다. 잡음이 반듯하게 깎이고, 먼 목소리가 또렷해졌다.');
   }else if(r.id==='radio'){
     if(!compHas('engineer')&&chance(0.25)){
-      const breakKey=chance(0.5)?'radio_part':'part';
+      const cands=['radio_part','part','battery'].filter(k=>req[k]>0);
+      const breakKey=pick(cands.length?cands:['radio_part']);
       const refund={};
       Object.keys(req).forEach(k=>{
         const q=req[k]-(k===breakKey?1:0);
