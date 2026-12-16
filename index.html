@@ -2740,7 +2740,10 @@ function startRun(){
   S.depth = 1; S.route = []; S.fight = null; S.enc = null; S.tunnels = null;
   S.dungeon = pick(DUNGEONS).id; S.flags.lastRoomEvent = null;
   S.midAt = isHardcore() ? 10 : 5; S.finalAt = isHardcore() ? 40 : 10 + rnd(3);
-  if(isHardcore()) S.flags.hardcore = true; /* 하드코어는 40심층 고정 */
+  if(isHardcore()){
+    S.flags.hardcore = true; /* 하드코어는 40심층 고정 */
+    S.bag.push(mkPotion('heal'), mkPotion('heal'), mkPotion('mana'), mkPotion('panacea'));
+  }
 }
 function autoEquipBest(){
   let out = null;
