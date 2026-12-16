@@ -233,6 +233,16 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .sh-foe .vbar{height:6px}
 .sh-foe .vbar i{background:linear-gradient(90deg, #b83b3b, #e06a4a)}
 .sh-foe .vn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-2);flex:0 0 auto}
+.qpot-bar{display:flex;flex-wrap:wrap;gap:6px;padding-top:3px}
+.qpot-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--line-2) 80%, transparent);background:var(--panel-2);color:var(--ink-1);transition:transform .1s}
+.qpot-btn:active{transform:scale(.97)}
+.qpot-btn.hp{border-color:color-mix(in srgb,var(--hp) 50%, var(--line))}
+.qpot-btn.mp{border-color:color-mix(in srgb,var(--mp) 50%, var(--line))}
+.qpot-btn.cure{border-color:color-mix(in srgb,var(--gold) 65%, var(--line));background:color-mix(in srgb,var(--gold) 14%, var(--panel-2))}
+.debuff-prompt{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:11px;
+  border:1px solid color-mix(in srgb,var(--gold) 55%, var(--line));background:color-mix(in srgb,var(--gold) 10%, var(--panel-2))}
+.debuff-prompt .dp-t{font-size:12px;font-weight:600;color:var(--ink-1)}
 .vital.low .vn{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .st{position:relative;min-width:0;padding:5px 6px 6px;border-radius:10px;background:var(--panel-2);border:1px solid color-mix(in srgb,var(--line-2) 45%, transparent)}
@@ -3552,6 +3562,33 @@ function dungeonBanner(){
   return '<div class="dungeon-banner"><span aria-hidden="true">✦</span><span><b>'+d.name+'</b><small>'+d.tag+' · '+d.effect+'</small></span></div>';
 }
 
+function quickPotionBar(){
+  const heals = S.bag.filter(function(x){ return x.type==='potion' && x.kind==='heal'; });
+  const manas = S.bag.filter(function(x){ return x.type==='potion' && x.kind==='mana'; });
+  if(!heals.length && !manas.length) return '';
+  let h = '<div class="qpot-bar">';
+  if(heals.length) h += '<button class="qpot-btn hp" data-a="use" data-uid="'+heals[0].uid+'">🧪 회복 물약 +40 ('+heals.length+')</button>';
+  if(manas.length) h += '<button class="qpot-btn mp" data-a="use" data-uid="'+manas[0].uid+'">💧 마나 물약 +30 ('+manas.length+')</button>';
+  return h + '</div>';
+}
+
+function debuffPromptBar(){
+  const active = Object.keys(DEBUFFS).filter(function(k){ return S.debuffs && S.debuffs[k] > 0; });
+  if(!active.length) return '';
+  const cureMap = { poison:'antidote', bleed:'bandage', burn:'burnsalve' };
+  const btns = [];
+  active.forEach(function(k){
+    const ck = cureMap[k];
+    const items = S.bag.filter(function(x){ return x.type==='potion' && x.kind===ck; });
+    if(items.length) btns.push('<button class="qpot-btn cure" data-a="use" data-uid="'+items[0].uid+'">💊 '+POTION[ck].n+' 쓰기 ('+items.length+')</button>');
+  });
+  const pans = S.bag.filter(function(x){ return x.type==='potion' && x.kind==='panacea'; });
+  if(pans.length) btns.push('<button class="qpot-btn cure" data-a="use" data-uid="'+pans[0].uid+'">✨ 만능 물약 쓰기 ('+pans.length+')</button>');
+  if(!btns.length) return '';
+  const names = active.map(function(k){ return DEBUFFS[k].n+'('+S.debuffs[k]+'턴)'; }).join(' · ');
+  return '<div class="debuff-prompt"><div class="dp-t">⚠️ '+names+' 상태이상 중 — 지금 치료 물약을 쓸까요?</div><div class="qpot-bar">'+btns.join('')+'</div></div>';
+}
+
 function stickyHud(){
   if(!S.fight) return '';
   const f = S.fight;
@@ -3565,6 +3602,7 @@ function stickyHud(){
       +'<div class="sh-bar vital mp"><span class="vk">MP</span><span class="vbar"><i style="width:'+mpP+'%"></i></span><span class="vn">'+S.mp+'/'+mm+'</span></div>'
     +'</div>'
     +'<div class="sh-foe"><span class="fn">'+f.name+'</span><span class="vbar"><i style="width:'+foP+'%"></i></span><span class="vn">'+Math.max(0,f.hp)+'/'+f.hpMax+'</span></div>'
+    +quickPotionBar()
   +'</div>';
 }
 
@@ -3577,12 +3615,14 @@ function playView(){
    +(S.fight ? stickyHud() : '')
    +plate()
    +topToolsRow()
+   +(S.fight ? '' : quickPotionBar())
    +dungeonBanner()
    +lastBox()
    +'<div class="art-wrap sm">'+artHTML(node.art||'gate')+'</div>'
    +'<div class="scene-head"><span class="act">'+node.act+'</span><h2 class="node-title">'+node.title+'</h2></div>'
    +turnLog()
    +enemyBar()
+   +debuffPromptBar()
    +(tex && !fightOn ? '<div class="prose">'+tex+'</div>' : '')
    +choicesBox(node)
    +saveTitleRow()
@@ -3927,7 +3967,7 @@ function usePotion(uid){
     toast(msg);
   }
   S.bag.splice(i,1);
-  saveRun(); openBag(); render();
+  saveRun(); if($('modal').classList.contains('open')) openBag(); render();
 }
 function useJobBook(uid){
   const i = S.bag.findIndex(function(x){ return x.uid === uid; });
