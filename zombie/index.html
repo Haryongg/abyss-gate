@@ -1735,7 +1735,7 @@ function doAttack(text){
   if(t.hp<=0){
     S.kills++;
     S.enc.list.shift();
-    hit(note+' '+t.n+'이 무너진다.');
+    hit(note+' '+t.n+'이(가) 쓰러졌다.');
     if(/화염병|불|태운/.test(text)&&!useMolotov)narr('불은 없었다. 손으로 때워야 했다.');
     if(compHas('cop')&&chance(0.35)&&/권총|총|사격/.test(text)){
       logEntry('good','이준호가 바닥에서 탄약을 주워 건넸다.',apply({items:{ammo:1}}));
@@ -1751,7 +1751,7 @@ function doAttack(text){
       apply({noise:-8});
     }
   }else{
-    narr(note+' '+t.n+'이 비틀거리지만 아직 서 있다. (남은 체력 '+Math.max(0,t.hp)+')');
+    narr(note+' '+t.n+'이(가) 비틀거리지만 아직 서 있다. (남은 체력 '+Math.max(0,t.hp)+')');
   }
   // counterattack
   if(S.enc&&S.enc.list.length){
