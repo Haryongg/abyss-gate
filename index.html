@@ -2866,7 +2866,6 @@ function branchNode(){
   const stateLines = [];
   if(S.hp / (hpMaxEff()||BAL.hpStart) < 0.45) stateLines.push('다리에 힘이 빠진다. 물소리가 나는 쪽이 눈에 먼저 들어온다.');
   if(debuffKeys().length) stateLines.push('상처가 쑤신다. 씻을 곳, 아니면 약이 필요하다.');
-  if(d >= finalAt){
   if(d >= finalAt && !S.flags.endDone && !S.flags.inDetour){
     const endUsed = S.flags.endFarmUsed || 0;
     const endLeft = Math.max(0, 5 - endUsed);
