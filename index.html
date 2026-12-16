@@ -2351,7 +2351,7 @@ const ROOMS = {
         extraTags:[['check','무직 전용']],
         onPick:function(){ return jobSelectFrom('spring', '물이 갈라지고, 수면 아래에서 몇 개의 모습이 떠오른다. 아직 아무것도 아닌 자에게만 보이는 풍경이다. “하나를 골라라. 미루던 것을 여기서 정하면 된다.”'); } },
       { label:'부서진 성표에 손을 얹고 신의 서약을 받는다', hide:function(){ return !isHardcore() || !hasKey(S,'broken_sigil') || S.cls === 'paladin'; }, extraTags:[['check','히든 직업 · 성기사']], onPick:function(){ unlockHidden('paladin'); hiddenPromote('paladin'); return {text:'샘물이 빛으로 가득 찬다. “나의 이름으로 약한 자를 지켜라.” 신의 목소리가 울리고, 성기사가 되었다.',next:'@growth'}; } },
-      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !isHiddenClass(s.cls) && !s.spec && (s.flags.specSkipped || specDue())); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
     ] },
@@ -2371,7 +2371,7 @@ const ROOMS = {
         lock:function(){ return jobOffer() ? null : '힘·민첩·지능·운 하나가 15에 닿아야 한다 (지금 최고 '+topStat()+')'; },
         extraTags:[['check','무직 전용']],
         onPick:function(){ return jobSelectFrom('spring', '물은 거의 말랐지만 반사만은 선명하다. 수면에 비친 얼굴이 천천히 다른 얼굴로 바뀐다. “마지막 물이다. 여기서 정하자.”'); } },
-      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !isHiddenClass(s.cls) && !s.spec && (s.flags.specSkipped || specDue())); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
     ] },
@@ -2392,7 +2392,7 @@ const ROOMS = {
         lock:function(){ return jobOffer() ? null : '힘·민첩·지능·운 하나가 15에 닿아야 한다 (지금 최고 '+topStat()+')'; },
         extraTags:[['check','무직 전용']],
         onPick:function(){ return jobSelectFrom('spring', '서린 물이 발목을 잡아당긴다. 물속에서 몇 갈래 길이 겹쳐 보인다. “무엇을 잊고 무엇을 얻을지, 여기서 정해라.”'); } },
-      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !isHiddenClass(s.cls) && !s.spec && (s.flags.specSkipped || specDue())); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
     ] },
@@ -2525,7 +2525,7 @@ const ROOMS = {
           S.gold += tot;
           return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+tot+'을(를) 받았다.', next:'room' };
         } },
-      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
+      { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !isHiddenClass(s.cls) && !s.spec && (s.flags.specSkipped || specDue())); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'상인이 좌판 너머로 고개를 끄덕인다. “마음먹었으면 지금 정해 봐.”', next:'spec' }; } },
       { label:'거래를 마치고 지나간다', result:'상인이 아쉬운 듯 손을 흔든다. 좌판이 굴 안으로 천천히 사라진다.' }
