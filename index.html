@@ -686,7 +686,7 @@ const $ = id => document.getElementById(id);
 
 /* ---------- storage (safe on view-only links) ---------- */
 const KEY_CODEX='abyss.codex.v1', KEY_RUN='abyss.run.v4', KEY_THEME='abyss.theme',
-      KEY_PREV='abyss.run.v4.prev', KEY_HIST='abyss.history.v1';
+      KEY_PREV='abyss.run.v4.prev', KEY_HIST='abyss.history.v1', KEY_HIDDEN='abyss.hidden.v1', KEY_HC_DEAD='abyss.hardcore.dead';
 const store={
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
@@ -783,6 +783,59 @@ const CLASSES={
     intro:'아무것도 고르지 않았다. 대신 마을 사람들이 모아 준 금화가 주머니에 묵직하다. 손에는 아무것도 없다. 주먹을 쥐어 보자, 이상하게도 그게 가장 잘 맞는다.' }
 };
 const CLASSORDER=['warrior','mage','archer','rogue','none'];
+/* 하드코어 전용 히든 직업. 일반 모드의 직업 선택지에는 노출하지 않는다. */
+Object.assign(CLASSES,{
+  paladin:{n:'성기사',tag:'신성 · 수호',ic:'shield',base:{str:8,agi:4,int:6,luck:4},mp:60,hpMax:115,weapons:['sword','shield','axe'],skill:'holystrike',skill2:'divineguard',desc:'힘과 지능을 함께 쓰는 수호 직업. 회복과 방어, 언데드 상대에 강하다.',intro:'성표가 빛을 되찾는다. 당신은 신성한 서약을 받아들였다.'},
+  necromancer:{n:'사령술사',tag:'흡혈 · 망령',ic:'skull',base:{str:3,agi:4,int:10,luck:5},mp:110,hpMax:85,weapons:['staff','book','orb','dagger'],skill:'soulleech',skill2:'wraithcall',desc:'지능 기반. 적의 생명력을 흡수하고 망령의 힘을 빌린다.',intro:'망자의 심장이 다시 뛴다. 죽음은 이제 당신의 도구다.'},
+  chronomancer:{n:'시간술사',tag:'시간 · 운명',ic:'star',base:{str:4,agi:6,int:9,luck:8},mp:110,hpMax:90,weapons:['staff','book','orb','shuriken'],skill:'timewarp',skill2:'fateedit',desc:'지능과 운 기반. 시간과 주사위 판정을 조작한다.',intro:'멈춰 있던 모래가 흐른다. 미래의 한 조각이 눈앞에 겹친다.'},
+  abyss:{n:'심연의 계약자',tag:'공허 · 대가',ic:'eye',base:{str:7,agi:4,int:9,luck:4},mp:90,hpMax:100,weapons:['sword','book','orb','twinblade'],skill:'abysslance',skill2:'bloodpact',desc:'힘과 지능 기반. 체력을 대가로 강력한 심연의 힘을 사용한다.',intro:'계약서에 이름을 적었다. 심연은 대가를 잊지 않는다.'}
+});
+const HIDDEN_CLASS_IDS=['paladin','necromancer','chronomancer','abyss'];
+const HIDDEN_WEAPON_DATA={
+ paladin:[['여명의 성검','sword'],['수호자의 방패','shield'],['성화의 철퇴','axe']],
+ necromancer:[['망자의 지팡이','staff'],['영혼의 사전','book'],['망령의 보주','orb']],
+ chronomancer:[['시간의 지팡이','staff'],['영원의 마도서','book'],['운명의 보주','orb']],
+ abyss:[['공허의 검','sword'],['금단의 계약서','book'],['심연의 핵','orb']]
+};
+const HIDDEN_GRADE_TIERS=[0,1,3,4];
+const HIDDEN_GRADE_NAMES=['일반','희귀','영웅','전설'];
+const HIDDEN_SPECIALS={
+ paladin:[['신의 성배','샘물 회복량 증가'],['수호자의 문장','받는 피해 감소']],
+ necromancer:[['망자의 반지','흡혈 효과 증가'],['영혼의 병','망령 소환 강화']],
+ chronomancer:[['멈춘 모래시계','모험 중 판정 재시도 기회'],['운명의 주사위','운 판정 보정']],
+ abyss:[['심연의 심장','공격력 증가 · 최대 HP 감소'],['검은 계약서','계약 스킬의 HP 소모 감소']]
+};
+function hiddenUnlocksGet(){try{return JSON.parse(store.get(KEY_HIDDEN)||'{}')||{};}catch(e){return {};}}
+function hiddenUnlocksSet(o){try{store.set(KEY_HIDDEN,JSON.stringify(o||{}));}catch(e){}}
+function hiddenUnlocked(k){return !!hiddenUnlocksGet()[k];}
+function unlockHidden(k){if(!HIDDEN_CLASS_IDS.includes(k))return false;const o=hiddenUnlocksGet();o[k]=true;hiddenUnlocksSet(o);return true;}
+function isHardcore(){return S.mode==='hardcore';}
+function isHiddenClass(k){return HIDDEN_CLASS_IDS.includes(k);}
+function mkHiddenWeapon(cls, grade, index){
+ const data=HIDDEN_WEAPON_DATA[cls]; if(!data)return null;
+ const pair=data[index%3], ti=HIDDEN_GRADE_TIERS[grade], t=TIERS[ti], kind=pair[1];
+ const atk=t.atk+(grade===3?2:0), bonus={};
+ if(grade>=1) bonus[grade===1?'luck':(grade===2?'int':'str')]=grade===3?3:(grade===2?2:1);
+ const nm=pair[0]+' · '+HIDDEN_GRADE_NAMES[grade];
+ return {uid:uid('hw'),type:'weapon',kind:kind,tier:t.r,grade:GRADES[grade].k,gradeN:GRADES[grade].n,atk:atk,el:null,bonus:bonus,name:nm,ic:KIND[kind].ic,hiddenClass:cls,hiddenWeapon:true};
+}
+function grantHiddenStarter(k){
+ const w=mkHiddenWeapon(k,0,0); if(!w)return;
+ if(S.weapon)S.bag.push(S.weapon); S.weapon=w;
+}
+function hiddenPromote(k){
+ if(!isHardcore()||!hiddenUnlocked(k)||!CLASSES[k])return false;
+ const c=CLASSES[k], points=STATKEYS.reduce((n,x)=>n+Math.max(0,S.perm[x]||0),0);
+ if(S.weapon)S.bag.push(S.weapon); if(S.artifact)S.bag.push(S.artifact);
+ S.cls=k; S.spec=null; S.base=Object.assign({},c.base); S.perm={str:0,agi:0,int:0,luck:0};
+ S.skills=[c.skill,c.skill2]; S.weapon=null; S.artifact=null;
+ S.specials=(HIDDEN_SPECIALS[k]||[]).map(function(x,i){return {id:k+'_'+i,name:x[0],desc:x[1],classOnly:k};});
+ S.hpMax=c.hpMax||100; S.hp=Math.min(S.hpMax,Math.max(1,S.hp)); S.mpMax=c.mpMax||c.mp||80; S.mp=Math.min(S.mpMax,S.mp);
+ grantHiddenStarter(k); S.statBank=points;
+ if(points>0) setTimeout(function(){openStatReset('히든 직업 전직 · 스탯 재분배');},80);
+ return true;
+}
+
 
 const SKILLS={
   smash:{n:'강타',cls:'warrior',mp:6,stat:'str',bonus:3,dmg:7,combat:true,desc:'힘 판정 +3, 피해 +7'},
@@ -821,6 +874,16 @@ const SKILLS={
   venomcoat:{n:'맹독 바르기',cls:'rogue',mp:8,stat:'luck',bonus:2,dmg:11,combat:true,desc:'운 판정 +2, 피해 +11'},
   snare:{n:'덫 설치',cls:'rogue',mp:10,stat:'luck',bonus:3,dmg:8,guard:true,combat:true,desc:'운 판정 +3, 피해 +8, 방어'}
 };
+Object.assign(SKILLS,{
+ holystrike:{n:'신성한 일격',cls:'paladin',mp:10,stat:'str',bonus:3,dmg:18,el:'arcane',combat:true,desc:'신성한 힘으로 공격한다. 피해 +18'},
+ divineguard:{n:'신의 가호',cls:'paladin',mp:12,stat:'int',bonus:2,dmg:7,heal:12,guard:true,combat:true,desc:'피해 +7, HP 12 회복, 방어 자세'},
+ soulleech:{n:'생명 흡수',cls:'necromancer',mp:12,stat:'int',bonus:3,dmg:17,heal:12,combat:true,desc:'피해 +17, HP 12 흡수'},
+ wraithcall:{n:'망령 소환',cls:'necromancer',mp:18,stat:'int',bonus:4,dmg:25,el:'arcane',combat:true,desc:'망령을 불러 피해 +25'},
+ timewarp:{n:'시간 왜곡',cls:'chronomancer',mp:14,stat:'int',bonus:3,dmg:15,evade:true,combat:true,desc:'피해 +15, 반격 무효'},
+ fateedit:{n:'운명의 개입',cls:'chronomancer',mp:12,stat:'luck',bonus:4,dmg:12,guard:true,combat:true,desc:'운 판정 +4, 피해 +12, 방어 자세'},
+ abysslance:{n:'심연의 창',cls:'abyss',mp:16,stat:'int',bonus:4,dmg:28,el:'arcane',combat:true,desc:'피해 +28'},
+ bloodpact:{n:'피의 계약',cls:'abyss',mp:5,stat:'str',bonus:3,dmg:30,combat:true,desc:'HP 8을 대가로 피해 +30'}
+});
 
 /* ---------- 2차 전직 ---------- */
 const EL={fire:{n:'불',ic:'🔥'}, ice:{n:'얼음',ic:'❄️'}, elec:{n:'번개',ic:'⚡'}, water:{n:'물',ic:'💧'}, earth:{n:'대지',ic:'🪨'}, arcane:{n:'마력',ic:'✦'}};
@@ -941,7 +1004,11 @@ const KEYITEMS={
   tome:{n:'심연의 계약 조항',ic:'scroll',desc:'“성화는 봉인이 아니라 열쇠다. 이름을 불러라.”'},
   sigil:{n:'뱀의 인장',ic:'sigil',desc:'눈을 감은 뱀이 새겨진 인장. 심연이 예약한 손의 것.'},
   feather:{n:'검은 깃털',ic:'feather',desc:'어둠 속의 손이 남긴 깃털. 심연의 이름표 같은 것.'},
-  jobscroll:{n:'전직의 서',ic:'scroll',desc:'유령 상인이 무직에게만 파는 책. 가방에서 펼치면 스탯과 상관없이 네 직업 중 하나를 고를 수 있다.'}
+  jobscroll:{n:'전직의 서',ic:'scroll',desc:'유령 상인이 무직에게만 파는 책. 가방에서 펼치면 스탯과 상관없이 네 직업 중 하나를 고를 수 있다.'},
+  broken_sigil:{n:'부서진 성표',ic:'sigil',desc:'던전에서 발견한 성표 조각. 회복의 샘에서 신의 서약을 받을 수 있다.'},
+  deadheart:{n:'망자의 심장',ic:'skull',desc:'차갑게 뛰는 심장. 가방에서 사용하면 사령술사의 의식이 시작된다.'},
+  hourglass:{n:'멈춰버린 모래시계',ic:'star',desc:'모래가 허공에 멈춰 있다. 가방에서 사용하면 시간술사의 봉인을 시험한다.'},
+  statreset:{n:'스탯 초기화권',ic:'scroll',desc:'사용하면 투자한 스탯 포인트를 모두 돌려받아 다시 분배한다.'}
 };
 
 const ENDINGS={
@@ -1480,9 +1547,9 @@ function freshRun(){
   return { cls:null, spec:null, node:'origin', steps:0, jobDepth:1,
     base:{str:0,agi:0,int:0,luck:0}, perm:{str:0,agi:0,int:0,luck:0},
     hp:BAL.hpStart, hpMax:BAL.hpStart, mp:BAL.mpStart, mpMax:BAL.mpStart, gold:0,
-    bag:[], weapon:null, artifact:null, armor:null, skills:[], flags:{}, fight:null, enc:null, ending:null,
+    bag:[], weapon:null, artifact:null, armor:null, specials:[], skills:[], flags:{}, fight:null, enc:null, ending:null,
     debuffs:{}, seenRooms:{}, seenMons:{}, log:emptyLog(),
-    depth:1, route:[], room:null, roomType:null, tunnels:null, dungeon:null, midAt:5, finalAt:10 };
+    depth:1, route:[], room:null, roomType:null, tunnels:null, dungeon:null, midAt:5, finalAt:10, mode:'normal', statBank:0 };
 }
 let S = freshRun();
 let view = 'title';
@@ -1510,14 +1577,14 @@ function eff(k){ return effOf(S, k); }
    계수는 TUNE.deriv에 모아 두었다 — 밸런스 시뮬레이션에서 조정할 수 있다. */
 function overOf(st, k){ return Math.max(0, effOf(st, k) - 5); }
 function over(k){ return overOf(S, k); }
-function hpMaxOf(st){ return (st.hpMax || BAL.hpStart) + Math.floor(Math.min(TUNE.deriv.capHp, overOf(st, 'str') * TUNE.deriv.hpPerStr)); }
+function hpMaxOf(st){ return Math.max(35,(st.hpMax || BAL.hpStart) + Math.floor(Math.min(TUNE.deriv.capHp, overOf(st, 'str') * TUNE.deriv.hpPerStr)) - ((st.cls==='abyss' && st.specials && st.specials.length)?10:0)); }
 function mpMaxOf(st){
   const art = (st.artifact && st.artifact.mpMax) ? st.artifact.mpMax : 0;
   return (st.mpMax || BAL.mpStart) + art + Math.floor(Math.min(TUNE.deriv.capMp, overOf(st, 'int') * TUNE.deriv.mpPerInt));
 }
 function hpMaxEff(){ return hpMaxOf(S); }
 function mpMaxEff(){ return mpMaxOf(S); }
-function strAtkBonus(){ return Math.floor(Math.min(TUNE.deriv.capAtk, over('str') * TUNE.deriv.atkPerStr)); }      /* 평타 피해 */
+function strAtkBonus(){ return Math.floor(Math.min(TUNE.deriv.capAtk, over('str') * TUNE.deriv.atkPerStr)) + ((S.cls==='abyss' && S.specials && S.specials.length)?2:0); }      /* 평타 피해 */
 function intMagicBonus(){ return Math.floor(Math.min(TUNE.deriv.capMagic, over('int') * TUNE.deriv.magicPerInt)); }  /* 스킬 피해 */
 function dodgeChance(){ return Math.min(TUNE.deriv.dodgeCap, over('agi') * TUNE.deriv.dodgePerAgi); }        /* % */
 function critChance(){ return Math.min(TUNE.deriv.critCap, TUNE.deriv.critBase + over('agi') * TUNE.deriv.critPerAgi); } /* % */
@@ -1528,6 +1595,7 @@ function defPower(){
   if(S.spec === 'bulwark') d += 4;
   if(S.weapon && S.weapon.kind === 'shield') d += 3 + Math.min(4, S.weapon.tier || 0);
   if(S.armor && S.armor.def) d += S.armor.def;
+  if(S.cls==='paladin' && S.specials && S.specials.length) d += 2;
   return d;
 }
 /* 최대치가 늘면 늘어난 만큼만 현재치가 따라 오른다(전직 보너스와 같은 규칙). */
@@ -1650,7 +1718,7 @@ function recordRun(key){
   const L = S.log || emptyLog();
   const rec = {
     at: Date.now(), key: key, name: e.name, grade: e.grade, kind: e.kind, title: e.title,
-    depth: S.depth, steps: S.steps, cls: classLabel(), spec: S.spec || null,
+    depth: S.depth, steps: S.steps, cls: classLabel(), mode:S.mode||'normal', spec: S.spec || null,
     rooms: uniq((L.rooms||[]).map(function(r){ return r.d+'심층 · '+r.n; })),
     mons: uniq((L.mons||[]).map(function(m){ return m.n + (m.win ? ' ○' : ''); })),
     rare: uniq((L.rare||[]).map(function(r){ return r.n; })),
@@ -1688,13 +1756,14 @@ function specOf(s){
 function classWeapons(st){
   const s = st || S;
   if(!s.cls || !CLASSES[s.cls]) return [];
+  if(isHiddenClass(s.cls)) return (CLASSES[s.cls].weapons||[]).slice();
   const sp = specOf(s);
   if(sp && sp.onlyWeapons) return sp.onlyWeapons.slice();
   const w = CLASSES[s.cls].weapons.slice();
   if(sp && sp.weapons) sp.weapons.forEach(function(k){ if(w.indexOf(k) < 0) w.push(k); });
   return w;
 }
-function canEquip(it){ return !!(S.cls && classWeapons().indexOf(it.kind) >= 0); }
+function canEquip(it){ return !!(S.cls && classWeapons().indexOf(it.kind) >= 0 && (!it.hiddenClass || it.hiddenClass===S.cls) && (!isHiddenClass(S.cls) || (it.hiddenClass===S.cls))); }
 function classLabel(st){
   const s = st || S;
   if(!s.cls || !CLASSES[s.cls]) return '무직';
@@ -1706,10 +1775,11 @@ function atkStat(){ return S.weapon ? (KINDSTAT[S.weapon.kind]||'str') : 'str'; 
 /* 깊이 조작: drop은 지금 바로 내려가는 심층, deep은 앞으로 걸어야 할 미로의 길이. */
 function warp(o){
   if(!o) return;
-  if(o.drop){ const n = Math.max(0, Math.min(29, S.depth + o.drop) - S.depth); S.depth += n; }
-  if(o.deep) S.finalAt = Math.min(20, (S.finalAt || 10) + o.deep);
+  if(o.drop){ const n = Math.max(0, Math.min(isHardcore()?40:29, S.depth + o.drop) - S.depth); S.depth += n; }
+  if(o.deep) S.finalAt = Math.min(isHardcore()?40:20, (S.finalAt || 10) + o.deep);
 }
 function gateDepth(d){
+  if(isHardcore() && ((d===10&&!S.flags.boss10Done)||(d===20&&!S.flags.boss20Done)||(d===30&&!S.flags.boss30Done)||d>=40)) return true;
   if(d >= (S.finalAt || 10)) return true;
   if(!S.flags.midDone && d >= (S.midAt || 5)) return true;
   return false;
@@ -1752,9 +1822,9 @@ function applyFx(fx){
   const pre = vitalsNow();
   Object.keys(fx).forEach(function(k){
     const v = fx[k];
-    if(k==='hp') S.hp = clamp(S.hp+v, 0, hpMaxEff());
+    if(k==='hp') S.hp = clamp(S.hp+Math.round(v*(S.cls==='paladin' && S.specials && S.specials.length?1.15:1)), 0, hpMaxEff());
     else if(k==='mp') S.mp = clamp(S.mp+v, 0, mpMaxEff());
-    else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(hpMaxEff()*v/100), 0, hpMaxEff());
+    else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(hpMaxEff()*v/100*(S.cls==='paladin' && S.specials && S.specials.length?1.15:1)), 0, hpMaxEff());
     else if(k==='mpPct') S.mp = clamp(S.mp + Math.round(mpMaxEff()*v/100), 0, mpMaxEff());
     else if(k==='gold') S.gold = Math.max(0, S.gold+v);
     else if(S.base[k] !== undefined) S.perm[k] = (S.perm[k]||0) + v;
@@ -1820,6 +1890,11 @@ function rollLoot(band){
   return luckGold({ gold: hi ? rr(60,110) : rr(25,50) }, function(){ return gearDrop(hi?2:1, hi?4:3); });
 }
 function weaponDrop(minT, maxT){
+  if(isHiddenClass(S.cls)){
+    const cap=maxT>=4?3:(maxT>=3?2:(maxT>=2?1:0));
+    const grade=cap===3 && Math.random()<0.08?3:(cap===0?0:Math.floor(Math.random()*(cap+1)));
+    return mkHiddenWeapon(S.cls,grade,rnd(3));
+  }
   /* 운: 높은 등급이 나올 확률과 전설 무기 확률이 조금 올라간다 */
   const lk = over('luck');
   /* 엔딩으로 해금한 전설 무기는 높은 티어 드랍에서만 아주 낮은 확률로 나온다 */
@@ -1854,7 +1929,14 @@ function gearDrop(minT, maxT){
 function applyLoot(loot){
   if(!loot) return { gains:[], gold:0 };
   if(loot.gold){ S.gold += loot.gold; return { gains:[], gold:loot.gold }; }
-  S.bag.push(loot); logRare(loot); return { gains:[loot], gold:0 };
+  S.bag.push(loot); logRare(loot);
+  const gains=[loot];
+  if(isHardcore() && (S.depth||1)>=3 && Math.random()<0.055){
+    const have=(k)=>hasKey(S,k);
+    const pool=[!have('broken_sigil')?'broken_sigil':null,!have('deadheart')?'deadheart':null,!have('hourglass')?'hourglass':null].filter(Boolean);
+    if(pool.length){const relic=mkKey(pick(pool));S.bag.push(relic);gains.push(relic);logRare(relic);}
+  }
+  return { gains:gains, gold:0 };
 }
 function grantSkill2(){
   const c = CLASSES[S.cls]; if(!c || !c.skill2) return null;
@@ -2265,6 +2347,7 @@ const ROOMS = {
         lock:function(){ return jobOffer() ? null : '힘·민첩·지능·운 하나가 15에 닿아야 한다 (지금 최고 '+topStat()+')'; },
         extraTags:[['check','무직 전용']],
         onPick:function(){ return jobSelectFrom('spring', '물이 갈라지고, 수면 아래에서 몇 개의 모습이 떠오른다. 아직 아무것도 아닌 자에게만 보이는 풍경이다. “하나를 골라라. 미루던 것을 여기서 정하면 된다.”'); } },
+      { label:'부서진 성표에 손을 얹고 신의 서약을 받는다', hide:function(){ return !isHardcore() || !hasKey(S,'broken_sigil') || hiddenUnlocked('paladin'); }, extraTags:[['check','히든 직업 · 성기사']], onPick:function(){ unlockHidden('paladin'); hiddenPromote('paladin'); return {text:'샘물이 빛으로 가득 찬다. “나의 이름으로 약한 자를 지켜라.” 신의 목소리가 울리고, 성기사가 되었다.',next:'@growth'}; } },
       { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !s.spec); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'잠시 숨을 고르고, 앞으로 싸울 길을 다시 마주한다.', next:'spec' }; } }
@@ -2274,6 +2357,7 @@ const ROOMS = {
     text:['아주 오래된 샘. 물은 거의 말라 있고 바닥에만 얇게 고여 있다.',
           '마시면 회복될 것이다. 그리고 이 물은 아마 마지막일 것이다.'],
     choices:[
+      { label:'부서진 성표에 손을 얹고 신의 서약을 받는다', hide:function(){ return !isHardcore() || !hasKey(S,'broken_sigil') || hiddenUnlocked('paladin'); }, extraTags:[['check','히든 직업 · 성기사']], onPick:function(){ unlockHidden('paladin'); hiddenPromote('paladin'); return {text:'샘물이 빛으로 가득 찬다. “나의 이름으로 약한 자를 지켜라.” 신의 목소리가 울리고, 성기사가 되었다.',next:'@growth'}; } },
       { label:'남은 물을 마시고 몸을 씻는다', fx:{hpPct:45,mpPct:50}, cure:true, extraTags:[['plus','HP 45% · MP 50% 회복 · 상태이상 정화']],
         result:'억은 물이 목을 적신다. 상처가 닫히고, 머릿속의 안개가 걷힌다. 바닥이 드러날 만큼만 마셨다.' },
       { label:'물병에 담는다', items:['potion:heal','potion:heal'], extraTags:[['plus','물약 2개']],
@@ -2293,6 +2377,7 @@ const ROOMS = {
     text:['좁은 방에 물이 고여 있다. 깊이는 발목. 하지만 이 물에는 무언가가 서려 있다.',
           '마시면 회복될 것이다. 대신 무언가를 잊을지도 모른다.'],
     choices:[
+      { label:'부서진 성표에 손을 얹고 신의 서약을 받는다', hide:function(){ return !isHardcore() || !hasKey(S,'broken_sigil') || hiddenUnlocked('paladin'); }, extraTags:[['check','히든 직업 · 성기사']], onPick:function(){ unlockHidden('paladin'); hiddenPromote('paladin'); return {text:'샘물이 빛으로 가득 찬다. “나의 이름으로 약한 자를 지켜라.” 신의 목소리가 울리고, 성기사가 되었다.',next:'@growth'}; } },
       { label:'물을 마시고 상처를 씻는다', fx:{hpPct:45,mpPct:50}, cure:true, extraTags:[['plus','HP 45% · MP 50% 회복 · 상태이상 정화']],
         result:'물이 목을 타고 내려간다. 상처가 닫히고 마력이 다시 돈다. 손끝이 아주 잠깐 저렸다. 물은 발목까지만 찰 만큼 남았다.' },
       { label:'병에 담는다', items:['potion:heal','potion:mana','potion:heal'], extraTags:[['plus','물약 3개']],
@@ -2415,6 +2500,7 @@ const ROOMS = {
         result:'상인이 작은 병과 말린 천 뭉치를 내민다. “이건 값이 싸. 대신 안 아픈 사람은 안 사 가더라.”' },
       { label:'지름길을 산다 (금화 40)', need:{ gold:40 }, gold:-40, extraTags:[['plus','한 심층 건너뜀']],
         drop:1, result:'상인이 손가락으로 벽의 이음새를 짚는다. “여기를 누르면 한 층은 그냥 내려갈 거야. 물건은 좋아, 환불은 없어.” 금화가 사라지고, 벽이 열린다.' },
+      { label:'스탯 초기화권을 산다 (금화 90)', need:{gold:90}, gold:-90, items:['key:statreset'], extraTags:[['plus','투자 스탯 재분배']], next:'room', result:'상인이 봉인된 문서를 내민다. “투자한 스탯을 모두 돌려받고 다시 나눌 수 있어.”' },
       { label:'전직의 서를 산다 (금화 50)', hide:function(s){ return s.cls !== 'none'; },
         need:{ gold:50 }, gold:-50, items:['key:jobscroll'], extraTags:[['plus','무직 전용 · 직업 선택']], next:'room',
         result:'상인이 천 아래에서 얇은 책 한 권을 꺼낸다. “이건 아직 아무것도 아닌 사람에게만 파는 거야. 스탯이 모자라도 펼치면 네 직업 중 하나를 고를 수 있어. 가방에서 펼쳐 봐. 값은 이미 받았으니까.”' },
@@ -2640,6 +2726,8 @@ function rollTunnels(d){
   });
 }
 function startRun(){
+  const selectedMode = S.mode || 'normal';
+  S = freshRun(); S.mode = selectedMode;
   S.cls = 'none'; S.spec = null;
   S.base = { str:5, agi:5, int:5, luck:5 };
   S.perm = { str:0, agi:0, int:0, luck:0 };
@@ -2648,7 +2736,8 @@ function startRun(){
   S.weapon = null; S.artifact = null; S.skills = [];
   S.depth = 1; S.route = []; S.fight = null; S.enc = null; S.tunnels = null;
   S.dungeon = pick(DUNGEONS).id; S.flags.lastRoomEvent = null;
-  S.midAt = 5; S.finalAt = 10 + rnd(3);   /* 이 던전이 몇 겹인지는 처음에 아무도 모른다 */
+  S.midAt = isHardcore() ? 10 : 5; S.finalAt = isHardcore() ? 40 : 10 + rnd(3);
+  if(isHardcore()) S.flags.hardcore = true; /* 하드코어는 40심층 고정 */
 }
 function autoEquipBest(){
   let out = null;
@@ -2671,7 +2760,7 @@ function autoEquipBest(){
   return out;
 }
 function promote(k){
-  const c = CLASSES[k]; if(!c) return;
+  const c = CLASSES[k]; if(!c || isHiddenClass(k)) return;
   S.cls = k; S.spec = null;
   S.skills = [c.skill, c.skill2].filter(function(x){ return !!x; });
   classBonus(k);
@@ -2806,6 +2895,9 @@ function jobNode(){
         S.jobDepth = S.depth || 1;   /* 1차 전직을 한 심층: 2차 전직은 여기서 두 겹 더 내려온 뒤에 열린다 */
         return { text:o.text+' (직업: '+CLASSES[o.k].n+')'+(wasBook ? ' 전직의 서는 그 자리에서 재가 되어 흩어진다.' : ''), next:jobReturnNext() }; } };
   });
+  if(isHardcore()) HIDDEN_CLASS_IDS.forEach(function(k){
+    if(hiddenUnlocked(k)) choices.push({label:'✦ '+CLASSES[k].n+'로 히든 전직',note:CLASSES[k].tag+' · '+CLASSES[k].desc,extraTags:[['plus','해금 완료 · 하드코어 전용']],onPick:function(){hiddenPromote(k);S.jobDepth=S.depth||1;return {text:CLASSES[k].intro+' 기존 무기는 가방에 보관하고 전용 무기를 장착했다.',next:jobReturnNext()};}});
+  });
   choices.push({ label:'무직으로 남는다', note:'모든 장비를 계속 쓸 수 있다',
     onPick:function(){ return { text:'아무것도 정하지 않는다. 대신 모든 것을 쓸 수 있는 몸으로 남는다. 그것도 하나의 선택이다.', next:jobReturnNext() }; } });
   const head = {
@@ -2876,12 +2968,17 @@ function branchNode(){
   const stateLines = [];
   if(S.hp / (hpMaxEff()||BAL.hpStart) < 0.45) stateLines.push('다리에 힘이 빠진다. 물소리가 나는 쪽이 눈에 먼저 들어온다.');
   if(debuffKeys().length) stateLines.push('상처가 쑤신다. 씻을 곳, 아니면 약이 필요하다.');
+  if(isHardcore() && !S.flags.inDetour){
+    if(d>=40 && !S.flags.endDone) { /* 최종 보스는 기존 심연의 눈 */ }
+    else if(d>=30 && !S.flags.boss30Done){return {act:'중간 보스의 문',title:'제30심층 · 별을 삼킨 포식자',art:'eye',text:['제30심층의 문이 열린다. 별빛이 하나씩 사라지고 있다.','이 문을 지나야 마지막 열 심층으로 갈 수 있다.'],choices:[{label:'문을 열고 맞선다',extraTags:[['check','중간 보스']],onPick:function(){return {text:'별빛이 꺼지고 거대한 그림자가 내려온다.',next:'hardboss30'};}},{label:'문 앞에서 숨을 고른다',hide:function(){return !!S.flags.rest30;},flags:{rest30:true},fx:{hp:22,mp:16},result:'잠깐 숨을 고른다. 어둠은 기다려 주지 않는다.'}]};}
+    else if(d>=20 && !S.flags.boss20Done){return {act:'중간 보스의 문',title:'제20심층 · 심연의 눈',art:'eye',text:['제20심층. 기존 최종 보스였던 심연의 눈이 길을 막는다.','이제 심연의 눈은 최종 관문이 아닌 중간 관문이다.'],choices:[{label:'문을 열고 맞선다',extraTags:[['check','중간 보스']],onPick:function(){return {text:'눈꺼풀이 천천히 열리고, 심연의 눈이 모습을 드러낸다.',next:'hardmidboss20'};}},{label:'문 앞에서 숨을 고른다',hide:function(){return !!S.flags.rest20;},flags:{rest20:true},fx:{hp:20,mp:14},result:'사슬 소리를 들으며 숨을 고른다.'}]};}
+  }
   if(d >= finalAt && !S.flags.endDone && !S.flags.inDetour){
     const endUsed = S.flags.endFarmUsed || 0;
     const endLeft = Math.max(0, 5 - endUsed);
     const ch = [
       { label:'문을 밀고 들어간다', extraTags:[['check','최종 보스']],
-        onPick:function(){ return { text:'발을 들여놓자 문이 등 뒤에서 닫힌다. 눈이 완전히 떠진다.', next:'finalboss' }; } },
+        onPick:function(){ return { text:'발을 들여놓자 문이 등 뒤에서 닫힌다. 심연의 주인이 눈을 뜬다.', next:isHardcore()?'hardfinalboss':'finalboss' }; } },
       { label:'문 앞에서 숨을 고른다', hide:function(s){ return !!s.flags.restEnd; }, flags:{restEnd:true}, fx:{hp:22,mp:14},
         result:'차가운 벽에 등을 대고 숨을 세 번 고른다. 손끝의 떨림이 멈춘다.' }
     ];
@@ -2895,14 +2992,17 @@ function branchNode(){
           return { text:'눈이 감긴 틈을 타 문 옆 어두운 샛길로 발을 돌린다. ('+(rem>0?'남은 턴 '+rem+'번':'마지막 파밍 턴')+')', next:'branch' };
         } });
     }
-    return { act:'최종 보스의 문', title:'벽 전체가 눈 하나', art:'eye',
-      text:['문을 넘자 벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.',
+    return { act:'최종 보스의 문', title:isHardcore()?'제40심층 · 심연의 주인':'벽 전체가 눈 하나', art:'eye',
+      text:isHardcore()?['제40심층. 심연의 눈 너머에서 더 오래된 왕좌가 모습을 드러낸다.',
+            '이제 마지막 문이다. 문 너머에는 심연의 주인, 무명의 왕이 기다린다.',
+            '여기까지 내려온 자에게만 마지막 주사위가 허락된다.' + (endLeft === 0 ? ' 더 돌아갈 샛길은 없다 — 이제 들어가야 한다.' : '')]:['문을 넘자 벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.',
             '“이름을 가진 자는 지나가지 못한다.” 문이 스스로 열린다.',
             '여기까지 오면서 몇 번이나 길이 갈라졌는지 이제는 셀 수 없다. 이 문 너머가 끝이다.' + (endLeft === 0 ? ' 더 돌아갈 샛길은 없다 — 이제 들어가야 한다.' : '')]
            .concat(endUsed > 0 ? ['⚠️ 파밍 '+endUsed+'턴 동안 문 너머의 기운이 짙어졌다 — 보스 체력 +'+(endUsed*6)+'% · 공격력 +'+endUsed] : []),
       choices:ch };
   }
-  if(d >= midAt && !S.flags.midDone && !S.flags.inDetour){
+  if(!isHardcore() && d >= midAt && !S.flags.midDone && !S.flags.inDetour){
+    /* 일반 모드 기존 중간 보스 */
     const midUsed = S.flags.midFarmUsed || 0;
     const midLeft = Math.max(0, 5 - midUsed);
     const ch = [
@@ -2927,6 +3027,12 @@ function branchNode(){
            .concat(midUsed > 0 ? ['⚠️ 파밍 '+midUsed+'턴 동안 문 너머의 기운이 짙어졌다 — 보스 체력 +'+(midUsed*6)+'% · 공격력 +'+midUsed] : [])
            .concat(S.cls === 'none' ? ['아직 직업이 없다. 이름 없는 자에게 이 문은 무겁다 — 성장으로 스탯 하나를 15까지 올려 직업을 고르거나, 샘물 굴에서 샘물에 비친 운명을 받아들이거나, 유령 상인의 전직의 서를 가방에서 펼치는 것도 방법이다.'] : []),
       choices:ch };
+  }
+  if(isHardcore() && d>=10 && !S.flags.boss10Done && !S.flags.inDetour){
+    const midUsed=S.flags.midFarmUsed||0, midLeft=Math.max(0,3-midUsed);
+    const ch=[{label:'철문을 열고 감시자 골렘과 싸운다',extraTags:[['check','제10심층 중간 보스']],onPick:function(){return {text:'철문 너머에서 감시자 골렘이 천천히 일어선다.',next:'golem'};}}];
+    if(!S.flags.restHard10)ch.push({label:'문 앞에서 숨을 고른다',flags:{restHard10:true},fx:{hp:20,mp:12},result:'철문에 등을 기대고 숨을 고른다.'});
+    return {act:'중간 보스의 문',title:'제10심층 · 감시자 골렘',art:'golem',text:['하드코어 첫 관문이다. 감시자 골렘이 철문을 지키고 있다.'],choices:ch};
   }
   const tun = S.tunnels || [];
   const choices = tun.map(function(t){
@@ -2981,12 +3087,18 @@ const NODES = {
           '한쪽은 아래로 뚫린 계단. 다른 쪽은 벽에 난 틈으로, 저 너머에서 성화 냄새가 아주 희미하게 올라온다.',
           '계단 쪽에서 흘러나오는 공기는 더 오래되고 더 차갑다. 그쪽으로 가면 여기가 몇 겹째인지 다시 모르게 된다.'],
     choices:[
-      { label:'아래로 뚫린 계단을 내려간다', extraTags:[['plus','더 깊은 심연 · 미궁 +3']], deep:3, fx:{mp:15},
+      { label: isHardcore() ? '아래로 뚫린 계단을 내려간다' : '아래로 뚫린 계단을 내려간다', extraTags:[['plus',isHardcore()?'다음 심층으로':'더 깊은 심연 · 미궁 +3']], deep:isHardcore()?0:3, fx:{mp:15},
         onPick:function(){ return { text:'계단을 내려간다. 열둘, 스물, 쉰. 세다가 그만둔다. 발밑의 돌이 점점 더 오래된 것이 되고, 벽의 룬도 점점 더 깊이 새겨져 있다. 심연이 몇 겹인지는 이제 아무도 모른다.', next:'branch' }; } },
       { label:'벽 틈으로 성화 냄새를 따라간다', extraTags:[['plus','가까운 길']],
         onPick:function(){ return { text:'벽 틈으로 몸을 밀어 넣는다. 옷이 찢어지지만 성화 냄새가 가까워진다. 이쪽은 짧다.', next:'branch' }; } }
     ] },
 
+  hardmidboss20:{act:'하드코어 중간 보스',title:'벽 전체가 눈 하나',art:'eye',fight:{id:'hardmidboss20',name:'심연의 눈',hp:295,atk:[22,30],dc:13,trait:'magic',vuln:'arcane',win:'afterboss20',loot:'boss',boss:true,inflict:{k:'burn',p:0.3}},text:['벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.','“이름을 가진 자는 지나가지 못한다.” 눈이 떠진다. 그러나 이곳은 끝이 아니다.'],choices:function(){return combatChoices(NODES.hardmidboss20);}},
+  hardfinalboss:{act:'하드코어 최종 보스',title:'심연의 주인 · 무명의 왕',art:'eye',fight:{id:'hardfinalboss',name:'심연의 주인 · 무명의 왕',hp:920,atk:[42,54],dc:17,trait:'magic',vuln:'arcane',win:'altar',loot:'boss',boss:true,inflict:{k:'burn',p:0.45}},text:['제40심층. 심연의 눈 뒤편에서 문이 열리고, 그 안쪽에 왕좌가 떠 있다.','왕좌에 앉은 존재는 이름이 없다. “여기까지 내려온 자에게 마지막 주사위를 허락하마.”'],choices:function(){return combatChoices(NODES.hardfinalboss);}},
+  hardboss20:{act:'하드코어 중간 보스',title:'망각의 집행자',art:'golem',fight:{id:'hardboss20',name:'망각의 집행자',hp:360,atk:[24,31],dc:14,trait:'drain',vuln:'fire',win:'afterboss20',loot:'boss',boss:true,inflict:{k:'bleed',p:0.3}},text:['제20심층. 검은 갑주를 입은 집행자가 길을 막는다.','그의 사슬에는 이곳에서 쓰러진 탐험가들의 이름이 새겨져 있다.'],choices:function(){return combatChoices(NODES.hardboss20);}},
+  afterboss20:{act:'중간 보스 이후',title:'끊어진 사슬',art:'golem',text:['집행자의 사슬이 끊어지고, 바닥 아래에서 더 깊은 계단이 열린다.'],choices:[{label:'계단을 내려간다',next:'branch',result:'사슬의 울림을 뒤로하고 더 깊은 심층으로 향한다.'}]},
+  hardboss30:{act:'하드코어 중간 보스',title:'별을 삼킨 포식자',art:'eye',fight:{id:'hardboss30',name:'별을 삼킨 포식자',hp:560,atk:[31,40],dc:15,trait:'magic',vuln:'ice',win:'afterboss30',loot:'boss',boss:true,inflict:{k:'burn',p:0.35}},text:['제30심층. 천장에 박힌 별들이 하나씩 꺼진다.','어둠 속에서 별빛을 먹고 자란 무언가가 모습을 드러낸다.'],choices:function(){return combatChoices(NODES.hardboss30);}},
+  afterboss30:{act:'중간 보스 이후',title:'꺼진 별자리',art:'eye',text:['포식자가 쓰러지자 별빛이 다시 돌아온다. 마지막 열 심층이 남았다.'],choices:[{label:'마지막 심층으로 향한다',next:'branch',result:'별빛을 등지고 마지막 문을 향해 걷는다.'}]},
   finalboss:{ act:'최종 보스', title:'벽 전체가 눈 하나', art:'eye',
     fight:{ id:'finalboss', name:'심연의 눈', hp:295, atk:[22,30], dc:13, trait:'magic', vuln:'arcane', win:'altar', loot:'boss', boss:true, inflict:{k:'burn',p:0.3} },
     text:['벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.',
@@ -3106,7 +3218,7 @@ function combatChoices(node){
     note: (intent && (intent.type === 'charge' || intent.type === 'poison')) ? '예고된 공격을 피하기 좋다' : (evadeN ? '적이 이미 패턴을 읽었다' : '발이 빠르면 반격을 피한다'),
     check:{ stat:'agi', dc:(S.cls==='rogue'?8:9) + evadeN*2, bonus:(S.cls==='rogue'?1:0) }, evade:true, dmgBase:0,
     winText:'몸을 낮춰 공격 궤도에서 벗어났다.', loseText:'피하려다 균형을 잃었다.' });
-  if(nf.flee) out.push({ kind:'flee', label:'도망친다', next: nf.flee,
+  if(nf.flee && !(isHardcore() && nf.boss)) out.push({ kind:'flee', label:'도망친다', next: nf.flee,
     result:'등을 보이지 않고 천천히 물러난다. 거인이 따라오지 않는다. 자비인지 무관심인지.' });
   return out;
 }
@@ -3153,9 +3265,10 @@ function normalAct(c, node){
     const st = eff(c.check.stat);
     const die = 1 + rnd(6);
     const bonus = c.check.bonus || 0;
-    const total = st + die + bonus;
-    const ok = total >= c.check.dc;
-    roll = { kind:'check', stat:c.check.stat, die:die, base:st, bonus:bonus, total:total, dc:c.check.dc, ok:ok };
+    let usedDie=die, total = st + usedDie + bonus;
+    let ok = total >= c.check.dc;
+    if(!ok && S.cls==='chronomancer' && S.specials && S.specials.length && !f.timeRetryUsed){f.timeRetryUsed=true;usedDie=1+rnd(6);total=st+usedDie+bonus;ok=total>=c.check.dc;}
+    roll = { kind:'check', stat:c.check.stat, die:usedDie, base:st, bonus:bonus, total:total, dc:c.check.dc, ok:ok, rerolled:usedDie!==die };
     const br = ok ? c.win : c.lose;
     if(br){
       text = br.text;
@@ -3200,16 +3313,19 @@ function normalAct(c, node){
 
 function combatAct(c, node){
   const f = S.fight; if(!f){ normalAct(c, node); return; }
+  const hpCost=(c.skill==='bloodpact')?((S.specials&&S.specials.length)?4:8):0;
+  if(hpCost && S.hp<=hpCost){toast('피의 계약을 감당할 HP가 부족하다');return;}
   if(c.mp && S.mp < c.mp){ toast('MP가 부족하다'); return; }
   last = null;
   const pre = debuffSnapshot();
   const before = snap();
+  if(hpCost) S.hp-=hpCost;
   if(c.mp) S.mp -= c.mp;
 
   let roll = null, dmg = 0, text = '';
   let dodged = false, elHit = false, crit = false;
   if(c.check){
-    const bonus = c.bonus || 0;
+    const bonus = (c.bonus || 0) + ((S.cls==='chronomancer' && c.check.stat==='luck' && S.specials && S.specials.length)?1:0);
     const st = eff(c.check.stat);
     const die = 1 + rnd(6);
     const total = st + die + bonus;
@@ -3224,7 +3340,7 @@ function combatAct(c, node){
       const wAtk = (c.dmgBase !== undefined) ? c.dmgBase : (S.weapon ? S.weapon.atk : 2);
       /* 힘은 평타에, 지능은 스킬(마법)에 보탬이 된다 */
       const statBonus = (c.kind === 'attack') ? strAtkBonus() : ((c.kind === 'skill') ? intMagicBonus() : 0);
-      const base = wAtk + Math.floor(st/2) + (hit?7:2) + rnd(5) + (c.dmgBonus||0) + statBonus + (c.kind==='skill' && S.artifact ? (S.artifact.power||0) : 0) + (S.cls==='none' ? 5 : 0);
+      const base = wAtk + Math.floor(st/2) + (hit?7:2) + rnd(5) + (c.dmgBonus||0) + ((S.cls==='necromancer' && c.skill==='wraithcall' && S.specials && S.specials.length)?5:0) + statBonus + (c.kind==='skill' && S.artifact ? (S.artifact.power||0) : 0) + (S.cls==='none' ? 5 : 0);
       dmg = dodged ? 0 : (hit ? base : Math.round(base/2));
       /* 민첩은 치명타 확률, 운은 치명타 배율 */
       if(dmg > 0 && hit && Math.random()*100 < critChance()){ crit = true; dmg = Math.round(dmg * critMult()); }
@@ -3245,7 +3361,9 @@ function combatAct(c, node){
 
   let healNote = 0;
   if(c.heal && S.hp > 0){
-    const b = S.hp; S.hp = Math.min(hpMaxEff(), S.hp + c.heal); healNote = S.hp - b;
+    const bonusHeal=(S.cls==='necromancer' && c.skill==='soulleech' && S.specials && S.specials.length)?4:0;
+    const holyHeal=(S.cls==='paladin' && S.specials && S.specials.length)?Math.ceil(c.heal*0.15):0;
+    const b = S.hp; S.hp = Math.min(hpMaxEff(), S.hp + c.heal + bonusHeal + holyHeal); healNote = S.hp - b;
   }
 
   let taken = 0, extra = '', newDebuff = null, sideStep = false;
@@ -3422,11 +3540,13 @@ function makeFight(node, id){
   const f = node.fight || {};
   let hp = f.hp || 30;
   if(f.scale) hp = hp + Math.round(Math.max(0, S.depth-1)*3.4);
+  if(isHardcore() && f.boss){const mult=id==='golem'?1.35:(id==='hardmidboss20'?1.15:(id==='hardboss30'?1.2:1.3));hp=Math.round(hp*mult);}
   if(id === 'finalboss' && S.flags && S.flags.weak) hp = Math.max(60, hp - 30);
   if(S.flags && S.flags.guided){ hp = Math.max(6, Math.round(hp*0.72)); S.flags.guided = false; }   /* 정령의 인도 */
   const bonus = f.scale ? Math.floor(Math.max(0, S.depth-2)/2) : 0;
   let a0 = (f.atk ? f.atk[0] : 4) + bonus;
   let a1 = (f.atk ? f.atk[1] : 8) + bonus;
+  if(isHardcore() && !f.boss){hp=Math.round(hp*(1+(S.depth||1)*0.025));a0+=Math.floor((S.depth||1)/8);a1+=Math.floor((S.depth||1)/7);}
   if(f.trait === 'fast'){ a0 += 2; a1 += 2; }
   const bossFarm = id === 'golem' ? ((S.flags && S.flags.midFarmUsed) || 0) : (id === 'finalboss' ? ((S.flags && S.flags.endFarmUsed) || 0) : 0);
   if(bossFarm > 0){
@@ -3452,6 +3572,7 @@ function makeFight(node, id){
   logPush('mons', { d:S.depth, id:id || null, n:(f.name || '적') + (packN > 1 ? ' ×'+packN : '') });
   hp = Math.max(4, Math.round(hp * TUNE.monHp));
   let dc = f.dc || 10;
+  if(isHardcore() && !f.boss) dc += Math.floor((S.depth||1)/12);
   if(!f.boss && (S.depth||1) >= 4){
     /* 주사위 성장(평균 +3.5)에 맞춰 4심층 이후 일반 몬스터 체력·공격·판정 난이도 상향 */
     hp = Math.round(hp * 1.22);
@@ -3516,7 +3637,7 @@ function goTo(id){
       S.room = null; S.roomType = null; S.fight = null; S.enc = null; S.tunnels = null;
       S.node = 'branch'; view = 'play'; return;
     }
-    S.depth = Math.min(29, S.depth + 1);
+    S.depth = Math.min(isHardcore()?40:29, S.depth + 1);
     S.room = null; S.roomType = null; S.fight = null; S.enc = null; S.tunnels = null;
     const finalAt = S.finalAt || 10;
     if(S.depth >= 2 && S.depth < finalAt && !gateDepth(S.depth) && !S.flags.lastMerchant && Math.random() < 0.22){
@@ -3530,7 +3651,9 @@ function goTo(id){
   }
   const prev = S.node;
   if(id !== prev){ S.fight = null; }
-  if(id === 'aftermid') S.flags.midDone = true;
+  if(id === 'aftermid'){ S.flags.midDone = true; if(isHardcore()) S.flags.boss10Done = true; }
+  if(id === 'afterboss20') S.flags.boss20Done = true;
+  if(id === 'afterboss30') S.flags.boss30Done = true;
   S.node = id;
   if(NODE_EVENT[id] && !S.flags['ev_'+id]){
     S.flags['ev_'+id] = true;
@@ -3566,6 +3689,7 @@ function keepPrevRun(){
   }catch(e){ return false; }
 }
 function prevRunInfo(){
+  if(store.get(KEY_HC_DEAD)==='1') return null;
   const raw = store.get(KEY_PREV);
   if(!raw) return null;
   try{
@@ -3577,6 +3701,7 @@ function prevRunInfo(){
   }catch(e){ return null; }
 }
 function restorePrev(){
+  if(store.get(KEY_HC_DEAD)==='1'){toast('하드코어 사망 기록은 되살릴 수 없다');return;}
   const raw = store.get(KEY_PREV);
   if(!raw){ toast('되살릴 모험이 없다'); return; }
   const cur = store.get(KEY_RUN);
@@ -3586,15 +3711,17 @@ function restorePrev(){
   render(); scrollTop();
   toast('지난 모험을 되살렸다');
 }
-function newRun(){
+function newRun(mode){
+  store.del(KEY_HC_DEAD);
   keepPrevRun();
-  S = freshRun(); last = null; savedRun = null;
+  S = freshRun(); S.mode = mode==='hardcore'?'hardcore':'normal'; last = null; savedRun = null;
   S.node = 'origin'; view = 'play';
   saveRun(); savedRun = loadRun(); render(); scrollTop();
 }
 function resumeRun(){
   if(!savedRun) return;
   S = savedRun; view = 'play';
+  if((S.statBank||0)>0){openStatReset('스탯 재분배');}
   if(S._lg){                       /* 예전 저장의 '계속' 대기: 그 장면으로 바로 넘긴다 */
     const n = S._lg; delete S._lg;
     last = null; goTo(n);
@@ -3613,7 +3740,7 @@ function saveRun(){
   try{
     const payload = {};
     Object.keys(S).forEach(function(k){ if(k.charAt(0) === '_') return; payload[k] = S[k]; });
-    payload._v = 7;
+    payload._v = 8;
     const ok = store.set(KEY_RUN, JSON.stringify(payload));
     saveInfo = { ok:!!ok, at:Date.now() };
     return !!ok;
@@ -3626,7 +3753,7 @@ function loadRun(){
     const o = JSON.parse(raw);
     if(!o || !o.node) return null;
     if(!NODES[o.node] && !PLAY_NODES[o.node]) return null;
-    o.bag = o.bag || []; o.flags = o.flags || {}; o.skills = o.skills || [];
+    o.bag = o.bag || []; o.flags = o.flags || {}; o.skills = o.skills || []; o.specials=o.specials||[];
     o.armor = (o.armor && o.armor.type === 'armor') ? o.armor : null;   /* 갑옷 슬롯은 나중에 생겼다 */
     o.debuffs = o.debuffs || {};
     Object.keys(o.debuffs).forEach(function(k){ if(!DEBUFFS[k] || !(o.debuffs[k] > 0)) delete o.debuffs[k]; });
@@ -3644,11 +3771,15 @@ function loadRun(){
       o._v = 7;
     }
     const legacy = (o.midAt === undefined);
-    o.midAt = o.midAt || 5; o.finalAt = Math.max(o.finalAt || 10, o.midAt + 1);
+    o.mode = o.mode === 'hardcore' ? 'hardcore' : 'normal';
+    o.statBank = Math.max(0,parseInt(o.statBank||0,10)||0);
+    o.midAt = o.midAt || (o.mode==='hardcore'?10:5); o.finalAt = o.mode==='hardcore' ? 40 : Math.max(o.finalAt || 10, o.midAt + 1);
+    if(o.mode==='hardcore') o.flags.hardcore=true;
     o.depth = o.depth || 1;
     o.jobDepth = o.jobDepth || 1;     /* 옛 저장: 1차 전직 심층을 모르면 1로 본다 */
     if(o.cls === 'none' && o.mpMax < BAL.mpStart) o.mpMax = BAL.mpStart;
     if(o.cls === 'none') o.spec = null;
+    if(o.mode!=='hardcore' && isHiddenClass(o.cls)){o.cls='none';o.spec=null;o.skills=[];o.weapon=null;}
     if(o.spec && !specOf(o)) o.spec = null;
     if(typeof o.hp !== 'number') o.hp = hpMaxOf(o);
     if(typeof o.mp !== 'number') o.mp = mpMaxOf(o);
@@ -3678,6 +3809,7 @@ function codexSet(o){ try{ store.set(KEY_CODEX, JSON.stringify(o)); }catch(e){} 
 function codexCount(){ const c = codexGet(); return ENDLIST.filter(function(k){ return !!c[k]; }).length; }
 function finishEnding(key){
   if(!ENDINGS[key]) return;
+  if(isHardcore() && key==='ash'){store.set(KEY_HC_DEAD,'1');const pr=store.get(KEY_PREV);if(pr){try{if(JSON.parse(pr).mode==='hardcore')store.del(KEY_PREV);}catch(e){}}}
   S.ending = key;
   recordRun(key);          /* 모험 기록에 한 장 남긴다 */
   view = 'ending'; last = null; S.fight = null;
@@ -3726,7 +3858,8 @@ function titleView(){
    +'</div></section>'
    +'<div class="panel title-panel">'
    +(prog ? '<button class="btn primary wide" data-a="resume">이어하기 — '+act+cls+'</button>' : '')
-   +'<button class="btn '+(prog?'':'primary ')+'wide" data-a="start">'+(prog?'새 모험 시작':'모험 시작')+'</button>'
+   +'<button class="btn '+(prog?'':'primary ')+'wide" data-a="start" data-mode="normal">'+(prog?'새 일반 모험 시작':'일반 모드 시작')+'</button>'
+   +'<button class="btn wide" data-a="start" data-mode="hardcore">☠ 하드코어 모드 시작 · 40심층</button>'
    +(prev ? '<button class="linkbtn" data-a="restore">지난 모험 되살리기 — '+prev.act+'</button>' : '')
    +'<button class="linkbtn" data-a="history">모험 기록 <span>'+historyGet().length+'</span> / 20</button>'
    +'<button class="linkbtn" data-a="help">처음 하는 사람을 위한 안내</button>'
@@ -3749,7 +3882,7 @@ function plate(){
     ? (gradeTag(S.armor)+'<span class="wn">'+S.armor.name+'</span>')
     : '<span class="wn empty">없음</span>';
   return '<div class="plate2">'
-   +'<div class="drow"><span class="dnow">제 '+(S.depth||1)+'심층</span><span class="dmid">'+S.steps+'걸음</span><span class="dcls">'+classLabel()+'</span></div>'
+   +'<div class="drow"><span class="dnow">제 '+(S.depth||1)+'심층 / '+(isHardcore()?'40':'29')+'</span><span class="dmid">'+(isHardcore()?'☠ 하드코어':'일반 모드')+'</span><span class="dmid">'+S.steps+'걸음</span><span class="dcls">'+classLabel()+'</span></div>'
    +'<div class="vrow">'
    +'<div class="vbar2 '+(hpPct<=30?'low':'hp')+'"><span class="vk">HP</span><span class="track"><i style="width:'+hpPct+'%"></i></span><span class="vn">'+Math.round(S.hp)+'/'+hpMaxEff()+'</span></div>'
    +'<div class="vbar2 mp"><span class="vk">MP</span><span class="track"><i style="width:'+mpPct+'%"></i></span><span class="vn">'+Math.round(S.mp)+'/'+mMax+'</span></div>'
@@ -3793,7 +3926,7 @@ function mapStrip(){
   let html = '';
   for(let i=1;i<=d;i++){
     const rec = (S.route||[]).filter(function(r){ return r.d===i; })[0];
-    const boss = (i >= finalAt) || (i === d && i >= midAt && !S.flags.midDone);
+    const boss = isHardcore() ? ([10,20,30,40].indexOf(i)>=0) : ((i >= finalAt) || (i === d && i >= midAt && !S.flags.midDone));
     const cls = 'dg' + (i===d?' now':'') + (i<d?' past':'') + (boss?' boss':'');
     const mark = rec ? rec.em : (i===d ? '◆' : '·');
     html += '<div class="'+cls+'" title="'+i+'심층"><span class="dg-n">'+i+'</span><span class="dg-i">'+mark+'</span></div>';
@@ -4012,7 +4145,7 @@ function endingView(){
   const key = S.ending, e = ENDINGS[key];
   if(!e) return titleView();
   const idx = ENDLIST.indexOf(key)+1;
-  const cells = [['직업', classLabel()],['힘',eff('str')],['민첩',eff('agi')],['지능',eff('int')],['운',eff('luck')],['심층',S.depth]];
+  const cells = [['모드',isHardcore()?'하드코어':'일반'],['직업', classLabel()],['힘',eff('str')],['민첩',eff('agi')],['지능',eff('int')],['운',eff('luck')],['심층',S.depth]];
   const share = shareText();
   let canCopy = false;
   try{ canCopy = !!(navigator.clipboard && navigator.clipboard.writeText); }catch(e){ canCopy = false; }
@@ -4020,7 +4153,7 @@ function endingView(){
    +'<div class="art-wrap">'+artHTML(e.art)+'</div>'
    +'<div class="panel end-panel">'
    +'<div class="grade">'+e.grade+'</div>'
-   +'<div class="end-top"><span>'+e.kind+'</span><span>엔딩 '+idx+' / '+ENDLIST.length+'</span></div>'
+   +'<div class="end-top"><span>'+(isHardcore()?'HARDCORE · ':'')+e.kind+'</span><span>엔딩 '+idx+' / '+ENDLIST.length+'</span></div>'
    +'<div class="end-name">'+e.name+'</div>'
    +'<div class="prose"><p>'+e.summary+'</p><p class="epi">'+e.epilogue+'</p></div>'
    +'<div class="title-badge">'+icon('laurel')+'칭호 · <b>'+e.title+'</b></div>'
@@ -4031,6 +4164,7 @@ function endingView(){
    +'<button class="btn '+(canCopy?'':'primary ')+'wide" data-a="again">다시 도전</button>'
    +'<button class="btn ghost wide" data-a="history">모험 기록</button>'
    +'<button class="btn ghost wide" data-a="codex">엔딩 도감</button>'
+   +(isHardcore() && key==='ash' ? '<button class="btn ghost wide" data-a="ghost">유령 관전 · 이번 도전 기록 보기</button>' : '')
    +'</div>'
    +'<p class="end-note">'+(canCopy ? '' : '결과 문구는 위 상자를 길게 눌러 복사할 수 있다 · ')+'도감 '+codexCount()+' / '+ENDLIST.length+' 등록</p>'
    +'</div></section>';
@@ -4056,10 +4190,18 @@ function openCodex(){
    +'<div class="prog"><i style="width:'+Math.round(n/ENDLIST.length*100)+'%"></i></div>'
    +'<div class="sheet-row"><span>해금된 전설 무기</span><span><b>'+lg+'</b> / '+LEGENDS.length+'</span></div>'
    +'<div class="codex">'+rows+'</div>'
+   +'<div class="sechead">하드코어 히든 직업</div>'
+   +'<div class="codex">'+HIDDEN_CLASS_IDS.map(function(k){return '<div class="cx '+(hiddenUnlocked(k)?'':'locked')+'"><div class="g">'+(hiddenUnlocked(k)?'✓':'?')+'</div><div class="info"><div class="n">'+(hiddenUnlocked(k)?CLASSES[k].n:'???')+'</div><div class="hint">'+(hiddenUnlocked(k)?CLASSES[k].desc:'하드코어에서 특별한 유물을 발견해 해금')+'</div></div></div>';}).join('')+'</div>'
    +'<div class="sheet-foot"><button class="btn wide" data-a="close">닫기</button></div>';
   $('modal').hidden = false;
 }
 
+function openGhostSpectate(){
+ const sections=[['지나온 방',(S.log&&S.log.rooms||[]).map(function(x){return '제 '+x.d+'심층 · '+(x.n||x.id||'방');})],['만난 적',(S.log&&S.log.mons||[]).map(function(x){return '제 '+x.d+'심층 · '+x.n+(x.win?' · 처치':'');})],['주요 사건',(S.log&&S.log.events||[]).map(function(x){return '제 '+x.d+'심층 · '+x.n;})],['선택 기록',(S.log&&S.log.picks||[]).map(function(x){return '제 '+x.d+'심층 · '+x.act+' · '+x.n;})]];
+ const html=sections.map(function(sec){return '<div class="sechead">'+sec[0]+'</div>'+(sec[1].length?'<div class="codex">'+sec[1].slice(-30).map(function(t){return '<div class="cx"><div class="info"><div class="hint">'+t+'</div></div></div>';}).join('')+'</div>':'<p class="empty-note">기록 없음</p>');}).join('');
+ $('sheet').innerHTML='<div class="sheet-head"><h3>유령 관전 기록</h3><span class="cnt">제 '+S.depth+'심층에서 사망</span></div><p class="sheet-sub">이 도전은 영구 사망으로 종료되었다. 되살리기는 불가능하며, 지나온 기록만 관전할 수 있다.</p>'+html+'<div class="sheet-foot"><button class="btn wide" data-a="close">닫기</button></div>';
+ $('modal').hidden=false;
+}
 function openHistory(){
   const list = historyGet();
   function sec(label, arr, max){
@@ -4071,7 +4213,7 @@ function openHistory(){
   const rows = list.map(function(r, i){
     const cls = r.cls || '무직';
     return '<details class="hrun"'+(i===0?' open':'')+'>'
-     +'<summary><span class="hg">'+r.grade+'</span><span class="hn">'+r.name+'</span>'
+     +'<summary><span class="hg">'+(r.mode==='hardcore'?'HC ':'')+r.grade+'</span><span class="hn">'+r.name+'</span>'
      +'<span class="hm">제 '+(r.depth||1)+'심층 · '+cls+' · '+(r.steps||0)+'걸음</span></summary>'
      +'<div class="hbody">'
      +sec('경로', r.rooms, 8)
@@ -4124,6 +4266,8 @@ function itemRow(it, equipped){
     body = '<div class="d">'+it.desc+'</div><div class="act"><button class="btn sm" data-a="use" data-uid="'+it.uid+'">사용</button></div>';
   } else {
     body = '<div class="d">'+(it.desc||'')+'</div>'
+      + ((it.type==='key' && ['deadheart','hourglass','sigil'].includes(it.kind) && isHardcore() && !S.fight) ? '<div class="act"><button class="btn sm" data-a="usehidden" data-uid="'+it.uid+'">봉인 해제 시도</button></div>' : '')
+      + ((it.type==='key' && it.kind==='statreset' && !S.fight) ? '<div class="act"><button class="btn sm" data-a="usestatreset" data-uid="'+it.uid+'">스탯 초기화</button></div>' : '')
       + ((it.type === 'key' && it.kind === 'jobscroll' && S.cls === 'none' && !S.fight)
           ? '<div class="act"><button class="btn sm" data-a="usejob" data-uid="'+it.uid+'">펼치기 — 직업 선택</button></div>'
           : ((it.type === 'key' && it.kind === 'jobscroll' && S.cls === 'none') ? '<div class="d"><span class="no">전투 중에는 펼칠 수 없다</span></div>' : ''));
@@ -4151,6 +4295,7 @@ function openBag(){
    +(S.artifact ? itemRow(S.artifact, true)
       : '<p class="empty-note">'+(S.cls==='mage'?'유물 칸 비어 있음 (법사 전용)':'유물 칸 잠김 — 법사 전용')+'</p>')
    +(S.armor ? itemRow(S.armor, true) : '<p class="empty-note">갑옷 칸 비어 있음 — 뭘 입어야 할지 모른다</p>')
+   +(S.specials&&S.specials.length ? '<div class="sechead">히든 직업 전용 특수 장비</div><div class="baglist">'+S.specials.map(function(x){return '<div class="item equipped"><div class="ic-wrap">'+icon('star')+'</div><div class="info"><div class="n">'+x.name+'</div><div class="d">'+x.desc+' · 자동 장착</div></div></div>';}).join('')+'</div>' : '')
    +'<div class="sechead">갑옷 ('+armors.length+')</div>'
    +(armors.length ? '<div class="baglist">'+armors.map(function(i){ return itemRow(i,false); }).join('')+'</div>' : '<p class="empty-note">없음</p>')
    +'<div class="sechead">유물 ('+artifacts.length+')</div>'
@@ -4179,12 +4324,13 @@ function openHelp(){
    +'<div class="cx"><div class="g">6</div><div class="info"><div class="n">상태이상</div><div class="hint">독·화상·출혈에 걸리면 3턴 동안 턴마다 HP가 줄어든다. 상태판에 남은 턴이 뱃지로 붙고, 가방의 해독제·붕대·화상 연고·만능 해독 물약으로 풀거나 샘물에서 씻으면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">7</div><div class="info"><div class="n">직업과 2차 전직</div><div class="hint">힘·민첩·지능·운 중 하나가 15에 도달하면 직업 선택 기회가 열린다. 그 기회를 건너뛰어 무직으로 남아도, 샘물 굴에서 “샘물에 비친 운명을 받아들인다”를 고르거나 유령 상인에게서 전직의 서(금화 50)를 사 가방에서 펼치면 언제든 직업을 고를 수 있다. 직업마다 쓸 수 있는 무기와 스킬이 다르다. 2차 전직은 직업을 고른 뒤 두 겹을 더 내려오거나 주 스탯이 20에 닿으면 따로 열리며, 거기서 싸우는 방식을 정한다. 전사가 지능 10을 넘기면 마검사도 열린다. 전직하면 전사는 최대 HP 120, 법사는 최대 MP 100(2배), 궁수와 도적은 최대 HP 90이 된다. 시작 MP는 50이다.</div></div></div>'
    +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기와 갑옷 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 갑옷은 직업을 가리지 않고 누구나 한 벌만 입을 수 있으며, 갑옷의 방어력(DEF)만큼 적에게 받는 피해가 줄어든다. 더 단단한 갑옷을 주우면 자동으로 갈아입고, 필요 없는 무기·갑옷·유물은 녹여 금화로 바꿀 수 있다(유령 상인에게 팔면 1.5배). 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
-   +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
+   +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">하드코어와 히든 직업</div><div class="hint">하드코어는 40심층까지 진행하며 10·20·30심층에 중간 보스, 40심층에 최종 보스가 등장한다. 사망하면 해당 도전은 끝나며 이어할 수 없다. 히든 직업은 하드코어에서만 해금·사용할 수 있다. 성기사는 부서진 성표를 얻은 뒤 샘물에서 신의 서약을 받아야 하며, 다른 히든 직업은 전용 유물을 찾아 가방에서 봉인을 해제한다. 전직 시 스탯은 재분배되고 전용 무기를 받는다.</div></div></div>'
+   +'<div class="cx"><div class="g">10</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
    +'</div><div class="sheet-foot"><button class="btn primary wide" data-a="close">'+((view === 'play' && S.steps > 0) ? '알겠어, 계속한다' : '알겠어, 모험 시작!')+'</button></div>';
   $('modal').hidden = false;
 }
 
-function closeModal(){ $('modal').hidden = true; }
+function closeModal(){ if((S.statBank||0)>0){toast('남은 스탯 포인트를 먼저 배분해야 한다');return;} $('modal').hidden = true; }
 
 function equipItem(uid){
   const i = S.bag.findIndex(function(x){ return x.uid === uid; });
@@ -4236,6 +4382,28 @@ function usePotion(uid){
   }
   S.bag.splice(i,1);
   saveRun(); if($('modal').classList.contains('open')) openBag(); render();
+}
+function beginStatReallocation(title){
+ const pts=STATKEYS.reduce(function(n,k){return n+Math.max(0,S.perm[k]||0);},0);
+ S.perm={str:0,agi:0,int:0,luck:0}; S.statBank=pts; saveRun(); openStatReset(title||'스탯 재분배');
+}
+function openStatReset(title){
+ const pts=Math.max(0,S.statBank||0);
+ const opts=STATKEYS.map(function(k){return '<button class="btn sm" data-a="statadd" data-stat="'+k+'">'+STAT[k].n+' +1 ('+(S.perm[k]||0)+')</button>';}).join(' ');
+ $('sheet').innerHTML='<div class="sheet-head"><h3>'+(title||'스탯 재분배')+'</h3><span class="cnt">남은 포인트 '+pts+'</span></div><p class="sheet-sub">돌려받은 포인트를 원하는 능력치에 다시 배분하세요. 모든 포인트를 배분해야 닫을 수 있습니다.</p><div class="baglist">'+opts+'</div><div class="sheet-foot"><button class="btn wide" data-a="statdone" '+(pts?'disabled':'')+'>배분 완료</button></div>';
+ $('modal').hidden=false;
+}
+function useHiddenRelic(uid){
+ const i=S.bag.findIndex(function(x){return x.uid===uid;});if(i<0)return;const it=S.bag[i];if(!isHardcore())return;
+ let k=null,msg='';
+ if(it.kind==='deadheart'){k='necromancer';msg='망자의 심장이 손안에서 부서지며 사령술사의 힘이 깨어났다.';}
+ else if(it.kind==='hourglass'){const die=1+rnd(6);if(eff('int')+die<14){toast('룬 해독 실패 · 모래시계는 다시 잠잠해졌다.');return;}k='chronomancer';msg='멈춘 모래가 다시 흐른다. 시간술사의 봉인이 풀렸다.';}
+ else if(it.kind==='sigil'){if(!hasKey(S,'note')||!hasKey(S,'tome')){toast('인어의 노래와 심연의 계약 조항이 더 필요하다');return;}k='abyss';msg='세 유물이 공명한다. 심연의 계약자가 되었다.';}
+ if(!k)return;unlockHidden(k);S.bag.splice(i,1);hiddenPromote(k);saveRun();$('modal').hidden=true;render();toast(msg);
+}
+function useStatReset(uid){
+ const i=S.bag.findIndex(function(x){return x.uid===uid;});if(i<0)return;
+ S.bag.splice(i,1);beginStatReallocation('스탯 초기화권');
 }
 function useJobBook(uid){
   const i = S.bag.findIndex(function(x){ return x.uid === uid; });
@@ -4326,16 +4494,16 @@ function toggleTheme(){
 
 /* ---------- events ---------- */
 function handleRestart(el){
-  if(view === 'title'){ newRun(); return; }
+  if(view === 'title'){ newRun('normal'); return; }
   const now = Date.now();
-  if(now < restartArm){ restartArm = 0; el.classList.remove('arm'); keepPrevRun(); newRun(); return; }
+  if(now < restartArm){ restartArm = 0; el.classList.remove('arm'); keepPrevRun(); newRun(S.mode); return; }
   restartArm = now + 3200;
   el.classList.add('arm');
   toast('한 번 더 누르면 처음부터 — 지난 모험은 되살릴 수 있다');
   setTimeout(function(){ restartArm = 0; const b = $('btnRestart'); if(b) b.classList.remove('arm'); }, 3200);
 }
 /* 저장된 모험이 있으면 새 모험은 두 번 누를 때만 시작한다 */
-function requestStart(){
+function requestStart(mode){
   const prog = !!savedRun && !(savedRun.node === 'origin' && !savedRun.steps);
   const now = Date.now();
   if(prog && now > startArm){
@@ -4344,7 +4512,7 @@ function requestStart(){
     return;
   }
   startArm = 0;
-  newRun();
+  newRun(mode);
 }
 
 document.addEventListener('click', function(e){
@@ -4352,7 +4520,7 @@ document.addEventListener('click', function(e){
   while(el && el !== document && !(el.getAttribute && el.getAttribute('data-a'))) el = el.parentNode;
   if(!el || el === document) return;
   const a = el.getAttribute('data-a');
-  if(a === 'start'){ requestStart(); }
+  if(a === 'start'){ requestStart(el.getAttribute('data-mode')); }
   else if(a === 'resume'){ resumeRun(); }
   else if(a === 'choose'){
     if(el.disabled) return;
@@ -4364,6 +4532,7 @@ document.addEventListener('click', function(e){
   else if(a === 'restart'){ handleRestart(el); }
   else if(a === 'codex'){ openCodex(); }
   else if(a === 'history'){ openHistory(); }
+  else if(a === 'ghost'){ openGhostSpectate(); }
   else if(a === 'help'){ openHelp(); }
   else if(a === 'bag'){ openBag(); }
   else if(a === 'route'){ openRoute(); }
@@ -4371,10 +4540,14 @@ document.addEventListener('click', function(e){
   else if(a === 'restore'){ restorePrev(); }
   else if(a === 'close'){ closeModal(); }
   else if(a === 'copy'){ copyResult(); }
-  else if(a === 'again'){ newRun(); }
+  else if(a === 'again'){ newRun(S.mode); }
   else if(a === 'equip'){ equipItem(el.getAttribute('data-uid')); }
   else if(a === 'use'){ usePotion(el.getAttribute('data-uid')); }
   else if(a === 'usejob'){ useJobBook(el.getAttribute('data-uid')); }
+  else if(a === 'usehidden'){ useHiddenRelic(el.getAttribute('data-uid')); }
+  else if(a === 'usestatreset'){ useStatReset(el.getAttribute('data-uid')); }
+  else if(a === 'statadd'){ const k=el.getAttribute('data-stat'); if((S.statBank||0)>0&&STATKEYS.includes(k)){S.perm[k]=(S.perm[k]||0)+1;S.statBank--;saveRun();openStatReset();} }
+  else if(a === 'statdone'){ if((S.statBank||0)===0){closeModal();syncVitals(null);saveRun();render();} }
   else if(a === 'melt'){ meltItem(el.getAttribute('data-uid')); }
   else if(a === 'theme'){ toggleTheme(); }
 });
