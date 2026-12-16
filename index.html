@@ -2715,8 +2715,8 @@ function pendingJob(){
     }
     return null;
   }
-  /* 전사 + 지능 10 이상 → 마검사 해금 */
-  if(S.cls === 'warrior' && S.spec !== 'spellblade' && eff('int') >= 10 && !S.flags.job_spellblade) return 'spellblade';
+  /* 1차 전사(!S.spec) + 지능 10 이상 → 마검사 해금 */
+  if(S.cls === 'warrior' && !S.spec && eff('int') >= 10 && !S.flags.job_spellblade) return 'spellblade';
   return null;
 }
 /* 2차 전직을 열 시점인가: 1차 직업을 고른 심층(jobDepth)에서 두 겹을 더 내려왔거나,
@@ -3459,8 +3459,7 @@ function goTo(id){
     if(jk){
       S.flags['job_'+jk] = true;
       if(S.cls === 'none'){ S.flags.jobSrc = 'stat'; delete S.flags.jobReturn; S.node = 'job'; view = 'play'; return; }
-      /* 이미 2차 전직한 전사가 지능 10에 닿았다: 마검사로 갈아탈 기회를 연다 */
-      if(S.spec){ S.node = 'spec'; view = 'play'; return; }
+      if(!S.spec){ S.node = 'spec'; view = 'play'; return; }
     }
     /* 2차 전직은 1차 직업을 고른 자리에서 바로 열지 않는다: 두 겹 더 내려왔거나 주 스탯이 20에 닿았을 때 */
     if(specDue()){ S.node = 'spec'; view = 'play'; return; }
