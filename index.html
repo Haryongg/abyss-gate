@@ -720,11 +720,11 @@ const STAT={ str:{n:'힘'}, agi:{n:'민첩'}, int:{n:'지능'}, luck:{n:'운'} }
 const STATKEYS=['str','agi','int','luck'];
 
 const KIND={
-  sword:{n:'검',ic:'sword'}, axe:{n:'도끼',ic:'axe'}, staff:{n:'지팡이',ic:'staff'},
+  sword:{n:'검',ic:'sword'}, greatsword:{n:'대검',ic:'sword'}, axe:{n:'도끼',ic:'axe'}, staff:{n:'지팡이',ic:'staff'},
   book:{n:'마도서',ic:'book'}, bow:{n:'활',ic:'bow'}, crossbow:{n:'석궁',ic:'bow'}, dagger:{n:'단검',ic:'dagger'},
   knuckle:{n:'너클',ic:'dagger'}, gauntlet:{n:'건틀렛',ic:'shield'}
 };
-const KINDSTAT={ sword:'str', axe:'str', staff:'int', book:'int', bow:'agi', crossbow:'agi', dagger:'luck', knuckle:'agi', gauntlet:'agi' };
+const KINDSTAT={ sword:'str', greatsword:'str', axe:'str', staff:'int', book:'int', bow:'agi', crossbow:'agi', dagger:'luck', knuckle:'agi', gauntlet:'agi' };
 
 const CLASSES={
   warrior:{ n:'전사', tag:'정면 돌파', ic:'sword',
@@ -797,8 +797,8 @@ const SKILLS={
 const EL={fire:{n:'불',ic:'🔥'}, ice:{n:'얼음',ic:'❄️'}, elec:{n:'번개',ic:'⚡'}, water:{n:'물',ic:'💧'}, earth:{n:'대지',ic:'🪨'}, arcane:{n:'마력',ic:'✦'}};
 const SPECS={
   warrior:[
-    {k:'frenzy', n:'광전사', tag:'폭주 · 화력', bonus:{str:2}, skills:['frenzy','thirst'],
-      desc:'힘을 더 밀어붙인다. 광폭과 피의 갈증. 대신 버티기는 약하다.',
+    {k:'frenzy', n:'광전사', tag:'폭주 · 화력', bonus:{str:2}, weapons:['greatsword'], skills:['frenzy','thirst'],
+      desc:'대검을 휘두르며 힘을 더 밀어붙인다. 광폭과 피의 갈증. 대신 버티기는 약하다.',
       intro:'숨을 몰아쉬는 법을 잊는다. 대신 심장이 아주 빨라진다. 이제 아픈 만큼 세게 때리면 된다.'},
     {k:'bulwark', n:'철벽 전사', tag:'방패 · 반격', bonus:{str:1,agi:1}, skills:['shieldwall','riposte'],
       desc:'버티며 반격한다. 방패 벽과 반격. 죽지 않는 쪽으로 강해진다.',
@@ -2460,7 +2460,7 @@ function applySpec(key){
   if(sp.hpMax){ const prev = S.hpMax; S.hpMax = Math.max(S.hpMax, sp.hpMax); S.hp = Math.min(hpMaxEff(), S.hp + (S.hpMax - prev)); }
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
   const SPEC_W={
-    frenzy:['axe',null], bulwark:['sword',null], spellblade:['sword','arcane'],
+    frenzy:['greatsword',null], bulwark:['sword',null], spellblade:['sword','arcane'],
     pyro:['staff','fire'], cryo:['staff','ice'], storm:['staff','elec'],
     water:['bow','ice'], fire:['bow','fire'], ice:['bow','ice'], earth:['crossbow','earth'],
     brawl:['knuckle',null], shuriken:['dagger',null], venom:['dagger',null]
