@@ -720,35 +720,37 @@ const STAT={ str:{n:'힘'}, agi:{n:'민첩'}, int:{n:'지능'}, luck:{n:'운'} }
 const STATKEYS=['str','agi','int','luck'];
 
 const KIND={
-  sword:{n:'검',ic:'sword'}, greatsword:{n:'대검',ic:'sword'}, axe:{n:'도끼',ic:'axe'}, staff:{n:'지팡이',ic:'staff'},
-  book:{n:'마도서',ic:'book'}, bow:{n:'활',ic:'bow'}, crossbow:{n:'석궁',ic:'bow'}, dagger:{n:'단검',ic:'dagger'},
+  sword:{n:'검',ic:'sword'}, greatsword:{n:'대검',ic:'sword'}, axe:{n:'도끼',ic:'axe'},
+  staff:{n:'지팡이',ic:'staff'}, book:{n:'마도서',ic:'book'}, orb:{n:'보주',ic:'star'},
+  bow:{n:'활',ic:'bow'}, crossbow:{n:'석궁',ic:'bow'}, longbow:{n:'장궁',ic:'bow'},
+  dagger:{n:'단검',ic:'dagger'}, shuriken:{n:'표창',ic:'dagger'}, twinblade:{n:'쌍검',ic:'sword'},
   knuckle:{n:'너클',ic:'dagger'}, gauntlet:{n:'건틀렛',ic:'shield'}
 };
-const KINDSTAT={ sword:'str', greatsword:'str', axe:'str', staff:'int', book:'int', bow:'agi', crossbow:'agi', dagger:'luck', knuckle:'agi', gauntlet:'agi' };
+const KINDSTAT={ sword:'str', greatsword:'str', axe:'str', staff:'int', book:'int', orb:'int', bow:'agi', crossbow:'agi', longbow:'agi', dagger:'luck', shuriken:'agi', twinblade:'luck', knuckle:'agi', gauntlet:'agi' };
 
 const CLASSES={
   warrior:{ n:'전사', tag:'정면 돌파', ic:'sword',
-    base:{str:10,agi:5,int:3,luck:6}, mp:50, hpMax:120, weapons:['sword','axe'],
+    base:{str:10,agi:5,int:3,luck:6}, mp:50, hpMax:120, weapons:['sword','axe','greatsword'],
     skill:'smash', skill2:'breakthrough', w0:'sword',
-    desc:'힘 기반. 검·도끼 전용. 강타와 돌파. 전직하면 최대 HP 120.',
+    desc:'힘 기반. 검·도끼·대검 전용. 강타와 돌파. 전직하면 최대 HP 120.',
     intro:'무게가 손에 익는다. 문 앞에서 검을 뽑는 사람은 대개 문을 부수고 들어간다. 대장장이가 마지막으로 손봐 준 검이, 아직 낡았지만 반듯하다.' },
   mage:{ n:'법사', tag:'룬 · 대마법', ic:'staff',
-    base:{str:3,agi:5,int:10,luck:6}, mp:100, mpMax:100, weapons:['staff','book'],
+    base:{str:3,agi:5,int:10,luck:6}, mp:100, mpMax:100, weapons:['staff','book','orb'],
     skill:'grandmagic', skill2:'runelore', w0:'staff',
-    desc:'지능 기반. 지팡이·마도서 전용. 대마법·룬 해독, 유물 칸이 열린다. 전직하면 최대 MP 100 (2배).',
+    desc:'지능 기반. 지팡이·마도서·보주 전용. 대마법·룬 해독, 유물 칸이 열린다. 전직하면 최대 MP 100 (2배).',
     intro:'지팡이가 손끝에서 미세하게 떨린다. 마력이 먼저 손을 알아본다. 빌려온 고서를 펼치자, 찢긴 페이지에서 연기 같은 글자가 잠깐 떠올랐다.' },
   archer:{ n:'궁수', tag:'정밀 사격 · 원거리', ic:'bow',
-    base:{str:4,agi:10,int:5,luck:5}, mp:50, hpMax:90, weapons:['bow','crossbow'],
+    base:{str:4,agi:10,int:5,luck:5}, mp:50, hpMax:90, weapons:['bow','crossbow','longbow'],
     skill:'summon', skill2:'guide', w0:'bow',
-    desc:'민첩 기반. 활·석궁 전용. 정밀 사격과 예리한 시야. 2차 전직에서 정령과 계약한다. 전직하면 최대 HP 90.',
+    desc:'민첩 기반. 활·석궁·장궁 전용. 정밀 사격과 예리한 시야. 전직하면 최대 HP 90.',
     intro:'활시위를 한 번 당겨 본다. 어둠 속에서도 조준은 흔들리지 않는다. 화살촉이 공기를 가르며 멀리까지 닿는다.' },
   rogue:{ n:'도적', tag:'함정 · 기습', ic:'dagger',
-    base:{str:4,agi:9,int:4,luck:7}, mp:50, hpMax:90, weapons:['dagger'],
+    base:{str:4,agi:9,int:4,luck:7}, mp:50, hpMax:90, weapons:['dagger','shuriken','twinblade'],
     skill:'ambush', skill2:'trapmaster', w0:'dagger',
-    desc:'운 기반. 단검 전용. 은신 기습과 함정 해제. 전직하면 최대 HP 90.',
+    desc:'운·민첩 기반. 단검·표창·쌍검 전용. 은신 기습과 함정 해제. 전직하면 최대 HP 90.',
     intro:'단검은 소리 없이 손바닥에 붙는다. 주머니 속 주사위가 한 번 구르는 소리가 났다. 필요한 건 용기지 숫자가 아니라고, 스스로에게 말해 본다.' },
   none:{ n:'무직', tag:'올라운드', ic:'class',
-    base:{str:8,agi:8,int:8,luck:8}, mp:50, weapons:['sword','axe','staff','book','bow','crossbow','dagger'],
+    base:{str:8,agi:8,int:8,luck:8}, mp:50, weapons:['sword','greatsword','axe','staff','book','orb','bow','crossbow','longbow','dagger','shuriken','twinblade','knuckle','gauntlet'],
     skill:null, skill2:null, w0:'sword',
     desc:'맨손으로 시작. 모든 무기 착용, 전투 피해 +5. 대신 직업 스킬과 유물 칸은 없다.',
     intro:'아무것도 고르지 않았다. 대신 마을 사람들이 모아 준 금화가 주머니에 묵직하다. 손에는 아무것도 없다. 주먹을 쥐어 보자, 이상하게도 그게 가장 잘 맞는다.' }
@@ -2461,9 +2463,9 @@ function applySpec(key){
   if(sp.mpMax){ const prev = S.mpMax; S.mpMax = Math.max(S.mpMax, sp.mpMax); S.mp = Math.min(mpMaxEff(), S.mp + (S.mpMax - prev)); }
   const SPEC_W={
     frenzy:['greatsword',null], bulwark:['sword',null], spellblade:['sword','arcane'],
-    pyro:['staff','fire'], cryo:['staff','ice'], storm:['staff','elec'],
-    water:['bow','ice'], fire:['bow','fire'], ice:['bow','ice'], earth:['crossbow','earth'],
-    brawl:['knuckle',null], shuriken:['dagger',null], venom:['dagger',null]
+    pyro:['staff','fire'], cryo:['orb','ice'], storm:['staff','elec'],
+    water:['longbow','ice'], fire:['bow','fire'], ice:['bow','ice'], earth:['crossbow','earth'],
+    brawl:['knuckle',null], shuriken:['shuriken',null], venom:['dagger',null]
   };
   const sw = SPEC_W[key];
   if(sw){
