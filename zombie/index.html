@@ -3223,7 +3223,7 @@ function newDay(){
   }
   const craftAides=roleCount('craft');
   if(craftAides&&S.barricade<S.barricadeMax){
-    logEntry('good',COMPS[firstRole('craft')].n+'이(가) 밤새 빗장을 조였다.',apply({barricade:4*craftAides}));
+    logEntry('good',COMPS[firstRole('craft')].n+'이(가) 밤새 방벽을 수리했다.',apply({barricade:4*craftAides}));
   }
   if(S.day===14){
     story('14일. 도시는 여전히 조용하고, 너는 여전히 살아 있다. 누구도 이 밤을 세어 주지 않지만, 오늘 아침은 다르다.');
