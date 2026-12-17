@@ -2904,6 +2904,7 @@ function msgHTML() {
 function linesHTML(lines) {
   if (!lines || !lines.length) return "";
   return lines.map(l => {
+    if (typeof l === "string") return '<div class="line narr"><div class="say">' + l + '</div></div>';
     if (l.s === "narr") return '<div class="line narr"><div class="say">' + l.t + '</div></div>';
     if (l.s === "sys") return '<div class="line sys"><div class="say">' + l.t + '</div></div>';
     const p = PEOPLE[l.s];
@@ -2915,7 +2916,7 @@ function linesHTML(lines) {
 
 /* ── 타이틀 ─────────────────────────────────────────────── */
 function titleHTML() {
-  const started = state.maxCh > 0 || evCount() > 0;
+  const started = state.maxCh > 0 || state.ch > 0 || state.beat > 0 || evCount() > 0 || state.notes.length > 0;
   const chs = CHAPTERS.map(c =>
     '<button class="opt" ' + (c.n <= state.maxCh ? 'onclick="startChapter(' + c.n + ')"' : 'disabled') + '>' +
     '<span class="k">' + (c.n === 0 ? "P" : c.n) + '</span><span><span class="t">' + c.title + '</span>' +
@@ -2961,7 +2962,7 @@ function gameHTML() {
 
 function cardHTML(beat) {
   const c = CHAPTERS[beat.ch];
-  return '<div class="kicker">' + c.kicker + ' / 06</div>' +
+  return '<div class="kicker">' + (c.n === 0 ? c.kicker : c.kicker + ' / 06') + '</div>' +
     '<h1>' + c.title + '</h1>' +
     '<p class="dim">' + c.tag + '</p>' +
     art(beat.art || c.art) +
@@ -3144,19 +3145,21 @@ function choiceHTML(beat) {
 function endingChoiceHTML(beat) {
   const boardOk = boardSolved() >= 4;
   const hiddenOk = has("E16");
-  const opts = beat.options.map((o, i) => {
-    const locked = (o.key === "hidden" && !hiddenOk) || (o.key === "pressure" && (!state.pressureBranch || !state.pressureBranch.active));
+  const pressureActive = !!(state.pressureBranch && state.pressureBranch.active);
+  const visibleOpts = beat.options.filter(o => o.key !== "pressure" || pressureActive);
+  const opts = visibleOpts.map((o, i) => {
+    const locked = (o.key === "hidden" && !hiddenOk);
     const warn = (o.key === "true" && !boardOk);
     return '<button class="opt ' + (locked ? "lock" : "") + '" ' + (locked ? "disabled" : 'onclick="chooseEnding(\'' + o.key + '\')"') + '>' +
       '<span class="k">' + "ABCDE"[i] + '</span><span><span class="t">' + o.t + '</span>' +
       (o.s ? '<span class="s">' + o.s + '</span>' : "") +
       (warn ? '<span class="s" style="color:#d8c9a6">⚠ ' + o.note + '</span>' : "") +
       (o.key === "hidden" && locked ? '<span class="s" style="color:#d98b85">E16 최종 보관 문서가 필요합니다.</span>' : "") +
-      (o.key === "pressure" && locked ? '<span class="s" style="color:#d98b85">심문 붕괴 분기에서만 진입할 수 있습니다.</span>' : "") +
       '</span></button>';
   }).join("");
+  const introLines = (beat.intro || []).map(x => typeof x === "string" && !pressureActive ? x.replace("다섯 가지 선택", "네 가지 선택") : x);
   return '<div class="kicker">EPILOGUE</div><h2>' + beat.title + '</h2>' +
-    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
+    (introLines.length ? '<div class="panel">' + linesHTML(introLines) + '</div>' : "") +
     '<div class="panel"><div class="dossier">' +
     '<div class="cell"><span class="k">증거</span><span class="v">' + evCount() + ' / 16</span></div>' +
     '<div class="cell"><span class="k">최종 추리</span><span class="v">' + boardSolved() + ' / 4</span></div></div>' +
@@ -3345,13 +3348,21 @@ function poolItems() {
 function presentSheet(person) {
   const p = PEOPLE[person];
   const items = poolItems();
+  const evItems = items.filter(it => !!EV[it.id]).sort((a, b) => a.id.localeCompare(b.id));
+  const noteItems = items.filter(it => !EV[it.id]).sort((a, b) => a.id.localeCompare(b.id));
+  const renderEv = it => {
+    const nm = it.label.replace(it.id + " ", "");
+    const kind = EV[it.id] ? "증거" : (nm.endsWith("진술") ? "" : "진술");
+    return '<button class="ev" onclick="presentItem(\'' + it.id + '\')"><span class="id">' + it.id + '</span>' +
+      '<span><span class="nm">' + nm + '</span>' + (kind ? '<span class="src">' + kind + '</span>' : '') + '</span></button>';
+  };
   const mistakes = wrongPresentCount(person), guarded = isGuarded(person);
   return '<div class="sheethead"><div><div class="kicker">PRESENT EVIDENCE</div><h2 style="margin:0">' + p.name + '에게 제시</h2></div>' +
     '<button class="x" onclick="closeSheet()">✕</button></div>' +
     '<div class="notice ' + (guarded ? 'err' : '') + '">' + (guarded ? '경계 상태 · 근거가 맞지 않는 자료에는 더 이상 반응하지 않습니다. 사실과 맞는 기록은 계속 제시할 수 있습니다.' : '전체 심문 압박 ' + totalWrongPresent() + ' / 3 · 근거가 맞지 않는 자료를 세 차례 제시하면 심문 붕괴 분기로 넘어갑니다.') + '</div>' +
     '<p class="small dim">제시할 기록을 선택하세요. 상대가 받아들일 준비가 되지 않았다면 진술은 바뀌지 않습니다.</p>' +
-    items.map(it => '<button class="ev" onclick="presentItem(\'' + it.id + '\')"><span class="id">' + it.id + '</span>' +
-      '<span><span class="nm">' + it.label.replace(it.id + " ", "") + '</span><span class="src">' + (EV[it.id] ? "증거" : "진술") + '</span></span></button>').join("") +
+    (evItems.length ? '<div class="kicker" style="margin:10px 0 6px">증거 (' + evItems.length + ')</div>' + evItems.map(renderEv).join("") : '') +
+    (noteItems.length ? '<div class="kicker" style="margin:12px 0 6px">진술 (' + noteItems.length + ')</div>' + noteItems.map(renderEv).join("") : '') +
     '<button class="btn ghost wide" style="margin-top:8px" onclick="closeSheet()">취소</button>';
 }
 function newGameSheet() {
@@ -3413,18 +3424,18 @@ function exploreHTML(beat){
 const FREE_RUBRICS={
  P1:[
   {all:[{any:['22:03','22시 03분','10시 3분','10시 03분','오후 10시 3분','오후 10시 03분','22시 3분']},{any:['잠금','잠겼','통제']}]},
-  {all:[{any:['22:31','22시 31분','10시 31분','10시 031분','오후 10시 31분']},{any:['구조 요청','구조 신호','호출 장치','녹음']}]},
+  {all:[{any:['22:31','22시 31분','10시 31분','10시 031분','오후 10시 31분','28분 뒤','28분 후','31분']},{any:['구조 요청','구조 신호','호출 장치','녹음']}]},
   {all:[{any:['안에 사람','내부에 사람','안쪽에 사람','문 안에 사람','내부에 누군가','안쪽에 누군가','안에 누군가','사람이 안에','누군가 안에','안에 갇힌','갇힌 사람']},{any:['있었','남아','갇혀','존재']}]}
  ],
  P2:[
   {any:['수정','변경','삭제','지웠','고쳤']},
   {all:[{any:['E05','명부','이름']},{any:['E07','메모','세 곳','실종 전']}]},
-  {any:['단정할 수 없','단정하기 어렵','확정할 수 없','확정하기 어렵','입증되지 않','증거는 없','증거가 없','근거는 없','근거가 없','입증할 수 없','직접 관여를 입증하지 못','직접 가담했다고 볼 수 없','판단할 수 없','추가 증거가 필요']}
+  {any:[/단정할?\s*수[는가도]?\s*(없|어렵)/,/확정할?\s*수[는가도]?\s*(없|어렵)/,/판단할?\s*수[는가도]?\s*(없|어렵)/,/입증[하되]?\s*(지\s*못|기\s*어렵|되지\s*않|할\s*수\s*없)/,'증거는 없','증거가 없','근거는 없','근거가 없','직접 관여를 입증하지 못','직접 가담했다고 볼 수 없','추가 증거가 필요']}
  ],
  P3:[
   {all:[{any:['22:03','22시 03분','10시 3분']},{any:['22:38','22시 38분']},{any:['23:02','23시 2분']}]},
   {all:[{any:['퇴근','귀가']},{any:['충돌','다르','어긋나','맞지 않','일치하지 않','시간이 맞지']}]},
-  {all:[{any:['공유','두 사람','공용','함께 사용','같이 사용','공동 사용']},{any:['특정할 수 없','확정할 수 없','단정할 수 없','조작자를 알 수 없','실제 조작자를 확인할 수 없']}]}
+  {all:[{any:['공유','두 사람','공용','함께 사용','같이 사용','공동 사용']},{any:[/특정할?\s*수[는가도]?\s*없/,/확정할?\s*수[는가도]?\s*없/,/단정할?\s*수[는가도]?\s*없/,'조작자를 알 수 없','실제 조작자를 확인할 수 없']}]}
  ],
  B1:[
   {any:['회비 강요','개인정보','무단 열람','운영 문제','내부 문제']},
@@ -3433,22 +3444,26 @@ const FREE_RUBRICS={
  B2:[
   {all:[{any:['22:03','22시 03분','10시 3분']},{any:['잠금','잠겼','통제']}]},
   {all:[{any:['22:38','22시 38분']},{any:['23:02','23시 2분']},{any:['수동 조작','후면 출입구','후문','기록 장치']}]},
-  {all:[{any:['열 수 있었','열 수 있는 권한']},{any:['열지 않았','문을 열지','기다렸','상부 지시']}]}
+  {all:[{any:[/열\s*수[는가도]?\s*있었/,'열 수 있는 권한']},{any:['열지 않았','문을 열지','기다렸','상부 지시']}]}
  ],
  B3:[
   {all:[{any:['23:04','23시 4분']},{any:['후면 출입구','뒷문','후문']}]},
-  {any:['얼굴을 확인할 수 없','신원 불명','누구인지 확인되지 않','식별 불가','특정할 수 없','얼굴은 확인되지 않','얼굴이 보이지 않','얼굴을 알아볼 수 없','얼굴을 볼 수 없','얼굴이 안 보','신원을 알 수 없','식별되지 않']},
-  {all:[{any:['전송','예약 전송','사건 이후']},{any:['사망을 단정할 수 없','생사를 단정할 수 없','살아 있는지 알 수 없','사망 여부를 확인할 수 없','생사 확인 불가','생사 확인이 안','생존을 증명하지 못','사망을 증명하지 못','확정할 수 없']}]}
+  {any:['얼굴을 확인할 수 없','신원 불명','누구인지 확인되지 않','식별 불가',/특정할?\s*수[는가도]?\s*없/,'얼굴은 확인되지 않','얼굴이 보이지 않','얼굴을 알아볼 수 없','얼굴을 볼 수 없','얼굴이 안 보','신원을 알 수 없','식별되지 않']},
+  {all:[{any:['전송','예약 전송','사건 이후']},{any:[/사망을?\s*(단정|확정|증명)할?\s*수[는가도]?\s*없/,/생사를?\s*(단정|확정|확인)할?\s*수[는가도]?\s*없/,'살아 있는지 알 수 없','사망 여부를 확인할 수 없','생사 확인 불가','생사 확인이 안','생존을 증명하지 못','확정할 수 없']}]}
  ],
  B4:[
-  {all:[{any:['E05','명부','회원 명단']},{any:['이름 삭제','이름을 지웠','이름이 지워졌','삭제된 항목','삭제 일자']}]},
+  {all:[{any:['E05','명부','회원 명단']},{any:[/이름[이가을은]?\s*(삭제|지워|빠졌)/,'이름 삭제','이름을 지웠','이름이 지워졌','삭제된 항목','삭제 일자']}]},
   {all:[{any:['E12','상담 기록','상담기록']},{any:['원본','수정본','삭제된 문단','의견을 삭제','문단이 삭제','의견란이 비어','원본과 다르']}]},
   {all:[{any:['E11','수사 기록','수사기록']},{any:['진술 누락','항목 누락','반영 1건','누락','빠졌','반영되지 않']}]}
  ]
 };
-function containsAny(text,terms){return terms.some(term=>text.includes(term.toLowerCase()));}
+function containsAny(text,terms){return terms.some(term=>term instanceof RegExp?term.test(text):text.includes(term.toLowerCase()));}
 function containsAffirmed(text,terms){
  for(const term of terms){
+  if(term instanceof RegExp){
+   if(term.test(text))return true;
+   continue;
+  }
   const t=term.toLowerCase();
   if(/(없|않|못|불가|아니|불명|부족|어렵)/.test(t)){
    if(text.includes(t))return true;
