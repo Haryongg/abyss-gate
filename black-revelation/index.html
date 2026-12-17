@@ -2450,7 +2450,7 @@ const INIT = {
 };
 
 let state = loadState();
-let ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: null, top: true };
+let ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: null, top: true, showHint: false, showDeduceHint: {} };
 
 function loadState() {
   try {
@@ -2598,7 +2598,7 @@ function nextBeat() {
   if (state.pressureBranch && state.pressureBranch.active) {
     if (!beat || beat.type === "endingChoice") return;
     if (state.pressureBeat < PRESSURE_STORY.length - 1) state.pressureBeat++;
-    ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null;
+    ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null; ui.showHint = false; ui.showDeduceHint = {};
     save(); render(); return;
   }
   const g = gate(beat);
@@ -2614,17 +2614,17 @@ function nextBeat() {
     state.ch++; state.beat = 0;
   }
   if (state.ch > state.maxCh) state.maxCh = state.ch;
-  ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null;
+  ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null; ui.showHint = false; ui.showDeduceHint = {};
   save(); render();
 }
 function prevBeat() {
   if (state.pressureBranch && state.pressureBranch.active) {
     if (state.pressureBeat > 0) state.pressureBeat--;
-    ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true; save(); render(); return;
+    ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true; ui.showHint = false; ui.showDeduceHint = {}; save(); render(); return;
   }
   if (state.beat > 0) state.beat--;
   else if (state.ch > 0) { state.ch--; state.beat = STORY[state.ch].length - 1; }
-  ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true;
+  ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true; ui.showHint = false; ui.showDeduceHint = {};
   save(); render();
 }
 function nav(tab) { ui.tab = tab; ui.sheet = null; ui.top = true; render(); }
@@ -2977,13 +2977,19 @@ function prevHTML() {
   return '<button class="btn ghost wide" style="margin-top:8px" onclick="prevBeat()">← 이전 기록</button>';
 }
 
+function toggleBeatHint() { ui.showHint = !ui.showHint; render(); }
+function toggleDeduceHint(id) { ui.showDeduceHint = ui.showDeduceHint || {}; ui.showDeduceHint[id] = !ui.showDeduceHint[id]; render(); }
+
 function footerHTML(beat) {
   const g = gate(beat);
   let h = "";
   if (!g.ok && g.items.length) {
-    h += '<div class="panel tight"><div class="kicker">진행 조건</div><ul class="checklist">' +
-      g.items.map(i => '<li class="' + (i.done ? "done" : "") + '"><span class="m">' + (i.done ? "✓" : "·") + '</span>' + i.label + '</li>').join("") +
-      '</ul>' + (beat.hint ? '<p class="faint small" style="margin:8px 0 0">' + beat.hint + '</p>' : "") + '</div>';
+    h += '<div class="panel tight">' +
+      '<button class="btn ghost wide" onclick="toggleBeatHint()">' + (ui.showHint ? "진행 힌트 닫기 ▲" : "진행 힌트 보기 ▼") + '</button>' +
+      (ui.showHint ? '<div class="kicker" style="margin-top:10px">진행 조건</div><ul class="checklist">' +
+        g.items.map(i => '<li class="' + (i.done ? "done" : "") + '"><span class="m">' + (i.done ? "✓" : "·") + '</span>' + i.label + '</li>').join("") +
+        '</ul>' + (beat.hint ? '<p class="faint small" style="margin:8px 0 0">' + beat.hint + '</p>' : "") : "") +
+      '</div>';
   }
   if (beat.type === "choice" || beat.type === "endingChoice" || beat.type === "board" || beat.type === "talk" || beat.type === "deduce" || beat.type === "restore" || beat.type === "explore") {
     h += '<div class="foot"><button class="btn primary wide" onclick="nextBeat()" ' + (g.ok ? "" : "disabled") + '>다음 기록 →</button>' + prevHTML() + '</div>';
@@ -3034,10 +3040,9 @@ function talkHTML(beat) {
   }).join("");
   const topics = visibleTopics(beat, cur).map(t => {
     const asked = state.talks[t.id];
-    const core = !!(t.sets && beat.require && (beat.require.flags || []).indexOf(t.sets) >= 0);
     return '<button class="opt ' + (asked ? "on" : "") + '" onclick="askTopic(\'' + cur + '\',\'' + t.id + '\')">' +
       '<span class="k">Q</span><span><span class="t">' + t.q + '</span>' +
-      (core ? '<span class="s">필수 확인 · ' + (asked ? "완료" : "진행 조건") + '</span>' : (asked ? '<span class="s">확인함</span>' : "")) + '</span></button>';
+      (asked ? '<span class="s">확인함</span>' : "") + '</span></button>';
   }).join("");
   const hasPresent = beat.present && beat.present[cur];
   const log = (ui.log && ui.log.key === cur) ? '<div class="panel tight" style="background:#101318"><div class="kicker">' + (ui.log.title || "대화") + '</div>' + linesHTML(ui.log.lines) + '</div>' : '';
@@ -3530,15 +3535,17 @@ function freeAnswerPanel(id,title,question,intro,done){
  const answer=(state.freeAnswers&&state.freeAnswers[id])||''; const grade=(state.freeGrades&&state.freeGrades[id])||null; const rubric=FREE_RUBRICS[id]||[];
  const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정된 명부와 서윤재의 사전 메모를 대조했는가','기록 수정만으로 조지운의 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 회비 강요와 개인정보 열람 문제를 제기했음을 파악했는가','상담·운영 자료를 외부 기관에 제출하려 했음을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','양춘봉의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
  const checks=labels[id]||[];
+ const hintOn=!!(ui.showDeduceHint&&ui.showDeduceHint[id]);
  return '<div class="kicker">WRITTEN DEDUCTION / '+id+'</div><h2>'+title+'</h2>'+(intro?'<div class="panel">'+linesHTML(intro)+'</div>':'')+
- '<div class="case-file"><div class="meta">QUESTION</div><h3>'+question+'</h3><p>관련 자료는 아래 증거 수첩이나 바로보기 버튼으로 다시 열람할 수 있습니다. 본인의 판단을 문장으로 설명하세요.</p>'+quickRefChips(id)+'</div>'+
+ '<div class="case-file"><div class="meta">QUESTION</div><h3>'+question+'</h3><p>수첩의 증거와 진술을 바탕으로 본인의 판단을 문장으로 설명하세요.</p></div>'+
  '<textarea class="answer-area" id="free-'+id+'" placeholder="예: 기록을 시간 순서대로 보면 ... 따라서 ... 다만 ..." oninput="saveFreeAnswer(\''+id+'\',this.value)">'+escapeHTML(answer)+'</textarea>'+
- '<div class="scoreline">'+(grade?'최근 제출 결과 · '+grade.score+' / '+grade.total+' 핵심 요소':'답변은 자동 저장됩니다 · 핵심 요소를 기준으로 자체 검토')+'</div>'+
- '<div class="rubric">'+checks.map((l,i)=>'<div class="rubric-item '+(grade&&grade.hits[i]?'hit':'')+'">'+l+'</div>').join('')+'</div>'+
+ '<div class="scoreline">'+(grade?'최근 제출 결과 · '+grade.score+' / '+grade.total+' 핵심 요소':'답변은 자동 저장됩니다')+'</div>'+
  '<button class="btn primary wide" onclick="submitFreeDeduction(\''+id+'\')">답변 제출 · 논리 검토</button>'+
+ '<button class="btn ghost wide" style="margin-top:8px" onclick="toggleDeduceHint(\''+id+'\')">'+(hintOn?'힌트 닫기 ▲':'힌트 보기 (참고 자료 · 검토 기준) ▼')+'</button>'+
+ (hintOn?quickRefChips(id)+'<div class="rubric" style="margin-top:8px">'+checks.map((l,i)=>'<div class="rubric-item '+(grade&&grade.hits[i]?'hit':'')+'">'+l+'</div>').join('')+'</div>':'')+
  (done?'<div class="notice ok">이 추리는 완료했습니다. 수정 답변이 기준을 충족하지 못해도 이전 승인 답변과 완료 상태는 보존됩니다.</div>':'')+
  (done&&state.freeApproved&&state.freeApproved[id]&&answer!==state.freeApproved[id]?'<div class="notice">현재 입력한 수정안은 이전 승인 답변과 다릅니다. <button class="btn ghost wide" onclick="restoreApprovedAnswer(\''+id+'\')">이전 승인 답변 복원</button></div>':'')+
- '<p class="faint small">자동 검토는 문장 전체의 의미를 이해하는 AI 판정이 아니라, 공개된 핵심 표현과 논리 요소를 확인하는 규칙 기반 보조 판정입니다. 기준을 충족했는데도 통과하지 않으면 표현을 바꾸어 다시 제출해 주세요.</p>';
+ '<p class="faint small">자동 검토는 문장 전체의 의미를 이해하는 AI 판정이 아니라, 핵심 표현과 논리 요소를 확인하는 규칙 기반 보조 판정입니다. 기준을 충족했는데도 통과하지 않으면 표현을 바꾸어 다시 제출해 주세요.</p>';
 }
 function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function deduceHTML(beat){return freeAnswerPanel(beat.id,beat.title,beat.question,beat.intro,!!state.solved[beat.id])+msgHTML()+footerHTML(beat);}
