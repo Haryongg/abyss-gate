@@ -328,6 +328,10 @@ function _base(defs) {
   </defs>`;
 }
 
+function _artImg(file, alt) {
+  return '<img src="' + file + '" alt="' + alt + '" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">';
+}
+
 const ART = {
   /* 장면 일러스트 — 누아르 톤 이미지 (black-revelation/scene-*.png) */
   recordroom() { return _artImg("scene-recordroom.png", "낡은 철제 캐비닛과 종이 서류 뭉치가 쌓인 지하 기록실, 스탠드 조명 하나만 켜진 책상"); },
@@ -345,10 +349,6 @@ const ART = {
   endRecord() { return _artImg("scene-endRecord.png", "비 내리는 밤, 불 꺼진 건물을 뒤로하고 기밀 서류철을 품에 안은 채 걸어가는 뒷모습"); },
   title() { return _artImg("scene-title.png", "지하 서고 복도 끝, 반쯤 열린 철문 틈으로 붉은 빛이 새어 나오는 장면"); }
 };
-
-function _artImg(src, alt) {
-  return `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">`;
-}
 
 function art(key, cls) {
   const f = ART[key] || ART.recordroom;
@@ -502,7 +502,7 @@ const EV = {
         "작성일: 2014.11.19 → <b>2014.11.26</b> 으로 덧쓰여 있음 (잉크 상이)",
         "여백: ‘서윤재’ 라는 이름이 연필로 두 번 적혀 있다."
       ],
-      note: "상담 이후 이민아는 시설에 두 번 더 왔다. 두 번째 방문은 출입 기록에 없다.",
+      note: "상담 기록의 여백에는 이후 두 차례 방문했다는 메모가 있다. 두 번째 방문은 출입 기록과 대조되지 않는다.",
       stamp: "수정본 · 원본 대조 필요",
       sig: "상담 담당 우희재"
     }
@@ -848,10 +848,10 @@ const PEOPLE = {
     surface:"단체 내부의 부당한 운영을 문제 삼았던 사람",
     quote:"“제가 사라지면, 기록을 먼저 확인해 주세요.”",
     reveal:[
-      { at:0, t:"사건 당일 지하 시설에서 서윤재와 접촉한 것으로 알려져 있다." },
+      { at:0, t:"사건 당일 지하 시설에 있었을 가능성이 제기되었으나, 직접 확인된 기록은 없다." },
       { at:2, t:"상담 기록에 ‘제가 사라지면, 기록을 먼저 확인해 주세요’라는 문장을 남겼다." },
       { at:4, t:"도움 요청은 여러 사람에게 전달되었고, 아무도 공식 보고하지 않았다." },
-      { at:6, t:"사건 당일 지하에서 구조 요청 후 은폐되었다. 사망으로 정리된다." }
+      { at:6, t:"서윤재의 녹음은 그녀가 지하에 남아 있었다고 말한다. 이후 공식 기록에서 행방은 확인되지 않으며, 사망 여부도 확정되지 않는다." }
     ]
   }
 };
@@ -888,7 +888,7 @@ const ENDINGS = {
     hint:"증거를 연결해 네 가지 주제를 모두 완성해야 한다.",
     body:[
       "나는 모든 기록을 공개했다. 편집도, 각주도, 면책 문구도 붙이지 않았다.",
-      "양춘봉은 문을 열 수 있었다고 말했다. 조하룡은 알고 있었다고 말했다. 이재형은 확인하지 않았다고 말했다. 조지운은 지웠고, 우희재는 침묵했고, 나는 쓰지 않았다.",
+      "양춘봉은 문을 열 수 있었지만 열지 않았다고 말했다. 조하룡은 보고를 받고도 막지 않았다고 말했다. 이재형은 수사 기록의 누락을 인정했다. 조지운은 기록 일부를 수정했지만 서윤재의 이름을 지운 것은 아니라고 주장했다. 우희재는 도움 요청을 알고도 보고하지 않았고, 나는 자료를 받고도 쓰지 않았다.",
       "여섯 명은 각자의 행동에 대한 책임을 피할 수 없게 되었다. 어느 누구도 다른 사람의 책임을 대신 지지 않았다.",
       "서윤재의 행방은 여전히 밝혀지지 않았다. 실종은 실종으로 남았다. 다만 이번에는 아무도 그것을 ‘개인적인 사정’이라고 부르지 않는다."
     ]
@@ -898,16 +898,28 @@ const ENDINGS = {
     cond:"E16 최종 보관 문서를 발견하고 ‘서윤재의 행방을 끝까지 추적’을 선택.",
     hint:"모든 증거를 모아야 열리는 마지막 문서가 있다.",
     body:[
-      "봉인된 문서에는 여섯 명의 이름과, 그 아래 한 사람의 이름이 적혀 있었다. 이민아.",
+      "봉인된 문서에는 여섯 명의 이름과, 그 아래 ‘그리고 한 사람’이라는 문장이 적혀 있었다. 그 이름이 이민아라고 단정할 수는 없었다. 다만 상담 기록에서 반복해서 등장한 이름은 이민아였다.",
       "그리고 마지막 줄.",
       "“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”",
       "문서의 작성 시점과 전달 시점은 일치하지 않는다. 서윤재가 지금 살아 있는지, 아니면 이미 세상을 떠났는지는 확인할 수 없다.",
       "나는 기록을 챙겨 시설을 나섰다. 추적은 여기서 시작된다. 어디까지 갈지는 아직 정하지 않았다.",
       "“당신은 어디까지 진실을 알고 싶습니까?”"
     ]
+  },
+  pressure: {
+    key:"pressure", no:"ENDING 05", en:"COLLAPSE ENDING", title:"닫힌 입들", art:"endSilence",
+    cond:"잘못된 증거 제시가 누적된 뒤, 심문 붕괴를 선택.",
+    hint:"서로 다른 진술을 무리하게 몰아붙이면 심문은 무너진다.",
+    body:[
+      "마지막 질문이 끝나기도 전에 방 안의 분위기가 달라졌다. 누구도 더는 기록을 보려 하지 않았다.",
+      "내가 내민 자료 중 일부는 사건과 무관했다. 그 사실보다 더 큰 문제는, 틀린 자료를 근거로 사람들을 몰아붙였다는 점이었다.",
+      "그들은 입을 닫았다. 진실을 숨기기 위해서인지, 더는 내 말을 믿지 않아서인지는 구분할 수 없었다.",
+      "나는 몇 개의 기록을 손에 쥔 채 시설을 나왔다. 사건은 끝나지 않았지만, 내가 확인할 수 있는 길은 여기서 끊겼다.",
+      "기록은 남아 있었다. 다만 이제 누구도 나와 함께 읽으려 하지 않았다."
+    ]
   }
 };
-const ENDING_ORDER = ["normal","bad","true","hidden"];
+const ENDING_ORDER = ["normal","bad","true","hidden","pressure"];
 
 </script>
 <script>
@@ -1191,8 +1203,8 @@ const STORY_A = [
         ]}
       ]
     },
-    require:{ flags:["talk_chunbong","talk_harong","talk_jaehyeong","talk_jiun","talk_heejae","ch1_harong_deny"], ev:["E04"] },
-    hint:"다섯 명에게 모두 질문하고, 조지운의 문서철을 확보해야 한다. 조하룡의 ‘서윤재’ 답변도 확인해야 한다." },
+    require:{ flags:["talk_chunbong","talk_harong","talk_jaehyeong","talk_jiun","talk_heejae","ch1_harong_deny","ch1_doc"], ev:["E04"] },
+    hint:"각 인물의 ‘필수 확인’ 질문을 완료하고, 조지운의 문서철을 확보해야 한다. 조하룡의 ‘서윤재’ 답변도 확인해야 한다." },
 
   { type:"talk", art:"meeting", where:"회의실 · 첫 번째 모순",
     desc:"조하룡의 진술과 문서를 맞대어 본다. 증거를 제시해 그가 숨긴 사실을 확인한다.",
@@ -1926,7 +1938,7 @@ const STORY_B = [
     lines:[
       { s:"narr", t:"심문이 끝나고, 여섯 명이 다시 테이블에 앉았다. 아무도 먼저 말하지 않았다." },
       { s:"narr", t:"양춘봉은 문을 열 수 있었다고 말했다. 조하룡은 알고 있었다고 말했다. 이재형은 확인하지 않았다고 말했다." },
-      { s:"narr", t:"조지운은 지웠고, 우희재는 침묵했고, 나는 쓰지 않았다." },
+      { s:"narr", t:"조지운은 기록 일부를 수정했지만 서윤재의 이름을 지운 것은 아니라고 주장했다. 우희재는 침묵했고, 나는 자료를 쓰지 않았다." },
       { s:"heejae", t:"조영우 씨." },
       { s:"narr", t:"우희재가 나를 불렀다. 처음으로 이름을 부르며." },
       { s:"heejae", t:"당신은 그 사람을 마지막으로 언제 만났습니까?" },
@@ -2119,7 +2131,7 @@ const STORY_C = [
 
   { type:"scene", art:"document", where:"녹음실 · 메시지",
     lines:[
-      { s:"narr", t:"노트북을 덮자, 내 휴대전화가 울렸다. 전원이 켜지지 않던 기기였다." },
+      { s:"narr", t:"노트북을 덮자, 전원 버튼에 반응하지 않던 휴대전화가 짧게 진동했다. 잠시 뒤 검은 화면이 저절로 켜졌다." },
       { s:"narr", t:"화면에는 메시지 하나가 떠 있었다. 발신자는 표시되지 않는다." },
       { s:"sys", t:"“당신은 그날의 기록을 가지고 있었다. 그런데 왜 아무것도 하지 않았습니까?”" },
       { s:"narr", t:"답장을 보내려 했지만, 입력창은 사라졌다. 화면에는 시각만 남아 있다. 23:04." },
@@ -2147,19 +2159,19 @@ const STORY_C = [
     desc:"네 가지 주제를 모두 완성한다. 각 주제마다 관련 증거를 고르고, 그 증거들이 말하는 결론을 선택한다.",
     topics:[
       {
-        id:"B1", title:"이민아가 지하 시설에 있었던 이유",
-        question:"이민아는 왜 그날 지하 시설에 있었는가?",
+        id:"B1", title:"이민아의 상담 기록이 드러내는 사실",
+        question:"이민아가 남긴 상담 기록은 무엇을 드러내는가?",
         need:2, answer:["E06","E12"],
-        wrongHint:"이민아 본인의 진술이 담긴 기록이 두 개 필요하다. 수정본과 원본.",
+        wrongHint:"이민아의 상담 기록 수정본과 원본을 대조해, 그녀가 제기한 문제와 외부 제출 요청을 확인하자.",
         conclusions:[
-          { t:"이민아는 내부 운영 문제를 외부에 알리기 위해 서윤재와 만났다.", ok:true,
-            why:"E06과 E12는 같은 상담의 수정본과 원본이다. 두 기록 모두 그녀가 회비 강요와 개인정보 열람 문제를 제기하고 외부 제출을 요청했음을 보여 준다. 그녀가 지하에 있었던 이유는 협박이 아니라 자료 확보였다." },
+          { t:"이민아는 회비 강요와 개인정보 열람 문제를 제기했고, 상담·운영 자료를 외부 기관에 제출하려 했다. 다만 서윤재와 실제로 만났는지는 이 두 기록만으로 확정할 수 없다.", ok:true,
+            why:"E06과 E12는 같은 상담의 수정본과 원본이다. 두 기록은 이민아가 회비 강요와 개인정보 무단 열람을 문제 삼았고, 상담 기록과 운영 자료를 외부 기관에 제출하려 했음을 보여 준다. 그러나 두 기록만으로 그날 지하에 간 이유나 서윤재와 실제로 만났는지까지 확정할 수는 없다." },
           { t:"이민아는 서윤재를 협박하기 위해 찾아갔다.", ok:false,
-            why:"상담 기록 어디에도 협박의 정황은 없다. 그녀는 도움을 요청한 쪽이다." },
+            why:"상담 기록에는 협박의 정황이 없다. 확인되는 것은 내부 문제 제기와 외부 제출 요청이다." },
           { t:"이민아는 단체의 지시를 받고 자료를 감시하러 왔다.", ok:false,
             why:"그녀는 단체의 문제를 제기한 사람이다. 지시를 받는 위치가 아니었다." },
-          { t:"이민아는 우연히 시설에 들렀다.", ok:false,
-            why:"상담 기록에는 사전에 약속한 만남의 정황이 남아 있다. 우연이 아니다." }
+          { t:"이민아는 서윤재와 만나기로 약속했고, 그 사실은 상담 기록으로 확인된다.", ok:false,
+            why:"상담 기록 여백에 서윤재의 이름이 적혀 있지만, 이것만으로 실제 약속이나 만남이 있었다고 단정할 수는 없다." }
         ]
       },
       {
@@ -2216,21 +2228,22 @@ const STORY_C = [
 
   { type:"scene", art:"document", where:"통제실 · 이민아의 행방",
     lines:[
-      { s:"narr", t:"첫 번째 질문에 답하고 나자, 이재형이 수첩을 펼쳤다. 그는 이미 무언가를 확인해 둔 사람의 얼굴이었다." },
-      { s:"jaehyeong", t:"이민아라는 이름으로 실종 신고는 없었습니다. 제가 확인했습니다." },
+      { s:"narr", t:"이민아의 상담 기록을 검토하고 나자, 이재형이 수첩을 펼쳤다. 그는 이미 무언가를 확인해 둔 사람의 얼굴이었다." },
+      { s:"yeongu", t:"상담 기록은 그녀가 내부 문제를 외부에 알리려 했다는 사실을 보여줍니다. 하지만 그날 지하에 간 이유나 서윤재와 실제로 만났는지까지 입증하지는 않습니다." },
+       { s:"jaehyeong", t:"이민아라는 이름으로 실종 신고는 없었습니다. 제가 확인했습니다." },
       { s:"yeongu", t:"그럼 공식적으로는 실종자가 아닙니까?" },
       { s:"jaehyeong", t:"상담 종결. 그게 전부입니다." },
       { s:"heejae", t:"제가 마지막 상담 기록을 11월 26일로 고쳤어요. 그때는 이미 연락이 닿지 않았습니다." },
       { s:"jiun", t:"폐쇄 서류에…… 사망 1건이 있었습니다. 이름은 없었어요." },
       { s:"narr", t:"방이 조용해졌다. 양춘봉이 테이블 위의 손을 내려다보고 있었다." },
-      { s:"chunbong", t:"새벽 다섯 시였어. 구급차가 왔어." },
+      { s:"chunbong", t:"다음 날 새벽 다섯 시였어. 구급차가 왔어." },
       { s:"yeongu", t:"당신이 문을 열어 준 겁니까?" },
       { s:"chunbong", t:"……나밖에 없었어. 그때 건물에 있던 사람은." },
       { s:"yeongu", t:"그 사람이 이민아였습니까?" },
       { s:"chunbong", t:"얼굴은 못 봤어. 들것에 덮여 있었으니까." },
-      { s:"narr", t:"기록은 그날 밤 지하에서 구조 요청이 있었다는 것까지만 말한다. 그리고 그 요청은, 열리지 않은 문 앞에서 끝났다." },
-      { s:"narr", t:"이민아는 그날 밤 이후 공식 기록에서 사라졌다. 남은 것은 ‘상담 종결’이라는 두 글자와, 이름 없는 사망 1건뿐이다." },
-      { s:"sys", t:"확정 · 이민아는 사건 당일 지하에서 구조를 요청했고, 문은 열리지 않았다. 그녀의 행방은 이후 공식 기록에서 은폐되었으며, 사망으로 정리된다." }
+      { s:"narr", t:"기록은 그날 밤 지하에서 구조 요청이 있었다는 사실을 보여 준다. 다만 22시 31분 여성 목소리의 신원은 확인되지 않았고, 양춘봉도 들것에 실린 사람의 얼굴을 보지 못했다." },
+      { s:"narr", t:"이민아의 이름은 이후 공식 기록에서 더 이상 확인되지 않는다. 남은 것은 ‘상담 종결’이라는 두 글자와, 신원을 알 수 없는 사망 1건뿐이다." },
+      { s:"sys", t:"확인된 사실 · 서윤재는 22시 52분 녹음에서 이민아가 아직 안에 있다고 말했다. 그러나 22시 31분 구조 요청자의 신원과 다음 날 새벽 들것에 실린 사람의 신원은 확인되지 않았다. 이민아의 생사와 정확한 행방은 미확인 상태다." }
     ] },
 
   { type:"scene", art:"document", where:"통제실 · 마지막 선반",
@@ -2344,7 +2357,7 @@ const STORY_C = [
 
   { type:"scene", art:"void", where:"통제실 · 초대장",
     lines:[
-      { s:"narr", t:"문서를 덮자, 전송 기록의 마지막 줄이 떠올랐다. 2026년 12월 16일. 발신자 미상." },
+      { s:"narr", t:"오늘은 2026년 12월 19일이다. 문서를 덮자, 사흘 전인 12월 16일 전송 기록이 떠올랐다. 발신자는 미상이다." },
       { s:"yeongu", t:"초대장 발송 기록의 저장소 주소가…… 2014년 전송 기록과 같습니다." },
       { s:"jaehyeong", t:"그럼 이 초대장은 서윤재가 보낸 겁니까?" },
       { s:"yeongu", t:"아닙니다. 이 문서는 12년 전에 작성됐고, 전달된 것은 사흘 전입니다." },
@@ -2367,7 +2380,8 @@ const STORY_C = [
         note:"추리 보드를 완성하지 못하면 ‘불완전한 탈출’로 끝난다." },
       { key:"normal", t:"일부 인물의 책임만 공개한다.", s:"사건은 정리되지만, 기록의 절반은 남지 않는다." },
       { key:"bad", t:"자료를 폐기하고 사건을 덮는다.", s:"가장 조용한 선택." },
-      { key:"hidden", t:"서윤재의 행방을 끝까지 추적한다.", s:"마지막 기록(E16)을 근거로 실종의 끝을 찾는다.", req:"E16" }
+      { key:"hidden", t:"서윤재의 행방을 끝까지 추적한다.", s:"마지막 기록(E16)을 근거로 실종의 끝을 찾는다.", req:"E16" },
+      { key:"pressure", t:"심문이 무너진 책임을 받아들이고 물러난다.", s:"잘못된 증거 제시가 세 차례 이상 누적된 경우에만 선택할 수 있다.", req:"pressure" }
     ]
   },
 
@@ -2382,13 +2396,57 @@ const STORY_C = [
    ══════════════════════════════════════════════════════════════ */
 
 const STORY = [].concat(STORY_A, STORY_B, STORY_C);
-const SAVE_KEY = "blackRevelation_v3";
+
+/* ── 대체 분기: 심문 붕괴 ──────────────────────────────────
+   기존 챕터의 증거·플래그·인물 고백을 요구하지 않는 독립 경로.
+   세 번째 부적절한 증거 제시 직후 진입하므로 놓친 자료가 있어도 완주 가능하다. */
+const PRESSURE_STORY = [
+  { type:"scene", art:"interrogation", where:"대체 분기 · 심문실",
+    lines:[
+      { s:"narr", t:"세 번째로 내민 자료 앞에서 상대는 더 이상 설명을 요구하지 않았다. 종이를 밀어내고 의자를 뒤로 당겼다." },
+      { s:"narr", t:"이번에는 침묵이 달랐다. 앞선 두 번처럼 단순히 부정하는 것이 아니었다. 내가 무엇을 보여주든 믿지 않겠다는 태도였다." },
+      { s:"yeongu", t:"잠깐만요. 이 자료가 틀렸다면, 어떤 부분이 잘못됐는지 확인해야 합니다." },
+      { s:"narr", t:"돌아온 대답은 짧았다." },
+      { s:"sys", t:"“이제 당신이 가져오는 자료는 더 이상 확인하지 않겠습니다.”" },
+      { s:"narr", t:"심문은 그 자리에서 중단됐다. 나는 다른 사람에게 가면 상황을 되돌릴 수 있을 거라고 생각했다." }
+    ] },
+  { type:"scene", art:"meeting", where:"대체 분기 · 공동 대기실",
+    lines:[
+      { s:"narr", t:"다른 사람들도 이미 소식을 들은 뒤였다. 누가 먼저 말을 꺼내지도 않았다." },
+      { s:"harong", t:"우리가 무슨 말을 해도, 당신은 이미 결론을 정해 놓은 것 아닙니까?" },
+      { s:"jaehyeong", t:"자료가 사실인지 확인하는 것과, 그 자료로 사람을 몰아붙이는 건 다른 문제입니다." },
+      { s:"narr", t:"누구도 새로운 진술을 보태지 않았다. 아직 확인되지 않은 사실을 더 캐물을수록, 남아 있던 신뢰마저 사라지고 있었다." },
+      { s:"yeongu", t:"내가 확인하려던 건 기록이었는데…… 어느 순간 사람들에게 내 판단을 인정하라고 요구하고 있었어." }
+    ] },
+  { type:"scene", art:"document", where:"대체 분기 · 임시 기록실",
+    lines:[
+      { s:"narr", t:"나는 혼자 남아 지금까지 확보한 수첩을 펼쳤다. 이미 손에 넣은 자료는 그대로 남아 있었다. 하지만 아직 얻지 못한 진술과 기록을 더는 요청할 수 없었다." },
+      { s:"narr", t:"중요한 것은 자료의 개수가 아니었다. 서로 다른 기록을 대조하고, 모르는 부분은 모른다고 남기는 태도였다." },
+      { s:"narr", t:"내가 놓친 증거가 무엇이었는지, 누가 마지막까지 사실을 말하려 했는지 이제 확인할 방법은 없었다." },
+      { s:"yeongu", t:"이 상태로 결론을 내리면, 또 다른 기록을 내 판단에 맞춰 읽게 될 거야." },
+      { s:"narr", t:"사건의 진실이 사라진 것은 아니다. 다만 내가 그 진실에 다가갈 수 있는 길을 스스로 닫아 버렸다." }
+    ] },
+  { type:"scene", art:"corridor", where:"대체 분기 · 시설 출구",
+    lines:[
+      { s:"narr", t:"출구 앞에서 나는 수첩을 다시 가방에 넣었다. 지금 가진 기록만으로 확인할 수 있는 사실과, 끝내 확인하지 못한 사실을 구분해야 했다." },
+      { s:"narr", t:"서윤재의 행방도, 그날 지하에 있었던 사람들의 마지막 행동도 완전히 밝혀지지 않았다." },
+      { s:"narr", t:"이 결말은 사건의 진상이 아니다. 내가 심문을 무너뜨린 뒤 도달할 수 있었던 한계다." }
+    ] },
+  { type:"endingChoice", art:"void", title:"심문을 끝내다",
+    intro:[
+      { s:"narr", t:"더는 진술을 강요할 수 없다. 지금 가진 자료만으로 결론을 꾸며 내지 않고, 확인을 중단하는 선택만 남았다." }
+    ],
+    options:[
+      { key:"pressure", t:"심문이 무너진 책임을 받아들이고 물러난다.", s:"미확인 사실을 억지로 결론 내리지 않는다.", req:"pressure" }
+    ] }
+];
+const SAVE_KEY = "blackRevelation_v3"; // 기존 저장 슬롯을 유지해 v3 진행 데이터를 이어받는다.
 
 const INIT = {
-  v: 3, screen: "title", ch: 0, beat: 0,
-  ev: [], notes: [], flags: {}, solved: {}, board: {}, freeAnswers: {}, freeGrades: {},
-  inspected: {}, talks: {}, restored: {}, picks: {},
-  endings: {}, maxCh: 0, ending: null
+  v: 5, screen: "title", ch: 0, beat: 0,
+  ev: [], notes: [], flags: {}, solved: {}, board: {}, freeAnswers: {}, freeGrades: {}, freeApproved: {},
+  inspected: {}, talks: {}, presented: {}, wrongPresent: {}, guarded: {}, restored: {}, picks: {},
+  endings: {}, maxCh: 0, ending: null, pressureBranch: null, pressureBeat: 0
 };
 
 let state = loadState();
@@ -2399,7 +2457,27 @@ function loadState() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return JSON.parse(JSON.stringify(INIT));
     const s = JSON.parse(raw);
-    return Object.assign(JSON.parse(JSON.stringify(INIT)), s);
+    const merged = Object.assign(JSON.parse(JSON.stringify(INIT)), s);
+    merged.v = 5;
+    merged.freeApproved = merged.freeApproved || {};
+    merged.presented = merged.presented || {};
+    merged.wrongPresent = merged.wrongPresent || {};
+    merged.guarded = merged.guarded || {};
+    merged.pressureBranch = merged.pressureBranch || null;
+    merged.pressureBeat = Number(merged.pressureBeat || 0);
+    const oldWrongTotal = Object.values(merged.wrongPresent).reduce((n, v) => n + Number(v || 0), 0);
+    if (oldWrongTotal >= 3 && !merged.pressureBranch && !merged.ending) {
+      merged.pressureBranch = { active:true, triggerPerson:"", triggerItem:"", migrated:true };
+      merged.pressureBeat = 0;
+      merged.screen = "game";
+    }
+    if (!s.v || s.v < 4) {
+      merged.freeGrades = {}; // 이전 키워드 점수는 새 기준과 맞지 않으므로 초기화하되 답변·완료 상태는 보존한다.
+      Object.keys(merged.solved || {}).forEach(id => {
+        if (merged.solved[id] && merged.freeAnswers && merged.freeAnswers[id] && !merged.freeApproved[id]) merged.freeApproved[id] = merged.freeAnswers[id];
+      });
+    }
+    return merged;
   } catch (e) { return JSON.parse(JSON.stringify(INIT)); }
 }
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -2426,8 +2504,11 @@ function addNote(id) {
   save();
 }
 function setFlag(f) { if (f) state.flags[f] = true; }
-function pickBeat() { return STORY[state.ch] ? STORY[state.ch][state.beat] : null; }
-function beatKey() { return "c" + state.ch + "b" + state.beat; }
+function pickBeat() {
+  if (state.pressureBranch && state.pressureBranch.active) return PRESSURE_STORY[state.pressureBeat] || null;
+  return STORY[state.ch] ? STORY[state.ch][state.beat] : null;
+}
+function beatKey() { return state.pressureBranch && state.pressureBranch.active ? "pressure_b" + state.pressureBeat : "c" + state.ch + "b" + state.beat; }
 
 /* ── 파생 상태 ──────────────────────────────────────────── */
 function personDone(beat, key) {
@@ -2446,7 +2527,7 @@ function iso(s) { return String(s).replace(/[^A-Za-z0-9]/g, ""); }
 const FLAG_LABEL = {
   talk_chunbong: "양춘봉과 대화", talk_harong: "조하룡과 대화", talk_jaehyeong: "이재형과 대화",
   talk_jiun: "조지운과 대화", talk_heejae: "우희재와 대화",
-  ch1_harong_deny: "조하룡의 부인 진술 확보", ch1_harong_admit: "조하룡의 번복 진술 확보",
+  ch1_harong_deny: "조하룡의 부인 진술 확보", ch1_doc: "조지운의 문서철 전달", ch1_harong_admit: "조하룡의 번복 진술 확보",
   ch2_jiun: "조지운의 자백 확보", ch3_chunbong: "양춘봉의 퇴근 진술 확보",
   ch3_backdoor: "후면 출입구 추궁", ch3_jae: "이재형의 수사 진술 확보",
   ch3_jae_deflect: "이재형의 회피 진술", ch3_jaehyeong: "이재형의 번복 진술 확보",
@@ -2485,6 +2566,7 @@ function gate(beat) {
 
 /* ── 이동 ───────────────────────────────────────────────── */
 function go(screen) {
+  ui.previewEnding = null;
   state.screen = screen;
   ui.sheet = null; ui.sel = []; ui.boardOpen = null; ui.top = true;
   save(); render();
@@ -2499,17 +2581,25 @@ function startNewGame() {
 }
 function startChapter(n) {
   if (n === 0 && state.maxCh > 0) { startNewGame(); return; }
+  state.pressureBranch = null; state.pressureBeat = 0;
   state.ch = n; state.beat = 0; state.screen = "game";
   ui.sheet = null; ui.sel = []; ui.log = null; ui.msg = null; ui.top = true;
   save(); render();
 }
 function continueGame() {
+  ui.previewEnding = null;
   if (state.ending) { state.screen = "ending"; }
   else { state.screen = "game"; }
   ui.top = true; render();
 }
 function nextBeat() {
   const beat = pickBeat();
+  if (state.pressureBranch && state.pressureBranch.active) {
+    if (!beat || beat.type === "endingChoice") return;
+    if (state.pressureBeat < PRESSURE_STORY.length - 1) state.pressureBeat++;
+    ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null;
+    save(); render(); return;
+  }
   const g = gate(beat);
   if (beat && beat.type !== "endingChoice" && !g.ok) {
     ui.msg = { cls: "err", text: "아직 필요한 기록이 남아 있습니다." };
@@ -2527,6 +2617,10 @@ function nextBeat() {
   save(); render();
 }
 function prevBeat() {
+  if (state.pressureBranch && state.pressureBranch.active) {
+    if (state.pressureBeat > 0) state.pressureBeat--;
+    ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true; save(); render(); return;
+  }
   if (state.beat > 0) state.beat--;
   else if (state.ch > 0) { state.ch--; state.beat = STORY[state.ch].length - 1; }
   ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true;
@@ -2552,6 +2646,10 @@ function askTopic(person, topicId) {
   const t = beat.topics[person].filter(x => x.id === topicId)[0]; if (!t) return;
   if (t.need && !flag(t.need)) return;
   if (t.needEv && !has(t.needEv)) return;
+  if (state.talks[topicId]) {
+    ui.log = { key: person, lines: [{ s:"narr", t:"이 질문에 대한 답변은 이미 확인했다. 같은 질문을 반복해도 새로운 진술은 나오지 않는다." }], title: "이미 확인한 질문" };
+    ui.msg = null; render(); return;
+  }
   state.talks[topicId] = true;
   if (t.sets) setFlag(t.sets);
   if (t.ev) addEv(t.ev);
@@ -2560,6 +2658,29 @@ function askTopic(person, topicId) {
   save(); render();
 }
 function presentOpen(person) { sheet("present", person); }
+function wrongPresentCount(person) { return Number((state.wrongPresent || {})[person] || 0); }
+function totalWrongPresent() { return Object.values(state.wrongPresent || {}).reduce((n, v) => n + Number(v || 0), 0); }
+function isGuarded(person) { return !!(state.guarded || {})[person] || wrongPresentCount(person) >= 3; }
+function registerWrongPresentation(person, itemId) {
+  state.wrongPresent = state.wrongPresent || {};
+  state.wrongPresent[person] = wrongPresentCount(person) + 1;
+  const count = state.wrongPresent[person];
+  if (count >= 3) {
+    state.guarded = state.guarded || {};
+    state.guarded[person] = true;
+  }
+  return count;
+}
+function hasPresentationForPersonAnywhere(person, itemId) {
+  return STORY.some(ch => ch.some(b => b.present && (b.present[person] || []).some(e => e.item === itemId)));
+}
+function enterPressureBranch(person, itemId) {
+  state.pressureBranch = { active:true, triggerPerson:person, triggerItem:itemId, triggeredAt:Date.now() };
+  state.pressureBeat = 0;
+  state.screen = "game";
+  ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.msg = null; ui.top = true;
+  save(); render();
+}
 function presentItem(itemId) {
   const beat = pickBeat();
   const person = ui.sheet ? ui.sheet.key : null;
@@ -2567,11 +2688,29 @@ function presentItem(itemId) {
   ui.sheet = null;
   const entries = (beat.present && beat.present[person]) || [];
   const entry = entries.filter(e => e.item === itemId)[0];
+  const presentedKey = beatKey() + "_" + person + "_" + iso(itemId);
+  if (state.presented[presentedKey] || state.flags["present_" + presentedKey]) {
+    ui.log = { key: person, lines: [{ s:"narr", t:"이 기록은 이미 제시했다. 같은 자료를 다시 내밀어도 새로운 진술은 나오지 않는다." }], title: "이미 제시한 증거" };
+    ui.msg = null; save(); render(); return;
+  }
   const fallback = (beat.presentFallback && beat.presentFallback[person]) || [
     { s: "narr", t: "제시된 기록을 보더니, 그는 잠시 말이 없었다. 별다른 반응은 없다." }
   ];
   if (!entry) {
-    ui.log = { key: person, lines: fallback, title: "증거 제시 · " + itemId };
+    if (isGuarded(person)) {
+      ui.log = { key: person, lines: [{ s:"narr", t:"그는 기록을 보지도 않은 채 고개를 저었다. 이미 심문에 응하지 않겠다는 뜻을 분명히 했다." }], title: "심문 거부 · 경계 상태" };
+      save(); render(); return;
+    }
+    // 다른 장면에서 이 인물에게 유효한 자료라면, 현재 대화의 맥락이 아닐 뿐 잘못된 증거로 세지 않는다.
+    if (hasPresentationForPersonAnywhere(person, itemId)) {
+      ui.log = { key: person, lines: [{ s:"narr", t:"그는 기록을 살펴보았지만 지금 질문과는 관련이 없다며 돌려주었다. 이 자료는 다른 상황에서 확인해야 할 것 같다." }], title: "증거 제시 · 현재 맥락과 무관" };
+      save(); render(); return;
+    }
+    const count = registerWrongPresentation(person, itemId);
+    state.presented[presentedKey] = true;
+    if (totalWrongPresent() >= 3) { enterPressureBranch(person, itemId); return; }
+    const lines = fallback.concat([{ s:"sys", t:"근거가 맞지 않는 자료 제시 · 전체 " + totalWrongPresent() + " / 3회. 세 번째 잘못된 제시부터 심문 붕괴 분기로 이어집니다." }]);
+    ui.log = { key: person, lines: lines, title: "증거 제시 · 반응 없음" };
     save(); render(); return;
   }
   if (entry.need && !flag(entry.need)) {
@@ -2579,7 +2718,8 @@ function presentItem(itemId) {
     save(); render(); return;
   }
   ui.log = { key: person, lines: entry.a || [], title: "증거 제시 · " + itemId };
-  state.flags["present_" + beatKey() + "_" + person + iso(itemId)] = true;
+  state.flags["present_" + presentedKey] = true;
+  state.presented[presentedKey] = true;
   if (entry.sets) setFlag(entry.sets);
   if (entry.ev) addEv(entry.ev);
   if (entry.note) addNote(entry.note);
@@ -2678,10 +2818,13 @@ function boardAnswer(topicId, idx) {
 
 /* ── 엔딩 ───────────────────────────────────────────────── */
 function chooseEnding(key) {
+  ui.previewEnding = null;
   let final = key;
   if (key === "true" && boardSolved() < 4) final = "normal";
   if (key === "hidden" && !has("E16")) { ui.msg = { cls: "err", text: "아직 이 선택을 뒷받침할 기록이 없습니다." }; render(); return; }
+  if (key === "pressure" && (!state.pressureBranch || !state.pressureBranch.active || totalWrongPresent() < 3)) { ui.msg = { cls: "err", text: "심문 붕괴 분기에서만 선택할 수 있는 결말입니다." }; render(); return; }
   state.endings[final] = true;
+  if (final === "pressure" && state.pressureBranch) state.pressureBranch.completed = true;
   state.ending = final;
   state.screen = "ending";
   ui.sheet = null; ui.top = true;
@@ -2696,13 +2839,20 @@ function restartStory() {
   save(); render();
 }
 function replayEndingChoice() {
-  const list = STORY[6];
-  let idx = 0;
-  for (let i = 0; i < list.length; i++) if (list[i].type === "endingChoice") idx = i;
-  state.ch = 6; state.beat = idx; state.ending = null; state.screen = "game";
+  ui.previewEnding = null;
+  if (state.pressureBranch && state.pressureBranch.active) {
+    state.pressureBeat = PRESSURE_STORY.length - 1;
+  } else {
+    const list = STORY[6];
+    let idx = 0;
+    for (let i = 0; i < list.length; i++) if (list[i].type === "endingChoice") idx = i;
+    state.ch = 6; state.beat = idx;
+  }
+  state.ending = null; state.screen = "game";
   ui.top = true; render();
 }
-function viewEnding(key) { state.ending = key; state.screen = "ending"; ui.top = true; render(); }
+function viewEnding(key) { ui.previewEnding = key; state.screen = "ending"; ui.top = true; render(); }
+function returnToEndings() { ui.previewEnding = null; state.screen = "endings"; ui.top = true; render(); }
 
 /* ── 초기화 ─────────────────────────────────────────────── */
 function askReset() { ui.sheet = { kind: "reset" }; render(); }
@@ -2720,7 +2870,7 @@ function render() {
   const s = state.screen;
   const chLabel = $("#chLabel");
   if (chLabel) chLabel.textContent = s === "game" || s === "notebook" || s === "people" || s === "status"
-    ? CHAPTERS[state.ch].kicker + " · " + String(state.ch).padStart(2, "0")
+    ? (state.pressureBranch && state.pressureBranch.active ? "ALTERNATE ROUTE · 심문 붕괴" : CHAPTERS[state.ch].kicker + " · " + String(state.ch).padStart(2, "0"))
     : (s === "ending" ? "ENDING" : (s === "endings" ? "ARCHIVE" : "CASE FILE"));
   let html = "";
   if (s === "title") html = titleHTML();
@@ -2778,7 +2928,7 @@ function titleHTML() {
     '<div class="dossier"><div class="cell"><span class="k">장르</span><span class="v">심리 스릴러 · 밀실 추리</span></div>' +
     '<div class="cell"><span class="k">구성</span><span class="v">프롤로그 + 6장</span></div>' +
     '<div class="cell"><span class="k">증거</span><span class="v">' + evCount() + ' / 16</span></div>' +
-    '<div class="cell"><span class="k">엔딩</span><span class="v">' + endingCount() + ' / 4</span></div></div></div>' +
+    '<div class="cell"><span class="k">엔딩</span><span class="v">' + endingCount() + ' / 5</span></div></div></div>' +
     '<div class="grid2" style="margin-top:12px">' +
     '<button class="btn primary" onclick="askNewGame()">새 게임</button>' +
     '<button class="btn" onclick="continueGame()" ' + (started ? "" : "disabled") + '>이어하기</button></div>' +
@@ -2882,9 +3032,10 @@ function talkHTML(beat) {
   }).join("");
   const topics = visibleTopics(beat, cur).map(t => {
     const asked = state.talks[t.id];
+    const core = !!(t.sets && beat.require && (beat.require.flags || []).indexOf(t.sets) >= 0);
     return '<button class="opt ' + (asked ? "on" : "") + '" onclick="askTopic(\'' + cur + '\',\'' + t.id + '\')">' +
       '<span class="k">Q</span><span><span class="t">' + t.q + '</span>' +
-      (asked ? '<span class="s">확인함</span>' : "") + '</span></button>';
+      (core ? '<span class="s">필수 확인 · ' + (asked ? "완료" : "진행 조건") + '</span>' : (asked ? '<span class="s">확인함</span>' : "")) + '</span></button>';
   }).join("");
   const hasPresent = beat.present && beat.present[cur];
   const log = (ui.log && ui.log.key === cur) ? '<div class="panel tight" style="background:#101318"><div class="kicker">' + (ui.log.title || "대화") + '</div>' + linesHTML(ui.log.lines) + '</div>' : '';
@@ -2909,7 +3060,7 @@ function deduceHTML(beat) {
   }).join("");
   const connected = flag("ded_ok_" + beat.id) || ok;
   const conclusions = connected ? beat.conclusions.map((c, i) =>
-    '<button class="opt" onclick="answerDeduce(' + i + ')"><span class="k">' + "ABCD"[i] + '</span><span class="t">' + c.t + '</span></button>').join("") : "";
+    '<button class="opt" onclick="answerDeduce(' + i + ')"><span class="k">' + "ABCDE"[i] + '</span><span class="t">' + c.t + '</span></button>').join("") : "";
   return '<div class="kicker">DEDUCTION ' + beat.id + (beat.ch !== undefined ? " · CH" + beat.ch : "") + '</div>' +
     '<h2>' + beat.title + '</h2>' +
     (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
@@ -2963,7 +3114,7 @@ function boardHTML(beat) {
       '<div class="chips">' + chips + '</div>' +
       '<button class="btn wide" style="margin-top:10px" onclick="boardSubmit(\'' + t.id + '\')" ' + (connected ? "disabled" : "") + '>증거 연결</button>' +
       (connected && !state.board[t.id] ? '<div class="dimline">결론 선택</div>' + t.conclusions.map((c, i) =>
-        '<button class="opt" onclick="boardAnswer(\'' + t.id + '\',' + i + ')"><span class="k">' + "ABCD"[i] + '</span><span class="t">' + c.t + '</span></button>').join("") : "") +
+        '<button class="opt" onclick="boardAnswer(\'' + t.id + '\',' + i + ')"><span class="k">' + "ABCDE"[i] + '</span><span class="t">' + c.t + '</span></button>').join("") : "") +
       (state.board[t.id] ? '<div class="notice ok">주제를 완성했습니다.</div>' : "") +
       '</div>';
   }
@@ -2980,10 +3131,10 @@ function choiceHTML(beat) {
   const opts = beat.options.map((o, i) => {
     const on = picked === i;
     return '<button class="opt ' + (on ? "on" : "") + '" onclick="chooseOption(' + i + ')">' +
-      '<span class="k">' + "ABCD"[i] + '</span><span><span class="t">' + o.t + '</span>' +
-      (o.s ? '<span class="s">' + o.s + '</span>' : "") + '</span>' + (on ? '<span class="badge">✓ 선택됨</span>' : "") + '</button>';
+      '<span class="k">' + "ABCDE"[i] + '</span><span><span class="t">' + o.t + '</span>' +
+      (o.s ? '<span class="s">' + o.s + '</span>' : "") + '</span>' + (on ? '<span class="badge">선택</span>' : "") + '</button>';
   }).join("");
-  const result = chosen ? '<div class="panel" id="choice-result">' + linesHTML(chosen.a || []) + linesHTML(beat.after || []) + '</div>' : "";
+  const result = chosen ? '<div class="panel">' + linesHTML(chosen.a || []) + linesHTML(beat.after || []) + '</div>' : "";
   return '<div class="kicker">DECISION</div><h2>' + beat.title + '</h2>' +
     (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
     '<div class="panel">' + opts + '</div>' + result + msgHTML() + footerHTML(beat);
@@ -2993,13 +3144,14 @@ function endingChoiceHTML(beat) {
   const boardOk = boardSolved() >= 4;
   const hiddenOk = has("E16");
   const opts = beat.options.map((o, i) => {
-    const locked = (o.key === "hidden" && !hiddenOk);
+    const locked = (o.key === "hidden" && !hiddenOk) || (o.key === "pressure" && (!state.pressureBranch || !state.pressureBranch.active));
     const warn = (o.key === "true" && !boardOk);
     return '<button class="opt ' + (locked ? "lock" : "") + '" ' + (locked ? "disabled" : 'onclick="chooseEnding(\'' + o.key + '\')"') + '>' +
-      '<span class="k">' + "ABCD"[i] + '</span><span><span class="t">' + o.t + '</span>' +
+      '<span class="k">' + "ABCDE"[i] + '</span><span><span class="t">' + o.t + '</span>' +
       (o.s ? '<span class="s">' + o.s + '</span>' : "") +
       (warn ? '<span class="s" style="color:#d8c9a6">⚠ ' + o.note + '</span>' : "") +
-      (locked ? '<span class="s" style="color:#d98b85">E16 최종 보관 문서가 필요합니다.</span>' : "") +
+      (o.key === "hidden" && locked ? '<span class="s" style="color:#d98b85">E16 최종 보관 문서가 필요합니다.</span>' : "") +
+      (o.key === "pressure" && locked ? '<span class="s" style="color:#d98b85">심문 붕괴 분기에서만 진입할 수 있습니다.</span>' : "") +
       '</span></button>';
   }).join("");
   return '<div class="kicker">EPILOGUE</div><h2>' + beat.title + '</h2>' +
@@ -3062,7 +3214,7 @@ function statusHTML() {
     '<div class="stat"><span>진술 기록</span><b>' + state.notes.length + ' / 11</b></div>' +
     '<div class="stat"><span>챕터 추리</span><b>' + solved + ' / 3</b></div>' +
     '<div class="stat"><span>최종 추리 주제</span><b>' + bad + ' / 4</b></div>' +
-    '<div class="stat"><span>엔딩</span><b>' + endingCount() + ' / 4</b></div></div>' +
+    '<div class="stat"><span>엔딩</span><b>' + endingCount() + ' / 5</b></div></div>' +
     '<div class="panel"><div class="kicker">CHAPTERS</div><ul class="checklist">' + chs + '</ul></div>' +
     '<div class="panel"><div class="kicker">ENDINGS</div><ul class="checklist">' + ends + '</ul>' +
     '<button class="btn ghost wide" style="margin-top:10px" onclick="viewEndings()">엔딩 도감 열기</button></div>' +
@@ -3071,7 +3223,7 @@ function statusHTML() {
 }
 
 /* ── 엔딩 도감 ──────────────────────────────────────────── */
-function viewEndings() { state.screen = "endings"; ui.top = true; render(); }
+function viewEndings() { ui.previewEnding = null; state.screen = "endings"; ui.top = true; render(); }
 function endingsHTML() {
   const cards = ENDING_ORDER.map(k => {
     const e = ENDINGS[k], got = !!state.endings[k];
@@ -3083,22 +3235,22 @@ function endingsHTML() {
       '</div>';
   }).join("");
   return '<div class="kicker">ENDING COLLECTION</div><h1>엔딩 도감</h1>' +
-    '<p class="dim">' + endingCount() + ' / 4 엔딩을 확인했습니다.</p>' + cards +
+    '<p class="dim">' + endingCount() + ' / 5 엔딩을 확인했습니다.</p>' + cards +
     '<button class="btn ghost wide" onclick="go(\'title\')">← 타이틀로</button>';
 }
 
 /* ── 엔딩 화면 ──────────────────────────────────────────── */
 function endingHTML() {
-  const e = ENDINGS[state.ending || "normal"];
+  const preview = !!ui.previewEnding;
+  const e = ENDINGS[ui.previewEnding || state.ending || "normal"];
   if (!e) return titleHTML();
   return '<div class="endcard"><div class="art">' + ART[e.art]() + '<div class="grain"></div><div class="seal">CASE CLOSED</div></div>' +
     '<div class="body"><div class="endnum">' + e.no + '</div><div class="endtitle">' + e.title + '</div>' +
     '<div class="enden">' + e.en + '</div>' +
     '<div style="margin-top:16px">' + e.body.map(p => '<p>' + p + '</p>').join("") + '</div></div></div>' +
-    '<div class="notice ok">엔딩 도감에 기록되었습니다. (' + endingCount() + ' / 4)</div>' +
-    '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button>' +
-    '<button class="btn primary" onclick="replayEndingChoice()">마지막 선택 다시</button></div>' +
-    '<button class="btn ghost wide" style="margin-top:9px" onclick="restartStory()">처음부터 다시 플레이</button>' +
+    (preview ? '<div class="notice">발견한 엔딩을 다시 보고 있습니다. 현재 플레이 진행과 저장된 엔딩은 변경되지 않았습니다.</div>' : '<div class="notice ok">엔딩 도감에 기록되었습니다. (' + endingCount() + ' / 5)</div>') +
+    (preview ? '<div class="grid2"><button class="btn" onclick="returnToEndings()">엔딩 도감</button><button class="btn primary" onclick="continueGame()">현재 진행으로 돌아가기</button></div>' : '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="replayEndingChoice()">마지막 선택 다시</button></div>' +
+    '<button class="btn ghost wide" style="margin-top:9px" onclick="restartStory()">처음부터 다시 플레이</button>') +
     '<p class="footnote">' + e.cond + '</p>';
 }
 
@@ -3180,8 +3332,10 @@ function poolItems() {
 function presentSheet(person) {
   const p = PEOPLE[person];
   const items = poolItems();
+  const mistakes = wrongPresentCount(person), guarded = isGuarded(person);
   return '<div class="sheethead"><div><div class="kicker">PRESENT EVIDENCE</div><h2 style="margin:0">' + p.name + '에게 제시</h2></div>' +
     '<button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="notice ' + (guarded ? 'err' : '') + '">' + (guarded ? '경계 상태 · 근거가 맞지 않는 자료에는 더 이상 반응하지 않습니다. 사실과 맞는 기록은 계속 제시할 수 있습니다.' : '전체 심문 압박 ' + totalWrongPresent() + ' / 3 · 근거가 맞지 않는 자료를 세 차례 제시하면 심문 붕괴 분기로 넘어갑니다.') + '</div>' +
     '<p class="small dim">제시할 기록을 선택하세요. 상대가 받아들일 준비가 되지 않았다면 진술은 바뀌지 않습니다.</p>' +
     items.map(it => '<button class="ev" onclick="presentItem(\'' + it.id + '\')"><span class="id">' + it.id + '</span>' +
       '<span><span class="nm">' + it.label.replace(it.id + " ", "") + '</span><span class="src">' + (EV[it.id] ? "증거" : "진술") + '</span></span></button>').join("") +
@@ -3244,44 +3398,109 @@ function exploreHTML(beat){
  '<p class="dim small">'+(beat.desc||'현장에 남은 자료를 하나씩 열람하세요. 자료를 열었다고 자동으로 증거가 등록되지는 않습니다. 내용을 확인한 뒤 직접 등록해야 합니다.')+'</p>'+list+msgHTML()+footerHTML(beat);
 }
 const FREE_RUBRICS={
- P1:[['22:03','10시 3분','오후 10시 3분','22시 03분','잠금'],['22:31','22시 31분','10시 31분','구조 요청','구조 신호','도움 요청','녹음'],['잠긴 뒤','잠금 이후','잠긴 상태에서','안에 사람','내부에 사람','문 안','안쪽에 사람이','안에 누군가']],
- P2:[['수정','변경','삭제','지워','고쳐'],['직접 증거','직접 관여','단정할 수 없','단정하기 어렵','단정 못','확정할 수 없','확정하기 어렵','확정 못','증명하지 못','입증되지 않']],
- P3:[['22:03','10시 3분','22시 38분','22:38','23시 2분','23:02'],['퇴근','귀가','진술과 충돌','말과 다르','시간이 맞지','기록과 충돌'],['공유','두 사람','코드만','공용','조작자를 특정','실제 조작자','확정할 수 없','확정하기 어렵','단정할 수 없']],
- B1:[['회비 강요','개인정보','운영 문제','내부 문제'],['외부 제출','외부에 알리','서윤재와','자료 확보','도움을 요청']],
- B2:[['22:03','10시 3분','22시 03분','K-03','잠금'],['22:38','22시 38분','23:02','23시 2분','수동 조작','직접 조작','후면 출입구'],['열 수 있었','열 수 있었지만','열지 않았','문을 열지','대기','의도적으로','열지 않기로']],
- B3:[['23:04','23시 4분','후면 출입구','뒷문','나간 인물','빠져나간'],['얼굴','신원','누구인지','확인되지 않','확인하기 어렵','식별 불가','특정할 수 없'],['전송','사건 이후','사망 단정','단정할 수 없','단정하기 어렵','단정 못','실종과 사망','사망으로 확정']],
- B4:[['명부','회원 명단','이름 삭제','이름을 지웠','E05'],['상담 기록','상담 내용','E12','의견 삭제','의견을 지웠','기록을 바꿨'],['수사 기록','진술 누락','E11','책임을 줄','책임 축소','은폐','감추']],
+ P1:[
+  {all:[{any:['22:03','22시 03분','10시 3분','10시 03분','오후 10시 3분','오후 10시 03분','22시 3분']},{any:['잠금','잠겼','통제']}]},
+  {all:[{any:['22:31','22시 31분','10시 31분','10시 031분','오후 10시 31분']},{any:['구조 요청','구조 신호','호출 장치','녹음']}]},
+  {all:[{any:['안에 사람','내부에 사람','안쪽에 사람','문 안에 사람','내부에 누군가','안쪽에 누군가','안에 누군가','사람이 안에','누군가 안에','안에 갇힌','갇힌 사람']},{any:['있었','남아','갇혀','존재']}]}
+ ],
+ P2:[
+  {any:['수정','변경','삭제','지웠','고쳤']},
+  {all:[{any:['E05','명부','이름']},{any:['E07','메모','세 곳','실종 전']}]},
+  {any:['단정할 수 없','단정하기 어렵','확정할 수 없','확정하기 어렵','입증되지 않','증거는 없','증거가 없','근거는 없','근거가 없','입증할 수 없','직접 관여를 입증하지 못','직접 가담했다고 볼 수 없','판단할 수 없','추가 증거가 필요']}
+ ],
+ P3:[
+  {all:[{any:['22:03','22시 03분','10시 3분']},{any:['22:38','22시 38분']},{any:['23:02','23시 2분']}]},
+  {all:[{any:['퇴근','귀가']},{any:['충돌','다르','어긋나','맞지 않','일치하지 않','시간이 맞지']}]},
+  {all:[{any:['공유','두 사람','공용','함께 사용','같이 사용','공동 사용']},{any:['특정할 수 없','확정할 수 없','단정할 수 없','조작자를 알 수 없','실제 조작자를 확인할 수 없']}]}
+ ],
+ B1:[
+  {any:['회비 강요','개인정보','무단 열람','운영 문제','내부 문제']},
+  {any:['외부 제출','외부로 제출','외부 기관','외부에 알리','밖에 제출','신고','자료를 제출']}
+ ],
+ B2:[
+  {all:[{any:['22:03','22시 03분','10시 3분']},{any:['잠금','잠겼','통제']}]},
+  {all:[{any:['22:38','22시 38분']},{any:['23:02','23시 2분']},{any:['수동 조작','후면 출입구','후문','기록 장치']}]},
+  {all:[{any:['열 수 있었','열 수 있는 권한']},{any:['열지 않았','문을 열지','기다렸','상부 지시']}]}
+ ],
+ B3:[
+  {all:[{any:['23:04','23시 4분']},{any:['후면 출입구','뒷문','후문']}]},
+  {any:['얼굴을 확인할 수 없','신원 불명','누구인지 확인되지 않','식별 불가','특정할 수 없','얼굴은 확인되지 않','얼굴이 보이지 않','얼굴을 알아볼 수 없','얼굴을 볼 수 없','얼굴이 안 보','신원을 알 수 없','식별되지 않']},
+  {all:[{any:['전송','예약 전송','사건 이후']},{any:['사망을 단정할 수 없','생사를 단정할 수 없','살아 있는지 알 수 없','사망 여부를 확인할 수 없','생사 확인 불가','생사 확인이 안','생존을 증명하지 못','사망을 증명하지 못','확정할 수 없']}]}
+ ],
+ B4:[
+  {all:[{any:['E05','명부','회원 명단']},{any:['이름 삭제','이름을 지웠','이름이 지워졌','삭제된 항목','삭제 일자']}]},
+  {all:[{any:['E12','상담 기록','상담기록']},{any:['원본','수정본','삭제된 문단','의견을 삭제','문단이 삭제','의견란이 비어','원본과 다르']}]},
+  {all:[{any:['E11','수사 기록','수사기록']},{any:['진술 누락','항목 누락','반영 1건','누락','빠졌','반영되지 않']}]}
+ ]
 };
+function containsAny(text,terms){return terms.some(term=>text.includes(term.toLowerCase()));}
+function containsAffirmed(text,terms){
+ for(const term of terms){
+  let from=0,idx;
+  while((idx=text.indexOf(term.toLowerCase(),from))!==-1){
+   const before=text.slice(Math.max(0,idx-5),idx);
+   const after=text.slice(idx+term.length,Math.min(text.length,idx+term.length+6));
+   const local=before+term+after;
+   const doubleNegative=/(없지\s*않|아니지\s*않|않지\s*않|못하지\s*않)/.test(local);
+   const negated=/(아니|없|않|못|불가|부정)/.test(after)||/(없|아니|않|못)/.test(before)||/(^|\s)안(\s|$)/.test(after);
+   if(!negated||doubleNegative)return true;
+   from=idx+term.length;
+  }
+ }
+ return false;
+}
+function evaluateRule(text,rule){
+ const test=req=>containsAffirmed(text,req.any||[]);
+ if(rule.all)return rule.all.every(test);
+ if(rule.any)return containsAffirmed(text,rule.any);
+ return false;
+}
 function evaluateFree(id,answer){
- const groups=FREE_RUBRICS[id]||[]; const a=(answer||'').toLowerCase();
- const hits=groups.map(g=>g.some(k=>a.includes(k.toLowerCase())));
- return {hits:hits,score:hits.filter(Boolean).length,total:groups.length,pass:hits.filter(Boolean).length>=Math.min(2,groups.length)};
+ const groups=FREE_RUBRICS[id]||[]; const a=(answer||'').toLowerCase().replace(/\s+/g,' ');
+ const hits=groups.map(rule=>evaluateRule(a,rule));
+ const score=hits.filter(Boolean).length;
+ return {hits:hits,score:score,total:groups.length,pass:groups.length>0&&score===groups.length};
 }
 function saveFreeAnswer(id,answer){state.freeAnswers=state.freeAnswers||{};state.freeAnswers[id]=answer;save();}
+function restoreApprovedAnswer(id){
+ const approved=state.freeApproved&&state.freeApproved[id]; if(!approved)return;
+ state.freeAnswers=state.freeAnswers||{}; state.freeAnswers[id]=approved;
+ state.freeGrades=state.freeGrades||{}; state.freeGrades[id]=evaluateFree(id,approved);
+ ui.msg={cls:'ok',text:'이전에 승인된 답변을 복원했습니다.'}; save(); render();
+}
 function submitFreeDeduction(id){
  const el=document.getElementById('free-'+id); const answer=el?el.value.trim():'';
  if(answer.length<20){ui.msg={cls:'err',text:'판단 근거를 포함해 20자 이상으로 작성해 주세요.'};render();return;}
- saveFreeAnswer(id,answer); const g=evaluateFree(id,answer);
- state.freeGrades=state.freeGrades||{};state.freeGrades[id]=g; save();
+ state.freeAnswers=state.freeAnswers||{}; state.freeApproved=state.freeApproved||{};
+ state.freeGrades=state.freeGrades||{};
+ const hadApproval=!!state.freeApproved[id]||!!state.solved[id];
+ state.freeAnswers[id]=answer;
+ const g=evaluateFree(id,answer); state.freeGrades[id]=g;
  if(g.pass){
+  state.freeApproved[id]=answer;
   if(id.startsWith('B')){state.board[id]=true;state.solved[id]=true;}
   else {state.solved[id]=true;const b=pickBeat();if(b&&b.doneFlag)setFlag(b.doneFlag);}
-  ui.msg={cls:'ok',text:'핵심 논리 요소를 확인했습니다. 작성한 답변은 기록에 저장됩니다.'};save();
- }else{ui.msg={cls:'',text:'아직 핵심 근거가 충분하지 않습니다. 표시된 항목을 확인하고 답변을 보완해 보세요. 정답 문장을 그대로 쓸 필요는 없습니다.'};}
- render();
+  ui.msg={cls:'ok',text:'필수 논리 요소를 모두 확인했습니다. 답변과 완료 상태가 저장되었습니다.'};
+ }else if(hadApproval){
+  ui.msg={cls:'',text:'이번 수정 답변은 아직 모든 논리 요소를 충족하지 못했습니다. 이전에 승인된 답변과 완료 상태는 유지됩니다.'};
+ }else{
+  ui.msg={cls:'',text:'아직 핵심 근거가 충분하지 않습니다. 표시된 항목을 확인하고 답변을 보완해 보세요. 정답 문장을 그대로 쓸 필요는 없습니다.'};
+ }
+ save(); render();
 }
 function freeAnswerPanel(id,title,question,intro,done){
  const answer=(state.freeAnswers&&state.freeAnswers[id])||''; const grade=(state.freeGrades&&state.freeGrades[id])||null; const rubric=FREE_RUBRICS[id]||[];
- const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정본과 메모의 내용을 대조했는가','수정 사실만으로 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 제기한 내부 문제를 파악했는가','외부 제출 및 서윤재와의 접점을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','양춘봉의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
+ const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정된 명부와 서윤재의 사전 메모를 대조했는가','기록 수정만으로 조지운의 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 회비 강요와 개인정보 열람 문제를 제기했음을 파악했는가','상담·운영 자료를 외부 기관에 제출하려 했음을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','양춘봉의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
  const checks=labels[id]||[];
  return '<div class="kicker">WRITTEN DEDUCTION / '+id+'</div><h2>'+title+'</h2>'+(intro?'<div class="panel">'+linesHTML(intro)+'</div>':'')+
  '<div class="case-file"><div class="meta">QUESTION</div><h3>'+question+'</h3><p>관련 자료는 아래 증거 수첩에서 다시 열람할 수 있습니다. 본인의 판단을 문장으로 설명하세요.</p></div>'+
  '<textarea class="answer-area" id="free-'+id+'" placeholder="예: 기록을 시간 순서대로 보면 ... 따라서 ... 다만 ..." oninput="saveFreeAnswer(\''+id+'\',this.value)">'+escapeHTML(answer)+'</textarea>'+
- '<div class="scoreline">'+(grade?'현재 검토 결과 · '+grade.score+' / '+grade.total+' 핵심 요소':'답변은 자동 저장됩니다 · 핵심 요소를 기준으로 자체 검토')+'</div>'+
+ '<div class="scoreline">'+(grade?'최근 제출 결과 · '+grade.score+' / '+grade.total+' 핵심 요소':'답변은 자동 저장됩니다 · 핵심 요소를 기준으로 자체 검토')+'</div>'+
  '<div class="rubric">'+checks.map((l,i)=>'<div class="rubric-item '+(grade&&grade.hits[i]?'hit':'')+'">'+l+'</div>').join('')+'</div>'+
  '<button class="btn primary wide" onclick="submitFreeDeduction(\''+id+'\')">답변 제출 · 논리 검토</button>'+
- (done?'<div class="notice ok">이 추리는 완료했습니다. 답변을 수정해 다시 제출할 수 있습니다.</div>':'')+
- '<p class="faint small">자동 검토는 답변에 포함된 핵심 개념을 확인하는 보조 기능입니다. 표현이 달라도 논리가 맞다면 스스로 근거를 점검할 수 있도록 기준을 공개합니다.</p>';
+ (done?'<div class="notice ok">이 추리는 완료했습니다. 수정 답변이 기준을 충족하지 못해도 이전 승인 답변과 완료 상태는 보존됩니다.</div>':'')+
+ (done&&state.freeApproved&&state.freeApproved[id]&&answer!==state.freeApproved[id]?'<div class="notice">현재 입력한 수정안은 이전 승인 답변과 다릅니다. <button class="btn ghost wide" onclick="restoreApprovedAnswer(\''+id+'\')">이전 승인 답변 복원</button></div>':'')+
+ '<p class="faint small">자동 검토는 문장 전체의 의미를 이해하는 AI 판정이 아니라, 공개된 핵심 표현과 논리 요소를 확인하는 규칙 기반 보조 판정입니다. 기준을 충족했는데도 통과하지 않으면 표현을 바꾸어 다시 제출해 주세요.</p>';
 }
 function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function deduceHTML(beat){return freeAnswerPanel(beat.id,beat.title,beat.question,beat.intro,!!state.solved[beat.id])+msgHTML()+footerHTML(beat);}
@@ -3303,7 +3522,9 @@ if (typeof globalThis !== "undefined") {
   globalThis.BR = {
     get state() { return state; }, gate: gate, pickBeat: pickBeat, boardSolved: boardSolved,
     setSel: setSel, personDone: personDone,
-    STORY: STORY, EV: EV, NOTE: NOTE, PEOPLE: PEOPLE, ENDINGS: ENDINGS, CHAPTERS: CHAPTERS
+    STORY: STORY, EV: EV, NOTE: NOTE, PEOPLE: PEOPLE, ENDINGS: ENDINGS, CHAPTERS: CHAPTERS, evaluateFree: evaluateFree,
+    totalWrongPresent: totalWrongPresent, wrongPresentCount: wrongPresentCount, isGuarded: isGuarded,
+    PRESSURE_STORY: PRESSURE_STORY, presentItem: presentItem, presentOpen: presentOpen, nextBeat: nextBeat, chooseEnding: chooseEnding, startChapter: startChapter
   };
 }
 
