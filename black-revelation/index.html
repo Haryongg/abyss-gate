@@ -234,6 +234,16 @@ h1,h2,h3,.endtitle{font-family:var(--serif)!important;letter-spacing:.035em!impo
 .btn{border-radius:3px!important;letter-spacing:.08em!important;text-transform:none!important}
 .btn.primary{background:#a27d4c!important;color:#090b0e!important;border-color:#c6a36a!important}
 .art{position:relative;overflow:hidden;border:1px solid #39434b!important;border-radius:3px!important;background:#101820!important;min-height:190px}
+.scene-visual{position:relative;margin:12px 0 18px;overflow:hidden;border:1px solid #3b444b;background:#080b0f;isolation:isolate}
+.scene-visual svg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.scene-caption{position:absolute;left:12px;bottom:10px;padding:5px 8px;background:#07090dcc;border-left:2px solid #b99a6b;color:#d0b889;font:10px/1.4 monospace;letter-spacing:.18em;z-index:3}
+.scene-visual.scene-cctv .scene-caption{color:#9bc3a9;border-color:#527c65}
+.endcard .art{border:0!important;outline:0!important;box-shadow:none!important}
+.endcard .art svg{display:block;width:100%;height:auto}
+.final-topic{margin:12px 0}
+.final-topic>.case-file{margin-bottom:0}
+.final-inline-answer{padding:12px;border:1px solid #3a454e;border-top:0;background:#0b1015}
+
 .scene-art{position:relative;min-height:210px;overflow:hidden;background:linear-gradient(180deg,#1c252c 0%,#10151a 62%,#090c10 100%);border:1px solid #3b444b;margin:12px 0 18px;isolation:isolate}
 .scene-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 12%,#ffffff08 12.2% 12.5%,transparent 12.7% 87%,#ffffff08 87.2% 87.5%,transparent 87.7%),repeating-linear-gradient(0deg,transparent 0 35px,#d8d1bd0a 36px 37px);z-index:-1}
 .scene-art:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 20%,#0009 100%);z-index:3;pointer-events:none}
@@ -3454,10 +3464,12 @@ function askNewGame() {
 
 /* ── 2026 rebuild: free-response deduction + explicit evidence review ── */
 function sceneVisual(name){
- const labels={recordroom:'L-02 / RECORD ROOM',meeting:'INTERVIEW ROOM',archive:'ARCHIVE / 2014',control:'CONTROL ROOM',interrogation:'INTERROGATION',corridor:'LOWER CORRIDOR',void:'CASE BOARD',document:'SEALED FILE'};
- return '<div class="scene-art"><div class="ceiling"></div><div class="light"></div><div class="door"></div><div class="desk"></div><div class="paper"></div><div class="silhouette"></div><div class="scene-label">'+(labels[name]||'BLACK REVELATION')+'</div></div>';
+ const labels={recordroom:'L-02 / RECORD ROOM',meeting:'INTERVIEW ROOM',archive:'ARCHIVE / 2014',control:'CONTROL ROOM',interrogation:'INTERROGATION',corridor:'LOWER CORRIDOR',void:'CASE BOARD',cctv:'CAM-04 / 23:04',document:'SEALED FILE'};
+ // Keep the original hand-authored SVG scene for each location. Do not replace
+ // ART entries: ending cards and chapter illustrations share this catalogue.
+ const draw=ART[name]||ART.recordroom;
+ return '<div class="scene-visual scene-'+String(name).replace(/[^a-z0-9_-]/gi,'')+'">'+draw()+'<div class="scene-caption">'+(labels[name]||'BLACK REVELATION')+'</div></div>';
 }
-Object.keys(ART).forEach(function(k){ART[k]=function(){return sceneVisual(k);};});
 function art(name){return sceneVisual(name);}
 function inspectObj(objId){
  const beat=pickBeat(); if(!beat||!beat.objects)return;
@@ -3491,13 +3503,13 @@ function exploreHTML(beat){
  '<p class="dim small">'+(beat.desc||'현장에 남은 자료를 하나씩 열람하세요. 자료를 열었다고 자동으로 증거가 등록되지는 않습니다. 내용을 확인한 뒤 직접 등록해야 합니다.')+'</p>'+list+msgHTML()+footerHTML(beat);
 }
 const FREE_RUBRICS={
- P1:[['22:03','잠금'],['22:31','구조 요청','녹음'],['잠긴 뒤','잠금 이후','안에 사람','내부에 사람','문 안']],
- P2:[['수정','삭제','지워'],['직접 증거','직접 관여','단정할 수 없','확정할 수 없','증명하지 못']],
- P3:[['22:03','22:38','23:02'],['퇴근','진술과 충돌','시간이 맞지','기록과 충돌'],['공유','두 사람','코드만','조작자를 특정','확정할 수 없']],
+ P1:[['22:03','10시 3분','오후 10시 3분','22시 03분','잠금'],['22:31','22시 31분','10시 31분','구조 요청','구조 신호','도움 요청','녹음'],['잠긴 뒤','잠금 이후','잠긴 상태에서','안에 사람','내부에 사람','문 안','안쪽에 사람이','안에 누군가']],
+ P2:[['수정','변경','삭제','지워','고쳐'],['직접 증거','직접 관여','단정할 수 없','단정하기 어렵','단정 못','확정할 수 없','확정하기 어렵','확정 못','증명하지 못','입증되지 않']],
+ P3:[['22:03','10시 3분','22시 38분','22:38','23시 2분','23:02'],['퇴근','귀가','진술과 충돌','말과 다르','시간이 맞지','기록과 충돌'],['공유','두 사람','코드만','공용','조작자를 특정','실제 조작자','확정할 수 없','확정하기 어렵','단정할 수 없']],
  B1:[['회비 강요','개인정보','운영 문제','내부 문제'],['외부 제출','외부에 알리','서윤재와','자료 확보','도움을 요청']],
- B2:[['22:03','K-03','잠금'],['22:38','23:02','수동 조작','후면 출입구'],['열 수 있었','열지 않았','대기','의도적으로']],
- B3:[['23:04','후면 출입구','나간 인물'],['얼굴','신원','확인되지 않','식별 불가'],['전송','사건 이후','사망 단정','단정할 수 없','실종과 사망']],
- B4:[['명부','이름 삭제','E05'],['상담 기록','E12','의견 삭제'],['수사 기록','진술 누락','E11','책임을 줄','은폐']]
+ B2:[['22:03','10시 3분','22시 03분','K-03','잠금'],['22:38','22시 38분','23:02','23시 2분','수동 조작','직접 조작','후면 출입구'],['열 수 있었','열 수 있었지만','열지 않았','문을 열지','대기','의도적으로','열지 않기로']],
+ B3:[['23:04','23시 4분','후면 출입구','뒷문','나간 인물','빠져나간'],['얼굴','신원','누구인지','확인되지 않','확인하기 어렵','식별 불가','특정할 수 없'],['전송','사건 이후','사망 단정','단정할 수 없','단정하기 어렵','단정 못','실종과 사망','사망으로 확정']],
+ B4:[['명부','회원 명단','이름 삭제','이름을 지웠','E05'],['상담 기록','상담 내용','E12','의견 삭제','의견을 지웠','기록을 바꿨'],['수사 기록','진술 누락','E11','책임을 줄','책임 축소','은폐','감추']],
 };
 function evaluateFree(id,answer){
  const groups=FREE_RUBRICS[id]||[]; const a=(answer||'').toLowerCase();
@@ -3534,10 +3546,13 @@ function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function deduceHTML(beat){return freeAnswerPanel(beat.id,beat.title,beat.question,beat.intro,!!state.solved[beat.id])+msgHTML()+footerHTML(beat);}
 function boardHTML(beat){
  const topics=beat.topics; const done=topics.filter(t=>state.board[t.id]).length;
- const list=topics.map((t,i)=>'<div class="case-file"><div class="meta">FINAL QUESTION / '+String(i+1).padStart(2,'0')+'</div><h3>'+t.title+'</h3><p>'+t.question+'</p><div class="scoreline">'+(state.board[t.id]?'완료':'미작성 / 검토 필요')+'</div><button class="btn '+(state.board[t.id]?'':'primary')+' wide" onclick="openFinalAnswer(\''+t.id+'\')">'+(state.board[t.id]?'답변 다시 보기 / 수정':'직접 추리 작성')+'</button></div>').join('');
- const current=ui.boardOpen?topics.find(t=>t.id===ui.boardOpen):null;
- const panel=current?freeAnswerPanel(current.id,current.title,current.question,[],!!state.board[current.id]):'';
- return '<div class="kicker">FINAL CASE REPORT</div><h2>'+beat.where+'</h2><p class="dim small">네 가지 질문에 자신의 판단을 직접 작성하세요. 증거를 선택하거나 정답 보기를 고르는 방식은 없습니다.</p><div class="meter"><i style="width:'+Math.round(done/topics.length*100)+'%"></i></div><p class="faint small">최종 추리 '+done+' / '+topics.length+'</p>'+list+(current?'<div class="panel">'+panel+'<button class="btn ghost wide" onclick="ui.boardOpen=null;render()">목록으로 돌아가기</button></div>':'')+msgHTML()+footerHTML(beat);
+ const list=topics.map((t,i)=>{
+  const opened=ui.boardOpen===t.id;
+  const card='<div class="case-file"><div class="meta">FINAL QUESTION / '+String(i+1).padStart(2,'0')+'</div><h3>'+t.title+'</h3><p>'+t.question+'</p><div class="scoreline">'+(state.board[t.id]?'완료':'미작성 / 검토 필요')+'</div><button class="btn '+(opened?'':'primary')+' wide" onclick="openFinalAnswer(\''+t.id+'\')">'+(opened?'답변 작성 중':(state.board[t.id]?'답변 다시 보기 / 수정':'직접 추리 작성'))+'</button></div>';
+  const panel=opened?'<div class="final-inline-answer">'+freeAnswerPanel(t.id,t.title,t.question,[],!!state.board[t.id])+'</div>':'';
+  return '<div class="final-topic">'+card+panel+'</div>';
+ }).join('');
+ return '<div class="kicker">FINAL CASE REPORT</div><h2>'+beat.where+'</h2><p class="dim small">네 가지 질문에 자신의 판단을 직접 작성하세요. 증거를 선택하거나 정답 보기를 고르는 방식은 없습니다. 선택한 질문 바로 아래에서 답변할 수 있습니다.</p><div class="meter"><i style="width:'+Math.round(done/topics.length*100)+'%"></i></div><p class="faint small">최종 추리 '+done+' / '+topics.length+'</p>'+list+msgHTML()+footerHTML(beat);
 }
 function openFinalAnswer(id){ui.boardOpen=id;ui.msg=null;render();}
 
