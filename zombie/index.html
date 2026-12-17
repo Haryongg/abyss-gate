@@ -107,6 +107,17 @@ img{display:block;max-width:100%}
 .goal.ready .gv{color:#dfe6d4}
 .goal.ready .gl{color:#a9c096}
 
+/* ---------- 취침 · 지장 바 (잠이 필요할 때 · 다음 날 지장) ---------- */
+.sleepbar{display:flex;flex-direction:column;gap:4px;margin:6px 12px 0;padding:6px 9px;border:1px solid rgba(138,176,214,.32);border-radius:9px;background:rgba(18,26,34,.6);min-width:0}
+.sleepbar.night{border-color:rgba(223,162,63,.48);background:linear-gradient(180deg,rgba(223,162,63,.13),rgba(223,162,63,.035))}
+.sleepbar .sb-row{display:flex;align-items:center;gap:7px;min-width:0}
+.sleepbar .sb-i{flex:0 0 auto;font-size:12.5px;line-height:1}
+.sleepbar .sb-t{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#dde3db;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sleepbar.night .sb-t{color:#f2dcb6}
+.sleepbar .sb-row.cond .sb-t{color:#f0c6b6}
+.sleepbar .sb-a{flex:0 0 auto;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 7px;letter-spacing:.01em;background:var(--amber);color:#150f06}
+.sleepbar .sb-a[hidden]{display:none}
+
 /* ---------- 지금 할 일 한 줄 ---------- */
 .nowhint{align-self:stretch;display:flex;align-items:center;gap:7px;margin:8px 12px 0;padding:7px 9px 7px 10px;border:1px solid rgba(223,162,63,.3);border-radius:9px;background:rgba(223,162,63,.055);text-align:left;min-width:0;transition:background .15s,border-color .15s}
 .nowhint:active{background:rgba(223,162,63,.13)}
@@ -570,6 +581,17 @@ img{display:block;max-width:100%}
       </span>
       <span class="gbar"><b id="goalSurviveBar"></b></span>
     </button>
+    <div class="sleepbar" id="sleepBar" hidden>
+      <div class="sb-row" id="sbSleepRow" hidden>
+        <span class="sb-i" id="sbSleepIcon">🌙</span>
+        <span class="sb-t" id="sbSleepText"></span>
+        <button class="sb-a" id="sbSleepBtn" type="button" hidden>잠을 잔다</button>
+      </div>
+      <div class="sb-row cond" id="sbCondRow" hidden>
+        <span class="sb-i" id="sbCondIcon">💤</span>
+        <span class="sb-t" id="sbCondText"></span>
+      </div>
+    </div>
   </div>
 
   <div class="col-b">
@@ -577,7 +599,7 @@ img{display:block;max-width:100%}
       <div class="gd-top"><span class="gd-tt">🧟 처음이라면 — 3줄이면 충분해</span><button class="gd-x" id="guideClose" type="button" aria-label="안내 닫기">✕</button></div>
       <ol class="gd-list">
         <li><b>목표</b><span><em>30일 버티기</em>, 또는 <em>무전기 조립</em>(부품 5개)으로 탈출</span></li>
-        <li><b>하루</b><span><em>9턴(오전·오후·밤 각 3턴)</em> · 낮엔 밖에서 <em>수색</em>, 밤엔 은신처에서 <em>방벽 수리·제작·휴식</em></span></li>
+        <li><b>하루</b><span><em>9턴(오전·오후·밤 각 3턴)</em> · 낮엔 밖에서 <em>수색</em>, 9턴을 쓰면 <em>은신처에서 잠을 자야</em> 다음 날이 열린다</span></li>
         <li><b>주의</b><span><em>소음</em>이 높으면 밤에 습격이 온다 · <em>감염 100%</em> 또는 <em>체력 0</em>이면 끝</span></li>
       </ol>
       <button class="gd-ok" id="guideOk" type="button">알겠어, 시작할게</button>
@@ -724,6 +746,14 @@ const TURN_DRAIN=0.6;
 /* ---------- 생존 목표 30일 ----------
    버티기 목표. 무전기 조립 탈출은 이 날짜를 기다리지 않고 언제든 가능하다. */
 const SURVIVE_DAYS=30;
+
+/* ---------- 취침 — 하루를 닫는 것 ----------
+   9턴을 다 쓰면 자동으로 다음 날이 아니라 '잠이 필요하다'가 된다.
+   은신처에서 잠을 자야 다음 날이 열리고, 그 밤에 무슨 일이 있었는지가 판정된다.
+   침대·방벽·전기 바리케이트·경비가 좋을수록 나쁜 밤이 줄고,
+   나쁜 밤은 다음 날 지장(수면 부족·경계 피로)을 남긴다. 잘 자면 회복된다. */
+const BED_MAX=3;
+const OVERTIME_HP=1.4;   /* 밤을 새운 턴마다 더 잃는 체력 */
 
 /* ---------- 3단계 페이싱 ----------
    1~5일 적응 · 6~18일 압박 · 19~30일 위기.
@@ -997,9 +1027,12 @@ const FACILITIES={
   tower:{n:'방어탑',max:2,cat:'방어',desc:'드럼통과 철판으로 만든 감시탑. 습격을 먼저 본다.',
     cost:function(l){return {plate:2,nail:l===1?3:4}}, eff:function(l){return '습격 압박 -'+(6*l)+' · 웨이브마다 자동 방어 '+(4*l)+' · 우회 차단'}},
   quarters:{n:'침실',max:2,cat:'생활',desc:'판자를 세워 만든 잠자리. 사람이 누울 자리가 늘어난다.',
-    cost:function(l){return {cloth:2,food:2}}, eff:function(l){return '동료 최대 '+(3+l)+'명 · 매일 신뢰 +'+l}}
+    cost:function(l){return {cloth:2,food:2}}, eff:function(l){return '동료 최대 '+(3+l)+'명 · 매일 신뢰 +'+l}},
+  bed:{n:'간이 침대',max:BED_MAX,cat:'생활',desc:'짚과 천을 겹쳐 바닥에서 띄운 잠자리. 밤의 한기와 악몽을 막아 준다.',
+    cost:function(l){return l===1?{cloth:2,tape:1}:(l===2?{cloth:3,tape:2}:{cloth:3,plate:1,tape:2})},
+    eff:function(l){return '수면 회복 +'+(18+l*7)+' · 한기·악몽·잠깬 소음 -'+(l*24)+'%'}}
 };
-const FAC_ORDER=['garden','rainbarrel','infirmary','workbench','tower','quarters'];
+const FAC_ORDER=['garden','rainbarrel','infirmary','workbench','tower','quarters','bed'];
 function facLevel(k){return (S.facilities&&S.facilities[k])||0}
 function maxComps(){return 3+facLevel('quarters')}
 function facCost(k){
@@ -1035,6 +1068,245 @@ function buildFacility(k){
     '손이 굳은 채로 밤을 새워 고정했다. 아침에 보니 쓸 만하다.',
     '동료들이 번갈아 재료를 건넸다. 끝나고 나서 아무도 말하지 않았다.']));
   endTurn(1);
+  return true;
+}
+
+/* ============================================================
+   취침 · 야간 이벤트
+   9턴을 다 쓰면 S.needSleep이 서고, 은신처에서 잠을 자야 다음 날이 열린다.
+   그 밤에 설비·방벽·경비·소음이 밤의 질을 정하고, 나쁜 밤은 다음 날 지장을 남긴다.
+   ============================================================ */
+function bedLv(){return facLevel('bed')}
+function barRatio(){return clamp(S.barricade/Math.max(1,S.barricadeMax),0,1)}
+/* 경비 점수 — 경비 동료 · 경비 세우기 · 방어탑이 밤을 지킨다 */
+function guardScore(bonus){
+  let g=roleEff('guard')*1.5+facLevel('tower')*0.7+(S.watch?1.6:0)+(bonus||0);
+  if(compHas('sfs'))g+=0.5*compEff('sfs');
+  return Math.round(g*100)/100;
+}
+
+/* 다음 날의 지장 — 하루동안 몸에 붙는다. atk는 공격 배수, fatigue는 수색 피로 추가. */
+function setDebuff(d){
+  if(!d){S.debuff=null;return null;}
+  S.debuff={k:d.k,n:d.n,good:!!d.good,days:d.days||1,
+    atk:(typeof d.atk==='number')?d.atk:1,fatigue:d.fatigue||0,hint:d.hint||''};
+  return S.debuff;
+}
+function debuffAtk(){return (S.debuff&&typeof S.debuff.atk==='number')?S.debuff.atk:1}
+function debuffFatigue(){return S.debuff?(S.debuff.fatigue||0):0}
+
+/* 야간 이벤트의 무게 — 설비가 좋을수록 나쁜 밤의 무게가 줄어든다 */
+function nightWeights(o){
+  const bed=bedLv(),bar=barRatio(),ew=Number(S.ewall)||0;
+  const guard=guardScore((o&&o.watch&&!S.watch)?1.6:0);
+  const noise=clamp(S.noise,0,100)/100;
+  const injured=(S.comps||[]).some(function(k){return condOf(k).inj>0})?0.8:0;
+  const w={};
+  w.peaceful=Math.max(0.2,1.6+bed*1.5+bar*3.2+guard*0.7+ew*0.5);
+  w.cold=Math.max(0.05,(S.weather==='cold'?2.6:0.9)*(1-0.24*bed));
+  w.nightmare=Math.max(0.05,(1+(S.infection>25?1.4:0)+injured)*(1-0.2*bed));
+  w.prowl=Math.max(0.05,(1.5+noise*3.4)*(1-0.55*bar)*(1-0.16*guard)*(1-0.18*ew));
+  w.breach=Math.max(0.05,(1.0+noise*2.8)*(1-0.7*bar)*(1-0.2*guard)*(1-0.22*ew));
+  w.wake=Math.max(0.05,(0.8+noise*1.6)*(1-0.14*bed)*(1-0.1*guard));
+  return w;
+}
+function nightTotal(o){const w=nightWeights(o);return Object.keys(w).reduce(function(a,k){return a+w[k]},0)}
+/* 나쁜 밤(한기·악몽·배회·침입·잠깬 소음)이 올 확률 % */
+function nightRisk(o){const w=nightWeights(o);const t=nightTotal(o);return Math.round((t-w.peaceful)/Math.max(0.001,t)*100)}
+let NIGHT_FORCE=null;
+function forceNight(k){NIGHT_FORCE=k||null;return NIGHT_FORCE}
+function pickNightEvent(){
+  if(NIGHT_FORCE){const f=NIGHT_FORCE;NIGHT_FORCE=null;return NIGHT_EVENTS[f]?f:'peaceful';}
+  const w=nightWeights(),t=nightTotal();
+  let r=R()*t;
+  const order=['peaceful','cold','nightmare','prowl','breach','wake'];
+  for(let i=0;i<order.length;i++){r-=w[order[i]];if(r<=0)return order[i];}
+  return 'peaceful';
+}
+const NIGHT_EVENTS={
+  peaceful:{k:'peaceful',n:'안온한 숙면',tone:'good',
+    line:'아무것도 문을 두드리지 않았다. 잠이 얕게 들었다가 깊이 가라앉았다.',
+    run:function(){
+      const bonus=3+bedLv()*3+(guardScore()>=1?2:0);
+      logEntry('good','푹 잤다 — 체력 +'+bonus+'. 눈을 떴을 때 머리가 맑다.',apply({hp:bonus}));
+      setDebuff({k:'rested',n:'푹 잔 몸',good:true,days:1,atk:1.06,fatigue:0,hint:'공격 +6% · 수색 피로 늘지 않음'});
+    }},
+  cold:{k:'cold',n:'한기',tone:'warn',
+    line:'새벽에 이를 갈았다. 발끝이 얼음처럼 굳어 잠이 자꾸 끊겼다.',
+    run:function(){
+      const bed=bedLv();
+      const dmg=Math.max(1,7-bed*2);
+      logEntry('warn','한기에 잠을 설쳤다 — 체력 -'+dmg+'.',apply({hp:-dmg}));
+      if(bed>=2)narr('짚과 담요가 몸을 덮었다 — 한기는 절반쯤 막혔다.');
+      setDebuff({k:'sleepy',n:'수면 부족',days:1,atk:0.9,fatigue:1,hint:'수색 피로 +1 · 공격 -10%'});
+    }},
+  nightmare:{k:'nightmare',n:'악몽',tone:'warn',
+    line:'누가 문을 두드리는 꿈이었다. 깨어 보니 문은 조용했고, 손이 떨리고 있었다.',
+    run:function(){
+      const dmg=Math.max(1,5-bedLv());
+      logEntry('warn','악몽에 쫓겼다 — 체력 -'+dmg+', 잠이 얕았다.',apply({hp:-dmg}));
+      if(S.comps.length&&chance(0.35)){
+        const k=pick(S.comps),c=condOf(k);
+        c.trust=clamp(c.trust+3);
+        narr(COMPS[k].n+'이(가) 물잔을 건넸다. 아무 말 없이 옆에 앉아 있었다.');
+      }
+      setDebuff({k:'nightmare',n:'악몽의 잔상',days:1,atk:0.92,fatigue:1,hint:'수색 피로 +1 · 공격 -8%'});
+    }},
+  prowl:{k:'prowl',n:'야간 배회',tone:'warn',
+    line:'계단 아래에서 발소리가 새벽까지 오갔다. 문고리를 한 번 돌려 보고 다시 내려갔다.',
+    run:function(){
+      const bar=barRatio(),guard=guardScore(),ew=Number(S.ewall)||0;
+      const raw=rnd(7,13)+(S.day>=15?4:0);
+      const dmg=Math.max(1,raw-Math.round(raw*(0.2+0.5*bar))-Math.round(guard*3)-ew*2);
+      logEntry('warn','밖에서 바리케이드가 밀렸다 — 방벽 -'+dmg+', 소음 +4.',apply({barricade:-dmg,noise:4}));
+      if(guard>0)narr('경비가 불을 낮추고 문 앞에 섰다 — 발소리가 물러갔다.');
+      if(guard<0.6&&chance(0.45)){
+        const keys=Object.keys(S.inv).filter(function(k){return S.inv[k]>0&&ITEMS[k]&&ITEMS[k].k!=='clue'});
+        if(keys.length){
+          const it=pick(keys),nn=Math.min(S.inv[it],1);
+          addItem(it,-nn);
+          hit('아침에 보니 '+itemName(it)+' '+nn+'개가 없어졌다. 문틈에 손자국이 남아 있다.');
+        }
+      }
+      if(guard>0)setDebuff({k:'watch',n:'경계 피로',days:1,atk:0.96,fatigue:0,hint:'공격 -4% · 밤새 긴장했다'});
+      else setDebuff({k:'sleepy',n:'수면 부족',days:1,atk:0.92,fatigue:1,hint:'수색 피로 +1 · 공격 -8%'});
+    }},
+  breach:{k:'breach',n:'울타리 침입',tone:'bad',
+    line:'난간 너머에서 손이 올라왔다. 문이 안쪽으로 꺾이는 소리에 모두가 일어났다.',
+    run:function(){
+      const bar=barRatio(),guard=guardScore(),ew=Number(S.ewall)||0;
+      const raw=rnd(24,38)+Math.round(S.day*0.7);
+      const dmg=Math.max(3,raw-Math.round(12+16*bar)-ew*4-Math.round(guard*5));
+      const hpD=Math.max(1,Math.round(rnd(7,14)-guard*3-ew*2));
+      hit('무리를 밀어냈지만 값이 들었다 — 방벽 -'+dmg+', 체력 -'+hpD+'.',apply({barricade:-dmg,hp:-hpD,infection:rnd(1,5)}));
+      if(ew)narr('전기 바리케이트(Lv.'+ew+')가 파열음을 토하며 손을 튕겨 냈다. 그래도 문은 열렸다.');
+      if(S.comps.length&&chance(0.45))injureComp(pick(S.comps),22,'무너진 틈을 막다가 쓸렸다.');
+      setDebuff({k:'watch',n:'경계 피로',days:1,atk:0.95,fatigue:1,hint:'수색 피로 +1 · 공격 -5%'});
+    }},
+  wake:{k:'wake',n:'잠깬 소음',tone:'warn',
+    line:'멀리서 유리가 깨지는 소리에 눈이 떠졌다. 다시 잠들기까지 오래 걸렸다.',
+    run:function(){
+      const dmg=Math.max(0,3-bedLv());
+      logEntry('warn','한 번 깨고 나니 잠이 얕아졌다'+(dmg?' — 체력 -'+dmg:'')+'.',apply({hp:-dmg,noise:5}));
+      if(chance(0.4))setDebuff({k:'sleepy',n:'수면 부족',days:1,atk:0.94,fatigue:1,hint:'수색 피로 +1 · 공격 -6%'});
+      else setDebuff(null);
+    }}
+};
+
+/* 밤 하나를 통째로 판정한다 */
+function resolveNight(){
+  const key=pickNightEvent();
+  const ev=NIGHT_EVENTS[key]||NIGHT_EVENTS.peaceful;
+  S.sleep={k:key,n:ev.n,day:S.day,risk:nightRisk(),bed:bedLv(),guard:guardScore()};
+  S.nightSrc={k:key,n:ev.n};
+  story('밤 — '+ev.line);
+  ev.run();
+  return S.sleep;
+}
+
+/* 잠에서 깰 때 회복되는 양 — 침대가 좋을수록 크고, 혼자 경비를 서면 잠이 얕아진다 */
+function sleepGain(){
+  let hp=18+bedLv()*7;
+  if(S.weather==='cold')hp+=6+2*facLevel('quarters');
+  if(S.watch&&roleCount('guard')<=0)hp-=6;
+  return hp;
+}
+
+/* 밤을 새우는 턴 — 다음 날은 열리지 않고 몸과 위험만 오른다 */
+function nightOvertime(){
+  const n=(S.overtime||1);
+  const out=S.zone!=='shelter';
+  const hpL=Math.max(1,Math.round((OVERTIME_HP+n*0.5)*(out?1.4:1)*(D().hpMul||1)));
+  S.hp=clamp(S.hp-hpL);
+  S.water=clamp(S.water-1.4);
+  S.food=clamp(S.food-1);
+  S.noise=clamp(S.noise+3);
+  traceEvent('kipsleep','잠을 미룬 밤',{hpLoss:hpL});
+  if(n===1)warn('잠을 미뤘다 — 밤이 길어질수록 몸이 먼저 지친다. 은신처에서 자야 다음 날이 열린다.');
+  else if(n%3===0)warn('밤샘 '+n+'턴 — 손이 떨리고 눈이 따갑다. 체력 -'+hpL+'.');
+  if(S.zone!=='shelter')S.fatigue[S.zone]=(S.fatigue[S.zone]||0)+1;
+  if(chance(Math.min(0.6,0.12+n*0.1+(out?0.08:0))))spawnEnc(S.zone);
+  else if(out)narr('어둠 속에서 무언가 방향을 바꾸는 소리가 들린다.');
+  if(S.hp<=0)endGame('lastStand');
+}
+
+function markNeedSleep(){
+  if(S.needSleep)return;
+  S.needSleep=true;S.overtime=0;
+  story('해가 진 지 오래다. 눈꺼풀이 무겁다.');
+  warn('9턴을 다 썼다 — 은신처로 돌아가 잠을 자야 DAY '+(S.day+1)+'이 열린다.');
+  if(S.zone==='shelter')sys('자기 전에 침대를 올리거나 경비를 세우면 밤이 조용해진다. 지금 야간 위험 '+nightRisk()+'% — [잠을 잔다]로 다음 날로 넘어간다.');
+  else sys('밖에서 밤을 새우면 체력·수분이 줄고 좀비와 마주칠 위험이 커진다 — 지도에서 은신처로 돌아가라.');
+  render();
+}
+
+/* 경비 세우기 — 자기 전 밤을 지키는 준비 */
+function doWatch(){
+  if(S.zone!=='shelter'){sys('경비는 은신처에서만 설 수 있다.');endTurn(0);return false;}
+  if(S.watch){sys('오늘 밤은 이미 경비가 서 있다.');endTurn(0);return false;}
+  const before=nightRisk();
+  S.watch=true;
+  const guards=roleCount('guard');
+  if(guards){
+    good((guards>1?guards+'명이':'')+' 경비를 섰다 — 난간과 계단 입구에 눈이 붙었다.');
+    trustAll(1);
+  }else if(S.comps.length){
+    good('동료들과 교대해 경비를 섰다 — 혼자 서는 것보다 낫다.');
+  }else{
+    good('혼자 경비를 섰다 — 문 앞에 앉아 밤을 지킨다. 잠은 얕아진다.');
+  }
+  apply({noise:-4});
+  sys('야간 위험 '+before+'% → '+nightRisk()+'%. 침대·방벽을 더 올리면 더 내려간다.');
+  if(S.needSleep)sys('이제 잠을 자면 다음 날이 열린다.');
+  render();save();
+  return true;
+}
+
+/* 잠 — 은신처에서만. 밤 판정 → 수면 회복 → 다음 날 */
+function sleepNight(){
+  if(S.ending)return false;
+  if(S.zone!=='shelter'){
+    narr('여기서 눈을 붙이면 다시 못 뜨다. 은신처의 문이 그립다.');
+    sys('잠은 은신처에서만 잘 수 있다 — 밖에서 밤을 새우면 몸과 위험만 커진다.');
+    endTurn(0);
+    return false;
+  }
+  if(S.raid){sys('습격 중에는 잠들 수 없다 — 문을 지켜야 한다.');endTurn(0);return false;}
+  if(S.enc){sys('눈앞의 좀비를 먼저 처리해야 잠들 수 있다.');endTurn(0);return false;}
+  /* 어제의 지장은 하룻밤이 지나면 옅어진다 */
+  if(S.debuff){S.debuff.days=(S.debuff.days||1)-1;if(S.debuff.days<=0)S.debuff=null;}
+  /* 밤 습격이 오면 먼저 막는다 — 끝나면 다시 잠자리로 돌아온다 */
+  if(maybeRaid()){
+    S.raidFrom='sleep';
+    const om=raidOmen();S.omen=om;
+    startRaid(om?om.pattern:null);
+    render();save();
+    return false;
+  }
+  const rec=resolveNight();
+  narr(pick([
+    '판자 위에 몸을 눕혔다. 천장이 천천히 흔들린다. 잠이 얕게, 아주 얕게 내려앉는다.',
+    '짚을 고르고 담요를 끌어당겼다. 문밖의 소리가 점점 멀어진다.',
+    '불을 낮추고 옆으로 누웠다. 누군가 숨소리를 고르는 소리만 들린다.'
+  ]));
+  if(S.weather==='cold'&&!facLevel('quarters'))sys('한파다 — 침실을 지으면 밤에 체력을 덜 잃는다.');
+  const gain=sleepGain();
+  if(S.watch&&roleCount('guard')<=0)narr('혼자 경비를 섰다 — 한쪽 귀는 계단을 향한 채로 잠이 얕았다.');
+  logEntry('good','DAY '+S.day+'의 밤을 넘겼다.',apply({hp:gain,noise:-25,food:-6,water:-6,infection:-8}));
+  if(bedLv())narr('간이 침대 Lv.'+bedLv()+' — 몸이 바닥에 닿지 않는다. 잠이 조금 더 길게 이어졌다.');
+  if(rec&&(rec.k==='prowl'||rec.k==='breach'))narr('아침에 방벽을 두드려 보니 판자가 헐거워져 있다.');
+  if(compHas('medic'))apply({hp:8,infection:-6});
+  if(compHas('doctor'))apply({hp:10,infection:-8});
+  if(compHas('vet'))apply({hp:5,infection:-6});
+  if(facLevel('infirmary'))apply({hp:3*facLevel('infirmary'),infection:-2*facLevel('infirmary')});
+  if(S.signal>0){
+    S.signal--;
+    if(S.signal<=0){finishRescue();return true;}
+    sys('로터 소리가 조금씩 가까워진다 — 구조 신호 뒤 '+S.signal+'번째 밤이다.');
+  }
+  S.needSleep=false;S.overtime=0;S.watch=false;
+  newDay();
+  save();
   return true;
 }
 
@@ -1266,6 +1538,7 @@ const S={
   event:null,evHist:[],evCool:0,evCount:0,
   weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
   ewall:0,amp:false,
+  needSleep:false,overtime:0,watch:false,sleep:null,debuff:null,nightSrc:null,
   diff:'normal',seed:0,seedCode:'',craftWeapon:0,harvest:0,escaped:0,guideSeen:false
 };
 
@@ -1302,6 +1575,7 @@ function sourceNow(){
     const d=EVENTS.find(function(x){return x.id===S.event.id});
     return {src:'event:'+S.event.id,label:(d?d.n:'사건')+' 대응'};
   }
+  if(S.nightSrc)return {src:'night:'+S.nightSrc.k,label:'밤 — '+S.nightSrc.n};
   if(S.food<=0)return {src:'hunger',label:'굶주림'};
   if(S.water<=0)return {src:'thirst',label:'탈수'};
   return {src:'env',label:'환경 — 날씨와 피로'};
@@ -1341,7 +1615,8 @@ function save(){
       radio:S.radio,signal:S.signal,fatigue:S.fatigue,ending:S.ending,started:S.started,
       weather:S.weather,secretCall:!!S.secretCall,raid:S.raid,enc:S.enc,
       diff:S.diff,seed:S.seed,seedCode:S.seedCode,ewall:Number(S.ewall)||0,amp:!!S.amp,
-      craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,lastCause:S.lastCause||null,replayRun:!!S.replayRun,escape:S.escaped||0,guideSeen:!!S.guideSeen
+      craftWeapon:S.craftWeapon||0,harvest:S.harvest||0,lastCause:S.lastCause||null,replayRun:!!S.replayRun,escape:S.escaped||0,guideSeen:!!S.guideSeen,
+      needSleep:!!S.needSleep,overtime:S.overtime||0,watch:!!S.watch,sleep:S.sleep||null,debuff:S.debuff||null
     }));
     localStorage.setItem('zs.bag',JSON.stringify({inv:S.inv,weapon:S.weapon,armor:S.armor}));
     localStorage.setItem('zs.base',JSON.stringify({facilities:S.facilities,dur:S.dur}));
@@ -1401,6 +1676,12 @@ function migrate(){
   if(!('lastCause' in S))S.lastCause=null;
   if(!('infSrc' in S))S.infSrc=null;
   if(typeof S.replayRun!=='boolean')S.replayRun=true;
+  if(typeof S.needSleep!=='boolean')S.needSleep=false;
+  if(typeof S.overtime!=='number'||isNaN(S.overtime))S.overtime=0;
+  if(typeof S.watch!=='boolean')S.watch=false;
+  if(!('sleep' in S)||(S.sleep&&typeof S.sleep!=='object'))S.sleep=null;
+  if(!('debuff' in S)||(S.debuff&&typeof S.debuff!=='object'))S.debuff=null;
+  if(!('nightSrc' in S))S.nightSrc=null;
   if(S.enc&&(typeof S.enc!=='object'||!Array.isArray(S.enc.list)||!S.enc.list.length))S.enc=null;
   if(S.raid&&typeof S.raid!=='object')S.raid=null;
   (S.comps||[]).forEach(k=>condOf(k));
@@ -1556,6 +1837,14 @@ function act(raw){
     logEntry('cmd',text,null,'무전');
     doSecret();render();save();return;
   }
+  if(/(간이\s*)?침대.{0,8}(만들|만든|제작|올려|올린|업그레이드|업글|높여|보강|짓|설치)/.test(text)){
+    logEntry('cmd',text,null,'거점');
+    buildFacility('bed');render();save();return;
+  }
+  if(/(경비|당직|불침번|보초)/.test(text)){
+    logEntry('cmd',text,null,'거점');
+    doWatch();render();save();return;
+  }
   if(/(시설|텃밭|빗물\s*저장|의무실|작업대|방어탑|침실).{0,6}(짓|건설|만들|올려|보강)/.test(text)||/거점\s*(공사|건설|확장)/.test(text)){
     logEntry('cmd',text,null,'거점');
     const k=FAC_ORDER.find(function(x){return text.indexOf(FACILITIES[x].n)>=0});
@@ -1656,7 +1945,7 @@ function doSearch(){
   if(lootShow)good('전리품: '+Object.keys(lootShow).map(k=>itemName(k)+' ×'+lootShow[k]).join(', '));
   else if(!scene.items&&!scene.enc&&!scene.noise)narr('손에 잡히는 건 없었다. 발소리만 복도에 남는다.');
   // fatigue & extra loot (탐색 역할 동료가 길을 짚어 준다)
-  S.fatigue[S.zone]=f+1+(weatherMods().fatigueExtra||0);
+  S.fatigue[S.zone]=f+1+(weatherMods().fatigueExtra||0)+debuffFatigue();
   const scouts=roleEff('scout');
   const oiled=struggle()?0.7:1;
   const neighborBonus=(compHas('neighbor')&&S.zone==='residential')?0.15:0;
@@ -1788,6 +2077,8 @@ function doAttack(text){
     dmg=Math.max(2,Math.round(dmg*0.35));
     narr('\uB2EC\uB9AC\uB294 \uAC10\uC5FC\uC790\uB294 \uB9DE\uAE30 \uC9C1\uC804 \uBAB8\uC744 \uBE44\uB838\uB2E4. \uC2A4\uCE58\uB294 \uD0C0\uACA9\uB9CC \uB4E4\uC5B4\uAC04\uB2E4.');
   }
+  /* 수면 부족·경계 피로가 붙은 날은 손이 조금 둔하다 */
+  if(debuffAtk()!==1)dmg=Math.max(1,Math.round(dmg*debuffAtk()));
   t.hp-=dmg;
   if(shocked&&t.hp>0)t.stunned=true;
   if(compHas('firefighter'))note+=' 오세라가 옆에서 각을 잡아준다.';
@@ -2264,28 +2555,11 @@ function doTalk(text){
 function doRest(){
   if(S.zone!=='shelter'){
     narr('여기서 눈을 붙이면 다시 못 뜬다. 은신처의 문이 그립다.');
-    sys('휴식은 은신처에서만 가능하다.');
+    sys('잠은 은신처에서만 잘 수 있다 — 지도에서 은신처로 돌아가라.');
+    if(S.needSleep)sys('밖에서 밤을 새우면 체력·수분이 줄고 좀비와 마주칠 위험이 커진다.');
     endTurn(0);return;
   }
-  narr('판자 위에 몸을 눕혔다. 천장이 천천히 흔들린다. 잠이 얕게, 아주 얕게 내려앉는다.');
-  const warm=(S.weather==='cold')?(6+2*facLevel('quarters')):0;
-  if(warm)narr('드럼통에 장작을 더 넣고 문틈을 천으로 막았다. 한파는 실내에서만 견딜 수 있다.');
-  if(S.weather==='cold'&&!facLevel('quarters'))sys('한파다 — 침실을 지으면 밤에 체력을 덜 잃는다.');
-  logEntry('good','하루를 넘겼다.',apply({hp:22+warm,noise:-25,food:-6,water:-6,infection:-8}));
-  if(compHas('medic'))apply({hp:8,infection:-6});
-  if(compHas('doctor'))apply({hp:10,infection:-8});
-  if(compHas('vet'))apply({hp:5,infection:-6});
-  if(facLevel('infirmary'))apply({hp:3*facLevel('infirmary'),infection:-2*facLevel('infirmary')});
-  if(maybeRaid()){
-    S.raidFrom='rest';
-    const om=raidOmen();
-    S.omen=om;
-    startRaid(om?om.pattern:null);
-    render();save();
-    return;
-  }
-  S.turn=TURNS_PER_DAY-1;
-  endTurn(1);
+  sleepNight();
 }
 
 function doTravel(zone,text){
@@ -2915,7 +3189,14 @@ function endTurn(steps=1){
   const d=D();
   for(let i=0;i<steps;i++){
     if(S.ending)return;
-    S.turn++;
+    if(S.needSleep){
+      /* 잠을 미루고 밤을 새우는 턴 — 다음 날은 안 열리고 몸과 위험만 상한다 */
+      S.overtime=(S.overtime||0)+1;
+      nightOvertime();
+      if(S.ending)return;
+    }else{
+      S.turn++;
+    }
     const wm=weatherMods();
     S.food=clamp(S.food-TURN_DRAIN-(wm.foodDrain||0)-(d.drainFood||0));
     if(S.food<=0){
@@ -2957,8 +3238,8 @@ function endTurn(steps=1){
       else if(S.signal===1)sys('로터 소리가 가까워진다. 옥상이다. 아직 버틸 수 있다.');
     }
     render();
-    if(S.turn===NIGHT_AT){nightfall();if(S.ending)return;}
-    if(S.turn>=TURNS_PER_DAY){newDay();if(S.ending)return;}
+    if(!S.needSleep&&S.turn===NIGHT_AT){nightfall();if(S.ending)return;}
+    if(!S.needSleep&&S.turn>=TURNS_PER_DAY){markNeedSleep();}
   }
   if(!S.ending&&!S.raid&&!S.enc&&!S.event)maybeEvent('action');
   save();
@@ -3090,6 +3371,7 @@ function raidAct(text){
     if(w.ammo&&have('ammo')<=0){dmg=10;narr('총은 비었고, 개머리판으로 때운다.');}
     else if(w.ammo)addItem('ammo',-1);
     gain=Math.round(8+dmg*0.42);
+    if(debuffAtk()!==1)gain=Math.max(4,Math.round(gain*debuffAtk()));
     if(S.weapon&&ITEMS[S.weapon]&&ITEMS[S.weapon].shock)gain+=6+(compHas('electrician')?4:0);
     apply({noise:w.noise});
     if(S.weapon)wearGear('weapon',1);
@@ -3206,9 +3488,9 @@ function resolveRaid(){
   }
   S.signal=S.signal>0?Math.max(1,S.signal):0;
   checkDeath();
-  const fromRest=S.raidFrom==='rest';
+  const fromSleep=S.raidFrom==='sleep'||S.raidFrom==='rest';
   S.raidFrom=null;
-  if(fromRest&&!S.ending){S.turn=TURNS_PER_DAY-1;endTurn(1);return;}
+  if(fromSleep&&!S.ending){sleepNight();return;}
   render();save();
 }
 
@@ -3252,6 +3534,7 @@ function crewDawn(fed){
 
 function newDay(){
   S.day++;S.turn=0;
+  S.needSleep=false;S.overtime=0;S.watch=false;S.nightSrc=null;
   const w=rollWeather();
   setWeather(w);
   const wm=weatherMods();
@@ -3341,6 +3624,8 @@ function narratorMorning(){
   const hurt=(S.comps||[]).filter(k=>condOf(k).inj>0);
   if(hurt.length)bits.push(COMPS[hurt[0]].n+'의 상처가 덮였다.');
   if(S.infection>30)bits.push('손등의 핏줄이 검다.');
+  if(S.debuff&&!S.debuff.good)bits.push('몸이 무겁다 — '+S.debuff.n+'.');
+  else if(S.debuff&&S.debuff.good)bits.push('잠이 잘 들었다 — 몸이 가볍다.');
   sys(bits.join(' '));
 }
 
@@ -3617,7 +3902,7 @@ function renderCause(type){
 /* ---------------------- render ---------------------- */
 const IMG_CACHE={};
 function render(){
-  renderHero();renderGauges();renderGoals();renderNowHint();renderGuide();renderStatusBanner();renderEventCard();renderChips();renderRaid();
+  renderHero();renderGauges();renderGoals();renderNowHint();renderGuide();renderStatusBanner();renderEventCard();renderChips();renderRaid();renderSleepBar();
   if(sheetKind)renderSheetContent();
 }
 
@@ -3632,18 +3917,25 @@ function renderHero(){
     pre.onerror=()=>{img.src=z.img;img.style.opacity='1';};
     pre.src=z.img;
   }
-  const h=7+(S.turn%TURNS_PER_DAY)*2;
+  const tt=Math.min(TURNS_PER_DAY-1,S.turn);
+  const h=7+tt*2;
   const hh=String(h).padStart(2,'0')+':00';
   $('#dayTag').textContent='DAY '+String(S.day).padStart(2,'0')+' · '+hh;
-  $('#dayTag').title='하루는 9턴(오전 07~11시 · 오후 13~17시 · 밤 19~23시). 19:00(6턴째)부터 밤입니다.';
+  $('#dayTag').title='하루는 9턴(오전 07~11시 · 오후 13~17시 · 밤 19~23시). 9턴을 다 쓰면 은신처에서 잠을 자야 다음 날이 열린다.';
   const cTag=$('#clockTag');
   if(cTag){
-    const toNight=NIGHT_AT-S.turn;
-    const toNext=TURNS_PER_DAY-S.turn;
-    const isNight=toNight<=0;
-    cTag.className='tag clock'+(isNight?' night':'');
-    cTag.textContent=isNight?('밤 · 다음날 '+toNext+'턴'):('밤까지 '+toNight+'턴');
-    cTag.title='하루 9턴 중 '+(S.turn+1)+'턴째 ('+phase()+' '+hh+'). '+(isNight?('밤 '+toNext+'턴 후 다음 날 아침'):('밤(19:00)까지 '+toNight+'턴 남음'));
+    if(S.needSleep){
+      cTag.className='tag clock night';
+      cTag.textContent=(S.overtime?'밤넘김 +'+S.overtime:'취침 필요');
+      cTag.title='9턴을 다 썼다 — 은신처에서 잠을 자야 다음 날이 열린다.'+(S.overtime?' · 밤을 새운 '+S.overtime+'턴':'');
+    }else{
+      const toNight=NIGHT_AT-S.turn;
+      const toNext=TURNS_PER_DAY-S.turn;
+      const isNight=toNight<=0;
+      cTag.className='tag clock'+(isNight?' night':'');
+      cTag.textContent=isNight?('밤 · '+toNext+'턴 뒤 취침'):('밤까지 '+toNight+'턴');
+      cTag.title='하루 9턴 중 '+(S.turn+1)+'턴째 ('+phase()+' '+hh+'). '+(isNight?('밤 '+toNext+'턴을 쓰면 잠이 필요해진다'):('밤(19:00)까지 '+toNight+'턴 남음'));
+    }
   }
   const dTag=$('#diffTag');
   if(dTag){
@@ -3842,6 +4134,11 @@ function nowWhat(){
   }
   const w=statusWarning();
   if(w&&w.kind==='need')return {text:NEED_HINT[w.action]||shortHint(w.text),action:w.action,label:w.label,tone:'warn'};
+  /* 9턴을 다 썼다 — 잠을 자야 다음 날이 열린다 */
+  if(S.needSleep){
+    if(S.zone!=='shelter')return {text:'밤이 깊었다 — 은신처로 돌아가 잠을 자야 다음 날이 열린다'+(S.overtime?' (밤샘 '+S.overtime+'턴)':''),action:'은신처로 돌아간다',label:'귀환',tone:'warn'};
+    return {text:'잠을 자야 DAY '+(S.day+1)+'이 열린다 · 야간 위험 '+nightRisk()+'% — 자기 전에 침대·경비를 손봐도 된다',action:'잠을 잔다 (다음 날로)',label:'취침',tone:'warn'};
+  }
   if(w&&w.kind==='omen')return null;
   const atHome=S.zone==='shelter',night=phase()==='밤';
   const radioReq=RECIPES.find(r=>r.id==='radio').req;
@@ -3938,6 +4235,43 @@ function renderRaid(){
   const p=Math.min(100,Math.round(S.raid.push));
   $('#raidPct').textContent=p+'%';
   $('#raidFill').style.width=p+'%';
+}
+
+/* 취침 · 지장 바 — 잠이 필요할 때와 다음 날 지장을 한 줄로 보여 준다 */
+function renderSleepBar(){
+  const bar=$('#sleepBar');
+  if(!bar)return;
+  const d=S.debuff;
+  const showSleep=!!(S.needSleep&&!S.ending);
+  const showCond=!!(d&&!S.ending);
+  bar.hidden=!(showSleep||showCond);
+  if(bar.hidden)return;
+  bar.className='sleepbar'+(S.needSleep?' night':'');
+  const sr=$('#sbSleepRow');
+  if(sr){
+    sr.hidden=!showSleep;
+    if(showSleep){
+      const out=S.zone!=='shelter';
+      const tx=$('#sbSleepText');
+      if(tx)tx.textContent=out
+        ? ('밤이 깊었다 — 은신처로 돌아가 잠을 자야 다음 날이 열린다'+(S.overtime?' (밤샘 '+S.overtime+'턴)':''))
+        : ('잠을 자야 DAY '+String(S.day+1).padStart(2,'0')+'이 열린다 · 야간 위험 '+nightRisk()+'%'+(S.watch?' · 경비 중':''));
+      const ic=$('#sbSleepIcon');
+      if(ic)ic.textContent=out?'🌙':'🛏';
+      const b=$('#sbSleepBtn');
+      if(b){b.hidden=false;b.textContent=out?'은신처로':'잠을 잔다';}
+    }
+  }
+  const cr=$('#sbCondRow');
+  if(cr){
+    cr.hidden=!showCond;
+    if(showCond){
+      const tx=$('#sbCondText');
+      if(tx)tx.textContent='지장 — '+d.n+': '+(d.hint||'')+(d.good?' (좋은 아침)':'')+' · 다음 밤에 잘 자면 풀린다';
+      const ic=$('#sbCondIcon');
+      if(ic)ic.textContent=d.good?'✨':'💤';
+    }
+  }
 }
 
 function renderChips(){
@@ -4189,6 +4523,38 @@ function renderBag(b){
   }
 }
 
+/* 간이 침대 — 거점 시설이지만 제작 탭에서도 바로 올릴 수 있게 한 장 */
+function bedCard(){
+  const lv=bedLv(),mx=lv>=FACILITIES.bed.max;
+  const cost=mx?{}:facCost('bed');
+  const ok=!mx&&canBuild('bed')&&S.zone==='shelter';
+  const card=document.createElement('div');card.className='recipe'+(ok?' ok':'');
+  const top=document.createElement('div');top.className='rt';
+  top.innerHTML='<div><div class="rn">🛏 간이 침대'+(mx?' (Lv.3 최대)':' (Lv.'+(lv||0)+' → '+(lv+1)+')')+'</div>'+
+    '<div class="tagline">은신처 전용 · 거점 시설</div></div>';
+  card.appendChild(top);
+  const d=document.createElement('div');d.className='rd';
+  d.textContent=mx?'최대 단계 — 한기·악몽·잠깬 소음이 가장 적다.'
+    :('수면 회복 +'+(18+(lv+1)*7)+' · 침대가 오를수록 한기·악몽·잠깬 소음이 줄어든다.');
+  card.appendChild(d);
+  if(!mx){
+    const reqs=document.createElement('div');reqs.className='reqs';
+    Object.keys(cost).forEach(function(m){
+      const sp=document.createElement('b');
+      sp.textContent=itemName(m)+' '+have(m)+'/'+cost[m];
+      if(have(m)>=cost[m])sp.className='have';
+      reqs.appendChild(sp);
+    });
+    card.appendChild(reqs);
+  }
+  const btn=document.createElement('button');btn.className='mk';
+  btn.textContent=mx?'최대 단계':(S.zone!=='shelter'?'은신처에서만':(ok?(lv?'업그레이드':'제작한다'):'재료 부족'));
+  btn.disabled=!ok;
+  btn.addEventListener('click',function(){buildFacility('bed');renderSheetContent();});
+  card.appendChild(btn);
+  return card;
+}
+
 function renderCraft(b){
   b.innerHTML='';
   if(craftNotice){
@@ -4206,6 +4572,7 @@ function renderCraft(b){
     const rs=RECIPES.filter(r=>r.cat===cat);
     if(!rs.length)return;
     const t=document.createElement('div');t.className='sect-title';t.textContent=cat==='전용'?'전용 제작 — 직업 해금':cat;b.appendChild(t);
+    if(cat==='거점')b.appendChild(bedCard());
     rs.forEach(r=>{
       const needOk=needMet(r.need);
       const tierOk=!(r.tier===2&&facLevel('workbench')<1);
@@ -4370,6 +4737,34 @@ function renderBase(b){
     '<div><div class="k">무전 증폭기</div><div class="v">'+(S.amp?'연결됨':'없음')+'</div></div>';
   b.appendChild(now);
 
+  /* ---- 밤 방비 · 취침 ---- */
+  const nh=document.createElement('div');nh.className='sect-title';nh.textContent='밤 방비 · 취침';b.appendChild(nh);
+  const nb=document.createElement('div');nb.className='sheetnow';
+  nb.innerHTML='<div><div class="k">침대</div><div class="v">'+(bedLv()?'Lv.'+bedLv()+'/3':'없음')+'</div></div>'+
+    '<div><div class="k">방벽</div><div class="v">'+Math.round(barRatio()*100)+'%</div></div>'+
+    '<div><div class="k">전기 바리케이트</div><div class="v">'+(S.ewall?'Lv.'+(S.ewall===true?1:S.ewall):'없음')+'</div></div>'+
+    '<div><div class="k">경비</div><div class="v">'+(S.watch?'오늘 밤 섬':(roleCount('guard')?'동료 '+roleCount('guard')+'명':'없음'))+'</div></div>'+
+    '<div><div class="k">야간 위험</div><div class="v">'+nightRisk()+'%</div></div>'+
+    '<div><div class="k">지난밤</div><div class="v">'+(S.sleep?S.sleep.n:'—')+'</div></div>';
+  b.appendChild(nb);
+  if(S.debuff){
+    const db=document.createElement('div');
+    db.className='sheet-hint';
+    db.style.color=S.debuff.good?'#9de8b0':'#f4c6a2';
+    db.textContent='지금 지장 — '+S.debuff.n+' · '+(S.debuff.hint||'')+(S.debuff.good?'':' · 다음 밤에 잘 자면 풀린다.');
+    b.appendChild(db);
+  }
+  const nbh=document.createElement('p');nbh.className='sheet-hint';
+  nbh.textContent='잠을 자면 그 밤이 판정된다. 침대·방벽·전기 바리케이트·경비가 좋을수록 한기·악몽·배회·침입이 줄고, 나쁜 밤은 다음 날 지장(수면 부족·경계 피로)을 남긴다.';
+  b.appendChild(nbh);
+  if(!S.watch){
+    const wb=document.createElement('button');wb.className='go';wb.style.width='100%';wb.style.margin='2px 0 10px';
+    wb.textContent='경비를 세운다 (야간 위험 '+nightRisk()+'% → '+nightRisk({watch:true})+'%)';
+    wb.disabled=S.zone!=='shelter';
+    wb.addEventListener('click',function(){doWatch();renderSheetContent();});
+    b.appendChild(wb);
+  }
+
   const gh=document.createElement('div');gh.className='sect-title';gh.textContent='장비 · 단서';b.appendChild(gh);
   const gear=document.createElement('div');
   const wd=S.weapon?durOf('weapon'):null;
@@ -4477,7 +4872,7 @@ function renderHelp(b){
   first.className='rule';
   first.innerHTML='<h3>먼저 — 3줄 요약</h3>'+
     '<p><b>목표</b> — <b>'+SURVIVE_DAYS+'일 버티기</b>, 또는 <b>무전기 조립</b>(부품 5개)으로 구조 신호를 보내 탈출.</p>'+
-    '<p><b>하루</b> — 낮엔 밖에서 식량·물·부품·동료 수색, 밤엔 은신처에서 방벽 수리·제작·휴식.</p>'+
+    '<p><b>하루</b> — 낮엔 밖에서 식량·물·부품·동료 수색, 9턴을 쓰면 <b>은신처에서 잠을 자야</b> 다음 날이 열린다.</p>'+
     '<p><b>주의</b> — 소음이 높으면 밤에 습격이 온다. 감염 100% 또는 체력 0이면 끝.</p>';
   const gbtn=document.createElement('button');
   gbtn.type='button';gbtn.className='sbtn';gbtn.style.width='100%';gbtn.style.marginTop='8px';
@@ -4502,7 +4897,8 @@ function renderHelp(b){
     {h:'하루 — 9행동 (예전 6)',p:[
       '하루는 <b>오전 · 오후 · 밤</b> 세 구간, 구간마다 3번씩 <b>모두 9행동</b>이다(수색·제작·치료·방어·이동).',
       '낮은 6행동이다 — 구역을 옮기며 뒤져도 <b>하루 세 번은 수색</b>할 수 있다. 예전에는 두 번이었다.',
-      '음식·물은 턴당 0.6씩 줄어든다(하루 약 5~6). 하루가 길어진 만큼 턴당 소모를 낮춰, 하루 총 소모는 예전과 비슷하다.'
+      '음식·물은 턴당 0.6씩 줄어든다(하루 약 5~6). 하루가 길어진 만큼 턴당 소모를 낮춰, 하루 총 소모는 예전과 비슷하다.',
+      '9행동을 다 써도 다음 날은 저절로 오지 않는다 — <b>잠이 필요하다</b>가 되고, 은신처에서 잠을 자야 다음 날이 열린다(아래 <b>잠</b> 항목).'
     ]},
     {h:'세 구간의 페이싱 — 적응 · 압박 · 위기',p:[
       '<b>1~5일 적응</b> — 습격이 드물고(첫 밤은 거의 오지 않는다), 변종·잠복·군집은 나오지 않는다. 탐험·제작·동료를 익혀라.',
@@ -4607,6 +5003,13 @@ function renderHelp(b){
       '<b>텃밭</b> 매일 식량 · <b>빗물 저장고</b> 매일 생수(폭우엔 +2) · <b>의무실</b> 아침 체력·감염 회복, 부상 악화 완화.',
       '<b>작업대</b> 상위 제작(사제 방패·강화 크로우바)과 수리 효율, 재료 절약. <b>방어탑</b> 습격 압박 -6, 웨이브마다 자동 방어, 우회 차단. <b>침실</b> 동료 자리 +1, 매일 신뢰 +1.',
       '시설은 거점 탭에서 짓는다. 재료는 구역마다 다르다 — 씨앗(주택가·마트), 철판·못(공구상가·파출소), 천·소독약(병원·주택가).'
+    ]},
+    {h:'잠 — 하루를 닫는 것 (침대 · 방벽 · 경비)',p:[
+      '9행동을 다 쓰면 하단 시계가 <b>취침 필요</b>로 바뀌고 한 줄 안내가 잠을 가리킨다. 은신처에서 <b>잠을 잔다</b>를 눌러야 다음 날 아침이 열린다.',
+      '밖에서 밤을 새우면 턴마다 <b>체력·수분·포만감이 더 줄고</b> 좀비와 마주칠 위험이 커진다. 은신처 귀환 버튼(지도 · 지금 할 일)은 언제나 열려 있다.',
+      '잠을 자면 그 밤이 판정된다 — <b>안온한 숙면</b>이면 체력이 더 오르고 다음 날 <b>푹 잔 몸</b>(공격 +6%)이 되지만, <b>한기 · 악몽 · 야간 배회 · 울타리 침입</b>이면 방벽·물자가 상하거나 다음 날 <b>수면 부족 · 경계 피로</b>(수색 피로 +1 · 공격 -10%쯤)가 붙는다.',
+      '<b>간이 침대(Lv.1~3)</b>는 수면 회복을 늘리고 한기·악몽·잠깬 소음을 줄인다. <b>방벽</b>이 두껍고 <b>전기 바리케이트</b>를 올리고 <b>경비</b>를 세울수록 배회·침입 확률과 피해가 크게 줄어든다.',
+      '지장은 다음 날 하루 붙는다 — 위쪽 <b>지장 바</b>와 아침 로그에 표시되고, 다음 밤에 잘 자면 회복된다. 거점 탭의 <b>밤 방비</b>에서 지금 야간 위험 %를 확인하고 경비를 세울 수 있다.'
     ]},
     {h:'장비 내구도 — 쓰면 닳는다',p:[
       '무기는 공격할 때마다, 방어구는 피해를 받을 때마다 내구도가 1씩 줄어든다. 0이 되면 부서져 가방에서 사라진다.',
@@ -4878,6 +5281,25 @@ function suggestions(){
     a.push('도망친다');
     return a.slice(0,4);
   }
+  /* 9턴을 다 쓴 밤 — 잠이 먼저다. 은신처에 있으면 자기 전에 밤을 손볼 수 있다 */
+  if(S.needSleep){
+    const out=[];
+    if(S.zone!=='shelter'){
+      out.push('은신처로 돌아간다');
+      if(S.hp<=35&&have('bandage')>0)out.push('붕대로 치료한다');
+      if(S.water<=30&&have('water')>0)out.push('물을 마신다');
+      out.push('주변을 수색한다');
+      return out.slice(0,4);
+    }
+    out.push('잠을 잔다 (다음 날로)');
+    if(!S.watch)out.push('경비를 세운다');
+    if(canBuild('bed'))out.push(bedLv()?'간이 침대를 올린다':'간이 침대를 만든다');
+    if(S.barricade<S.barricadeMax-5)out.push('바리케이드를 수리한다');
+    if(S.hp<=40&&have('bandage')>0)out.push('붕대로 치료한다');
+    if(S.water<=30&&have('water')>0)out.push('물을 마신다');
+    if(S.food<=25&&have('food')>0)out.push('식량을 먹는다');
+    return out.slice(0,4);
+  }
   const urgent=[];
   if(S.food<=25&&have('food')>0)urgent.push('식량을 먹는다');
   if(S.hp<=40&&have('bandage')>0)urgent.push('붕대로 치료한다');
@@ -4922,6 +5344,7 @@ function intro(){
   story('3주 전, 도시는 조용해졌다. 지금은 사람보다 그 소리가 빠른 곳이다.');
   narr('옥상 철문에 빗장을 걸었다. 바리케이드는 어제보다 조금 약해져 있다.\n곱쇠가 바람에 울린다. 아래에서 무언가 소리를 낸다 — 낮게, 길게.');
   sys('위의 💡 지금 할 일을 따라가면 된다. 아래 버튼은 그때 고를 수 있는 행동이고, 자세한 규칙은 [규칙] 탭에 있다.');
+  sys('하루 9턴을 다 쓰면 은신처로 돌아가 잠을 자야 다음 날이 열린다. 잠잘 때 무슨 일이 있었는지가 다음 날 컨디션을 정한다.');
   sys('이번 판 — 난이도 '+D().n+', 시드 '+(S.seedCode||'—')+'. 같은 시드로 다시 시작하면 같은 밤이 열린다.');
 }
 
@@ -4937,6 +5360,7 @@ function resetState(){
     event:null,evHist:[],evCool:0,evCount:0,
     weather:'clear',facilities:{},dur:{weapon:null,armor:null},omen:null,secretCall:false,
     ewall:0,amp:false,
+    needSleep:false,overtime:0,watch:false,sleep:null,debuff:null,nightSrc:null,
     trace:[],lastCause:null,infSrc:null,
     craftWeapon:0,harvest:0,escaped:0,guideSeen:false
   });
@@ -5010,6 +5434,8 @@ function wire(){
   if(gX)gX.addEventListener('click',dismissGuide);
   const nh=$('#nowHint');
   if(nh)nh.addEventListener('click',()=>{if(nowAct)act(nowAct);else openSheet('help');});
+  const sb=$('#sbSleepBtn');
+  if(sb)sb.addEventListener('click',()=>{act(S.zone==='shelter'?'잠을 잔다 (다음 날로)':'은신처로 돌아간다');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 }
 
@@ -5035,6 +5461,10 @@ if(typeof document!=='undefined'&&document.getElementById('app')){
   boot();
 }
 window.__zs={S:S,act:act,parseIntent:parseIntent,craft:craft,spawnEnc:spawnEnc,startRaid:startRaid,raidAct:raidAct,
+  sleepNight:sleepNight,doWatch:doWatch,sleepGain:sleepGain,resolveNight:resolveNight,pickNightEvent:pickNightEvent,
+  nightWeights:nightWeights,nightRisk:nightRisk,nightTotal:nightTotal,forceNight:forceNight,NIGHT_EVENTS:NIGHT_EVENTS,
+  bedLv:bedLv,guardScore:guardScore,barRatio:barRatio,setDebuff:setDebuff,debuffAtk:debuffAtk,debuffFatigue:debuffFatigue,
+  markNeedSleep:markNeedSleep,nightOvertime:nightOvertime,bedCard:bedCard,renderSleepBar:renderSleepBar,
   suggestions:suggestions,doTravel:doTravel,doRest:doRest,render:render,endGame:endGame,resetState:resetState,
   setRole:setRole,roleOf:roleOf,roleCount:roleCount,threat:threat,goalState:goalState,statusWarning:statusWarning,
   raidChance:raidChance,renderTeam:renderTeam,save:save,load:load,COMPS:COMPS,ROLES:ROLES,EVENTS:EVENTS,
