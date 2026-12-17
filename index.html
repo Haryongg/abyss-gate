@@ -4600,7 +4600,7 @@ function usePotion(uid){
     toast(msg);
   }
   S.bag.splice(i,1);
-  saveRun(); if($('modal').classList.contains('open')) openBag(); render();
+  saveRun(); if(!$('modal').hidden) openBag(); render();
 }
 function beginStatReallocation(title){
  const pts=STATKEYS.reduce(function(n,k){return n+Math.max(0,S.perm[k]||0);},0);
