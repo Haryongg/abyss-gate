@@ -3301,6 +3301,9 @@ function skillNote(sk){
   return d.split(/[,·]/).map(function(x){ return x.trim(); })
     .filter(function(x){ return x && x.indexOf('판정') < 0; }).join(' · ');
 }
+function pctChance(st, die, bonus, dc){
+  return clamp(Math.round(25 + (st + (bonus||0)) * 2.5 + die * 3 - (dc||10)), 8, 95);
+}
 function combatChoices(node){
   const nf = node.fight || { dc:10 };
   /* 실시간 전투 개체의 판정 난이도를 쓴다(심층 스케일링 반영) */
@@ -3382,10 +3385,11 @@ function normalAct(c, node){
     const die = 1 + rnd(6);
     const bonus = (c.check.bonus || 0) + ((c.check.stat==='luck' && hasSpecial('chronomancer_1'))?2:0);   /* 운명의 주사위 */
     let usedDie=die, total = st + usedDie + bonus;
-    let ok = total >= c.check.dc;
+    let pct = pctChance(st, usedDie, bonus, c.check.dc);
+    let ok = (Math.random() * 100) < pct;
     /* 멈춘 모래시계: 방에서도 한 번은 다시 굴린다 */
-    if(!ok && hasSpecial('chronomancer_0') && !S.flags.roomRetryUsed){S.flags.roomRetryUsed=true;usedDie=1+rnd(6);total=st+usedDie+bonus;ok=total>=c.check.dc;}
-    roll = { kind:'check', stat:c.check.stat, die:usedDie, base:st, bonus:bonus, total:total, dc:c.check.dc, ok:ok, rerolled:usedDie!==die };
+    if(!ok && hasSpecial('chronomancer_0') && !S.flags.roomRetryUsed){S.flags.roomRetryUsed=true;usedDie=1+rnd(6);total=st+usedDie+bonus;pct=pctChance(st,usedDie,bonus,c.check.dc);ok=(Math.random()*100)<pct;}
+    roll = { kind:'check', stat:c.check.stat, die:usedDie, base:st, bonus:bonus, total:total, dc:c.check.dc, pct:pct, ok:ok, rerolled:usedDie!==die };
     const br = ok ? c.win : c.lose;
     if(br){
       text = br.text;
@@ -3447,12 +3451,14 @@ function combatAct(c, node){
     const st = eff(c.check.stat);
     const die = 1 + rnd(6);
     let usedDie = die, total = st + die + bonus;
-    let ok = total >= c.check.dc;
+    let pct = pctChance(st, usedDie, bonus, c.check.dc);
+    let ok = (Math.random() * 100) < pct;
     /* 멈춘 모래시계: 싸움마다 한 번, 실패한 판정을 다시 굴린다 */
     if(!ok && hasSpecial('chronomancer_0') && !f.timeRetryUsed){
-      f.timeRetryUsed = true; usedDie = 1 + rnd(6); total = st + usedDie + bonus; ok = total >= c.check.dc;
+      f.timeRetryUsed = true; usedDie = 1 + rnd(6); total = st + usedDie + bonus;
+      pct = pctChance(st, usedDie, bonus, c.check.dc); ok = (Math.random() * 100) < pct;
     }
-    roll = { kind:'check', stat:c.check.stat, die:usedDie, base:st, bonus:bonus, total:total, dc:c.check.dc, ok:ok, rerolled:usedDie!==die };
+    roll = { kind:'check', stat:c.check.stat, die:usedDie, base:st, bonus:bonus, total:total, dc:c.check.dc, pct:pct, ok:ok, rerolled:usedDie!==die };
     if(c.kind === 'guard' || c.kind === 'evade'){
       dmg = 0;
       text = ok ? c.winText : c.loseText;
@@ -4311,8 +4317,9 @@ function rollLine(r, compact){
     return '<span class="roll '+(r.total>=r.dc?'ok':'no')+'">'+dieHTML(r.die)+' 운 '+r.base+' + 주사위 '+r.die+' = '+r.total+'</span>';
   }
   const shown = r.base + (r.bonus||0);
-  if(compact) return '<span class="roll '+(r.ok?'ok':'no')+'">'+STAT[r.stat].n+' '+r.total+(r.ok?' ✓':' ✕')+'</span>';
-  return '<span class="roll '+(r.ok?'ok':'no')+'">'+STAT[r.stat].n+' '+shown+(r.bonus?'('+r.base+'+'+r.bonus+')':'')+' + 주사위 '+r.die+' = '+r.total+' · '+(r.ok?'성공':'실패')+'</span>';
+  const pctStr = typeof r.pct === 'number' ? (' '+r.pct+'%') : (' '+r.total);
+  if(compact) return '<span class="roll '+(r.ok?'ok':'no')+'">'+STAT[r.stat].n+pctStr+(r.ok?' ✓':' ✕')+'</span>';
+  return '<span class="roll '+(r.ok?'ok':'no')+'">'+dieHTML(r.die)+' '+STAT[r.stat].n+' '+shown+(r.bonus?'('+r.base+'+'+r.bonus+')':'')+' · 주사위 '+r.die+(typeof r.pct==='number'?' → '+r.pct+'%':' = '+r.total)+' · '+(r.ok?'성공':'실패')+'</span>';
 }
 
 function deltaChips(d){
