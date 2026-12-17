@@ -570,6 +570,9 @@ html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c
 .vbar2.low .vn{color:var(--bad)}
 .vbar2 .vn{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-2);text-align:right;white-space:nowrap}
 .srow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.deriv-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:2px 2px 0;line-height:1.35}
+.deriv-row span{white-space:nowrap}
+.deriv-row b{color:var(--ink);font-weight:700}
 .st2{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
   border:1px solid color-mix(in srgb,var(--line-2) 55%, transparent);font-size:11px;color:var(--ink-2)}
 .st2 b{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;color:var(--ink)}
@@ -705,9 +708,9 @@ const BAL={
 const TUNE={ packHp2:0.52, packHp3:0.37, packAtkCut:1, packSurround:1, enrage:3, heavy:1.45,
   monHp:1.2,   /* 적 생명력 배율 — 스탯 파생 효과로 늘어난 화력을 상쇄하는 손잡이 */
   /* 스탯 파생 효과 계수 (기준 5 초과분에 곱하고, 최대치까지만) */
-  deriv:{ hpPerStr:3, capHp:18, mpPerInt:3, capMp:18, atkPerStr:0.8, capAtk:5, magicPerInt:0.9, capMagic:5,
-          dodgePerAgi:1.8, dodgeCap:18, critBase:5, critPerAgi:2.0, critCap:30,
-          critMulBase:1.5, critMulPerLuck:0.05, critMulCap:0.8, lootPerLuck:0.025, lootCap:0.35 } };
+  deriv:{ hpPerStr:3, capHp:60, mpPerInt:3, capMp:60, atkPerStr:0.8, capAtk:16, magicPerInt:0.9, capMagic:18,
+          dodgePerAgi:1.5, dodgeCap:35, critBase:5, critPerAgi:2.0, critCap:55,
+          critMulBase:1.5, critMulPerLuck:0.05, critMulCap:1.2, lootPerLuck:0.025, lootCap:0.6 } };
 window.TUNE = TUNE;
 
 /* ---------- icons ---------- */
@@ -3904,6 +3907,13 @@ function plate(){
   const arm = S.armor
     ? (gradeTag(S.armor)+'<span class="wn">'+S.armor.name+'</span>')
     : '<span class="wn empty">없음</span>';
+  const derivParts = [
+    '<span>평타 <b>+'+strAtkBonus()+'</b></span>',
+    '<span>스킬 <b>+'+intMagicBonus()+'</b></span>',
+    '<span>치명 <b>'+Math.round(critChance())+'%</b>('+critMult().toFixed(2).replace(/\.?0+$/,'')+'x)</span>',
+    '<span>회피 <b>'+Math.round(dodgeChance())+'%</b></span>',
+    '<span>드랍 <b>+'+Math.round(lootLuck()*100)+'%</b></span>'
+  ];
   return '<div class="plate2">'
    +'<div class="drow"><span class="dnow">제 '+(S.depth||1)+'심층 / '+(isHardcore()?'40':'29')+'</span><span class="dmid">'+(isHardcore()?'☠ 하드코어':'일반 모드')+'</span><span class="dmid">'+S.steps+'걸음</span><span class="dcls">'+classLabel()+'</span></div>'
    +'<div class="vrow">'
@@ -3911,6 +3921,7 @@ function plate(){
    +'<div class="vbar2 mp"><span class="vk">MP</span><span class="track"><i style="width:'+mpPct+'%"></i></span><span class="vn">'+Math.round(S.mp)+'/'+mMax+'</span></div>'
    +'</div>'
    +'<div class="srow">'+cells+'<span class="st2 st-def" title="방어력 · 받는 피해를 이만큼 줄인다">DEF<b>'+defPower()+'</b></span><span class="gold2">◈ '+S.gold+'</span></div>'
+   +'<div class="deriv-row" title="스탯 5 초과분에서 자동 적용되는 파생 효과">'+derivParts.join(' · ')+'</div>'
    +debuffRow()
    +'<div class="wrow" data-a="bag" role="button" tabindex="0" title="가방에서 장비 스탯 보기" style="cursor:pointer">'+wep+art+'<span class="wsep" aria-hidden="true"></span><span class="wlab">갑옷</span>'+arm+'</div>'
    +'</div>';
@@ -4343,7 +4354,7 @@ function openHelp(){
    +'<div class="cx"><div class="g">1</div><div class="info"><div class="n">목표</div><div class="hint">갈림길에서 방을 선택해 심층을 내려가고, 중간 보스와 최종 보스를 넘어 결말을 찾아라. 선택에 따라 '+ENDLIST.length+'가지 엔딩이 달라진다. 선택지를 누르면 바로 다음 장면으로 넘어가고, 방금 고른 결과는 화면 위쪽에 남는다.</div></div></div>'
    +'<div class="cx"><div class="g">2</div><div class="info"><div class="n">판정과 주사위</div><div class="hint">판정은 해당 스탯에 1~6 주사위 눈을 더해 계산한다. 성공인지 아닌지는 고르고 난 뒤에 주사위 눈과 함께 보여 준다. 숫자를 미리 보고 고르는 대신, 상황과 지금 빌드를 감으로 판단하면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">3</div><div class="info"><div class="n">방의 종류와 성장</div><div class="hint">전투 굴은 적과 보상, 보물 굴은 장비와 금화, 샘물 굴은 회복, 수수께끼 굴은 판정과 특별한 선택이 중심이다. 갈림길에는 전투 굴이 거의 매번 있고, 가끔은 두 갈래가 모두 전투다. 방을 마치면 성장 단계에서 스탯 또는 HP·MP를 선택할 수 있다. 갈림길에서 벽에 기대어 숨을 고르는 휴식은 한 모험에 한 번뿐이다.</div></div></div>'
-   +'<div class="cx"><div class="g">4</div><div class="info"><div class="n">스탯의 파생 효과</div><div class="hint">네 스탯은 판정에만 쓰이지 않는다. 기준값 5를 넘는 만큼 다음이 함께 붙는다. 힘 — 최대 HP가 1당 3 오르고(최대 +18), 평타 피해가 늘어난다(최대 +5). 민첩 — 적 공격을 흘려보낼 확률(최대 18%)과 치명타 확률(5%에서 시작해 최대 30%)이 오른다. 지능 — 최대 MP가 1당 3 오르고(최대 +18), 스킬 피해가 늘어난다(최대 +5). 운 — 장비 드랍과 등급이 잘 나오고, 치명타 배율이 1.5배에서 최대 2.3배까지 오른다. 치명타가 터지면 전투 기록에 “치명타!”로 표시된다.</div></div></div>'
+   +'<div class="cx"><div class="g">4</div><div class="info"><div class="n">스탯의 파생 효과</div><div class="hint">네 스탯은 판정에만 쓰이지 않는다. 기준값 5를 넘는 만큼 다음이 함께 붙으며 상태판에 실시간으로 표시된다. 힘 — 최대 HP가 1당 3 오르고(최대 +60), 평타 피해가 늘어난다(최대 +16). 민첩 — 적 공격 회피 확률(최대 35%)과 치명타 확률(5%에서 시작해 최대 55%)이 오른다. 지능 — 최대 MP가 1당 3 오르고(최대 +60), 스킬 피해가 늘어난다(최대 +18). 운 — 장비 드랍·등급 확률(최대 +60%)과 치명타 배율(1.5배에서 최대 2.7배)이 오른다.</div></div></div>'
    +'<div class="cx"><div class="g">5</div><div class="info"><div class="n">전투 요령</div><div class="hint">공격은 판정에 실패해도 일부 피해를 줄 수 있다. 방어는 반격 피해를 줄이고, 직업 스킬은 MP를 사용한다. 턴마다의 결과는 전투 기록에 쌓이고, 바로 다음 행동을 고를 수 있다. 적의 약점 속성을 맞추면 피해가 증가한다. 보스가 아닌 전투 굴에서는 적이 1~3마리 무리로 나오고, 앞의 한 마리부터 상대한다. 남은 적이 많을수록 반격이 거칠어지고, 무리의 개체는 조금 약하다. 적이 다음에 무엇을 할지(강공격·돌진·마법·독안개)는 전투 화면에 미리 적혀 있으니 방어와 회피로 받아 내면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">6</div><div class="info"><div class="n">상태이상</div><div class="hint">독·화상·출혈에 걸리면 3턴 동안 턴마다 HP가 줄어든다. 상태판에 남은 턴이 뱃지로 붙고, 가방의 해독제·붕대·화상 연고·만능 해독 물약으로 풀거나 샘물에서 씻으면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">7</div><div class="info"><div class="n">직업과 2차 전직</div><div class="hint">힘·민첩·지능·운 중 하나가 15에 도달하면 직업 선택 기회가 열린다. 그 기회를 건너뛰어 무직으로 남아도, 샘물 굴에서 “샘물에 비친 운명을 받아들인다”를 고르거나 유령 상인에게서 전직의 서(금화 50)를 사 가방에서 펼치면 언제든 직업을 고를 수 있다. 직업마다 쓸 수 있는 무기와 스킬이 다르다. 2차 전직은 직업을 고른 뒤 두 겹을 더 내려오거나 주 스탯이 20에 닿으면 따로 열리며, 거기서 싸우는 방식을 정한다. 전사가 지능 10을 넘기면 마검사도 열린다. 전직하면 전사는 최대 HP 120, 법사는 최대 MP 100(2배), 궁수와 도적은 최대 HP 90이 된다. 시작 MP는 50이다.</div></div></div>'
@@ -4607,7 +4618,7 @@ document.addEventListener('click', function(e){
   else if(a === 'usejob'){ useJobBook(el.getAttribute('data-uid')); }
   else if(a === 'usehidden'){ useHiddenRelic(el.getAttribute('data-uid')); }
   else if(a === 'usestatreset'){ useStatReset(el.getAttribute('data-uid')); }
-  else if(a === 'statadd'){ const k=el.getAttribute('data-stat'); if((S.statBank||0)>0&&STATKEYS.includes(k)){S.perm[k]=(S.perm[k]||0)+1;S.statBank--;saveRun();openStatReset();} }
+  else if(a === 'statadd'){ const k=el.getAttribute('data-stat'); if((S.statBank||0)>0&&STATKEYS.includes(k)){const pre=vitalsNow();S.perm[k]=(S.perm[k]||0)+1;S.statBank--;syncVitals(pre);saveRun();openStatReset();} }
   else if(a === 'statdone'){ if((S.statBank||0)===0){closeModal();syncVitals(null);saveRun();render();} }
   else if(a === 'melt'){ meltItem(el.getAttribute('data-uid')); }
   else if(a === 'theme'){ toggleTheme(); }
