@@ -270,10 +270,10 @@ img{display:block;max-width:100%}
 .tab:active{color:var(--ink)}
 
 /* ---------- sheets ---------- */
-.scrim{position:fixed;inset:0;background:rgba(4,6,5,.72);backdrop-filter:blur(2px);z-index:60;opacity:0;pointer-events:none;transition:opacity .22s}
+.scrim{position:fixed;inset:0;background:rgba(4,6,5,.72);backdrop-filter:blur(2px);z-index:95;opacity:0;pointer-events:none;transition:opacity .22s}
 .scrim.open{opacity:1;pointer-events:auto}
 .sheet{
-  position:fixed;left:0;right:0;bottom:0;z-index:61;
+  position:fixed;left:0;right:0;bottom:0;z-index:96;
   max-width:560px;margin:0 auto;
   background:var(--panel);border-top:1px solid var(--line-2);
   border-radius:16px 16px 0 0;
@@ -416,6 +416,7 @@ img{display:block;max-width:100%}
 .ending .cc-tip ul{margin:0;padding-left:15px}
 .ending .cc-tip li{margin-bottom:2px}
 .ending button.restart{width:100%;padding:14px;border-radius:10px;background:var(--amber);color:#141008;font-weight:700;font-size:15px}
+.ending button.restart.sec{margin-top:8px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);color:var(--ink);font-weight:600;font-size:14px}
 
 /* ---------- weather tag ---------- */
 .tag.wx{display:inline-flex;align-items:center;gap:4px;border-color:rgba(138,154,164,.5);color:#d3dcd8;white-space:nowrap}
@@ -632,6 +633,7 @@ img{display:block;max-width:100%}
     <div class="cause" id="endCause" hidden></div>
     <div class="endach" id="endAch"></div>
     <button class="restart" id="restart">다시 시작 — 난이도 · 시드</button>
+    <button class="restart sec" id="endDexBtn" type="button">업적 · 엔딩 도감 (9종)</button>
   </div>
 </div>
 
@@ -3347,23 +3349,23 @@ function checkDeath(){
 
 /* ---------------------- endings ---------------------- */
 const ENDINGS={
-  escape:{tag:'엔딩 A · 구조 성공',t:'구조 헬기',img:'assets/helicopter.jpg',hint:'무전기에 답이 오면 — 옥상 위의 로터 소리',
+  escape:{tag:'엔딩 A · 구조 성공',t:'구조 헬기',img:'assets/helicopter.jpg',hint:'무전기 조립(부품 5개) 후 구조 신호에 성공하면',
     sub:'로터 소리가 옥상 난간을 흔든다. 문이 열리고, 누군가 손을 내민다. 너는 뒤돌아보지 않는다.'},
-  allAlive:{tag:'엔딩 B · 전원 생존',t:'모두의 옥상',img:'assets/shelter.jpg',hint:'다친 사람도, 등을 돌린 사람도 없이',
+  allAlive:{tag:'엔딩 B · 전원 생존',t:'모두의 옥상',img:'assets/shelter.jpg',hint:'동료와 함께 신뢰를 지키며 헬기에 오르면',
     sub:'헬기가 한 번 더 돌아온다. 다친 사람도, 등을 돌린 사람도 없다. 문이 닫히기 전, 옥상에 남은 사람은 아무도 없다.'},
-  solo:{tag:'엔딩 C · 단독 탈출',t:'혼자 오른 하늘',img:'assets/helicopter.jpg',hint:'문이 닫히기 전, 옆자리가 비어 있었다',
+  solo:{tag:'엔딩 C · 단독 탈출',t:'혼자 오른 하늘',img:'assets/helicopter.jpg',hint:'동료 없이 혼자 무전기 구조에 성공하면',
     sub:'문이 닫히는 소리가 유난히 컸다. 옆자리는 비어 있고, 아무도 그 자리를 채우지 않는다. 살아남았다는 것이 이렇게 조용할 줄은 몰랐다.'},
-  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',hint:'20일 · 방어 3회 · 방벽 90',
+  fortress:{tag:'엔딩 D · 거점',t:'난공불락',img:'assets/shelter.jpg',hint:'20일 이상 버티고 습격 3회 방어 · 방벽 90 이상',
     sub:'문은 아직 서 있다. 바리케이드 너머로 아무도 들어오지 못한다. 도시에서 가장 조용한 옥상은 이제 누구의 것도 아니다.'},
-  endure:{tag:'엔딩 H · 30일',t:'서른 번째 아침',img:'assets/shelter.jpg',hint:'무전기 없이 30일을 버티면',
+  endure:{tag:'엔딩 H · 30일',t:'서른 번째 아침',img:'assets/shelter.jpg',hint:'무전기 탈출 없이 30일째 아침을 맞으면',
     sub:'서른 번째 아침이 왔다. 난간 너머로 도시는 여전히 숨죽여 있고, 너는 여전히 서 있다. 버티는 것도 하나의 탈출이었다.'},
-  collapse:{tag:'엔딩 E · 거점 붕괴',t:'무너진 옥상',img:'assets/horde.jpg',hint:'방벽이 0인 채로 밤을 열어 두었다',
+  collapse:{tag:'엔딩 E · 거점 붕괴',t:'무너진 옥상',img:'assets/horde.jpg',hint:'방벽이 0이 된 채로 밤 습격을 맞으면',
     sub:'마지막 판자가 부러지고, 계단이 열린다. 지킬 벽이 사라진 옥상은 더 이상 거점이 아니다. 발소리가 사방에서 올라온다.'},
-  mutation:{tag:'엔딩 F · 감염',t:'변이',img:'assets/hospital.jpg',hint:'감염도가 100%에 닿았다',
+  mutation:{tag:'엔딩 F · 감염',t:'변이',img:'assets/hospital.jpg',hint:'감염도가 100%에 닿으면',
     sub:'손끝이 먼저 저리고, 다음엔 시야가 흐려진다. 마지막으로 본 것은 천장의 불빛 하나였다. 그리고 아무것도 아닌 것이 되었다.'},
-  lastStand:{tag:'엔딩 G · 항전',t:'최후의 항전',img:'assets/horde.jpg',hint:'체력이 바닥을 만졌다',
+  lastStand:{tag:'엔딩 G · 항전',t:'최후의 항전',img:'assets/horde.jpg',hint:'체력이 0에 닿으면',
     sub:'무릎이 먼저 바닥에 닿는다. 시야 가장자리가 어두워진다. 누운 채로 정면을 본다 — 아직 서 있는 것은 너 하나뿐이다.'},
-  secret:{tag:'엔딩 ? · 비밀',t:'좌표 너머',img:'assets/helicopter.jpg',hint:'세 개의 기록 · 작업대 · 동료 둘',
+  secret:{tag:'엔딩 ? · 비밀',t:'좌표 너머',img:'assets/helicopter.jpg',hint:'폐병동·파출소·공구상가 기록 3개 + 작업대 + 동료 2명 → 은신처에서 비밀 주파수',
     sub:'세 개의 기록이 가리킨 좌표에는 구조대가 아니라 살아 있는 사람들이 있었다. 담장 안쪽, 불이 켜진 창문. 무전기는 그쪽에서 왔다.'}
 };
 const ENDING_ORDER=['escape','allAlive','solo','fortress','endure','collapse','mutation','lastStand','secret'];
@@ -4824,6 +4826,16 @@ function renderNewGame(b){
     startNewRun();
   });
   b.appendChild(go);
+  const dexBtn=document.createElement('button');
+  dexBtn.type='button';
+  dexBtn.className='sbtn';
+  dexBtn.style.cssText='width:100%;margin-top:8px;padding:10px 8px';
+  dexBtn.textContent='업적 · 엔딩 도감 (9종) 보기';
+  dexBtn.addEventListener('click',function(){
+    helpTab='ach';
+    openSheet('help');
+  });
+  b.appendChild(dexBtn);
   if(running){
     const warnP=document.createElement('p');
     warnP.className='sheet-hint';
@@ -4976,6 +4988,10 @@ function wire(){
   $('#restart').addEventListener('click',()=>{
     const e=$('#ending');if(e)e.hidden=true;
     openNewGame(S.diff,randSeed());
+  });
+  if($('#endDexBtn'))$('#endDexBtn').addEventListener('click',()=>{
+    helpTab='ach';
+    openSheet('help');
   });
   $('#goals').addEventListener('click',e=>{
     const g=e.target.closest('.goal');
