@@ -3785,16 +3785,18 @@ function makeFight(node, id){
   let dc = f.dc || 10;
   if(hard && !f.boss) dc += Math.floor(depth/10);
   if(!f.boss && depth >= 4){
-    /* 주사위 성장(평균 +3.5)에 맞춰 4심층 이후 일반 몬스터 체력·공격·판정 난이도 상향. 하드코어는 더 가파르다. */
+    /* 중후반(12심층+)까지 체력·공격력·판정 난이도가 꾸준히 오르도록 상한 확장 */
     const d4 = depth - 4;
     if(hard){
-      hp = Math.round(hp * (1.26 + Math.min(0.9, d4*0.035)));
-      a0 += 2 + Math.floor(d4/4); a1 += 3 + Math.floor(d4/3);
-      dc += 1 + Math.floor(d4/10);
+      hp = Math.round(hp * (1.28 + Math.min(1.6, d4*0.045) + (depth>=12 ? (depth-11)*0.025 : 0)));
+      a0 += 2 + Math.floor(d4/3) + (depth>=15 ? Math.floor((depth-14)/4) : 0);
+      a1 += 3 + Math.floor(d4/2.5) + (depth>=15 ? Math.floor((depth-14)/3) : 0);
+      dc += 1 + Math.floor(d4/8);
     } else {
-      hp = Math.round(hp * (1.22 + Math.min(0.5, d4*0.02)));
-      a0 += 2 + Math.floor(d4/8); a1 += 3 + Math.floor(d4/6);
-      dc += 1 + Math.floor(d4/14);
+      hp = Math.round(hp * (1.22 + Math.min(0.95, d4*0.03) + (depth>=12 ? (depth-11)*0.015 : 0)));
+      a0 += 2 + Math.floor(d4/5) + (depth>=15 ? Math.floor((depth-14)/5) : 0);
+      a1 += 3 + Math.floor(d4/4) + (depth>=15 ? Math.floor((depth-14)/4) : 0);
+      dc += 1 + Math.floor(d4/10);
     }
   }
   if(packN > 1){
