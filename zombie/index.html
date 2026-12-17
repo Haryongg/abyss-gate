@@ -47,7 +47,7 @@ img{display:block;max-width:100%}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:#050606}
-.hero-img{width:100%;height:clamp(112px,19vh,206px);object-fit:cover;filter:saturate(.86) contrast(1.04) brightness(.92);transition:opacity .35s ease}
+.hero-img{width:100%;height:clamp(132px,21vh,212px);object-fit:cover;filter:saturate(.86) contrast(1.04) brightness(.92);transition:opacity .35s ease}
 .hero-scrim{position:absolute;inset:0;background:
   linear-gradient(to top,rgba(9,11,10,.97) 2%,rgba(9,11,10,.55) 32%,rgba(9,11,10,.05) 70%),
   linear-gradient(to bottom,rgba(9,11,10,.78),rgba(9,11,10,0) 42%)}
@@ -60,10 +60,10 @@ img{display:block;max-width:100%}
 .tag.diff.hard{border-color:rgba(224,122,58,.65);color:#f4c6a2}
 .tag.diff.nightmare{border-color:rgba(199,74,49,.9);color:#f7bfb2;background:rgba(73,17,11,.6)}
 .tag{
-  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;letter-spacing:.08em;
+  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10.5px;letter-spacing:.05em;
   color:var(--ink);white-space:nowrap;
   background:rgba(9,11,10,.62);border:1px solid rgba(223,162,63,.45);
-  padding:2px 7px;border-radius:4px;backdrop-filter:blur(4px);
+  padding:2px 6px;border-radius:4px;backdrop-filter:blur(4px);
 }
 .tag.diff{letter-spacing:.02em;font-weight:600}
 .tag.clock{letter-spacing:.01em;color:#d6e3ef;border-color:rgba(138,176,214,.35);background:rgba(14,22,30,.7)}
@@ -1652,8 +1652,9 @@ function doSearch(){
   const d=apply({items:scene.items,noise:scene.noise||0,hp:scene.hp||0});
   narr(scene.t,d);
   S.looted++;
-  if(scene.items&&Object.keys(scene.items).length)good('전리품: '+Object.keys(scene.items).map(k=>itemName(k)+' ×'+scene.items[k]).join(', '));
-  else if(!scene.enc&&!scene.noise)narr('손에 잡히는 건 없었다. 발소리만 복도에 남는다.');
+  const lootShow=(d&&d.items&&Object.keys(d.items).length)?d.items:null;
+  if(lootShow)good('전리품: '+Object.keys(lootShow).map(k=>itemName(k)+' ×'+lootShow[k]).join(', '));
+  else if(!scene.items&&!scene.enc&&!scene.noise)narr('손에 잡히는 건 없었다. 발소리만 복도에 남는다.');
   // fatigue & extra loot (탐색 역할 동료가 길을 짚어 준다)
   S.fatigue[S.zone]=f+1+(weatherMods().fatigueExtra||0);
   const scouts=roleEff('scout');
