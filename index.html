@@ -601,6 +601,10 @@ html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c
 .en-tags{display:inline-flex;gap:4px;flex:1 1 auto;justify-content:flex-end;margin-right:6px}
 .tg2{font-size:9.5px;padding:1px 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--line-2) 70%, transparent);color:var(--ink-3);white-space:nowrap}
 .tg2.weak{border-color:color-mix(in srgb,var(--arcane) 50%, transparent);color:var(--arcane)}
+.tg2.rage{border-color:color-mix(in srgb,var(--ember) 60%, transparent);color:var(--ember);font-weight:700}
+.tg2.fury{border-color:color-mix(in srgb,var(--bad) 65%, transparent);color:var(--bad);font-weight:700;background:color-mix(in srgb,var(--bad) 12%, transparent)}
+.en-ramp{margin-top:4px;font-size:10px;color:var(--bad);letter-spacing:.01em}
+.en-pierce{color:var(--ink-3)}
 
 .gr{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.02em;
   padding:1px 5px;border-radius:4px;margin-right:5px;border:1px solid currentColor;vertical-align:1px}
@@ -704,14 +708,27 @@ const BAL={
   hpPerRoom:8, mpPerRoom:10,
   warriorHpMax:120     /* 전사 계열 전직 시 최대 HP */
 };
-/* 무리 조우 손잡이: 무리일 때 개체 HP 배율·공격 감소, 둘러싸였을 때 추가 피해 */
-const TUNE={ packHp2:0.52, packHp3:0.37, packAtkCut:1, packSurround:1, enrage:3, heavy:1.45,
-  monHp:1.2,   /* 적 생명력 배율 — 스탯 파생 효과로 늘어난 화력을 상쇄하는 손잡이 */
+/* 무리 조우 손잡이: 무리일 때 개체 HP 배율, 둘러싸였을 때 추가 피해.
+   2차 밸런스 개편: 무리 개체 HP를 올리고 개체 공격 감소를 없앴다(packAtkCut 0). */
+const TUNE={ packHp2:0.65, packHp3:0.48, packAtkCut:0, packSurround:1,
+  enrage:3,        /* 분노(HP 50% 이하) 공격 증가 */
+  furyExtra:2,     /* 광폭화(HP 25% 이하) 추가 공격 증가 (분노와 합산) */
+  rageHp:0.5, furyHp:0.25,
+  furyPierce:0.5,  /* 광폭화 시 방어력 관통 */
+  elitePierce:0.35,/* 정예 개체 방어력 관통 */
+  heavy:1.45,
+  slam:1.55,       /* 보스 광역 강타 배율 */
+  curse:1.0,       /* 보스 저주 공격 배율 */
+  curseMp:4,       /* 저주 명중 시 갉아먹는 MP */
+  suppress:1.0,    /* 보스 방어 압박 배율 */
+  bossRampEvery:3, bossRampStep:1, bossRampCap:8,  /* 보스 장기전 공격 상승 */
+  monHp:1.38,      /* 적 생명력 배율 — 스탯 파생 효과로 늘어난 화력을 상쇄하는 손잡이 */
+  monHpBoss:1.25,  /* 보스 생명력 배율 — 보스 고유 패턴·분노·장기전 압박을 따로 얹으므로 조금 낮게 */
   /* 스탯 파생 효과 계수 (기준 5 초과분에 곱하고, 최대치까지만) */
   deriv:{ hpPerStr:3, capHp:60, mpPerInt:3, capMp:60, atkPerStr:0.8, capAtk:16, magicPerInt:0.9, capMagic:18,
           dodgePerAgi:1.5, dodgeCap:35, critBase:5, critPerAgi:2.0, critCap:55,
           critMulBase:1.5, critMulPerLuck:0.05, critMulCap:1.2, lootPerLuck:0.025, lootCap:0.6 } };
-window.TUNE = TUNE;
+window.TUNE = TUNE; /* 밸런스 손잡이 모음 */
 
 /* ---------- icons ---------- */
 const ICONS={
@@ -1822,6 +1839,8 @@ function classBonus(k, t, silent){
   s.mp = Math.max(0, Math.min(s.mp, mpMaxOf(s)));
 }
 
+function springPct(v){ return isHardcore() ? Math.round(v*0.62) : v; }   /* 하드코어 샘물은 부분 회복으로 줄어든다 */
+function springHealTag(){ return isHardcore() ? ('HP '+springPct(45)+'% · MP '+springPct(50)+'% 회복 · 상태이상 정화') : 'HP 45% · MP 50% 회복 · 상태이상 정화'; }
 function applyFx(fx){
   if(!fx) return;
   if(fx === 'full'){ S.hp = hpMaxEff(); S.mp = mpMaxEff(); return; }
@@ -1830,8 +1849,8 @@ function applyFx(fx){
     const v = fx[k];
     if(k==='hp') S.hp = clamp(S.hp+Math.round(v*(hasSpecial('paladin_0')?1.15:1)), 0, hpMaxEff());
     else if(k==='mp') S.mp = clamp(S.mp+v, 0, mpMaxEff());
-    else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(hpMaxEff()*v/100*(hasSpecial('paladin_0')?1.15:1)), 0, hpMaxEff());
-    else if(k==='mpPct') S.mp = clamp(S.mp + Math.round(mpMaxEff()*v/100), 0, mpMaxEff());
+    else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(hpMaxEff()*(fx.springHeal ? springPct(v) : v)/100*(hasSpecial('paladin_0')?1.15:1)), 0, hpMaxEff());
+    else if(k==='mpPct') S.mp = clamp(S.mp + Math.round(mpMaxEff()*(fx.springHeal ? springPct(v) : v)/100), 0, mpMaxEff());
     else if(k==='gold') S.gold = Math.max(0, S.gold+v);
     else if(S.base[k] !== undefined) S.perm[k] = (S.perm[k]||0) + v;
   });
@@ -1861,6 +1880,12 @@ function addRewards(list){
   (list||[]).forEach(function(sp){ const it = makeItem(sp); if(it){ S.bag.push(it); out.push(it); logRare(it); } });
   return out;
 }
+/* 하드코어에서는 샘물 병 담기를 고르면 물약을 한 개 덜 챙긴다 */
+function choiceItems(c){
+  const list = c.items || [];
+  if(c.springBottles && isHardcore()) return list.slice(0, Math.max(1, list.length - 1));
+  return list;
+}
 function rollLoot(band){
   const r = Math.random();
   const bare = !S.weapon;
@@ -1871,8 +1896,8 @@ function rollLoot(band){
   if(band === 'search'){
     if(bare) return weaponDrop(1,2);
     if(r < 0.62) return gearDrop(1,2);
-    if(r < 0.80) return mkPotion(pick(['heal','mana','str','agi','int','luck']));
-    if(r < 0.92) return mkPotion(pick(['antidote','bandage','burnsalve']));
+    if(r < (isHardcore()?0.74:0.80)) return mkPotion(pick(['heal','mana','str','agi','int','luck']));
+    if(r < (isHardcore()?0.86:0.92)) return mkPotion(pick(['antidote','bandage','burnsalve']));
     return luckGold({ gold: rr(30,60) }, function(){ return mkPotion(pick(['heal','mana','str','agi','int','luck'])); });
   }
   if(band === 'boss'){
@@ -1889,10 +1914,11 @@ function rollLoot(band){
     return luckGold({ gold: rr(20,45) }, function(){ return mkPotion(pick(['heal','mana','luck','agi','str','int'])); });
   }
   const hi = band === 'golem';
+  const potCut = isHardcore() ? 0.12 : 0;   /* 하드코어: 일반 몬스터 전리품의 물약 비율을 줄인다 */
   if(bare && r < 0.8) return weaponDrop(hi?2:1, hi?4:3);
   if(!bare && r < 0.58) return gearDrop(hi?2:1, hi?4:3);
-  if(r < 0.76) return mkPotion(pick(['heal','heal','mana','str','agi','int','luck']));
-  if(r < 0.88) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
+  if(r < 0.76 - potCut) return mkPotion(pick(['heal','heal','mana','str','agi','int','luck']));
+  if(r < 0.88 - potCut) return mkPotion(pick(['antidote','bandage','burnsalve','panacea']));
   return luckGold({ gold: hi ? rr(60,110) : rr(25,50) }, function(){ return gearDrop(hi?2:1, hi?4:3); });
 }
 function weaponDrop(minT, maxT){
@@ -2205,7 +2231,24 @@ const ROOM_EVENTS={
       win:{text:'하나씩 들고, 하나씩 내려놓는다. 무더기가 숨을 죽인다. 가방이 조금 무거워졌다.',loot:'route'},
       lose:{text:'마지막 하나에서 손이 미끄러졌다. 쇳소리가 굴을 한 바퀴 돌았다. 서둘러 물러난다.',fx:{hp:-3}}},
     {label:'아무것도 챙기지 않고 지나간다',fx:{luck:1},result:'버린 사람 몫으로 남겨 둔다. 잠입은 자국을 남기지 않는 일이다.'}
-  ];}}
+  ];}},
+  /* ---- 심연의 압박: 깊은 심층·하드코어에서 더 자주 터지는 위기 이벤트 ---- */
+  abyss_pressure:{title:'심연의 압박', text:'굴의 공기가 갑자기 무거워진다. 벽이 좁아지고, 발밑의 돌이 낮게 울린다. 이 굴은 지나가는 자를 그냥 보내지 않기로 했다.', choices:function(){
+    const hc = isHardcore();
+    const d = S.depth || 1;
+    const dc = (hc ? 11 : 10) + Math.floor(Math.max(0, d-6)/12);
+    const hp1 = hc ? 14 : 10, hp2 = hc ? 12 : 8, gold = hc ? 35 : 25;
+    return [
+      {label:'숨을 참고 압박을 버틴다', check:{stat:'str',dc:dc},
+        win:{text:'벽이 눌러오는 무게를 어깨와 팔로 받아 낸다. 돌이 물러나고, 몸속에 힘이 한 겹 남는다.', fx:{str:1}},
+        lose:{text:'압박에 무릎이 꺾인다. 갈비뼈가 울리고, 숨이 끊긴다.', fx:{hp:-hp1}, debuff:{k:'bleed',p:0.4}}},
+      {label:'몸을 낮춰 틈으로 빠져나간다', check:{stat:'agi',dc:dc},
+        win:{text:'벽이 닫히기 전에 몸을 접어 틈을 빠져나간다. 발끝이 가벼워진다.', fx:{agi:1}},
+        lose:{text:'틈이 생각보다 좁았다. 어깨가 돌에 쓸리고 나서야 빠져나온다.', fx:{hp:-hp2}}},
+      {label:'가방의 금화를 바쳐 길을 연다', need:{gold:gold}, gold:-gold,
+        result:'돌 틈에 금화를 밀어 넣자 굴이 잠깐 숨을 멈춘다. 길이 열렸다. 공기는 여전히 무겁다.'}
+    ];
+  }}
 };
 function dungeonOf(){ return DUNGEONS.filter(function(x){return x.id===S.dungeon;})[0] || DUNGEONS[0]; }
 /* ---------- 서장 루트: 두드린 자와 지나온 자 ----------
@@ -2231,9 +2274,16 @@ const EVENT_RATE = 0.19;
 /* 서장 루트 사건도 같은 19% 안에서 고른다. 한 판에 두 번을 넘지 않고,
    아직 한 번도 못 만났으면 루트 사건 쪽을 먼저 고른다. */
 const ROUTE_EVENT_MAX = 2;
+/* 깊은 심층 위기 이벤트 확률: 일반은 드물게, 하드코어는 더 자주 */
+function crisisChance(d){
+  if(d < 5) return 0;
+  return isHardcore() ? Math.min(0.26, 0.12 + (d-5)*0.004) : Math.min(0.16, 0.06 + (d-5)*0.003);
+}
 function routeOf(){ return ROUTE_EVENTS[S.flags.originRoute] ? S.flags.originRoute : null; }
 function rollRoomEvent(roomId){
   const r=roomOf(roomId); if(!r) return null;
+  /* 위기 이벤트: 방 종류와 무관하게 터질 수 있고, 같은 이벤트가 연달아 나오지는 않는다 */
+  if(S.flags.lastRoomEvent !== 'abyss_pressure' && Math.random() < crisisChance(S.depth||1)) return {id:'abyss_pressure'};
   if(Math.random()>=EVENT_RATE) return null;
   const byType={combat:['traveler','echo'],treasure:['merchant','cache','traveler'],spring:['springwhisper','traveler'],riddle:['echo','traveler','cache']};
   let ids=(byType[r.type]||['traveler','echo']).slice();
@@ -2337,14 +2387,21 @@ const ROOMS = {
     text:ENC.bones.text,
     choices:ENC.bones.choices },
 
+  /* 깊은 심층의 보물 굴이 가끔 강적이 지키는 보물굴로 바뀐다 — 보물과 강적이 한 방에 */
+  guardian_hoard:{ type:'treasure', title:'강적이 지키는 보물', art:'treasure',
+    fight:{ id:'hoardguard', name:'금고의 수호자', hp:30, atk:[6,10], dc:11, loot:'golem', scale:true, trait:'armor', vuln:'elec', forcedElite:true },
+    text:['무너진 석문 뒤에 금빛이 쏟아져 있다. 보물 더미 위로 그림자가 천천히 일어선다.',
+          '보물은 가만히 있지 않는다. 지키는 것이 먼저 움직인다.'],
+    choices:function(){ return combatChoices(ROOMS.guardian_hoard); } },
+
   /* ---- 샘물 굴 ---- */
   spring:{ type:'spring', title:'체력의 샘', art:'spring',
     text:['굴 한가운데, 돌로 된 샘이 있다. 물이 은빛으로 고여 있고, 가까이 가면 상처가 먼저 반응한다.',
           '던전이 자비를 베푸는 곳은 정해져 있다. 대개 더 오래 걷게 하려고.'],
     choices:[
-      { label:'샘물을 마시고 씻는다', fx:{hpPct:45,mpPct:50}, cure:true, extraTags:[['plus','HP 45% · MP 50% 회복 · 상태이상 정화']],
+      { label:'샘물을 마시고 씻는다', fx:{hpPct:45,mpPct:50,springHeal:true}, cure:true, extraTags:function(){ return [['plus', springHealTag()]]; },
         result:'물이 목을 타고 내려가며 상처가 닫힌다. 손끝의 떨림도 멈춘다. 다만 물은 목을 다 적시지 않았다. HP와 MP가 크게 회복되었다.' },
-      { label:'병에 담아 둔다', items:['potion:heal','potion:heal','potion:mana'], extraTags:[['plus','물약 3개']],
+      { label:'병에 담아 둔다', items:['potion:heal','potion:heal','potion:mana'], springBottles:true, extraTags:function(){ return [['plus','물약 '+(isHardcore()?2:3)+'개']]; },
         result:'물병 세 개가 은빛으로 채워진다. 회복 물약 두 개, 마력 물약 한 개를 챙겼다.' },
       { label:'물속을 들여다본다', check:{ stat:'luck', dc:10 },
         win:{ text:'수면 아래에서 무언가 반짝인다. 손을 넣자 행운의 물약이 손에 쥐어진다. 물이 웃은 것 같다.', items:['potion:luck'], fx:{luck:1} },
@@ -2364,9 +2421,9 @@ const ROOMS = {
           '마시면 회복될 것이다. 그리고 이 물은 아마 마지막일 것이다.'],
     choices:[
       { label:'부서진 성표에 손을 얹고 신의 서약을 받는다', hide:function(){ return !isHardcore() || !hasKey(S,'broken_sigil') || S.cls === 'paladin'; }, extraTags:[['check','히든 직업 · 성기사']], onPick:function(){ unlockHidden('paladin'); hiddenPromote('paladin'); return {text:'샘물이 빛으로 가득 찬다. “나의 이름으로 약한 자를 지켜라.” 신의 목소리가 울리고, 성기사가 되었다.',next:'@growth'}; } },
-      { label:'남은 물을 마시고 몸을 씻는다', fx:{hpPct:45,mpPct:50}, cure:true, extraTags:[['plus','HP 45% · MP 50% 회복 · 상태이상 정화']],
+      { label:'남은 물을 마시고 몸을 씻는다', fx:{hpPct:45,mpPct:50,springHeal:true}, cure:true, extraTags:function(){ return [['plus', springHealTag()]]; },
         result:'억은 물이 목을 적신다. 상처가 닫히고, 머릿속의 안개가 걷힌다. 바닥이 드러날 만큼만 마셨다.' },
-      { label:'물병에 담는다', items:['potion:heal','potion:heal'], extraTags:[['plus','물약 2개']],
+      { label:'물병에 담는다', items:['potion:heal','potion:heal'], springBottles:true, extraTags:function(){ return [['plus','물약 '+(isHardcore()?1:2)+'개']]; },
         result:'남은 물을 짜내 병 두 개를 채웠다. 회복 물약 두 개.' },
       { label:'그냥 지나친다', fx:{luck:1},
         result:'물을 남겨 두고 지나간다. 누군가 다음에 목마를 것이다. 던전이 아주 작게 고개를 끄덕인 것 같다.' },
@@ -2384,9 +2441,9 @@ const ROOMS = {
           '마시면 회복될 것이다. 대신 무언가를 잊을지도 모른다.'],
     choices:[
       { label:'부서진 성표에 손을 얹고 신의 서약을 받는다', hide:function(){ return !isHardcore() || !hasKey(S,'broken_sigil') || S.cls === 'paladin'; }, extraTags:[['check','히든 직업 · 성기사']], onPick:function(){ unlockHidden('paladin'); hiddenPromote('paladin'); return {text:'샘물이 빛으로 가득 찬다. “나의 이름으로 약한 자를 지켜라.” 신의 목소리가 울리고, 성기사가 되었다.',next:'@growth'}; } },
-      { label:'물을 마시고 상처를 씻는다', fx:{hpPct:45,mpPct:50}, cure:true, extraTags:[['plus','HP 45% · MP 50% 회복 · 상태이상 정화']],
+      { label:'물을 마시고 상처를 씻는다', fx:{hpPct:45,mpPct:50,springHeal:true}, cure:true, extraTags:function(){ return [['plus', springHealTag()]]; },
         result:'물이 목을 타고 내려간다. 상처가 닫히고 마력이 다시 돈다. 손끝이 아주 잠깐 저렸다. 물은 발목까지만 찰 만큼 남았다.' },
-      { label:'병에 담는다', items:['potion:heal','potion:mana','potion:heal'], extraTags:[['plus','물약 3개']],
+      { label:'병에 담는다', items:['potion:heal','potion:mana','potion:heal'], springBottles:true, extraTags:function(){ return [['plus','물약 '+(isHardcore()?2:3)+'개']]; },
         result:'물병 세 개를 채웠다. 회복 물약 두 개, 마력 물약 한 개.' },
       { label:'물속을 들여다본다', check:{ stat:'luck', dc:11 },
         win:{ text:'물밑에서 오래된 동전과 행운의 물약이 손에 쥐어진다. 물이 아주 잠깐 웃은 것 같다.', items:['potion:luck'], fx:{luck:2} },
@@ -2572,13 +2629,13 @@ const MONSTERS=[
   {id:'skeleton', n:'해골 술사', hp:46, atk:[9,13], dc:11, band:[3,10], trait:'magic', vuln:'elec', art:'mon_skeleton', loot:'golem', inflict:{k:'burn',p:0.3},
     text:['뼈 무더기 사이에서 갈빗대가 하나씩 맞춰진다. 틈에 빛나는 것이 있다.',
           '손가락이 당신을 가리키자, 뼈가 먼저 날아온다.']},
-  {id:'shadow', n:'그림자 암살자', hp:38, atk:[10,14], dc:12, band:[3,10], trait:'dodge', vuln:'fire', art:'mon_shadow', loot:'golem', inflict:{k:'bleed',p:0.35},
+  {id:'shadow', n:'그림자 암살자', hp:38, atk:[10,14], dc:12, band:[3,10], trait:'dodge', vuln:'fire', art:'mon_shadow', loot:'golem', inflict:{k:'bleed',p:0.35}, pierce:0.3,
     text:['당신의 그림자가 하나 더 생겼다. 뒤에 대고 없애기는 늦었다.',
           '곽기가 밤보다 어둡다. 숨소리도 들리지 않는다.']},
-  {id:'runeguard', n:'룬 파수꾼', hp:56, atk:[9,13], dc:11, band:[3,10], trait:'armor', vuln:'arcane', art:'mon_runeguard', loot:'golem',
+  {id:'runeguard', n:'룬 파수꾼', hp:56, atk:[9,13], dc:11, band:[3,10], trait:'armor', vuln:'arcane', art:'mon_runeguard', loot:'golem', pierce:0.3,
     text:['석상의 표면에 룬이 획들이 돌며 밝아진다. 금이가는 소리 없이 일어난다.',
           '던전이 이곳을 감시하고 있었다는 것만 알겠다.']},
-  {id:'cgolem', n:'수정 골렘', hp:62, atk:[10,14], dc:11, band:[4,12], trait:'armor', vuln:'earth', art:'mon_cgolem', loot:'golem',
+  {id:'cgolem', n:'수정 골렘', hp:62, atk:[10,14], dc:11, band:[4,12], trait:'armor', vuln:'earth', art:'mon_cgolem', loot:'golem', pierce:0.35,
     text:['수정 더미가 사람처럼 서 있다. 내부의 빛이 천천히 박동한다.',
           '아무리 때려도 투명한 속에서 같은 빛이 다시 돈다.']},
   {id:'bonepicker', n:'뼈를 줍는 것', hp:48, atk:[8,12], dc:11, band:[3,12], trait:'drain', vuln:'fire', art:'mon_bonepicker', loot:'golem', inflict:{k:'bleed',p:0.3},
@@ -2595,26 +2652,26 @@ const MONSTERS=[
           '입을 벌리는 것만으로 등잔이 하나씩 꺼진다. 이 굴에 남은 것들의 소리다.']},
 
   /* --- 심연 (7심층~) --- */
-  {id:'bloodknight', n:'혈귀 기사', hp:70, atk:[13,18], dc:12, band:[7,20], trait:'drain', vuln:'fire', art:'mon_bloodknight', loot:'golem', inflict:{k:'bleed',p:0.45},
+  {id:'bloodknight', n:'혈귀 기사', hp:70, atk:[13,18], dc:12, band:[7,20], trait:'drain', vuln:'fire', art:'mon_bloodknight', loot:'golem', inflict:{k:'bleed',p:0.45}, pierce:0.5,
     text:['갑옷 안에서 무엇인가 철퍽거린다. 투구 틈으로 지린 비린 것이 난다.',
           '기사가 검을 들어올리자, 바닥의 피가 그의 발끝으로 돌아간다.']},
-  {id:'reaper', n:'심연의 사신', hp:64, atk:[14,20], dc:12, band:[8,20], trait:'dodge', vuln:'arcane', art:'mon_reaper', loot:'golem', inflict:{k:'bleed',p:0.35},
+  {id:'reaper', n:'심연의 사신', hp:64, atk:[14,20], dc:12, band:[8,20], trait:'dodge', vuln:'arcane', art:'mon_reaper', loot:'golem', inflict:{k:'bleed',p:0.35}, pierce:0.5,
     text:['낫이 먼저 보이고, 그 다음에 그림자가 보인다. 그림자 속에 아무도 없다.',
           '존재가 반만 있다. 반을 베면 나머지 반이 남는다.']},
-  {id:'voidseye', n:'공허의 눈', hp:58, atk:[13,19], dc:12, band:[7,20], trait:'magic', vuln:'ice', art:'mon_voidseye', loot:'golem', inflict:{k:'burn',p:0.35},
+  {id:'voidseye', n:'공허의 눈', hp:58, atk:[13,19], dc:12, band:[7,20], trait:'magic', vuln:'ice', art:'mon_voidseye', loot:'golem', inflict:{k:'burn',p:0.35}, pierce:0.4,
     text:['바닥에 눈 하나가 떠 있다. 감지 않고, 당신을 똑바로 본다.',
           '보는 것만으로 무엇인가가 빠져나간다.']},
-  {id:'starhound', n:'별의 포식자', hp:76, atk:[12,17], dc:11, band:[8,20], trait:'poison', vuln:'elec', art:'mon_starhound', loot:'golem', inflict:{k:'poison',p:0.4},
+  {id:'starhound', n:'별의 포식자', hp:76, atk:[12,17], dc:11, band:[8,20], trait:'poison', vuln:'elec', art:'mon_starhound', loot:'golem', inflict:{k:'poison',p:0.4}, pierce:0.35,
     text:['눈이 별처럼 많은 짐승. 숨을 쉼 때마다 별이 하나씩 깜박인다.',
           '이발 사이에 별빛이 고여 있다. 당신의 것이었던 빛이다.']},
-  {id:'tentacle', n:'검은 못의 촉수', hp:66, atk:[12,18], dc:11, band:[6,20], trait:'armor', vuln:'elec', art:'mon_tentacle', loot:'golem', inflict:{k:'poison',p:0.3},
+  {id:'tentacle', n:'검은 못의 촉수', hp:66, atk:[12,18], dc:11, band:[6,20], trait:'armor', vuln:'elec', art:'mon_tentacle', loot:'golem', inflict:{k:'poison',p:0.3}, pierce:0.5,
     text:['발밑의 물이 검다. 그 안에서 무엇인가 여러 갈래로 올라온다.',
           '베어도 물속에서 다시 나온다. 이 굴은 이 물을 빨아먹고 산다.']}
 ];
 const MROOMS={};
 MONSTERS.forEach(function(m){
   MROOMS[m.id]={ type:'combat', title:m.n, art:m.art||'crevice',
-    fight:{ id:m.id, name:m.n, hp:m.hp, atk:m.atk, dc:m.dc, loot:m.loot||'keeper', scale:true, trait:m.trait, vuln:m.vuln, inflict:m.inflict||null },
+    fight:{ id:m.id, name:m.n, hp:m.hp, atk:m.atk, dc:m.dc, loot:m.loot||'keeper', scale:true, trait:m.trait, vuln:m.vuln, inflict:m.inflict||null, pierce:m.pierce||0 },
     text:m.text,
     choices:function(){ return combatChoices(MROOMS[m.id]); } };
 });
@@ -2676,6 +2733,27 @@ function pickRoom(type, d){
   pool.forEach(function(id){ const v = S.seenRooms[id]; if(v === undefined) { best = id; bestD = -1; return; } if(v < bestD){ bestD = v; best = id; } });
   return best;
 }
+/* 깊은 심층일수록 회복 방(샘물) 비율이 줄어든다 — 하드코어는 더 빨리 줄어든다 */
+function springRoomChance(d){
+  if(isHardcore()){
+    if(d < 6) return 0.85;
+    if(d < 12) return 0.6;
+    if(d < 20) return 0.4;
+    if(d < 30) return 0.25;
+    return 0.15;
+  }
+  if(d < 8) return 1.0;
+  if(d < 16) return 0.8;
+  if(d < 24) return 0.65;
+  return 0.5;
+}
+/* 보물 굴이 강적이 지키는 보물굴로 바뀔 확률 — 하드코어·깊은 심층일수록 높다 */
+function guardianRoomChance(d){
+  if(d < 4) return 0;
+  const base = isHardcore() ? 0.22 : 0.12;
+  const cap = isHardcore() ? 0.45 : 0.3;
+  return Math.min(cap, base + Math.max(0, d-4) * 0.006);
+}
 function rollTunnels(d){
   if(d===1){
     /* 서장에서 어느 쪽으로 들어왔는지가 첫 갈림길의 순서와 기울기를 바꾼다 */
@@ -2705,6 +2783,12 @@ function rollTunnels(d){
   /* 이번 모험의 던전 성격: 2심층부터는 그 성격의 굴이 갈림길에 반드시 하나 있다 */
   const fav = dungeonOf().type;
   if(d >= 2 && d % 2 === 0 && picked.indexOf(fav) < 0) picked.push(fav);
+  /* 깊은 심층: 샘물이 나올 확률을 줄인다(일반은 부드럽게, 하드코어는 빡빡하게) */
+  if(picked.indexOf('spring') >= 0 && Math.random() > springRoomChance(d)){
+    const si = picked.indexOf('spring');
+    const rep = ['treasure','riddle','combat'].filter(function(x){ return picked.indexOf(x) < 0; })[0] || 'treasure';
+    picked[si] = rep;
+  }
   /* 같은 종류의 굴이 연달아 나오지 않게 */
   const last = S.flags.lastType;
   const rest = types.filter(function(t){ return picked.indexOf(t) < 0 && t !== last; }).sort(function(){ return Math.random()-0.5; });
@@ -2722,7 +2806,10 @@ function rollTunnels(d){
   const deepIdx = (d >= 2 && Math.random() < 0.24) ? rnd(3) : -1;
   const guideAt = (S.flags.spirit && !S.flags.guided) ? rnd(3) : -1;
   return picked.map(function(t, i){
-    const room = (t === 'combat') ? pickCombatRoom(d) : pickRoom(t, d);
+    let room;
+    if(t === 'combat') room = pickCombatRoom(d);
+    else if(t === 'treasure' && (!S.seenRooms['guardian_hoard'] || (d - S.seenRooms['guardian_hoard']) >= 4) && Math.random() < guardianRoomChance(d)) room = 'guardian_hoard';
+    else room = pickRoom(t, d);
     const pair = pick(TUNNEL_LABELS[t] || TUNNEL_LABELS.combat);
     const guided = (i === guideAt);
     return { label: guided ? '정령이 가리키는 길' : pair[0],
@@ -3097,7 +3184,8 @@ const NODES = {
   branch:{ act:'심연의 문', title:'굴이 갈라진다', art:'maze', text:[], choices:[] },
 
   golem:{ act:'중간 보스', title:'느린 심장', art:'golem',
-    fight:{ id:'golem', name:'감시자 골렘', hp:145, atk:[15,22], dc:13, trait:'armor', vuln:'elec', win:'aftermid', flee:'aftermid', loot:'golem', boss:true },
+    fight:{ id:'golem', name:'감시자 골렘', hp:145, atk:[15,22], dc:13, trait:'armor', vuln:'elec', win:'aftermid', flee:'aftermid', loot:'golem', boss:true, pierce:0.25,
+      pattern:{ every:3, specials:[{type:'slam', label:'대지 분쇄', desc:'굴 전체를 흔드는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'}, {type:'suppress', label:'철벽 압박', desc:'방어를 무시하는 압박. 회피하거나 공격·스킬로 흐름을 끊어라.'}] } },
     text:['철문 안, 돌로 된 거인이 앉아 있다. 눈은 꺼져 있고, 가슴에서 느린 박동. 손에 든 것은 성화도 검도 아닌 — 낡은 빗자루다.',
           '거인은 당신을 보지 않는다. 바닥의 먼지만 본다.'],
     choices:function(){ return [golemTalk()].concat(combatChoices(NODES.golem)); } },
@@ -3113,13 +3201,14 @@ const NODES = {
         onPick:function(){ return { text:'벽 틈으로 몸을 밀어 넣는다. 옷이 찢어지지만 성화 냄새가 가까워진다. 이쪽은 짧다.', next:'branch' }; } }
     ] },
 
-  hardfinalboss:{act:'하드코어 최종 보스',title:'심연의 주인 · 무명의 왕',art:'eye',fight:{id:'hardfinalboss',name:'심연의 주인 · 무명의 왕',hp:920,atk:[42,54],dc:17,trait:'magic',vuln:'arcane',win:'altar',loot:'boss',boss:true,inflict:{k:'burn',p:0.45}},text:['제40심층. 심연의 눈 뒤편에서 문이 열리고, 그 안쪽에 왕좌가 떠 있다.','왕좌에 앉은 존재는 이름이 없다. “여기까지 내려온 자에게 마지막 주사위를 허락하마.”'],choices:function(){return combatChoices(NODES.hardfinalboss);}},
-  hardboss20:{act:'하드코어 중간 보스',title:'망각의 집행자',art:'golem',fight:{id:'hardboss20',name:'망각의 집행자',hp:360,atk:[24,31],dc:14,trait:'drain',vuln:'fire',win:'afterboss20',loot:'boss',boss:true,inflict:{k:'bleed',p:0.3}},text:['벽이 갈라지고 검은 갑주가 걸어 나온다. 사슬 끝에는 아직 이름이 지워지지 않은 표식이 달려 있다.','“이름을 가진 자는 여기서 멈춘다.” 집행자가 사슬을 팽팽하게 당긴다.'],choices:function(){return combatChoices(NODES.hardboss20);}},
+  hardfinalboss:{act:'하드코어 최종 보스',title:'심연의 주인 · 무명의 왕',art:'eye',fight:{id:'hardfinalboss',name:'심연의 주인 · 무명의 왕',hp:920,atk:[42,54],dc:17,trait:'magic',vuln:'arcane',win:'altar',loot:'boss',boss:true,inflict:{k:'burn',p:0.45},pierce:0.4,pattern:{every:3,specials:[{type:'slam',label:'무명의 왕좌 강타',desc:'왕좌가 굴 전체를 내려짚는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'},{type:'curse',k:'burn',label:'이름 지우기',desc:'화상과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'suppress',label:'왕의 압박',desc:'방어를 무시하는 압박. 회피하거나 공격·스킬로 흐름을 끊어라.'}]}},text:['제40심층. 심연의 눈 뒤편에서 문이 열리고, 그 안쪽에 왕좌가 떠 있다.','왕좌에 앉은 존재는 이름이 없다. “여기까지 내려온 자에게 마지막 주사위를 허락하마.”'],choices:function(){return combatChoices(NODES.hardfinalboss);}},
+  hardboss20:{act:'하드코어 중간 보스',title:'망각의 집행자',art:'golem',fight:{id:'hardboss20',name:'망각의 집행자',hp:360,atk:[24,31],dc:14,trait:'drain',vuln:'fire',win:'afterboss20',loot:'boss',boss:true,inflict:{k:'bleed',p:0.3},pierce:0.25,pattern:{every:3,specials:[{type:'curse',k:'bleed',label:'사슬의 저주',desc:'출혈과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'slam',label:'사슬 휘두르기',desc:'사슬이 굴 전체를 쓸어 버리는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'}]}},text:['벽이 갈라지고 검은 갑주가 걸어 나온다. 사슬 끝에는 아직 이름이 지워지지 않은 표식이 달려 있다.','“이름을 가진 자는 여기서 멈춘다.” 집행자가 사슬을 팽팽하게 당긴다.'],choices:function(){return combatChoices(NODES.hardboss20);}},
   afterboss20:{act:'중간 보스 이후',title:'끊어진 사슬',art:'golem',text:['집행자의 사슬이 끊어지고, 바닥 아래에서 더 깊은 계단이 열린다.'],choices:[{label:'계단을 내려간다',next:'branch',result:'사슬의 울림을 뒤로하고 더 깊은 심층으로 향한다.'}]},
-  hardboss30:{act:'하드코어 중간 보스',title:'별을 삼킨 포식자',art:'eye',fight:{id:'hardboss30',name:'별을 삼킨 포식자',hp:560,atk:[31,40],dc:15,trait:'magic',vuln:'ice',win:'afterboss30',loot:'boss',boss:true,inflict:{k:'burn',p:0.35}},text:['제30심층. 천장에 박힌 별들이 하나씩 꺼진다.','어둠 속에서 별빛을 먹고 자란 무언가가 모습을 드러낸다.'],choices:function(){return combatChoices(NODES.hardboss30);}},
+  hardboss30:{act:'하드코어 중간 보스',title:'별을 삼킨 포식자',art:'eye',fight:{id:'hardboss30',name:'별을 삼킨 포식자',hp:560,atk:[31,40],dc:15,trait:'magic',vuln:'ice',win:'afterboss30',loot:'boss',boss:true,inflict:{k:'burn',p:0.35},pierce:0.35,pattern:{every:3,specials:[{type:'slam',label:'별 삼키기',desc:'별빛을 삼키며 굴 전체를 덮치는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'},{type:'curse',k:'burn',label:'꺼진 별의 속삭임',desc:'화상과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'suppress',label:'중력 압박',desc:'방어를 무시하는 압박. 회피하거나 공격·스킬로 흐름을 끊어라.'}]}},text:['제30심층. 천장에 박힌 별들이 하나씩 꺼진다.','어둠 속에서 별빛을 먹고 자란 무언가가 모습을 드러낸다.'],choices:function(){return combatChoices(NODES.hardboss30);}},
   afterboss30:{act:'중간 보스 이후',title:'꺼진 별자리',art:'eye',text:['포식자가 쓰러지자 별빛이 다시 돌아온다. 마지막 열 심층이 남았다.'],choices:[{label:'마지막 심층으로 향한다',next:'branch',result:'별빛을 등지고 마지막 문을 향해 걷는다.'}]},
   finalboss:{ act:'최종 보스', title:'벽 전체가 눈 하나', art:'eye',
-    fight:{ id:'finalboss', name:'심연의 눈', hp:295, atk:[22,30], dc:13, trait:'magic', vuln:'arcane', win:'altar', loot:'boss', boss:true, inflict:{k:'burn',p:0.3} },
+    fight:{ id:'finalboss', name:'심연의 눈', hp:295, atk:[22,30], dc:13, trait:'magic', vuln:'arcane', win:'altar', loot:'boss', boss:true, inflict:{k:'burn',p:0.3}, pierce:0.25,
+      pattern:{ every:3, specials:[{type:'curse', k:'burn', label:'심연의 시선', desc:'화상과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'}, {type:'slam', label:'벽 전체의 강타', desc:'눈이 벅차오르며 굴 전체를 덮치는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'}] } },
     text:['벽 전체가 눈 하나로 되어 있다. 감긴 눈꺼풀 아래로 뱀의 동공이 천천히 움직인다.',
           '“이름을 가진 자는 지나가지 못한다.” 눈이 떠진다.'],
     choices:function(){ return combatChoices(NODES.finalboss); } },
@@ -3209,6 +3298,8 @@ function skillNote(sk){
 }
 function combatChoices(node){
   const nf = node.fight || { dc:10 };
+  /* 실시간 전투 개체의 판정 난이도를 쓴다(심층 스케일링 반영) */
+  const dcBase = Math.max(7, (S.fight && S.fight.dc) || nf.dc || 10);
   const st = atkStat();
   const intent = S.fight && S.fight.intent;
   const wEl = (S.weapon && S.weapon.el) ? S.weapon.el : null;
@@ -3216,7 +3307,7 @@ function combatChoices(node){
     kind:'attack', label: (S.weapon ? KIND[S.weapon.kind].n : '맨손')+'으로 공격한다',
     note: (wEl && EL[wEl]) ? EL[wEl].ic+' '+EL[wEl].n+' 속성 공격' : null,
     el: wEl,
-    check:{ stat:st, dc:(nf.dc||10) }, dmgBase:(S.weapon ? S.weapon.atk : 1),
+    check:{ stat:st, dc:dcBase }, dmgBase:(S.weapon ? S.weapon.atk : 1),
     dmgBonus: (intent && intent.type === 'charge') ? 2 : 0,
     winText: S.weapon ? '정확히 꽂힌다. 돌가루가 튄다.' : '주먹이 정확히 박힌다. 손등이 얼얼하다.',
     loseText: S.weapon ? '빗나가고 자세가 무너진다.' : '휘두른 주먹이 허공을 가르고 자세가 무너진다.'
@@ -3224,17 +3315,18 @@ function combatChoices(node){
   (S.skills||[]).forEach(function(id){
     const sk = SKILLS[id]; if(!sk || sk.combat === false) return;
     out.push({ kind:'skill', skill:id, label: sk.n, note: skillNote(sk), mp: sk.mp,
-      check:{ stat:sk.stat, dc: Math.max(7, (nf.dc||10)-1) }, bonus: sk.bonus, dmgBonus:(sk.dmg||0),
+      check:{ stat:sk.stat, dc: Math.max(7, dcBase-1) }, bonus: sk.bonus, dmgBonus:(sk.dmg||0),
       guard: !!sk.guard, evade: !!sk.evade, el: sk.el || null, heal: sk.heal || 0,
       winText:'스킬이 정통으로 박힌다.', loseText:'스킬이 흐트러지고 빈틈이 생긴다.' });
   });
   out.push({ kind:'guard', label:'방어 자세로 버틴다',
-    note: (intent && intent.type === 'heavy') ? '강공격 대비 · 피해 크게 감소' : '반격 피해 절반', guard:true,
+    note: (intent && (intent.type === 'heavy' || intent.type === 'slam')) ? '강공격 대비 · 피해 크게 감소' : (intent && intent.type === 'suppress' ? '압박 버티기 · 피해 감소가 작다' : '반격 피해 절반'), guard:true,
     check:{ stat:'agi', dc:8 }, dmgBase:0, winText:'숨을 고르며 다음을 노린다.', loseText:'막았지만 팔이 저린다.' });
   /* 같은 싸움에서 계속 피하기만 하면 적이 패턴을 읽는다 — 회피는 턴마다 조금씩 어려워진다 */
   const evadeN = (S.fight && S.fight.evadeN) || 0;
+  const specialIntent = intent && (intent.type === 'slam' || intent.type === 'curse' || intent.type === 'suppress');
   out.push({ kind:'evade', label:'틈을 노려 회피한다',
-    note: (intent && (intent.type === 'charge' || intent.type === 'poison')) ? '예고된 공격을 피하기 좋다' : (evadeN ? '적이 이미 패턴을 읽었다' : '발이 빠르면 반격을 피한다'),
+    note: (intent && (intent.type === 'charge' || intent.type === 'poison')) ? '예고된 공격을 피하기 좋다' : (specialIntent ? '특수 공격을 피하기 좋다' : (evadeN ? '적이 이미 패턴을 읽었다' : '발이 빠르면 반격을 피한다')),
     check:{ stat:'agi', dc:(S.cls==='rogue'?8:9) + evadeN*2, bonus:(S.cls==='rogue'?1:0) }, evade:true, dmgBase:0,
     winText:'몸을 낮춰 공격 궤도에서 벗어났다.', loseText:'피하려다 균형을 잃었다.' });
   if(nf.flee && !(isHardcore() && nf.boss)) out.push({ kind:'flee', label:'도망친다', next: nf.flee,
@@ -3264,7 +3356,7 @@ function normalAct(c, node){
   if(c.fx) applyFx(c.fx);
   warp(c);
   if(c.gold) S.gold += c.gold;
-  const gained = addRewards(c.items);
+  const gained = addRewards(choiceItems(c));
   if(c.flags) Object.assign(S.flags, c.flags);
   notes.push.apply(notes, sideEffects(c));
 
@@ -3399,17 +3491,22 @@ function combatAct(c, node){
   }
   if(f.hp > 0){
     const atk = f.atk || (node.fight && node.fight.atk) || [5,9];
-    const enraged = f.hp <= f.max*0.35;
+    const phase = foePhase(f);              /* 분노(HP 50% 이하) · 광폭화(25% 이하) */
     const intent = f.intent || FIGHT_INTENTS.normal;
-    taken = rr(atk[0], atk[1]) + (enraged?TUNE.enrage:0) - (eff('agi') >= 9 ? 3 : 0);
+    const ramp = bossRamp(f);               /* 보스 장기전 압박 */
+    taken = rr(atk[0], atk[1]) + (phase ? TUNE.enrage : 0) + (phase === 'fury' ? TUNE.furyExtra : 0) - (eff('agi') >= 9 ? 3 : 0) + ramp;
     if(f.remain >= 2) taken += TUNE.packSurround * (f.remain - 1);  /* 둘러싸일수록 반격이 거칠다 */
     if(intent.type === 'heavy') taken = Math.round(taken*TUNE.heavy);
+    else if(intent.type === 'slam') taken = Math.round(taken*TUNE.slam);
+    else if(intent.type === 'curse') taken = Math.round(taken*TUNE.curse);
+    else if(intent.type === 'suppress') taken = Math.round(taken*TUNE.suppress);
     if(intent.type === 'charge') taken += 2;
     if(intent.type === 'charge' && S.cls === 'archer' && c.kind === 'attack' && dmg >= 5){ taken = Math.round(taken*0.7); extra += ' 거리를 유지하며 돌진을 흘려냈다.'; }
     if(intent.type === 'magic') taken += 2;
     if(intent.type === 'poison') taken += 1;
     if(c.guard){
-      if(intent.type === 'heavy') taken = Math.round(taken*(S.cls==='warrior'?0.25:0.35));
+      if(intent.type === 'heavy' || intent.type === 'slam') taken = Math.round(taken*(S.cls==='warrior'?0.25:0.35));
+      else if(intent.type === 'suppress') taken = Math.round(taken*0.8);   /* 방어 압박: 방어의 효과가 줄어든다 */
       else if(f.trait !== 'magic' && intent.type !== 'magic') taken = Math.round(taken*0.5);
       else taken = Math.round(taken*0.8);
     }
@@ -3421,6 +3518,10 @@ function combatAct(c, node){
       taken = Math.round(taken*(S.cls === 'mage' ? 0.45 : 0.65));
       extra += S.cls === 'mage' ? ' 마법 지식으로 주문의 핵심을 끊었다.' : ' 마법이 완성되기 전에 흐름을 끊었다.';
     }
+    /* 방어 압박: 공격·스킬로 흐름을 끊으면 피해를 줄일 수 있다 */
+    if(intent.type === 'suppress' && (c.kind === 'attack' || c.kind === 'skill') && dmg >= 5){
+      taken = Math.round(taken*0.7); extra += ' 압박의 틈을 끊었다.';
+    }
     /* 민첩: 방어·회피를 고르지 않은 턴에도 적의 공격을 흘려보낼 수 있다 */
     if(!c.guard && !c.evade && taken > 0 && Math.random()*100 < dodgeChance()){
       taken = 0; sideStep = true; extra += ' 발을 옮겨 공격을 흘려보냈다.';
@@ -3428,19 +3529,40 @@ function combatAct(c, node){
     if(taken > 0 && f.trait === 'magic') taken += 1;
     const def = defPower();
     if(taken > 0 && def > 0){
-      const red = Math.min(taken - 1, def);
-      if(red > 0){ taken -= red; extra += ' 방어력('+def+')으로 '+red+' 막아냄.'; }
+      /* 방어력 관통: 몬스터 고유 · 정예 개체 · 광폭화 · 방어 압박 */
+      let pierce = f.pierce || 0;
+      if(phase === 'fury') pierce = Math.min(1, pierce + TUNE.furyPierce);
+      if(intent.type === 'suppress') pierce = 1;
+      pierce = Math.min(1, pierce);
+      const effDef = Math.round(def * (1 - pierce));
+      const red = Math.min(taken - 1, effDef);
+      if(red > 0){ taken -= red; extra += ' 방어력('+effDef+')으로 '+red+' 막아냄.'; }
+      if(pierce > 0 && effDef < def) extra += ' [방어력 관통 '+Math.round(pierce*100)+'%]';
     }
     taken = Math.max((evaded || sideStep) ? 0 : 1, taken);
     S.hp = Math.max(0, S.hp - taken);
-    if(enraged && !f.enraged){ f.enraged = true; text = '눈이 완전히 떠진다. 숨을 거칠게 몰아쉰다. ' + text; }
+    if(phase && phase !== (f.phase || '')){
+      if(phase === 'fury') text = '눈이 뒤집힌다. 광폭화 — 공격이 더 거세지고 방어력을 일부 무시한다. ' + text;
+      else if(phase === 'rage') text = '숨이 거칠어지며 분노가 끓어오른다. 공격이 거세진다. ' + text;
+      f.phase = phase;
+    }
+    if(ramp > 0) extra += ' [장기전 압박 +'+ramp+']';
     if(f.trait === 'drain' && taken > 0){
       f.hp = Math.min(f.max, f.hp + Math.round(taken*0.5));
       extra += ' '+(f.name||'적')+'이(가) 그 피를 삼킨다.';
     }
+    f.phase = foePhase(f);   /* 흡혈로 체력이 다시 오르면 배지도 함께 돌아온다 */
     /* 룬 방벽·방어 성공·회피 시 독안개와 상태이상을 막아낸다 */
     const debuffBlocked = evaded || sideStep || (c.skill === 'runeward') || !!(c.guard && roll && roll.ok);
-    if(taken > 0 && !debuffBlocked && f.inflict && !(S.debuffs && S.debuffs[f.inflict.k] > 0)){
+    if(intent.type === 'curse' && intent.curseK && taken > 0 && !debuffBlocked){
+      if(!(S.debuffs && S.debuffs[intent.curseK] > 0) && inflictDebuff(intent.curseK, 0.85)){
+        newDebuff = intent.curseK;
+        extra += ' '+DEBUFFS[newDebuff].on;
+      }
+      const mb = S.mp; S.mp = Math.max(0, S.mp - TUNE.curseMp);
+      if(mb > S.mp) extra += ' 저주가 마력 '+ (mb - S.mp) +'을 갉아먹었다.';
+    }
+    if(intent.type !== 'curse' && taken > 0 && !debuffBlocked && f.inflict && !(S.debuffs && S.debuffs[f.inflict.k] > 0)){
       if(inflictDebuff(f.inflict.k, f.inflict.p || 0.35)){
         newDebuff = f.inflict.k;
         extra += ' '+DEBUFFS[newDebuff].on;
@@ -3450,8 +3572,8 @@ function combatAct(c, node){
       if(debuffBlocked){ extra += ' 방어 태세가 독안개를 막아냈다.'; }
       else if(inflictDebuff('poison', 0.3)){ newDebuff = newDebuff || 'poison'; extra += ' 독안개가 폐로 스민다.'; }
     }
-    /* 예고를 끝냈으니 다음 행동을 새로 예고한다 */
-    if(f.hp > 0) f.intent = nextFightIntent(f);
+    /* 예고를 끝냈으니 다음 행동을 새로 예고한다 (f.turn은 아직 증가 전이므로 다음 턴 번호는 +2) */
+    if(f.hp > 0) f.intent = nextFightIntent(f, (f.turn||0) + 2);
   }
 
   let out = text;
@@ -3469,8 +3591,8 @@ function combatAct(c, node){
       const nx = f.pack.shift();
       const dead = f.name;
       f.hp = nx.hp; f.max = nx.max; f.atk = nx.atk.slice();
-      f.remain = f.pack.length + 1; f.enraged = false; f.evadeN = 0; f.turn = 0;
-      f.intent = nextFightIntent(f);
+      f.remain = f.pack.length + 1; f.enraged = false; f.evadeN = 0; f.turn = 0; f.phase = '';
+      f.intent = nextFightIntent(f, 1);
       out += ' ' + dead + '이(가) 쓰러진다. 남은 적 ' + f.remain + '마리.';
     } else {
       victory = true;
@@ -3544,9 +3666,44 @@ const FIGHT_INTENTS={
   charge:{type:'charge',label:'돌진 준비',desc:'빠르게 파고드는 공격. 공격으로 압박하거나 회피하는 편이 좋다.'},
   magic:{type:'magic',label:'마력 충전',desc:'방어를 일부 무시하는 마법 공격. 공격을 이어가면 피해를 줄일 수 있다.'},
   poison:{type:'poison',label:'독 안개',desc:'독성 공격을 준비한다. 회피하면 피해를 피할 수 있다.'},
-  drain:{type:'drain',label:'생명 흡수',desc:'체력을 빼앗으려 한다. 공격을 몰아쳐 처치하는 것이 유리하다.'}
+  drain:{type:'drain',label:'생명 흡수',desc:'체력을 빼앗으려 한다. 공격을 몰아쳐 처치하는 것이 유리하다.'},
+  slam:{type:'slam',label:'광역 강타',desc:'전장을 흔드는 큰 공격. 방어하면 피해를 크게 줄이고, 회피하면 완전히 피할 수 있다.'},
+  curse:{type:'curse',label:'저주 쏟기',desc:'상태이상과 마력을 노리는 공격. 방어 성공이나 회피로 막을 수 있다.'},
+  suppress:{type:'suppress',label:'방어 압박',desc:'방어를 무시하고 압박한다. 회피하거나 공격·스킬로 흐름을 끊어라.'}
 };
-function nextFightIntent(f){
+/* 몬스터 분노(HP 50% 이하) · 광폭화(HP 25% 이하) */
+function foePhase(f){
+  if(!f || !f.max) return '';
+  const r = f.hp / f.max;
+  if(r <= TUNE.furyHp) return 'fury';
+  if(r <= TUNE.rageHp) return 'rage';
+  return '';
+}
+/* 보스 장기전 압박: 턴이 길어질수록 공격력이 점진적으로 오른다(예고·방어 가능한 선형 상승) */
+function bossRamp(f){
+  if(!f || !f.boss) return 0;
+  return Math.min(TUNE.bossRampCap, Math.floor(Math.max(0, f.turn||0) / TUNE.bossRampEvery) * TUNE.bossRampStep);
+}
+function bossPatternEvery(f){
+  if(!f || !f.pattern || !f.pattern.every) return 0;
+  return isHardcore() ? f.pattern.every : f.pattern.every + 1;   /* 일반은 보스 특수 패턴이 한 템포 느리다 */
+}
+function bossSpecialFor(f, turnNo){
+  if(!f || !f.boss || !f.pattern || !f.pattern.every || !f.pattern.specials || !f.pattern.specials.length) return null;
+  const every = bossPatternEvery(f);
+  if(!every || turnNo % every !== 0) return null;
+  const idx = (Math.floor(turnNo / every) - 1) % f.pattern.specials.length;
+  return f.pattern.specials[idx];
+}
+function nextFightIntent(f, turnNo){
+  const tno = (turnNo === undefined) ? ((f.turn||0) + 1) : turnNo;
+  /* 보스 고유 특수 패턴: 매 pattern.every 턴마다 번갈아 예고한다 */
+  const sp = bossSpecialFor(f, tno);
+  if(sp){
+    const base = FIGHT_INTENTS[sp.type] || FIGHT_INTENTS.normal;
+    f.lastIntent = sp.type;
+    return Object.assign({}, base, { label: sp.label || base.label, desc: sp.desc || base.desc, curseK: sp.k || null });
+  }
   const patterns={
     bat:['charge','normal'], slime:['heavy','normal'], goblin:['charge','normal'], spider:['poison','normal'], hound:['charge','heavy'],
     skeleton:['magic','normal'], shadow:['charge','normal'], runeguard:['heavy','normal'], cgolem:['heavy','normal'], bonepicker:['drain','normal'],
@@ -3556,6 +3713,11 @@ function nextFightIntent(f){
   const list = patterns[f.id] || (f.trait==='magic'?['magic','normal']:(f.trait==='poison'?['poison','normal']:(f.trait==='drain'?['drain','heavy']:['heavy','normal'])));
   let type = list[rnd(list.length)];
   if(f.lastIntent === type && list.length > 1) type = list[(list.indexOf(type)+1) % list.length];
+  /* 광폭화: 더 공세적인 패턴을 자주 고른다 */
+  if(foePhase(f) === 'fury' && Math.random() < 0.65){
+    const aggr = list.filter(function(x){ return ['heavy','charge','poison','drain','magic'].indexOf(x) >= 0; });
+    if(aggr.length){ type = aggr[rnd(aggr.length)]; if(f.lastIntent === type && aggr.length > 1) type = aggr[(aggr.indexOf(type)+1) % aggr.length]; }
+  }
   f.lastIntent = type;
   return Object.assign({}, FIGHT_INTENTS[type] || FIGHT_INTENTS.normal);
 }
@@ -3564,15 +3726,18 @@ function encounterName(kind){
 }
 function makeFight(node, id){
   const f = node.fight || {};
+  const depth = S.depth || 1;
+  const hard = isHardcore();
   let hp = f.hp || 30;
   if(f.scale) hp = hp + Math.round(Math.max(0, S.depth-1)*3.4);
-  if(isHardcore() && f.boss){const mult=id==='golem'?1.35:(id==='hardboss20'?1.2:(id==='hardboss30'?1.2:1.3));hp=Math.round(hp*mult);}
+  if(hard && f.boss){const mult=id==='golem'?1.35:(id==='hardboss20'?1.2:(id==='hardboss30'?1.2:1.3));hp=Math.round(hp*mult);}
   if(id === 'finalboss' && S.flags && S.flags.weak) hp = Math.max(60, hp - 30);
   if(S.flags && S.flags.guided){ hp = Math.max(6, Math.round(hp*0.72)); S.flags.guided = false; }   /* 정령의 인도 */
   const bonus = f.scale ? Math.floor(Math.max(0, S.depth-2)/2) : 0;
   let a0 = (f.atk ? f.atk[0] : 4) + bonus;
   let a1 = (f.atk ? f.atk[1] : 8) + bonus;
-  if(isHardcore() && !f.boss){hp=Math.round(hp*(1+(S.depth||1)*0.025));a0+=Math.floor((S.depth||1)/8);a1+=Math.floor((S.depth||1)/7);}
+  /* 하드코어 기본 스케일링은 일반보다 가파르다 */
+  if(hard && !f.boss){hp=Math.round(hp*(1+depth*0.035));a0+=Math.floor(depth/6);a1+=Math.floor(depth/5);}
   if(f.trait === 'fast'){ a0 += 2; a1 += 2; }
   const bossFarm = id === 'golem' ? ((S.flags && S.flags.midFarmUsed) || 0) : (id === 'finalboss' ? ((S.flags && S.flags.endFarmUsed) || 0) : 0);
   if(bossFarm > 0){
@@ -3582,7 +3747,8 @@ function makeFight(node, id){
   }
   /* 보스가 아닌 전투는 매번 같은 싸움이 아니게: 기습·수호자·정예·엇박 전장 */
   let encounter = 'normal';
-  if(!f.boss){
+  if(f.forcedElite){ encounter = 'elite'; }
+  else if(!f.boss){
     const roll = Math.random();
     if(roll < 0.08) encounter = 'ambush';
     else if(roll < 0.15) encounter = 'guardian';
@@ -3596,21 +3762,31 @@ function makeFight(node, id){
   /* 무리 조우: 보스가 아니면 1~3마리가 같이 나온다. 앞의 한 마리부터 상대한다. */
   const packN = (!f.boss && f.solo !== true) ? rollPack(S.depth) : 1;
   logPush('mons', { d:S.depth, id:id || null, n:(f.name || '적') + (packN > 1 ? ' ×'+packN : '') });
-  hp = Math.max(4, Math.round(hp * TUNE.monHp));
+  hp = Math.max(4, Math.round(hp * (f.boss ? TUNE.monHpBoss : TUNE.monHp)));
   let dc = f.dc || 10;
-  if(isHardcore() && !f.boss) dc += Math.floor((S.depth||1)/12);
-  if(!f.boss && (S.depth||1) >= 4){
-    /* 주사위 성장(평균 +3.5)에 맞춰 4심층 이후 일반 몬스터 체력·공격·판정 난이도 상향 */
-    hp = Math.round(hp * 1.22);
-    a0 += 2; a1 += 3; dc += 1;
+  if(hard && !f.boss) dc += Math.floor(depth/10);
+  if(!f.boss && depth >= 4){
+    /* 주사위 성장(평균 +3.5)에 맞춰 4심층 이후 일반 몬스터 체력·공격·판정 난이도 상향. 하드코어는 더 가파르다. */
+    const d4 = depth - 4;
+    if(hard){
+      hp = Math.round(hp * (1.26 + Math.min(0.9, d4*0.035)));
+      a0 += 2 + Math.floor(d4/4); a1 += 3 + Math.floor(d4/3);
+      dc += 1 + Math.floor(d4/10);
+    } else {
+      hp = Math.round(hp * (1.22 + Math.min(0.5, d4*0.02)));
+      a0 += 2 + Math.floor(d4/8); a1 += 3 + Math.floor(d4/6);
+      dc += 1 + Math.floor(d4/14);
+    }
   }
   if(packN > 1){
-    /* 무리일 때는 개체당 HP와 공격을 줄인다 — 초반 맨손 구간에서 억울하게 죽지 않도록 */
-    hp = Math.max(6, Math.round(hp * (packN >= 3 ? TUNE.packHp3 : TUNE.packHp2) * ((S.depth||1) <= 2 ? 0.82 : 1)));
+    /* 무리일 때는 개체당 HP를 줄인다. 개체 공격 감소는 없다(packAtkCut 0) */
+    hp = Math.max(6, Math.round(hp * (packN >= 3 ? TUNE.packHp3 : TUNE.packHp2) * (depth <= 2 ? 0.82 : 1)));
     a0 = Math.max(1, a0-TUNE.packAtkCut); a1 = Math.max(2, a1-TUNE.packAtkCut);
   }
+  const pierceBase = (f.pierce || 0) + (encounter === 'elite' ? TUNE.elitePierce : 0);
   const out = { id:id, hp:hp, max:hp, atk:[a0,a1], dc:dc, name:f.name || '적', trait:f.trait || null, vuln:f.vuln || null,
-    inflict:f.inflict || null, encounter:encounter, turn:0, log:[], total:packN, remain:packN };
+    inflict:f.inflict || null, encounter:encounter, turn:0, log:[], total:packN, remain:packN,
+    boss:!!f.boss, pierce:Math.min(1, pierceBase), pattern:f.pattern || null, phase:'' };
   if(packN > 1){
     out.pack = [];
     for(let i=1;i<packN;i++){
@@ -3620,7 +3796,7 @@ function makeFight(node, id){
   }
   out.intent = (encounter === 'ambush')
     ? Object.assign({}, FIGHT_INTENTS.charge, {label:'기습 돌진', desc:'기습이다. 첫 공격을 회피하거나 방어하면 피해를 줄일 수 있다.'})
-    : nextFightIntent(out);
+    : nextFightIntent(out, 1);
   return out;
 }
 /* 몇 마리가 같이 나오는가: 초반(1~3심층)은 1~2, 중후반(4심층~)은 1~3 */
@@ -3946,11 +4122,18 @@ function enemyBar(){
   const vl = (f.vuln && EL[f.vuln]) ? '<span class="tg2 weak">약점 '+EL[f.vuln].n+'</span>' : '';
   const ec = (f.encounter && f.encounter !== 'normal') ? '<span class="tg2">'+encounterName(f.encounter)+'</span>' : '';
   const pk = (f.remain > 1) ? '<span class="tg2">남은 적 '+f.remain+'</span>' : '';
+  const phase = foePhase(f);
+  const ph = phase === 'fury' ? '<span class="tg2 fury">광폭화</span>' : (phase === 'rage' ? '<span class="tg2 rage">분노</span>' : '');
+  const pi = (f.pierce > 0) ? '<span class="tg2 en-pierce">관통 '+Math.round(f.pierce*100)+'%</span>' : '';
   const intent = f.intent || FIGHT_INTENTS.normal;
+  const ramp = bossRamp(f);
+  const phNote = phase === 'fury' ? ' · 광폭화: 공격이 거세지고 방어력을 일부 무시한다.' : (phase === 'rage' ? ' · 분노: 공격이 거세진다.' : '');
+  const patNote = (f.boss && f.pattern) ? ('특수 패턴: 매 '+bossPatternEvery(f)+'턴마다 예고 후 발동' + (ramp > 0 ? ' · 장기전 압박 +'+ramp : '')) : (ramp > 0 ? '장기전 압박 +'+ramp : '');
   return '<div class="enemy"><div class="en-top"><span class="en-name">'+nm+(isBoss?'<span class="bossTag">BOSS</span>':'')+'</span>'
-   +'<span class="en-tags">'+tr+vl+ec+pk+'</span><span class="en-hp">HP '+f.hp+' / '+f.max+'</span></div>'
+   +'<span class="en-tags">'+tr+vl+ec+pk+ph+pi+'</span><span class="en-hp">HP '+f.hp+' / '+f.max+'</span></div>'
    +'<div class="en-bar"><i style="width:'+pct+'%"></i></div>'
-   +'<div class="enemy-intent"><b>다음 행동 · '+intent.label+'</b><span>'+intent.desc+'</span></div></div>';
+   +'<div class="enemy-intent"><b>다음 행동 · '+intent.label+'</b><span>'+intent.desc+phNote+'</span></div>'
+   +(patNote ? '<div class="en-ramp">'+patNote+'</div>' : '')+'</div>';
 }
 
 function mapStrip(){
@@ -4008,13 +4191,13 @@ function stickyHud(){
   const hm = hpMaxEff(), mm = mpMaxEff();
   const hpP = clamp(Math.round((S.hp / Math.max(1,hm)) * 100), 0, 100);
   const mpP = clamp(Math.round((S.mp / Math.max(1,mm)) * 100), 0, 100);
-  const foP = clamp(Math.round((f.hp / Math.max(1,f.hpMax)) * 100), 0, 100);
+  const foP = clamp(Math.round((f.hp / Math.max(1,f.max||1)) * 100), 0, 100);
   return '<div class="sticky-hud" aria-label="전투 상태 고정 바">'
     +'<div class="sh-row">'
       +'<div class="sh-bar vital hp"><span class="vk">HP</span><span class="vbar"><i style="width:'+hpP+'%"></i></span><span class="vn">'+S.hp+'/'+hm+'</span></div>'
       +'<div class="sh-bar vital mp"><span class="vk">MP</span><span class="vbar"><i style="width:'+mpP+'%"></i></span><span class="vn">'+S.mp+'/'+mm+'</span></div>'
     +'</div>'
-    +'<div class="sh-foe"><span class="fn">'+f.name+'</span><span class="vbar"><i style="width:'+foP+'%"></i></span><span class="vn">'+Math.max(0,f.hp)+'/'+f.hpMax+'</span></div>'
+    +'<div class="sh-foe"><span class="fn">'+f.name+'</span><span class="vbar"><i style="width:'+foP+'%"></i></span><span class="vn">'+Math.max(0,f.hp)+'/'+(f.max||0)+'</span></div>'
     +quickPotionBar()
   +'</div>';
 }
@@ -4081,7 +4264,8 @@ function saveAndTitle(){
    무엇이 걸려 있는지는 상황과 지금 빌드로 판단하고, 결과는 고른 뒤에 본다. */
 function tagHTML(c){
   const t = [];
-  (c.extraTags||[]).forEach(function(x){ t.push('<span class="tg '+x[0]+'">'+x[1]+'</span>'); });
+  const et = (typeof c.extraTags === 'function') ? c.extraTags() : (c.extraTags||[]);
+  et.forEach(function(x){ t.push('<span class="tg '+x[0]+'">'+x[1]+'</span>'); });
   if(c.mp) t.push('<span class="tg check">MP '+c.mp+'</span>');
   if(c.el && EL[c.el]) t.push('<span class="tg check">'+EL[c.el].n+'</span>');
   return t.join('');
@@ -4355,11 +4539,11 @@ function openHelp(){
    +'<div class="cx"><div class="g">2</div><div class="info"><div class="n">판정과 주사위</div><div class="hint">판정은 해당 스탯에 1~6 주사위 눈을 더해 계산한다. 성공인지 아닌지는 고르고 난 뒤에 주사위 눈과 함께 보여 준다. 숫자를 미리 보고 고르는 대신, 상황과 지금 빌드를 감으로 판단하면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">3</div><div class="info"><div class="n">방의 종류와 성장</div><div class="hint">전투 굴은 적과 보상, 보물 굴은 장비와 금화, 샘물 굴은 회복, 수수께끼 굴은 판정과 특별한 선택이 중심이다. 갈림길에는 전투 굴이 거의 매번 있고, 가끔은 두 갈래가 모두 전투다. 방을 마치면 성장 단계에서 스탯 또는 HP·MP를 선택할 수 있다. 갈림길에서 벽에 기대어 숨을 고르는 휴식은 한 모험에 한 번뿐이다.</div></div></div>'
    +'<div class="cx"><div class="g">4</div><div class="info"><div class="n">스탯의 파생 효과</div><div class="hint">네 스탯은 판정에만 쓰이지 않는다. 기준값 5를 넘는 만큼 다음이 함께 붙으며 상태판에 실시간으로 표시된다. 힘 — 최대 HP가 1당 3 오르고(최대 +60), 평타 피해가 늘어난다(최대 +16). 민첩 — 적 공격 회피 확률(최대 35%)과 치명타 확률(5%에서 시작해 최대 55%)이 오른다. 지능 — 최대 MP가 1당 3 오르고(최대 +60), 스킬 피해가 늘어난다(최대 +18). 운 — 장비 드랍·등급 확률(최대 +60%)과 치명타 배율(1.5배에서 최대 2.7배)이 오른다.</div></div></div>'
-   +'<div class="cx"><div class="g">5</div><div class="info"><div class="n">전투 요령</div><div class="hint">공격은 판정에 실패해도 일부 피해를 줄 수 있다. 방어는 반격 피해를 줄이고, 직업 스킬은 MP를 사용한다. 턴마다의 결과는 전투 기록에 쌓이고, 바로 다음 행동을 고를 수 있다. 적의 약점 속성을 맞추면 피해가 증가한다. 보스가 아닌 전투 굴에서는 적이 1~3마리 무리로 나오고, 앞의 한 마리부터 상대한다. 남은 적이 많을수록 반격이 거칠어지고, 무리의 개체는 조금 약하다. 적이 다음에 무엇을 할지(강공격·돌진·마법·독안개)는 전투 화면에 미리 적혀 있으니 방어와 회피로 받아 내면 된다.</div></div></div>'
+   +'<div class="cx"><div class="g">5</div><div class="info"><div class="n">전투 요령</div><div class="hint">공격은 판정에 실패해도 일부 피해를 줄 수 있다. 방어는 반격 피해를 줄이고, 직업 스킬은 MP를 사용한다. 턴마다의 결과는 전투 기록에 쌓이고, 바로 다음 행동을 고를 수 있다. 적의 약점 속성을 맞추면 피해가 증가한다. 보스가 아닌 전투 굴에서는 적이 1~3마리 무리로 나오고, 앞의 한 마리부터 상대한다. 남은 적이 많을수록 반격이 거칠어지고, 무리의 개체는 조금 약하다. 적이 다음에 무엇을 할지(강공격·돌진·마법·독안개·보스 특수 패턴)는 전투 화면에 미리 적혀 있으니 방어와 회피로 받아 내면 된다. 적 HP가 50% 이하로 떨어지면 분노, 25% 이하로 떨어지면 광폭화해 공격이 거세지고 방어력을 일부 무시한다. 보스는 몇 턴마다 광역 강타·저주·방어 압박 같은 고유 패턴을 예고하고(하드코어는 3턴마다, 일반은 4턴마다), 전투가 길어질수록 공격이 점진적으로 오른다.</div></div></div>'
    +'<div class="cx"><div class="g">6</div><div class="info"><div class="n">상태이상</div><div class="hint">독·화상·출혈에 걸리면 3턴 동안 턴마다 HP가 줄어든다. 상태판에 남은 턴이 뱃지로 붙고, 가방의 해독제·붕대·화상 연고·만능 해독 물약으로 풀거나 샘물에서 씻으면 된다.</div></div></div>'
    +'<div class="cx"><div class="g">7</div><div class="info"><div class="n">직업과 2차 전직</div><div class="hint">힘·민첩·지능·운 중 하나가 15에 도달하면 직업 선택 기회가 열린다. 그 기회를 건너뛰어 무직으로 남아도, 샘물 굴에서 “샘물에 비친 운명을 받아들인다”를 고르거나 유령 상인에게서 전직의 서(금화 50)를 사 가방에서 펼치면 언제든 직업을 고를 수 있다. 직업마다 쓸 수 있는 무기와 스킬이 다르다. 2차 전직은 직업을 고른 뒤 두 겹을 더 내려오거나 주 스탯이 20에 닿으면 따로 열리며, 거기서 싸우는 방식을 정한다. 전사가 지능 10을 넘기면 마검사도 열린다. 전직하면 전사는 최대 HP 120, 법사는 최대 MP 100(2배), 궁수와 도적은 최대 HP 90이 된다. 시작 MP는 50이다.</div></div></div>'
    +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기와 갑옷 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 갑옷은 직업을 가리지 않고 누구나 한 벌만 입을 수 있으며, 갑옷의 방어력(DEF)만큼 적에게 받는 피해가 줄어든다. 더 단단한 갑옷을 주우면 자동으로 갈아입고, 필요 없는 무기·갑옷·유물은 녹여 금화로 바꿀 수 있다(유령 상인에게 팔면 1.5배). 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
-   +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">하드코어와 히든 직업</div><div class="hint">하드코어는 40심층까지 진행하며 10·20·30심층에 중간 보스, 40심층에 최종 보스가 등장한다. 사망하면 해당 도전은 끝나며 이어할 수 없다. 히든 직업은 하드코어에서만 해금·사용할 수 있다. 성기사는 부서진 성표를 얻은 뒤 샘물에서 신의 서약을 받아야 하며, 다른 히든 직업은 전용 유물을 찾아 가방에서 봉인을 해제한다. 전직 시 스탯은 재분배되고 전용 무기를 받는다.</div></div></div>'
+   +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">하드코어와 히든 직업</div><div class="hint">하드코어는 40심층까지 진행하며 10·20·30심층에 중간 보스, 40심층에 최종 보스가 등장한다. 사망하면 해당 도전은 끝나며 이어할 수 없다. 하드코어에서는 샘물 회복량이 줄고(부분 회복), 몬스터 물약 드롭과 깊은 심층의 샘물 비율이 줄어든다. 히든 직업은 하드코어에서만 해금·사용할 수 있다. 성기사는 부서진 성표를 얻은 뒤 샘물에서 신의 서약을 받아야 하며, 다른 히든 직업은 전용 유물을 찾아 가방에서 봉인을 해제한다. 전직 시 스탯은 재분배되고 전용 무기를 받는다.</div></div></div>'
    +'<div class="cx"><div class="g">10</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
    +'</div><div class="sheet-foot"><button class="btn primary wide" data-a="close">'+((view === 'play' && S.steps > 0) ? '알겠어, 계속한다' : '알겠어, 모험 시작!')+'</button></div>';
   $('modal').hidden = false;
@@ -4706,7 +4890,11 @@ try{
     ARMOR_TIERS: ARMOR_TIERS, ARMOR_STYLES: ARMOR_STYLES, meltValue: meltValue, defPower: defPower,
     autoEquipBest: autoEquipBest, equipItem: equipItem, meltItem: meltItem,
     rollPack: rollPack, TUNE: TUNE,
-    logRare: logRare,
+    foePhase: foePhase, bossRamp: bossRamp, bossSpecialFor: bossSpecialFor, nextFightIntent: nextFightIntent,
+    bossPatternEvery: bossPatternEvery,
+    springRoomChance: springRoomChance, guardianRoomChance: guardianRoomChance, crisisChance: crisisChance,
+    springPct: springPct, springHealTag: springHealTag, choiceItems: choiceItems, enemyBar: enemyBar, combatChoices: combatChoices,
+    applyFx: applyFx, logRare: logRare,
     get saveInfo(){ return saveInfo; }, chooseIdx: choose, startRun: startRun, promote: promote, applySpec: applySpec
   };
 }catch(e){}
