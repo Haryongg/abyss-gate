@@ -3046,8 +3046,7 @@ function talkHTML(beat) {
     (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : '') +
     '<div class="chips">' + chips + '</div>' +
     '<div class="panel">' +
-    '<div class="dossier"><div class="cell"><span class="k">인물</span><span class="v">' + p.name + ' · ' + p.job + '</span></div>' +
-    '<div class="cell"><span class="k">말투</span><span class="v" style="font-size:12px">' + p.voice + '</span></div></div>' +
+    '<div class="dossier" style="grid-template-columns:1fr"><div class="cell"><span class="k">인물</span><span class="v">' + p.name + ' · ' + p.job + '</span></div></div>' +
     entry +
     topics +
     (hasPresent ? '<button class="btn wide" style="margin-top:8px" onclick="presentOpen(\'' + cur + '\')">증거 제시</button>' : "") +
