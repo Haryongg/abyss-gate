@@ -1234,7 +1234,7 @@ function markNeedSleep(){
   if(S.needSleep)return;
   S.needSleep=true;S.overtime=0;
   story('해가 진 지 오래다. 눈꺼풀이 무겁다.');
-  warn('9턴을 다 썼다 — 은신처로 돌아가 잠을 자야 DAY '+(S.day+1)+'이 열린다.');
+  warn('9턴을 다 썼다 — 은신처로 돌아가 잠을 자야 DAY '+(S.day+1)+' 아침이 열린다.');
   if(S.zone==='shelter')sys('자기 전에 침대를 올리거나 경비를 세우면 밤이 조용해진다. 지금 야간 위험 '+nightRisk()+'% — [잠을 잔다]로 다음 날로 넘어간다.');
   else sys('밖에서 밤을 새우면 체력·수분이 줄고 좀비와 마주칠 위험이 커진다 — 지도에서 은신처로 돌아가라.');
   render();
@@ -4137,7 +4137,7 @@ function nowWhat(){
   /* 9턴을 다 썼다 — 잠을 자야 다음 날이 열린다 */
   if(S.needSleep){
     if(S.zone!=='shelter')return {text:'밤이 깊었다 — 은신처로 돌아가 잠을 자야 다음 날이 열린다'+(S.overtime?' (밤샘 '+S.overtime+'턴)':''),action:'은신처로 돌아간다',label:'귀환',tone:'warn'};
-    return {text:'잠을 자야 DAY '+(S.day+1)+'이 열린다 · 야간 위험 '+nightRisk()+'% — 자기 전에 침대·경비를 손봐도 된다',action:'잠을 잔다 (다음 날로)',label:'취침',tone:'warn'};
+    return {text:'잠을 자면 DAY '+(S.day+1)+' 아침이 열린다 · 야간 위험 '+nightRisk()+'% — 자기 전에 침대·경비를 손봐도 된다',action:'잠을 잔다 (다음 날로)',label:'취침',tone:'warn'};
   }
   if(w&&w.kind==='omen')return null;
   const atHome=S.zone==='shelter',night=phase()==='밤';
@@ -4255,7 +4255,7 @@ function renderSleepBar(){
       const tx=$('#sbSleepText');
       if(tx)tx.textContent=out
         ? ('밤이 깊었다 — 은신처로 돌아가 잠을 자야 다음 날이 열린다'+(S.overtime?' (밤샘 '+S.overtime+'턴)':''))
-        : ('잠을 자야 DAY '+String(S.day+1).padStart(2,'0')+'이 열린다 · 야간 위험 '+nightRisk()+'%'+(S.watch?' · 경비 중':''));
+        : ('잠을 자면 DAY '+String(S.day+1).padStart(2,'0')+' 아침이 열린다 · 야간 위험 '+nightRisk()+'%'+(S.watch?' · 경비 중':''));
       const ic=$('#sbSleepIcon');
       if(ic)ic.textContent=out?'🌙':'🛏';
       const b=$('#sbSleepBtn');
@@ -4267,7 +4267,7 @@ function renderSleepBar(){
     cr.hidden=!showCond;
     if(showCond){
       const tx=$('#sbCondText');
-      if(tx)tx.textContent='지장 — '+d.n+': '+(d.hint||'')+(d.good?' (좋은 아침)':'')+' · 다음 밤에 잘 자면 풀린다';
+      if(tx)tx.textContent='지장 — '+d.n+' · '+(d.hint||'');
       const ic=$('#sbCondIcon');
       if(ic)ic.textContent=d.good?'✨':'💤';
     }
@@ -4816,7 +4816,7 @@ function renderBase(b){
       });
       card.appendChild(reqs);
       const btn=document.createElement('button');btn.className='mk';
-      btn.textContent=ok?('건설한다 — '+(lv+1)+'단계'):(S.zone!=='shelter'?'은신처에서만 지을 수 있다':'재료 부족');
+      btn.textContent=ok?((k==='bed'?'올린다 — ':'건설한다 — ')+(lv+1)+'단계'):(S.zone!=='shelter'?'은신처에서만 지을 수 있다':'재료 부족');
       btn.disabled=!ok;
       btn.addEventListener('click',function(){buildFacility(k);renderSheetContent();});
       card.appendChild(btn);
@@ -4824,7 +4824,7 @@ function renderBase(b){
     b.appendChild(card);
   });
   const foot=document.createElement('p');foot.className='sheet-hint';foot.style.marginTop='8px';
-  foot.textContent='텃밭·빗물 저장고는 아침마다, 의무실은 상처와 감염을, 작업대는 제작·수리를, 방어탑은 습격을, 침실은 동료 자리와 신뢰를 맡는다.';
+  foot.textContent='텃밭·빗물 저장고는 아침마다, 의무실은 상처와 감염을, 작업대는 제작·수리를, 방어탑은 습격을, 침실은 동료 자리와 신뢰를, 침대는 잠의 질(수면 회복·한기·악몽)을 맡는다.';
   b.appendChild(foot);
 }
 
