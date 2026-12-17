@@ -66,6 +66,8 @@ img{display:block;max-width:100%}
   padding:2px 7px;border-radius:4px;backdrop-filter:blur(4px);
 }
 .tag.diff{letter-spacing:.02em;font-weight:600}
+.tag.clock{letter-spacing:.01em;color:#d6e3ef;border-color:rgba(138,176,214,.35);background:rgba(14,22,30,.7)}
+.tag.clock.night{color:#f5c58e;border-color:rgba(223,162,63,.55);background:rgba(36,22,12,.75)}
 .tag.live{border-color:rgba(199,74,49,.7);color:#f0c2b6}
 .hero-bottom{position:absolute;left:0;right:0;bottom:0;padding:0 14px 10px}
 .zone-name{
@@ -541,7 +543,7 @@ img{display:block;max-width:100%}
       <img class="hero-img" id="heroImg" src="assets/shelter.jpg" alt="은신처 옥상의 야경" decoding="async">
       <div class="hero-scrim"></div>
       <div class="hero-top">
-        <div class="ht l"><span class="tag" id="dayTag">DAY 01 · 오전</span><span class="tag diff" id="diffTag">보통</span></div>
+        <div class="ht l"><span class="tag" id="dayTag">DAY 01 · 07:00</span><span class="tag clock" id="clockTag">밤까지 6턴</span><span class="tag diff" id="diffTag">보통</span></div>
         <div class="ht r"><span class="tag wx clear" id="weatherTag" title="맑음"><i>☀</i><span id="weatherName">맑음</span></span><span class="tag risk lv1" id="riskTag"><span class="pips" id="pips"><i></i><i></i><i></i><i></i></span><span class="rl" id="riskLabel">낮음</span></span></div>
       </div>
       <div class="hero-bottom">
@@ -574,7 +576,7 @@ img{display:block;max-width:100%}
       <div class="gd-top"><span class="gd-tt">🧟 처음이라면 — 3줄이면 충분해</span><button class="gd-x" id="guideClose" type="button" aria-label="안내 닫기">✕</button></div>
       <ol class="gd-list">
         <li><b>목표</b><span><em>30일 버티기</em>, 또는 <em>무전기 조립</em>(부품 5개)으로 탈출</span></li>
-        <li><b>하루</b><span>낮엔 밖에서 <em>식량·물·부품·동료 수색</em>, 밤엔 은신처에서 <em>방벽 수리·제작·휴식</em></span></li>
+        <li><b>하루</b><span><em>9턴(오전·오후·밤 각 3턴)</em> · 낮엔 밖에서 <em>수색</em>, 밤엔 은신처에서 <em>방벽 수리·제작·휴식</em></span></li>
         <li><b>주의</b><span><em>소음</em>이 높으면 밤에 습격이 온다 · <em>감염 100%</em> 또는 <em>체력 0</em>이면 끝</span></li>
       </ol>
       <button class="gd-ok" id="guideOk" type="button">알겠어, 시작할게</button>
@@ -1498,7 +1500,7 @@ const INTENTS=[
   {id:'status',re:/(상태|체력|얼마나|어때|남았|어떻게 되|확인해|상황)/},
   {id:'attack',re:/(공격|때려|때린|때리|친다|치다|찌르|찔러|베어|벤다|베기|쏴|쏜다|사격|총을|죽여|죽인|처치|부숴|부수|폭파|화염병|던져|던진|찍어|내려치|휘두|방아쇠|제압|해치|공격해|처단|습격|샤냥|불을|불 지|지른|태워|태운|태우)/},
   {id:'defend',re:/(방어|수리|보강|바리케이드|바리게이트|방벽|업그레이드|업글|막아|막는다|막으|강화|못질|쌓아|지켜|지킨|보수|고정|재건|벽을)/},
-  {id:'craft',re:/(제작|만들|조합|조립|개조|크래프트|craft|깎아|만든다|만들어)/},
+  {id:'craft',re:/(제작|만들|조합|조립|개조(?!\s*크로우바)|크래프트|craft|깎아|만든다|만들어)/},
   {id:'care',re:/((동료|부상자|다친|지수|덕수|세라|준호).{0,10}(치료|돌보|간호|붕대|식량|먹을|물|나눠|나누|건네|챙기|살펴))|((치료|돌보|간호).{0,6}(동료|부상자))/},
   {id:'talk',re:/(말을|말 걸|말 건|말걸|대화|설득|합류|영입|부탁|제안|같이|동료|구슬|이야기|인사|불러|합쇼)/},
   {id:'rest',re:/(쉬|휴식|잠을|잔다|자러|눕|명상|기다려|기다린|쉰다|숨을 고|숨 고르|한숨|눈을 붙)/},
@@ -1527,7 +1529,7 @@ function parseIntent(raw){
   const hitIds=INTENTS.filter(i=>i.re.test(s)).map(i=>i.id);
   let id=hitIds.length?hitIds[0]:null;
   if(id&&(id==='heal'||id==='eat')&&hitIds.indexOf('search')>=0)id='search';
-  if(/만들|만든|만들어|제작|조립|개조|크래프트/.test(s)&&hitIds.indexOf('craft')>=0)id='craft';
+  if(/만들|만든|만들어|제작|조립|개조(?!\s*크로우바)|크래프트/.test(s)&&hitIds.indexOf('craft')>=0)id='craft';
   if(!id)return {id:'free',raw:raw,zone:null};
   return {id:id,raw:raw,zone:(zone&&zone!==S.zone)?zone:null};
 }
@@ -3627,7 +3629,19 @@ function renderHero(){
     pre.onerror=()=>{img.src=z.img;img.style.opacity='1';};
     pre.src=z.img;
   }
-  $('#dayTag').textContent='DAY '+String(S.day).padStart(2,'0')+' · '+phase();
+  const h=7+(S.turn%TURNS_PER_DAY)*2;
+  const hh=String(h).padStart(2,'0')+':00';
+  $('#dayTag').textContent='DAY '+String(S.day).padStart(2,'0')+' · '+hh;
+  $('#dayTag').title='하루는 9턴(오전 07~11시 · 오후 13~17시 · 밤 19~23시). 19:00(6턴째)부터 밤입니다.';
+  const cTag=$('#clockTag');
+  if(cTag){
+    const toNight=NIGHT_AT-S.turn;
+    const toNext=TURNS_PER_DAY-S.turn;
+    const isNight=toNight<=0;
+    cTag.className='tag clock'+(isNight?' night':'');
+    cTag.textContent=isNight?('밤 · 다음날 '+toNext+'턴'):('밤까지 '+toNight+'턴');
+    cTag.title='하루 9턴 중 '+(S.turn+1)+'턴째 ('+phase()+' '+hh+'). '+(isNight?('밤 '+toNext+'턴 후 다음 날 아침'):('밤(19:00)까지 '+toNight+'턴 남음'));
+  }
   const dTag=$('#diffTag');
   if(dTag){
     const dInfo=D();
