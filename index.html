@@ -2281,7 +2281,7 @@ function crisisChance(d){
 }
 function routeOf(){ return ROUTE_EVENTS[S.flags.originRoute] ? S.flags.originRoute : null; }
 function rollRoomEvent(roomId){
-  const r=roomOf(roomId); if(!r) return null;
+  const r=roomOf(roomId); if(!r || roomId==='merchant') return null;
   /* 위기 이벤트: 방 종류와 무관하게 터질 수 있고, 같은 이벤트가 연달아 나오지는 않는다 */
   if(S.flags.lastRoomEvent !== 'abyss_pressure' && Math.random() < crisisChance(S.depth||1)) return {id:'abyss_pressure'};
   if(Math.random()>=EVENT_RATE) return null;
