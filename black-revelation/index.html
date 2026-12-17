@@ -231,6 +231,9 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
 body{background:radial-gradient(ellipse at 50% -20%,#26313a 0%,#0b0e12 52%,#07090c 100%)!important;color:var(--ink)!important;letter-spacing:.01em}
 #app,.app,.shell{max-width:760px!important}
 .panel,.opt,.ev,.person,.endcard{background:linear-gradient(145deg,#171d24,#0e1217)!important;border:1px solid #343d46!important;border-radius:5px!important;box-shadow:0 12px 30px #0005}
+.opt.on{border-color:#4ade80!important;background:linear-gradient(145deg,#132c1e,#0c1912)!important;box-shadow:0 0 0 1px #4ade8055,0 10px 24px #0006!important}
+.opt.on .k{color:#86efac!important;border-color:#4ade80!important;background:#143524!important}
+.opt.on .badge{color:#86efac!important;border-color:#4ade80!important;background:#143524!important;padding:3px 7px;border-radius:4px;font-weight:700}
 h1,h2,h3,.endtitle{font-family:var(--serif)!important;letter-spacing:.035em!important;color:#e9e2d5!important}
 .kicker{letter-spacing:.2em!important;color:#b99a6b!important}
 .btn{border-radius:3px!important;letter-spacing:.08em!important;text-transform:none!important}
@@ -2594,6 +2597,8 @@ function chooseOption(idx) {
   }
   ui.msg = null;
   save(); render();
+  const res = document.getElementById("choice-result");
+  if (res) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function toggleSel(id) {
   const i = ui.sel.indexOf(id);
@@ -2976,9 +2981,9 @@ function choiceHTML(beat) {
     const on = picked === i;
     return '<button class="opt ' + (on ? "on" : "") + '" onclick="chooseOption(' + i + ')">' +
       '<span class="k">' + "ABCD"[i] + '</span><span><span class="t">' + o.t + '</span>' +
-      (o.s ? '<span class="s">' + o.s + '</span>' : "") + '</span>' + (on ? '<span class="badge">선택</span>' : "") + '</button>';
+      (o.s ? '<span class="s">' + o.s + '</span>' : "") + '</span>' + (on ? '<span class="badge">✓ 선택됨</span>' : "") + '</button>';
   }).join("");
-  const result = chosen ? '<div class="panel">' + linesHTML(chosen.a || []) + linesHTML(beat.after || []) + '</div>' : "";
+  const result = chosen ? '<div class="panel" id="choice-result">' + linesHTML(chosen.a || []) + linesHTML(beat.after || []) + '</div>' : "";
   return '<div class="kicker">DECISION</div><h2>' + beat.title + '</h2>' +
     (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
     '<div class="panel">' + opts + '</div>' + result + msgHTML() + footerHTML(beat);
