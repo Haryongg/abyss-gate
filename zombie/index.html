@@ -1067,7 +1067,7 @@ function buildFacility(k){
     '옥상 한쪽을 비우고 재료를 펼쳤다. 망치 소리를 빗소리에 묻어 가며 마무리했다.',
     '손이 굳은 채로 밤을 새워 고정했다. 아침에 보니 쓸 만하다.',
     '동료들이 번갈아 재료를 건넸다. 끝나고 나서 아무도 말하지 않았다.']));
-  endTurn(1);
+  endTurn(0);
   return true;
 }
 
@@ -1407,7 +1407,7 @@ function repairGear(){
   d.cur=Math.min(d.max,Math.round(d.cur+d.max*rate));
   narr('곳곳에 테이프를 감고 못으로 고정했다. '+(facLevel('workbench')?'작업대 덕에 손이 빨랐다.':'책상 모서리에 대고 억지로 비틀었다.'));
   logEntry('good',ITEMS[id].n+'을(를) 손봤다 — 내구 '+d.cur+'/'+d.max);
-  endTurn(1);
+  endTurn(0);
   return true;
 }
 
@@ -2176,7 +2176,7 @@ function useBait(){
     if(chance(0.68)){S.enc=null;good('발소리가 소리 쪽으로 멀어진다. 지금이다, 빠져나간다.');}
     else{warn('놈들이 잠깐 고개를 돌렸다가 다시 이쪽을 본다.');}
   }
-  endTurn(1);
+  endTurn(0);
 }
 
 function doHeal(text){
@@ -2184,58 +2184,58 @@ function doHeal(text){
   if(wantWash){
     if(have('water')<=0){
       warn('씻어낼 생수가 없다. 마트나 빗물 저장고에서 물을 모아야 한다.');
-      endTurn(1);return;
+      endTurn(0);return;
     }
     addItem('water',-1);
     narr('생수를 부어 상처 주변의 핏물과 먼지를 씻어냈다. 따갑지만 열감이 한결 가라앉는다.');
     logEntry('good','상처를 씻어내 감염을 늦췄다.',apply({infection:-10,hp:3}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   const wantDis=/소독/.test(text);
   if(wantDis&&have('disinfectant')>0){
     addItem('disinfectant',-1);
     narr('소독약을 적신 천으로 상처 부위를 눌러 닦았다. 알코올이 닿자 숨이 턱 막힌다.');
     logEntry('good','소독으로 감염도가 내려갔다.',apply({infection:-15,hp:6}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   const wantInf=/감염|해독|독|변이/.test(text);
   if(wantInf&&have('antitox')>0){
     addItem('antitox',-1);
     narr('해독 키트의 내용물을 삼켰다. 목이 타고, 30초쯤 뒤 손끝의 저림이 물러간다.');
     logEntry('good','감염도가 내려갔다.',apply({infection:-35}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   if(wantInf&&have('disinfectant')>0){
     addItem('disinfectant',-1);
     narr('해독 키트 대신 간이 소독약으로 상처를 소독했다. 급한 불은 끌 수 있다.');
     logEntry('good','소독으로 감염도가 내려갔다.',apply({infection:-15,hp:6}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   if(wantInf&&have('antitox')<=0){
     warn('해독 키트가 없다. 간이 소독약(천 1 + 알코올 1)이나 생수로 상처 씻기, 휴식으로 감염을 늦출 수 있다.');
     sys('폐병동에서 약초를 찾아 \u201C해독 키트 제작\u201D(약초 2 + 알코올 1)하거나 \u201C간이 소독약\u201D을 만들어라.');
-    endTurn(1);return;
+    endTurn(0);return;
   }
   if(have('medkit')>0&&/키트/.test(text)&&!/해독/.test(text)){
     addItem('medkit',-1);
     const boost=Math.round(45*(1+0.4*compEff('doctor'))+15*compEff('vet'));
     narr('고급 응급 키트를 뜯었다. '+(compHas('doctor')?'도현우가 상처를 벌리고 안쪽을 살폈다.':'약초 농축액을 붕대에 적셨다.')+'쓰라린 냄새가 코를 찌른다.');
     logEntry('good','상처가 닫히고 열이 내린다.',apply({hp:boost,infection:-20}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   if(have('bandage')>0){
     addItem('bandage',-1);
     const boost=Math.round((25+13*compEff('medic'))*(1+0.4*compEff('doctor')));
     narr('붕대를 풀어 상처를 감았다. '+(compHas('medic')?'한지수의 손이 훨씬 빨랐다.':compHas('doctor')?'도현우가 매듭을 단단히 했다.':'손이 떨려 매듭이 두 번 풀렸다.'));
     logEntry('good','숨이 조금 돌아온다.',apply({hp:boost}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   if(have('antitox')>0){sys('해독 키트는 감염도를 낮춘다. 가방 탭에서 바로 쓸 수 있다.');}
   narr(pick(['상처를 손바닥으로 누른다. 피가 멎을 기미가 없다. 붕대가 필요하다.',
     '물로 상처를 씻었다. 소독약이 없다. 이대로 두면 좋을 게 없다.']));
   sys('붕대가 없다. 가방에서 \u201C제작\u201D → 응급 붕대(천 2 + 알코올 1)를 만들 수 있다.');
   apply({hp:2});
-  endTurn(1);
+  endTurn(0);
 }
 
 function doEat(text){
@@ -2244,15 +2244,15 @@ function doEat(text){
     addItem('ration',-1);
     narr('보존 식량 팩의 봉인을 뜯었다. 압착된 한 끼가 생각보다 묵직하다. 물 한 모금과 함께 넘기면 배가 오래 간다.');
     logEntry('good','한 끼가 아주 길게 간다.',apply({food:55,water:20,hp:12}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
-  if(have('food')<=0){narr('가방을 뒤졌다. 부스러기만 손에 묻는다. 식량이 떨어졌다.');apply({hp:-2});endTurn(1);return;}
+  if(have('food')<=0){narr('가방을 뒤졌다. 부스러기만 손에 묻는다. 식량이 떨어졌다.');apply({hp:-2});endTurn(0);return;}
   addItem('food',-1);
   narr(pick(['통조림 뚜껑을 따서 반쯤 먹었다. 짜고 미지근하다. 그래도 손이 떨리지 않는다.',
     '건빵을 입에 털어 넣고 물로 넘겼다. 배가 조금은 조용해진다.',
     '식량 한 끼를 꺼내 나눠 먹는다. 씹는 소리가 유난히 크다.']));
   logEntry('good','허기가 가신다.',apply({food:20}));
-  endTurn(1);
+  endTurn(0);
 }
 
 function doDrink(){
@@ -2262,17 +2262,17 @@ function doDrink(){
       '생수를 한 모금 머금었다. 비린내가 약간 서려 있지만 마실 만하다.',
       '물병을 기울여 마셨다. 남은 물은 아껴야 한다.']));
     logEntry('good','갈증이 가신다.',apply({water:28}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   if(S.zone==='shelter'){
     narr('빗물통에 손을 담갔다. 이끼 내음이 나는 물을 떠서 마셨다. 걸러내지 못한 것이 목에 걸린다.');
     logEntry('warn','급한 대로 마셨다. 배는 축여졌지만 속이 불안하다.',apply({water:14,infection:5,noise:2}));
-    endTurn(1);return;
+    endTurn(0);return;
   }
   narr('물병을 털어 보았다. 몇 방울이 손바닥에 떨어지고 끝이다. 입술이 벗겨져 있다.');
   warn('물이 없다. 은신처 빗물통이나 마트 생수를 찾아야 한다.');
   apply({hp:-2});
-  endTurn(1);
+  endTurn(0);
 }
 
 /* 동료 돌봄 — 치료 또는 식량·물 나누기 */
@@ -2429,7 +2429,7 @@ function craft(id,fromSheet){
     narr('끝을 맞추지 못했다. 다시 할 재료가 남아 있지 않다.');
     craftNotice={ok:false,msg:'손이 미끄러져 제작에 실패했다. (남은 재료가 반영되었다)'};
     if(fromSheet)renderSheetContent();
-    endTurn(1);
+    endTurn(0);
     return;
   }
   narr(pick(['작업대 위에 재료를 펼쳤다. '+(compHas('mechanic')?'박덕수가 손을 보탰다. ':compHas('engineer')?'윤서진이 순서를 짚어 주었다. ':'혼자, 천천히. ')+'손끝이 굳어 못이 두 번 튀었다.',
@@ -2498,7 +2498,7 @@ function craft(id,fromSheet){
   const eqTxt=(ITEMS[r.out]&&(ITEMS[r.out].k==='weapon'||ITEMS[r.out].k==='armor'))?' 자동 장착되었어요.':'';
   craftNotice={ok:true,msg:'✅ '+r.n+' 제작 완료!'+savedTxt+' — 재료가 차감되었습니다.'+eqTxt};
   if(fromSheet)renderSheetContent();
-  endTurn(1);
+  endTurn(0);
 }
 
 function tryCandidate(zone){
@@ -2589,7 +2589,7 @@ function doTravel(zone,text){
   const tr=zoneTrace(zone);
   if(tr&&!S.enc)narr(tr);
   tryCandidate(zone);
-  endTurn(1);
+  endTurn(0);
 }
 
 function doRadio(){
