@@ -3255,7 +3255,7 @@ function endingHTML() {
   const btns = preview
     ? '<div class="grid2"><button class="btn" onclick="returnToEndings()">엔딩 도감</button><button class="btn primary" onclick="continueGame()">현재 진행으로 돌아가기</button></div>'
     : (isPressure
-        ? '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="restartStory()">처음부터 다시 플레이</button></div><button class="btn ghost wide" style="margin-top:9px" onclick="go('title')">타이틀로</button>'
+        ? '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="restartStory()">처음부터 다시 플레이</button></div><button class="btn ghost wide" style="margin-top:9px" onclick="go(\'title\')">타이틀로</button>'
         : '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="replayEndingChoice()">마지막 선택 다시</button></div><button class="btn ghost wide" style="margin-top:9px" onclick="restartStory()">처음부터 다시 플레이</button>');
   return '<div class="endcard"><div class="art">' + ART[e.art]() + '<div class="grain"></div><div class="seal">CASE CLOSED</div></div>' +
     '<div class="body"><div class="endnum">' + e.no + '</div><div class="endtitle">' + e.title + '</div>' +
@@ -3510,7 +3510,7 @@ const FREE_REFS={P1:['E01','E02'],P2:['E05','E07'],P3:['T01','E01','E09'],B1:['E
 function quickRefChips(id){
  const refs=(FREE_REFS[id]||[]).filter(r=>EV[r]?has(r):hasNote(r));
  if(!refs.length)return '';
- return '<div class="chips" style="margin-top:8px">'+refs.map(r=>'<button class="chip" type="button" onclick="sheet(''+(EV[r]?'ev':'note')+'',''+r+'')">'+r+' '+(EV[r]?EV[r].name:NOTE[r].name)+'</button>').join('')+'</div>';
+ return '<div class="chips" style="margin-top:8px">'+refs.map(r=>'<button class="chip" type="button" onclick="sheet(\''+(EV[r]?'ev':'note')+'\',\''+r+'\')">'+r+' '+(EV[r]?EV[r].name:NOTE[r].name)+'</button>').join('')+'</div>';
 }
 function freeAnswerPanel(id,title,question,intro,done){
  const answer=(state.freeAnswers&&state.freeAnswers[id])||''; const grade=(state.freeGrades&&state.freeGrades[id])||null; const rubric=FREE_RUBRICS[id]||[];
