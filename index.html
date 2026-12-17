@@ -723,7 +723,7 @@ const TUNE={ packHp2:0.65, packHp3:0.48, packAtkCut:0, packSurround:1,
   suppress:1.0,    /* 보스 방어 압박 배율 */
   bossRampEvery:3, bossRampStep:1, bossRampCap:8,  /* 보스 장기전 공격 상승 */
   monHp:1.38,      /* 적 생명력 배율 — 스탯 파생 효과로 늘어난 화력을 상쇄하는 손잡이 */
-  monHpBoss:1.25,  /* 보스 생명력 배율 — 보스 고유 패턴·분노·장기전 압박을 따로 얹으므로 조금 낮게 */
+  monHpBoss:1.65,  /* 보스 생명력 배율 — 하드코어 후반 화력에 맞게 묵직하게 */
   /* 스탯 파생 효과 계수 (기준 5 초과분에 곱하고, 최대치까지만) */
   deriv:{ hpPerStr:3, capHp:60, mpPerInt:3, capMp:60, atkPerStr:0.8, capAtk:16, magicPerInt:0.9, capMagic:18,
           dodgePerAgi:1.5, dodgeCap:35, critBase:5, critPerAgi:2.0, critCap:55,
@@ -3204,7 +3204,7 @@ const NODES = {
   hardfinalboss:{act:'하드코어 최종 보스',title:'심연의 주인 · 무명의 왕',art:'eye',fight:{id:'hardfinalboss',name:'심연의 주인 · 무명의 왕',hp:920,atk:[42,54],dc:17,trait:'magic',vuln:'arcane',win:'altar',loot:'boss',boss:true,inflict:{k:'burn',p:0.45},pierce:0.4,pattern:{every:3,specials:[{type:'slam',label:'무명의 왕좌 강타',desc:'왕좌가 굴 전체를 내려짚는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'},{type:'curse',k:'burn',label:'이름 지우기',desc:'화상과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'suppress',label:'왕의 압박',desc:'방어를 무시하는 압박. 회피하거나 공격·스킬로 흐름을 끊어라.'}]}},text:['제40심층. 심연의 눈 뒤편에서 문이 열리고, 그 안쪽에 왕좌가 떠 있다.','왕좌에 앉은 존재는 이름이 없다. “여기까지 내려온 자에게 마지막 주사위를 허락하마.”'],choices:function(){return combatChoices(NODES.hardfinalboss);}},
   hardboss20:{act:'하드코어 중간 보스',title:'망각의 집행자',art:'golem',fight:{id:'hardboss20',name:'망각의 집행자',hp:360,atk:[24,31],dc:14,trait:'drain',vuln:'fire',win:'afterboss20',loot:'boss',boss:true,inflict:{k:'bleed',p:0.3},pierce:0.25,pattern:{every:3,specials:[{type:'curse',k:'bleed',label:'사슬의 저주',desc:'출혈과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'slam',label:'사슬 휘두르기',desc:'사슬이 굴 전체를 쓸어 버리는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'}]}},text:['벽이 갈라지고 검은 갑주가 걸어 나온다. 사슬 끝에는 아직 이름이 지워지지 않은 표식이 달려 있다.','“이름을 가진 자는 여기서 멈춘다.” 집행자가 사슬을 팽팽하게 당긴다.'],choices:function(){return combatChoices(NODES.hardboss20);}},
   afterboss20:{act:'중간 보스 이후',title:'끊어진 사슬',art:'golem',text:['집행자의 사슬이 끊어지고, 바닥 아래에서 더 깊은 계단이 열린다.'],choices:[{label:'계단을 내려간다',next:'branch',result:'사슬의 울림을 뒤로하고 더 깊은 심층으로 향한다.'}]},
-  hardboss30:{act:'하드코어 중간 보스',title:'별을 삼킨 포식자',art:'eye',fight:{id:'hardboss30',name:'별을 삼킨 포식자',hp:560,atk:[31,40],dc:15,trait:'magic',vuln:'ice',win:'afterboss30',loot:'boss',boss:true,inflict:{k:'burn',p:0.35},pierce:0.35,pattern:{every:3,specials:[{type:'slam',label:'별 삼키기',desc:'별빛을 삼키며 굴 전체를 덮치는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'},{type:'curse',k:'burn',label:'꺼진 별의 속삭임',desc:'화상과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'suppress',label:'중력 압박',desc:'방어를 무시하는 압박. 회피하거나 공격·스킬로 흐름을 끊어라.'}]}},text:['제30심층. 천장에 박힌 별들이 하나씩 꺼진다.','어둠 속에서 별빛을 먹고 자란 무언가가 모습을 드러낸다.'],choices:function(){return combatChoices(NODES.hardboss30);}},
+  hardboss30:{act:'하드코어 중간 보스',title:'별을 삼킨 포식자',art:'eye',fight:{id:'hardboss30',name:'별을 삼킨 포식자',hp:560,atk:[31,40],dc:15,trait:'magic',vuln:'ice',win:'afterboss30',loot:'boss',boss:true,inflict:{k:'burn',p:0.45},pierce:0.45,pattern:{every:2,specials:[{type:'slam',label:'별 삼키기',desc:'별빛을 삼키며 굴 전체를 덮치는 광역 강타. 방어하면 피해를 크게 줄이고, 회피하면 피할 수 있다.'},{type:'curse',k:'burn',label:'꺼진 별의 속삭임',desc:'화상과 마력을 노리는 저주. 방어 성공이나 회피로 막아라.'},{type:'suppress',label:'중력 압박',desc:'방어를 무시하는 압박. 회피하거나 공격·스킬로 흐름을 끊어라.'}]}},text:['제30심층. 천장에 박힌 별들이 하나씩 꺼진다.','어둠 속에서 별빛을 먹고 자란 무언가가 모습을 드러낸다.'],choices:function(){return combatChoices(NODES.hardboss30);}},
   afterboss30:{act:'중간 보스 이후',title:'꺼진 별자리',art:'eye',text:['포식자가 쓰러지자 별빛이 다시 돌아온다. 마지막 열 심층이 남았다.'],choices:[{label:'마지막 심층으로 향한다',next:'branch',result:'별빛을 등지고 마지막 문을 향해 걷는다.'}]},
   finalboss:{ act:'최종 보스', title:'벽 전체가 눈 하나', art:'eye',
     fight:{ id:'finalboss', name:'심연의 눈', hp:295, atk:[22,30], dc:13, trait:'magic', vuln:'arcane', win:'altar', loot:'boss', boss:true, inflict:{k:'burn',p:0.3}, pierce:0.25,
@@ -3742,14 +3742,21 @@ function makeFight(node, id){
   const hard = isHardcore();
   let hp = f.hp || 30;
   if(f.scale) hp = hp + Math.round(Math.max(0, S.depth-1)*3.4);
-  if(hard && f.boss){const mult=id==='golem'?1.35:(id==='hardboss20'?1.2:(id==='hardboss30'?1.2:1.3));hp=Math.round(hp*mult);}
+  if(hard && f.boss){
+    const mult=id==='golem'?1.45:(id==='hardboss20'?1.55:(id==='hardboss30'?1.75:1.85));
+    hp=Math.round(hp*mult);
+  }
   if(id === 'finalboss' && S.flags && S.flags.weak) hp = Math.max(60, hp - 30);
   if(S.flags && S.flags.guided){ hp = Math.max(6, Math.round(hp*0.72)); S.flags.guided = false; }   /* 정령의 인도 */
   const bonus = f.scale ? Math.floor(Math.max(0, S.depth-2)/2) : 0;
   let a0 = (f.atk ? f.atk[0] : 4) + bonus;
   let a1 = (f.atk ? f.atk[1] : 8) + bonus;
+  if(hard && f.boss){
+    const ab = id==='golem'?3:(id==='hardboss20'?6:(id==='hardboss30'?10:12));
+    a0 += ab; a1 += ab + 3;
+  }
   /* 하드코어 기본 스케일링은 일반보다 가파르다 */
-  if(hard && !f.boss){hp=Math.round(hp*(1+depth*0.035));a0+=Math.floor(depth/6);a1+=Math.floor(depth/5);}
+  if(hard && !f.boss){hp=Math.round(hp*(1+depth*0.042));a0+=Math.floor(depth/4);a1+=Math.floor(depth/3);}
   if(f.trait === 'fast'){ a0 += 2; a1 += 2; }
   const bossFarm = id === 'golem' ? ((S.flags && S.flags.midFarmUsed) || 0) : (id === 'finalboss' ? ((S.flags && S.flags.endFarmUsed) || 0) : 0);
   if(bossFarm > 0){
