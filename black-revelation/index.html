@@ -1336,7 +1336,7 @@ const STORY_A = [
   { type:"explore", art:"archive", where:"기록 보관실 · 문서 복원",
     desc:"네 가지 자료를 조사해 12년 전의 기록을 복원한다. 각 자료는 처음 보이는 내용과 추가로 발견되는 내용이 다르다.",
     objects:[
-      { id:"roster", name:"회원 명부", x:24, y:52, ev:"E05",
+      { id:"roster", name:"회원 명부", x:24, y:52,
         title:"회원 명부", sub:"2014년도 · 사본", ev:"E05",
         lines:[
           "표지에 ‘2014년도 회원 명부’라고 적혀 있다. 107면을 펼치자 서윤재의 이름이 나온다.",
@@ -1344,7 +1344,7 @@ const STORY_A = [
           "삭제 일자는 2014년 11월 24일. 사건 사흘 뒤다.",
           "바로 옆 칸, 이민아의 이름에는 ‘상담 종결’이라는 표시가 있다. 날짜는 11월 26일."
         ] },
-      { id:"counsel", name:"상담 기록", x:44, y:44, ev:"E06",
+      { id:"counsel", name:"상담 기록", x:44, y:44,
         title:"상담 기록", sub:"대상 이민아 · 상담자 우희재", ev:"E06",
         lines:[
           "상담 기록철은 색인 순서가 뒤바뀌어 있다. 누군가 급하게 꽂은 것처럼.",
@@ -1361,7 +1361,7 @@ const STORY_A = [
           "그 아래 손글씨로: “보고는 운영국에 구두로. 문서 남기지 말 것.”",
           "이 문장은 회의록 본문과 필체가 다르다. 나중에 덧붙여진 것이다."
         ] },
-      { id:"memo", name:"개인 서류", x:80, y:42, ev:"E07",
+      { id:"memo", name:"개인 서류", x:80, y:42,
         title:"개인 서류 뭉치", sub:"이름 없는 봉투", ev:"E07",
         lines:[
           "선반 맨 아래, 먼지가 가장 두껍게 쌓인 자리에 봉투가 있다. 겉면에 이름이 없다.",
@@ -2372,7 +2372,7 @@ const STORY_C = [
 
   { type:"endingChoice", art:"void", title:"마지막 선택",
     intro:[
-      "네 가지 선택이 있다. 선택에 따라 이 사건의 끝이 달라진다.",
+      "다섯 가지 선택이 있다. 선택에 따라 이 사건의 끝이 달라진다.",
       "선택하기 전에, 증거 수첩과 진행 상황을 다시 확인해도 좋다."
     ],
     options:[
@@ -2440,7 +2440,7 @@ const PRESSURE_STORY = [
       { key:"pressure", t:"심문이 무너진 책임을 받아들이고 물러난다.", s:"미확인 사실을 억지로 결론 내리지 않는다.", req:"pressure" }
     ] }
 ];
-const SAVE_KEY = "blackRevelation_v3"; // 기존 저장 슬롯을 유지해 v3 진행 데이터를 이어받는다.
+const SAVE_KEY = "blackRevelation_v3"; // v5 호환 유지 // 기존 저장 슬롯을 유지해 v3 진행 데이터를 이어받는다.
 
 const INIT = {
   v: 5, screen: "title", ch: 0, beat: 0,
@@ -2553,8 +2553,9 @@ function gate(beat) {
   if (r.allEv) items.push({ label: "모든 증거 확보 (16/16)", done: evCount() === 16 });
   if (r.evAllExcept) {
     const need = EV_ORDER.filter(id => r.evAllExcept.indexOf(id) < 0);
-    const got = need.filter(has).length;
-    items.push({ label: "모든 증거 확보 (" + got + " / " + need.length + ")", done: got === need.length });
+    const missing = need.filter(id => !has(id));
+    const got = need.length - missing.length;
+    items.push({ label: "모든 증거 확보 (" + got + " / " + need.length + ")" + (missing.length ? " — 미등록: " + missing.join(", ") : ""), done: missing.length === 0 });
   }
   if (beat.type === "deduce") items.push({ label: "추리 완료", done: !!state.solved[beat.id] });
   if (beat.type === "restore") (beat.steps || []).forEach(st => items.push({ label: "복원 · " + st.label, done: !!state.restored[beatKey() + ":" + st.id] }));
@@ -3244,13 +3245,25 @@ function endingHTML() {
   const preview = !!ui.previewEnding;
   const e = ENDINGS[ui.previewEnding || state.ending || "normal"];
   if (!e) return titleHTML();
+  const isPressure = e.key === "pressure";
+  const solvedCount = ["P1", "P2", "P3"].filter(id => state.solved[id]).length;
+  const summary = '<div class="panel tight" style="margin:12px 0"><div class="kicker">CASE SUMMARY</div>' +
+    '<div class="dossier"><div class="cell"><span class="k">확보 증거</span><span class="v">' + evCount() + ' / 16</span></div>' +
+    '<div class="cell"><span class="k">진술 기록</span><span class="v">' + state.notes.length + ' / 11</span></div>' +
+    '<div class="cell"><span class="k">챕터 추리</span><span class="v">' + solvedCount + ' / 3</span></div>' +
+    '<div class="cell"><span class="k">최종 추리</span><span class="v">' + boardSolved() + ' / 4</span></div></div></div>';
+  const btns = preview
+    ? '<div class="grid2"><button class="btn" onclick="returnToEndings()">엔딩 도감</button><button class="btn primary" onclick="continueGame()">현재 진행으로 돌아가기</button></div>'
+    : (isPressure
+        ? '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="restartStory()">처음부터 다시 플레이</button></div><button class="btn ghost wide" style="margin-top:9px" onclick="go('title')">타이틀로</button>'
+        : '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="replayEndingChoice()">마지막 선택 다시</button></div><button class="btn ghost wide" style="margin-top:9px" onclick="restartStory()">처음부터 다시 플레이</button>');
   return '<div class="endcard"><div class="art">' + ART[e.art]() + '<div class="grain"></div><div class="seal">CASE CLOSED</div></div>' +
     '<div class="body"><div class="endnum">' + e.no + '</div><div class="endtitle">' + e.title + '</div>' +
     '<div class="enden">' + e.en + '</div>' +
     '<div style="margin-top:16px">' + e.body.map(p => '<p>' + p + '</p>').join("") + '</div></div></div>' +
+    summary +
     (preview ? '<div class="notice">발견한 엔딩을 다시 보고 있습니다. 현재 플레이 진행과 저장된 엔딩은 변경되지 않았습니다.</div>' : '<div class="notice ok">엔딩 도감에 기록되었습니다. (' + endingCount() + ' / 5)</div>') +
-    (preview ? '<div class="grid2"><button class="btn" onclick="returnToEndings()">엔딩 도감</button><button class="btn primary" onclick="continueGame()">현재 진행으로 돌아가기</button></div>' : '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button><button class="btn primary" onclick="replayEndingChoice()">마지막 선택 다시</button></div>' +
-    '<button class="btn ghost wide" style="margin-top:9px" onclick="restartStory()">처음부터 다시 플레이</button>') +
+    btns +
     '<p class="footnote">' + e.cond + '</p>';
 }
 
@@ -3436,15 +3449,20 @@ const FREE_RUBRICS={
 function containsAny(text,terms){return terms.some(term=>text.includes(term.toLowerCase()));}
 function containsAffirmed(text,terms){
  for(const term of terms){
+  const t=term.toLowerCase();
+  if(/(없|않|못|불가|아니|불명|부족|어렵)/.test(t)){
+   if(text.includes(t))return true;
+   continue;
+  }
   let from=0,idx;
-  while((idx=text.indexOf(term.toLowerCase(),from))!==-1){
+  while((idx=text.indexOf(t,from))!==-1){
    const before=text.slice(Math.max(0,idx-5),idx);
-   const after=text.slice(idx+term.length,Math.min(text.length,idx+term.length+6));
-   const local=before+term+after;
+   const after=text.slice(idx+t.length,Math.min(text.length,idx+t.length+6));
+   const local=before+t+after;
    const doubleNegative=/(없지\s*않|아니지\s*않|않지\s*않|못하지\s*않)/.test(local);
    const negated=/(아니|없|않|못|불가|부정)/.test(after)||/(없|아니|않|못)/.test(before)||/(^|\s)안(\s|$)/.test(after);
    if(!negated||doubleNegative)return true;
-   from=idx+term.length;
+   from=idx+t.length;
   }
  }
  return false;
@@ -3488,12 +3506,18 @@ function submitFreeDeduction(id){
  }
  save(); render();
 }
+const FREE_REFS={P1:['E01','E02'],P2:['E05','E07'],P3:['T01','E01','E09'],B1:['E06','E12'],B2:['E01','E09','T10'],B3:['E10','E15'],B4:['E05','E11','E12']};
+function quickRefChips(id){
+ const refs=(FREE_REFS[id]||[]).filter(r=>EV[r]?has(r):hasNote(r));
+ if(!refs.length)return '';
+ return '<div class="chips" style="margin-top:8px">'+refs.map(r=>'<button class="chip" type="button" onclick="sheet(''+(EV[r]?'ev':'note')+'',''+r+'')">'+r+' '+(EV[r]?EV[r].name:NOTE[r].name)+'</button>').join('')+'</div>';
+}
 function freeAnswerPanel(id,title,question,intro,done){
  const answer=(state.freeAnswers&&state.freeAnswers[id])||''; const grade=(state.freeGrades&&state.freeGrades[id])||null; const rubric=FREE_RUBRICS[id]||[];
  const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정된 명부와 서윤재의 사전 메모를 대조했는가','기록 수정만으로 조지운의 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 회비 강요와 개인정보 열람 문제를 제기했음을 파악했는가','상담·운영 자료를 외부 기관에 제출하려 했음을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','양춘봉의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
  const checks=labels[id]||[];
  return '<div class="kicker">WRITTEN DEDUCTION / '+id+'</div><h2>'+title+'</h2>'+(intro?'<div class="panel">'+linesHTML(intro)+'</div>':'')+
- '<div class="case-file"><div class="meta">QUESTION</div><h3>'+question+'</h3><p>관련 자료는 아래 증거 수첩에서 다시 열람할 수 있습니다. 본인의 판단을 문장으로 설명하세요.</p></div>'+
+ '<div class="case-file"><div class="meta">QUESTION</div><h3>'+question+'</h3><p>관련 자료는 아래 증거 수첩이나 바로보기 버튼으로 다시 열람할 수 있습니다. 본인의 판단을 문장으로 설명하세요.</p>'+quickRefChips(id)+'</div>'+
  '<textarea class="answer-area" id="free-'+id+'" placeholder="예: 기록을 시간 순서대로 보면 ... 따라서 ... 다만 ..." oninput="saveFreeAnswer(\''+id+'\',this.value)">'+escapeHTML(answer)+'</textarea>'+
  '<div class="scoreline">'+(grade?'최근 제출 결과 · '+grade.score+' / '+grade.total+' 핵심 요소':'답변은 자동 저장됩니다 · 핵심 요소를 기준으로 자체 검토')+'</div>'+
  '<div class="rubric">'+checks.map((l,i)=>'<div class="rubric-item '+(grade&&grade.hits[i]?'hit':'')+'">'+l+'</div>').join('')+'</div>'+
