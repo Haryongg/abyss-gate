@@ -223,6 +223,42 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
 @media (max-width:420px){.dossier{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<style id="black-revelation-rebuild">
+:root{--bg:#090b0e!important;--panel:#11161c!important;--panel2:#171d24!important;--line:#303943!important;--ink:#e5e0d5!important;--muted:#929ba4!important;--amber:#c6a36a!important;--amber2:#8e7048!important;--serif:Georgia,'Noto Serif KR',serif}
+body{background:radial-gradient(ellipse at 50% -20%,#26313a 0%,#0b0e12 52%,#07090c 100%)!important;color:var(--ink)!important;letter-spacing:.01em}
+#app,.app,.shell{max-width:760px!important}
+.panel,.opt,.ev,.person,.endcard{background:linear-gradient(145deg,#171d24,#0e1217)!important;border:1px solid #343d46!important;border-radius:5px!important;box-shadow:0 12px 30px #0005}
+h1,h2,h3,.endtitle{font-family:var(--serif)!important;letter-spacing:.035em!important;color:#e9e2d5!important}
+.kicker{letter-spacing:.2em!important;color:#b99a6b!important}
+.btn{border-radius:3px!important;letter-spacing:.08em!important;text-transform:none!important}
+.btn.primary{background:#a27d4c!important;color:#090b0e!important;border-color:#c6a36a!important}
+.art{position:relative;overflow:hidden;border:1px solid #39434b!important;border-radius:3px!important;background:#101820!important;min-height:190px}
+.scene-art{position:relative;min-height:210px;overflow:hidden;background:linear-gradient(180deg,#1c252c 0%,#10151a 62%,#090c10 100%);border:1px solid #3b444b;margin:12px 0 18px;isolation:isolate}
+.scene-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 12%,#ffffff08 12.2% 12.5%,transparent 12.7% 87%,#ffffff08 87.2% 87.5%,transparent 87.7%),repeating-linear-gradient(0deg,transparent 0 35px,#d8d1bd0a 36px 37px);z-index:-1}
+.scene-art:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 20%,#0009 100%);z-index:3;pointer-events:none}
+.scene-art .ceiling{position:absolute;left:8%;right:8%;top:12%;height:2px;background:#aab0b244;box-shadow:0 0 18px #c9d0d033}
+.scene-art .light{position:absolute;top:9%;left:39%;width:22%;height:4px;background:#d6d2bd;box-shadow:0 0 28px 8px #d4d0b455}
+.scene-art .door{position:absolute;right:12%;bottom:0;width:25%;height:78%;border:4px solid #414a50;background:linear-gradient(90deg,#171d22,#2a3237 48%,#11171b);box-shadow:inset 0 0 25px #000b}
+.scene-art .door:after{content:"";position:absolute;right:13%;top:48%;width:5px;height:5px;border-radius:50%;background:#b18b54;box-shadow:0 0 10px #d2a76b}
+.scene-art .desk{position:absolute;left:12%;bottom:17%;width:48%;height:10px;background:#3c3932;box-shadow:0 18px 0 -2px #171a1b}
+.scene-art .paper{position:absolute;left:25%;bottom:23%;width:24%;height:30%;transform:rotate(-7deg);background:repeating-linear-gradient(0deg,#b9ad91 0 2px,#d1c6aa 3px 5px);box-shadow:0 3px 15px #0009}
+.scene-art .silhouette{position:absolute;left:52%;bottom:0;width:14%;height:58%;background:linear-gradient(#171a1d,#07090b);clip-path:polygon(35% 0,65% 0,80% 15%,72% 30%,100% 100%,0 100%,28% 30%,20% 15%);filter:drop-shadow(0 0 12px #000)}
+.scene-art .scene-label{position:absolute;left:16px;bottom:12px;z-index:4;font:10px/1.5 monospace;letter-spacing:.22em;color:#b7a27e;text-transform:uppercase}
+.dossier-paper{background:linear-gradient(135deg,#d0c4a9,#a99b7e)!important;color:#211e18!important;border:1px solid #76694f;padding:16px!important;border-radius:2px!important;box-shadow:0 10px 30px #0008}
+.dossier-paper p{color:#2c281f!important;border-bottom:1px solid #71654d33;padding:7px 0}
+.case-file{border:1px solid #3a454e;background:#0e1318;padding:14px;margin:12px 0;border-radius:3px}
+.case-file .meta{font:10px monospace;letter-spacing:.16em;color:#b79b70}
+.case-file h3{font-size:18px;margin:7px 0}
+.case-file p{color:#b8c0c5;font-size:13px;line-height:1.65}
+.answer-area{width:100%;min-height:126px;resize:vertical;background:#080c10;color:#e7e0d4;border:1px solid #56616a;border-radius:3px;padding:13px;font:14px/1.8 inherit;box-sizing:border-box;outline:none}
+.answer-area:focus{border-color:#bd9a66;box-shadow:0 0 0 2px #bd9a6622}
+.rubric{display:grid;gap:7px;margin:12px 0}.rubric-item{padding:9px 11px;border:1px solid #303a43;background:#10161b;color:#8f9ba4;font-size:12px}.rubric-item.hit{border-color:#7d956f;color:#c6d4b8;background:#172019}.rubric-item:before{content:'○ ';margin-right:5px}.rubric-item.hit:before{content:'✓ '}
+.scoreline{font:11px monospace;letter-spacing:.1em;color:#c5a16a;margin:10px 0}
+.ev.opened{border-color:#92774f!important}
+@media(max-width:520px){.scene-art{min-height:178px}.scene-art .door{width:29%;right:8%}.scene-art .silhouette{left:48%;width:18%}.case-file{padding:12px}}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -235,11 +271,3286 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
 </div>
 <div id="overlay"></div>
 <nav class="tabs" id="tabs"></nav>
-<script src="ui.js"></script>
-<script src="world.js"></script>
-<script src="story-a.js"></script>
-<script src="story-b.js"></script>
-<script src="story-c.js"></script>
-<script src="engine.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   검은 계시 · 장면 일러스트 (인라인 SVG)
+   외부 이미지 없이 CSS/SVG만 사용한다.
+   ══════════════════════════════════════════════════════════════ */
+
+function _sil(x, y, s, o, col) {
+  const c = col || "#07080a";
+  return `<g transform="translate(${x},${y}) scale(${s})" opacity="${o}" fill="${c}">
+    <circle cx="0" cy="-42" r="11"/><path d="M-13,-30 C-15,-12 -14,8 -11,26 L-4,26 L-4,4 L4,4 L4,26 L11,26 C14,8 15,-12 13,-30 Z"/>
+    <path d="M-13,-28 C-22,-18 -26,-6 -27,4 L-21,6 C-18,-6 -16,-14 -13,-20 Z"/>
+    <path d="M13,-28 C22,-18 26,-6 27,4 L21,6 C18,-6 16,-14 13,-20 Z"/></g>`;
+}
+function _frame(inner) { return `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+function _vign() { return `<rect width="800" height="450" fill="url(#vig)"/>`; }
+function _base(defs) {
+  return `<defs>
+    <radialGradient id="vig" cx="50%" cy="45%" r="72%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".82"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20232a"/><stop offset="1" stop-color="#0a0b0e"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2d34"/><stop offset="1" stop-color="#14161b"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#f4e2b4" stop-opacity=".55"/><stop offset="60%" stop-color="#f4e2b4" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="#f4e2b4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3e46"/><stop offset="1" stop-color="#1a1c22"/>
+    </linearGradient>
+    ${defs || ""}
+  </defs>`;
+}
+
+const ART = {
+  /* 지하 기록실 — 프롤로그 */
+  recordroom() {
+    let shelves = "";
+    for (let s = 0; s < 2; s++) {
+      const x = s ? 600 : 40;
+      shelves += `<g opacity=".9"><rect x="${x}" y="120" width="150" height="230" fill="#171a20" stroke="#343943"/>
+        ${[0,1,2,3].map(i=>`<rect x="${x+8}" y="${132+i*56}" width="134" height="46" fill="#101216" stroke="#2b2f38"/>
+        <rect x="${x+16+i*7}" y="${140+i*56}" width="${28+i*9}" height="30" fill="#232730" opacity=".8"/>`).join("")}</g>`;
+    }
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="url(#wall)"/>
+      <rect y="300" width="800" height="150" fill="url(#floor)"/>
+      ${[0,1,2,3,4,5,6].map(i=>`<path d="M${-40+i*140} 300 L${60+i*120} 450" stroke="#252932" stroke-width="1" opacity=".7"/>`).join("")}
+      ${shelves}
+      <g class="flick"><ellipse cx="400" cy="60" rx="330" ry="220" fill="url(#lamp)"/>
+        <rect x="342" y="0" width="116" height="7" fill="#4a4740"/><rect x="392" y="7" width="16" height="26" fill="#3a382f"/>
+        <path d="M370 33 L430 33 L452 58 L348 58 Z" fill="#55524a"/><ellipse cx="400" cy="58" rx="52" ry="7" fill="#f0e0b4" opacity=".85"/></g>
+      <g><rect x="300" y="252" width="210" height="12" rx="2" fill="#4a4034" stroke="#5f5340"/>
+        <rect x="312" y="264" width="10" height="46" fill="#332b22"/><rect x="488" y="264" width="10" height="46" fill="#332b22"/>
+        <path d="M322 244 l52 -12 l58 6 l-6 14 z" fill="#cfc6ae" opacity=".72"/>
+        <path d="M360 240 l40 -6" stroke="#8d8471" stroke-width="1" opacity=".7"/>
+        <rect x="452" y="238" width="26" height="14" rx="2" fill="#3c3934" stroke="#585349"/></g>
+      <g opacity=".95"><rect x="660" y="176" width="96" height="196" fill="#0c0e12" stroke="#3b414c" stroke-width="2"/>
+        <rect x="676" y="196" width="64" height="12" rx="2" fill="#2a3038"/><rect x="690" y="222" width="36" height="6" rx="2" fill="#4b5158"/>
+        <circle cx="708" cy="250" r="4" fill="#7d3c33"/></g>
+      <path d="M540 300 L700 300 L760 450 L500 450 Z" fill="#0b0c10" opacity=".55"/>
+      <g stroke="#e8d6a8" stroke-width="1" opacity=".18">
+        <path d="M420 90 L360 300"/><path d="M440 90 L560 300"/></g>
+      ${_vign()}`);
+  },
+
+  /* 회의실 — CHAPTER 1 */
+  meeting() {
+    const chairs = [[150,300,.86],[288,318,.94],[420,326,1],[548,318,.94],[680,300,.86]];
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="url(#wall)"/>
+      <rect y="292" width="800" height="158" fill="url(#floor)"/>
+      <g opacity=".5"><rect x="30" y="60" width="740" height="180" fill="none" stroke="#33383f"/>
+        ${[1,2,3,4].map(i=>`<path d="M${30+i*148} 60 L${30+i*148} 240" stroke="#2c3037"/>`).join("")}</g>
+      <g transform="translate(0,10)" opacity=".9">
+        <ellipse cx="400" cy="430" rx="420" ry="120" fill="url(#lamp)"/>
+        <rect x="360" y="0" width="80" height="6" fill="#4c4942"/><rect x="396" y="6" width="8" height="40" fill="#3c3a33"/>
+        <path d="M356 46 L444 46 L476 74 L324 74 Z" fill="#57544b"/><ellipse cx="400" cy="74" rx="74" ry="9" fill="#f2e3b8" opacity=".8"/></g>
+      ${chairs.map((c,i)=>`<g transform="translate(${c[0]},${c[1]}) scale(${c[2]})">
+        <rect x="-26" y="-8" width="52" height="8" rx="3" fill="#20242b"/>
+        <rect x="-5" y="-70" width="10" height="62" fill="#171a20"/>
+        ${_sil(0,-46,.92,.92)}</g>`).join("")}
+      <g><path d="M170 340 L630 340 L700 392 L100 392 Z" fill="#2a241d" stroke="#463c2e" stroke-width="1.5"/>
+        <path d="M100 392 L700 392 L700 404 L100 404 Z" fill="#15120e"/>
+        <ellipse cx="400" cy="352" rx="60" ry="10" fill="#3b3227" opacity=".7"/>
+        <rect x="300" y="344" width="86" height="8" rx="1" fill="#cfc5ab" opacity=".5" transform="rotate(-2 343 348)"/>
+        <rect x="430" y="346" width="60" height="9" rx="1" fill="#cfc5ab" opacity=".35" transform="rotate(3 460 350)"/></g>
+      ${_vign()}`);
+  },
+
+  /* 기록 보관실 — CHAPTER 2 */
+  archive() {
+    let grid = "";
+    for (let side = 0; side < 2; side++) {
+      const bx = side ? 470 : 40;
+      grid += `<g>`;
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 2; c++) {
+          grid += `<rect x="${bx + c*140}" y="${80 + r*78}" width="132" height="70" fill="#161a20" stroke="#2f343d"/>
+            <rect x="${bx + c*140 + 10}" y="${88 + r*78}" width="${40 + ((r*3+c*7)%50)}" height="18" fill="#242a33" opacity=".9"/>
+            <rect x="${bx + c*140 + 10}" y="${112 + r*78}" width="${70 + ((r*5+c*3)%40)}" height="10" fill="#1b2028"/>`;
+        }
+      }
+      grid += `</g>`;
+    }
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="#0e1015"/>
+      <path d="M0 0 L340 0 L300 450 L0 450 Z" fill="#14171d"/>
+      <path d="M800 0 L460 0 L500 450 L800 450 Z" fill="#111419"/>
+      ${grid}
+      <path d="M340 0 L460 0 L500 450 L300 450 Z" fill="url(#floor)" opacity=".9"/>
+      <g class="flick"><ellipse cx="400" cy="120" rx="150" ry="240" fill="url(#lamp)"/>
+        <rect x="392" y="0" width="16" height="34" fill="#3f3d36"/><circle cx="400" cy="40" r="9" fill="#f3e4ba" opacity=".9"/></g>
+      <g><rect x="300" y="332" width="200" height="10" fill="#3a3227" stroke="#544733"/>
+        <rect x="318" y="342" width="8" height="66" fill="#2b241b"/><rect x="472" y="342" width="8" height="66" fill="#2b241b"/>
+        <rect x="336" y="318" width="62" height="14" fill="#cfc4a8" opacity=".6" transform="rotate(-6 367 325)"/>
+        <rect x="410" y="316" width="54" height="16" fill="#c9bea2" opacity=".45" transform="rotate(4 437 324)"/>
+        <rect x="452" y="330" width="26" height="26" fill="#2f2a22" stroke="#4a4033"/></g>
+      <path d="M300 450 L340 300 L460 300 L500 450 Z" fill="#05060a" opacity=".4"/>
+      ${_vign()}`);
+  },
+
+  /* 통제실 — CHAPTER 3 */
+  control() {
+    let screens = "";
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
+      const on = (r * 4 + c) % 3 !== 1;
+      screens += `<g><rect x="${118 + c*142}" y="${70 + r*96}" width="128" height="82" rx="2" fill="#0b0f13" stroke="#3a4049"/>
+        ${on ? `<rect x="${124 + c*142}" y="${76 + r*96}" width="116" height="70" fill="#121a20"/>
+        <path d="M${124+c*142} ${146+r*96} L${240+c*142} ${146+r*96}" stroke="#2c3a42"/>
+        <rect x="${132+c*142}" y="${84+r*96}" width="${30+(c*13%50)}" height="3" fill="#4d6f66" opacity=".8"/>
+        <rect x="${132+c*142}" y="${92+r*96}" width="${20+(c*7%40)}" height="3" fill="#3d5a55" opacity=".6"/>` : `<rect x="${124+c*142}" y="${76+r*96}" width="116" height="70" fill="#080a0d"/>
+        <text x="${182+c*142}" y="${118+r*96}" font-family="monospace" font-size="12" fill="#333c44" text-anchor="middle">NO SIGNAL</text>`}</g>`;
+    }
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="url(#wall)"/>
+      <rect y="300" width="800" height="150" fill="url(#floor)"/>
+      ${screens}
+      <rect x="90" y="252" width="620" height="10" fill="#2b3038"/>
+      <g><path d="M60 340 L740 340 L780 400 L20 400 Z" fill="#1e222a" stroke="#39404a"/>
+        <rect x="300" y="348" width="200" height="46" rx="3" fill="#141820" stroke="#333b46"/>
+        ${[0,1,2,3,4,5].map(i=>`<circle cx="${318+i*30}" cy="362" r="4" fill="${i%3===0?"#9d5a3f":"#3f5a4c"}" opacity="${i%2?.5:.9}"/>`).join("")}
+        <rect x="316" y="376" width="168" height="6" rx="2" fill="#2c333d"/></g>
+      <g transform="translate(640,340)">${_sil(0,-30,1.05,.55,"#0a0c10")}</g>
+      <ellipse cx="400" cy="70" rx="300" ry="150" fill="url(#lamp)" opacity=".5"/>
+      ${_vign()}`);
+  },
+
+  /* 심문실 — CHAPTER 4 */
+  interrogation() {
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="url(#wall)"/>
+      <rect y="316" width="800" height="134" fill="url(#floor)"/>
+      <g opacity=".35" stroke="#3b414a">${[0,1,2,3].map(i=>`<path d="M0 ${100+i*54} L800 ${100+i*54}"/>`).join("")}</g>
+      <g class="flick"><ellipse cx="400" cy="150" rx="250" ry="240" fill="url(#lamp)"/>
+        <rect x="398" y="0" width="4" height="46" fill="#4a4740"/><circle cx="400" cy="52" r="8" fill="#f6e8c2"/>
+        <path d="M368 62 L432 62 L452 82 L348 82 Z" fill="#4f4c44"/></g>
+      <g><rect x="250" y="300" width="300" height="14" rx="3" fill="#3d3327" stroke="#584a36"/>
+        <rect x="266" y="314" width="12" height="76" fill="#2a231a"/><rect x="522" y="314" width="12" height="76" fill="#2a231a"/>
+        <rect x="330" y="286" width="72" height="12" fill="#d5cab0" opacity=".55" transform="rotate(-3 366 292)"/>
+        <rect x="470" y="240" width="40" height="50" rx="3" fill="#242830" stroke="#3c434e"/>
+        <circle cx="490" cy="252" r="4" fill="#8a4038"/></g>
+      <g transform="translate(180,318)">${_sil(0,-40,1.15,.9)}</g>
+      <g transform="translate(636,318)">${_sil(0,-40,1.15,.9)}</g>
+      <g opacity=".5"><rect x="640" y="86" width="120" height="150" fill="#101419" stroke="#39404a"/>
+        <rect x="652" y="98" width="96" height="126" fill="#1a2028"/></g>
+      ${_vign()}`);
+  },
+
+  /* 복도 — CHAPTER 5 */
+  corridor() {
+    let doors = "";
+    for (let i = 0; i < 4; i++) {
+      const f = 1 - i * .19, w = 90 * f, h = 170 * f, x = 400 - 210 * f - w / 2 + i * 6, y = 300 - h + i * 16;
+      doors += `<g opacity="${1 - i*.16}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0d0f13" stroke="#39404b"/>
+        <rect x="${x+w-10}" y="${y+h*0.45}" width="5" height="12" fill="#6a6250" opacity=".7"/></g>`;
+      const xr = 400 + 210 * f - w / 2 + i * 6;
+      doors += `<g opacity="${1 - i*.16}"><rect x="${xr}" y="${y}" width="${w}" height="${h}" fill="#0d0f13" stroke="#39404b"/></g>`;
+    }
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="#0b0d11"/>
+      <path d="M0 0 L320 300 L320 450 L0 450 Z" fill="#161920"/>
+      <path d="M800 0 L480 300 L480 450 L800 450 Z" fill="#14171d"/>
+      <path d="M320 300 L480 300 L480 450 L320 450 Z" fill="#0a0c10"/>
+      <path d="M320 300 L480 300 L480 450 L320 450 Z" fill="url(#floor)" opacity=".5"/>
+      ${doors}
+      <path d="M400 60 L400 330" stroke="#20242c"/>
+      ${[0,1,2].map(i=>`<g class="flick"><ellipse cx="400" cy="${110+i*90}" rx="${70-i*10}" ry="16" fill="#e9d9ac" opacity="${.20-i*.04}"/>
+        <rect x="${390-i}" y="${96+i*90}" width="${20+i*2}" height="5" fill="#4c4a43"/></g>`).join("")}
+      <ellipse cx="400" cy="360" rx="190" ry="60" fill="url(#lamp)" opacity=".35"/>
+      ${_vign()}`);
+  },
+
+  /* 검은 계시 — CHAPTER 6 */
+  void() {
+    let rings = "";
+    for (let i = 1; i <= 9; i++) rings += `<circle cx="400" cy="222" r="${i*38}" fill="none" stroke="#c9a86a" stroke-width=".7" opacity="${.30 - i*.027}"/>`;
+    return _frame(_base(`<radialGradient id="eye" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#c9a86a" stop-opacity=".5"/><stop offset="38%" stop-color="#6b5a38" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>`) + `
+      <rect width="800" height="450" fill="#040507"/>
+      ${rings}
+      <circle cx="400" cy="222" r="120" fill="url(#eye)"/>
+      <path d="M400 118 L400 326" stroke="#e6d3a4" stroke-width="1" opacity=".55"/>
+      <path d="M300 222 L500 222" stroke="#e6d3a4" stroke-width="1" opacity=".3"/>
+      <g opacity=".8"><path d="M400 190 C420 200 424 232 404 250 C384 238 384 208 400 190 Z" fill="#0a0b0d" stroke="#c9a86a" stroke-width="1"/>
+        <circle cx="400" cy="220" r="6" fill="#c9a86a" opacity=".8"/></g>
+      <g stroke="#000" stroke-width="1" opacity=".6">${[0,1,2,3,4,5,6].map(i=>`<path d="M${-100+i*140} 450 L${200+i*90} 0"/>`).join("")}</g>
+      ${_vign()}`);
+  },
+
+  /* CCTV 화면 */
+  cctv() {
+    return _frame(`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e2a22"/><stop offset="1" stop-color="#0a1210"/></linearGradient></defs>
+      <rect width="800" height="450" fill="#0a1210"/>
+      <rect x="0" y="0" width="800" height="450" fill="url(#gr)" opacity=".8"/>
+      <g stroke="#2b4a3c" stroke-width="1" opacity=".4">${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*100} 0 L${i*100} 450"/>`).join("")}
+        ${[0,1,2,3,4].map(i=>`<path d="M0 ${i*100} L800 ${i*100}"/>`).join("")}</g>
+      <rect x="470" y="120" width="180" height="330" fill="#060d0b"/>
+      <path d="M470 130 L650 130 L690 450 L430 450 Z" fill="none" stroke="#3f6b58" stroke-width="2"/>
+      <g transform="translate(548,300) scale(1.5)" opacity=".92" fill="#040807">
+        <circle cx="0" cy="-46" r="12"/><path d="M-14,-32 C-16,-12 -15,10 -12,30 L-4,30 L-4,4 L4,4 L4,30 L12,30 C15,10 16,-12 14,-32 Z"/>
+        <path d="M14,-30 C24,-20 28,-8 28,2 L22,4 C20,-8 17,-16 14,-22 Z"/></g>
+      <rect x="590" y="286" width="26" height="18" fill="#0b1512" stroke="#39604f" opacity=".9"/>
+      <g font-family="monospace" fill="#7fbfa4" font-size="13" opacity=".85">
+        <text x="26" y="40">CAM-04</text><text x="26" y="62">2014-11-21</text><text x="26" y="84">23:04:02</text></g>
+      <rect x="0" y="0" width="800" height="450" fill="none" stroke="#4d7f68" stroke-width="6" opacity=".2"/>
+      <g opacity=".25">${Array.from({length:26}).map((_,i)=>`<rect x="0" y="${i*18}" width="800" height="${i%3?1:2}" fill="#9ad4ba" opacity="${.05+(i%4)*.02}"/>`).join("")}</g>
+      <rect width="800" height="450" fill="url(#vig)"/>`);
+  },
+
+  /* 문서 클로즈업 */
+  document() {
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="#0d0e12"/>
+      <ellipse cx="400" cy="120" rx="300" ry="200" fill="url(#lamp)" opacity=".55"/>
+      <g transform="rotate(-2 400 250)"><rect x="180" y="90" width="440" height="300" fill="#e7e0cf"/>
+        <rect x="196" y="110" width="408" height="260" fill="none" stroke="#c3b89f"/>
+        ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="216" y="${132+i*24}" width="${150+((i*47)%210)}" height="6" fill="#8d8471" opacity=".5"/>`).join("")}
+        <rect x="216" y="128" width="120" height="10" fill="#5c5344" opacity=".8"/></g>
+      <g><rect x="600" y="330" width="150" height="90" fill="#1c2027" stroke="#39404a"/>
+        <rect x="616" y="346" width="118" height="58" fill="#0f1216"/></g>
+      <path d="M0 380 L800 380" stroke="#000" opacity=".5"/>
+      ${_vign()}`);
+  },
+
+  /* 엔딩 · 불완전한 탈출 */
+  endEscape() {
+    return _frame(_base(`<linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c9b28a"/><stop offset="1" stop-color="#6c6a5e"/></linearGradient>`) + `
+      <rect width="800" height="450" fill="#0a0b0e"/>
+      <rect x="330" y="60" width="230" height="360" fill="url(#dawn)"/>
+      <path d="M0 0 L330 0 L330 450 L0 450 Z" fill="#07080a"/>
+      <path d="M800 0 L560 0 L560 450 L800 450 Z" fill="#07080a"/>
+      <rect x="300" y="40" width="30" height="410" fill="#101216"/>
+      <g transform="translate(440,330) scale(1.6)" opacity=".93" fill="#0a0b0e">
+        <circle cx="0" cy="-46" r="12"/><path d="M-14,-32 C-16,-12 -15,10 -12,30 L-4,30 L-4,4 L4,4 L4,30 L12,30 C15,10 16,-12 14,-32 Z"/>
+        <path d="M-14,-30 C-24,-20 -28,-8 -28,2 L-22,4 C-20,-8 -17,-16 -14,-22 Z"/>
+        <path d="M14,-30 C22,-22 26,-14 28,-4 L23,-2 C20,-12 17,-18 14,-22 Z"/></g>
+      <path d="M330 420 L560 420 L620 450 L270 450 Z" fill="#b9a98a" opacity=".35"/>
+      <ellipse cx="445" cy="120" rx="180" ry="120" fill="#f0e3c4" opacity=".18"/>
+      ${_vign()}`);
+  },
+
+  /* 엔딩 · 침묵의 대가 */
+  endSilence() {
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="#08090c"/>
+      <ellipse cx="400" cy="90" rx="240" ry="160" fill="url(#lamp)" opacity=".35"/>
+      <g transform="rotate(-1 400 260)"><rect x="250" y="110" width="300" height="280" fill="#dcd5c4" opacity=".92"/>
+        <rect x="264" y="130" width="272" height="240" fill="none" stroke="#b8ae96" opacity=".7"/>
+        <rect x="286" y="168" width="180" height="14" fill="#6b6353" opacity=".55"/>
+        <rect x="286" y="196" width="228" height="4" fill="#8d8471" opacity=".35"/>
+        <rect x="286" y="212" width="212" height="4" fill="#8d8471" opacity=".25"/></g>
+      <path d="M250 390 L550 390 L620 450 L180 450 Z" fill="#14161b"/>
+      <g opacity=".6"><rect x="600" y="60" width="120" height="160" fill="#0d0f13" stroke="#2c3038"/></g>
+      ${_vign()}`);
+  },
+
+  /* 엔딩 · 검은 계시(진실) */
+  endTruth() {
+    return _frame(_base(`<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#f3e3bd" stop-opacity=".9"/><stop offset="100%" stop-color="#f3e3bd" stop-opacity="0"/></linearGradient>`) + `
+      <rect width="800" height="450" fill="#06070a"/>
+      <path d="M340 450 L460 450 L620 0 L180 0 Z" fill="url(#beam)" opacity=".28"/>
+      ${[0,1,2,3,4].map(i=>`<g transform="translate(${180+i*120},${300-i*14}) rotate(${-6+i*3})">
+        <rect width="150" height="110" fill="#e2dac7" opacity="${.55-i*.06}"/>
+        ${[0,1,2,3].map(j=>`<rect x="14" y="${16+j*20}" width="${100-((i+j)*11%40)}" height="4" fill="#6b6353" opacity=".5"/>`).join("")}</g>`).join("")}
+      <circle cx="400" cy="200" r="150" fill="url(#vig)" opacity=".4"/>
+      ${_vign()}`);
+  },
+
+  /* 엔딩 · 마지막 기록 */
+  endRecord() {
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="#05060a"/>
+      <ellipse cx="400" cy="150" rx="260" ry="200" fill="url(#lamp)" opacity=".45"/>
+      <g><rect x="250" y="130" width="300" height="220" fill="#14110c" fill-opacity=".9" stroke="#4a3f2b" stroke-width="2"/>
+        <rect x="266" y="146" width="268" height="188" fill="#1c1811"/>
+        <rect x="286" y="176" width="180" height="8" fill="#c9b489" opacity=".5"/>
+        <rect x="286" y="200" width="228" height="3" fill="#8d7a52" opacity=".4"/>
+        <rect x="286" y="216" width="200" height="3" fill="#8d7a52" opacity=".3"/>
+        <rect x="286" y="232" width="220" height="3" fill="#8d7a52" opacity=".25"/>
+        <circle cx="400" cy="250" r="26" fill="none" stroke="#8f3f38" stroke-width="1.5" opacity=".6"/>
+        <text x="400" y="256" font-family="monospace" font-size="9" fill="#b56b60" text-anchor="middle" opacity=".8">SEALED</text></g>
+      <g transform="rotate(2 400 400)"><rect x="300" y="352" width="200" height="70" fill="#dcd5c4" opacity=".8"/>
+        <rect x="316" y="370" width="140" height="5" fill="#6b6353" opacity=".6"/>
+        <rect x="316" y="384" width="110" height="4" fill="#6b6353" opacity=".4"/></g>
+      ${_vign()}`);
+  },
+
+  /* 타이틀 */
+  title() {
+    return _frame(_base() + `
+      <rect width="800" height="450" fill="#07080b"/>
+      <path d="M0 0 L800 0 L800 300 L0 300 Z" fill="#0d0f14"/>
+      <g class="flick"><ellipse cx="400" cy="110" rx="260" ry="180" fill="url(#lamp)" opacity=".5"/>
+        <rect x="380" y="0" width="40" height="8" fill="#454239"/><rect x="396" y="8" width="8" height="30" fill="#3a382f"/>
+        <path d="M364 38 L436 38 L470 62 L330 62 Z" fill="#524f47"/></g>
+      <rect y="300" width="800" height="150" fill="url(#floor)"/>
+      ${[0,1,2,3,4,5].map(i=>`<path d="M${-40+i*170} 300 L${60+i*140} 450" stroke="#252932"/>`).join("")}
+      <g transform="translate(400,300) scale(2.1)">${_sil(0,0,1,.75,"#05060a")}</g>
+      ${_vign()}`);
+  }
+};
+
+function art(key, cls) {
+  const f = ART[key] || ART.recordroom;
+  return `<div class="art ${cls || ""}">${f()}<div class="grain"></div></div>`;
+}
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   검은 계시 · 세계관 데이터 (증거 E01–E16 / 진술 노트 / 인물 / 엔딩)
+   ══════════════════════════════════════════════════════════════ */
+
+const CASE_YEAR = 2014;
+const NOW_YEAR = 2026;
+
+const CHAPTERS = [
+  { n: 0, kicker: "PROLOGUE", title: "기록실", art: "recordroom",
+    tag: "눈을 뜬 곳", quote: "“여섯 명 중 진실을 말하는 사람은 없다.”" },
+  { n: 1, kicker: "CHAPTER 1", title: "여섯 명의 증언", art: "meeting",
+    tag: "첫 대면", quote: "“이들은 정말 서로 모르는 사이인가.”" },
+  { n: 2, kicker: "CHAPTER 2", title: "사라진 이름", art: "archive",
+    tag: "문서 복원", quote: "“그날 지하에 있었던 사람은 여섯 명이 전부가 아니다.”" },
+  { n: 3, kicker: "CHAPTER 3", title: "닫힌 문", art: "control",
+    tag: "시간의 모순", quote: "“문이 잠긴 뒤에도 안쪽에는 사람이 있었다.”" },
+  { n: 4, kicker: "CHAPTER 4", title: "거짓말의 대가", art: "interrogation",
+    tag: "증거 제시", quote: "“당신은 그 사람을 마지막으로 언제 만났습니까?”" },
+  { n: 5, kicker: "CHAPTER 5", title: "마지막 증인", art: "corridor",
+    tag: "복원된 목소리", quote: "“나는 아마 여기 없을 겁니다.”" },
+  { n: 6, kicker: "CHAPTER 6", title: "검은 계시", art: "void",
+    tag: "최종 추리", quote: "“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”" }
+];
+
+/* ── 증거 카드 ───────────────────────────────────────────── */
+const EV = {
+  E01: {
+    no: "E01", name: "출입 통제 기록", where: "프롤로그 · 기록실 책상", ch: 0,
+    tags: ["기록", "시설"],
+    summary: "사건 당일 22:03, 지하 기록실 출입문이 외부에서 수동 잠금되었다. 담당자 코드 K-03.",
+    link: "문이 통제된 시점 · E02와 연결하면 잠금 이후 내부에 사람이 있었다는 사실",
+    doc: {
+      head: ["시설 출입 통제 로그", "L-02 · 2014.11.21"],
+      title: "출입 통제 기록 (발췌)",
+      rows: [
+        "21:58  L-02 구역 정상 · 원격 감시 중",
+        "22:03  L-02 기록실 출입문 — <b>수동 잠금</b> · 담당 코드 <b>K-03</b>",
+        "22:31  내부 호출 장치 작동 (음성만 기록 · 내용 미보존)",
+        "22:47  출입문 내부 손잡이 작동 — <b>개방 실패</b> (외부 잠금)",
+        "23:02  후면 출입구 수동 개방 · 코드 K-03",
+        "23:11  L-02 구역 감시 장치 응답 없음"
+      ],
+      note: "해제 요청 기록 없음 · 잠금 이후 내부에서 문을 열려 한 시도는 있었지만, 외부 잠금 때문에 실패했다.",
+      stamp: "보존본 · 열람 제한",
+      sig: "기록 담당 서윤재 / 관리 책임 양춘봉"
+    }
+  },
+  E02: {
+    no: "E02", name: "손상된 녹음 파일", where: "프롤로그 · 휴대용 녹음기", ch: 0,
+    tags: ["음성", "구조 요청"],
+    summary: "22:31에 녹음된 구조 요청. 여성으로 추정되는 목소리. 화자의 신원은 확인되지 않았다.",
+    link: "구조 요청의 발생 · E01과 연결하면 잠금 이후의 사람",
+    doc: {
+      head: ["음성 기록", "22:31:07 — 22:31:41"],
+      title: "복원된 음성 (1차)",
+      quote: "“문을 열어 주세요. 여기 사람이 있어요. … 선생님, 제 말 들리세요? 저 사람이 문을 잠갔어요.”",
+      rows: [
+        "22:31:07  문 두드리는 소리 · 3회",
+        "22:31:14  여성 음성 · 발화 1",
+        "22:31:29  여성 음성 · 발화 2 (끊김)",
+        "22:31:41  잡음 — 이후 12초 공백",
+        "22:31:53  먼 거리의 남성 음성으로 추정되는 저음 · 판독 불가"
+      ],
+      note: "화자의 신원은 확인되지 않았다. 말투·어휘는 후반부 상담 기록과 대조가 필요하다.",
+      stamp: "손상 · 부분 복원",
+      sig: "복원 담당 미상"
+    }
+  },
+  E03: {
+    no: "E03", name: "12년 전 단체 사진", where: "CHAPTER 1 · 회의실 테이블 아래", ch: 1,
+    tags: ["사진", "과거 접점"],
+    summary: "여섯 명이 지하 기록실 앞에 모인 사진. 뒷면에 손으로 쓴 문장이 있다.",
+    link: "여섯 명의 과거 접점 · 사진 밖의 일곱 번째 사람",
+    doc: {
+      head: ["유품 사진", "2014.11.21"],
+      title: "뒷면 메모",
+      quote: "“이날 이곳에 있었던 사람은 여섯 명이 아니다.”",
+      rows: [
+        "촬영 장소: L-02 지하 기록실 정문 앞",
+        "촬영 시각: 2014.11.21 20:52 (추정)",
+        "인원: 6명 — 양춘봉 · 조하룡 · 이재형 · 조지운 · 우희재 · 조영우",
+        "구도 오른쪽 끝: 인물의 그림자가 하나 더 겹쳐 있다",
+        "뒷면 필체: 서윤재의 필체와 일치 (E07 대조)"
+      ],
+      note: "사진에 찍힌 여섯 명은 서로 다른 진술에서 ‘그날 처음 만났다’고 말했다.",
+      stamp: "현장 유품",
+      sig: "회수 · 조영우"
+    }
+  },
+  E04: {
+    no: "E04", name: "내부 결재 문서", where: "CHAPTER 1 · 조지운의 문서철", ch: 1,
+    tags: ["문서", "조하룡"],
+    summary: "조하룡의 결재 서명과 서윤재의 이름이 함께 적힌 운영 문서. 사건 7일 전 작성.",
+    link: "조하룡과 서윤재의 업무상 접촉",
+    doc: {
+      head: ["새벽의 증언회 · 운영국", "문서번호 새벽-운영-2014-117"],
+      title: "자료 열람 범위 조정의 건",
+      rows: [
+        "기안: 서윤재 (기록 담당)",
+        "결재: <b>조하룡</b> (운영 담당) — 2014.11.14 승인",
+        "내용: 기록 담당의 L-02 구역 열람 권한을 상시로 확대한다.",
+        "사유: 내부 감사 대응 및 자료 정리",
+        "비고: 열람 결과는 운영국에 구두 보고한다."
+      ],
+      note: "서윤재는 이 문서로 지하 기록실 자료에 상시 접근할 수 있게 되었다.",
+      stamp: "결재 완료",
+      sig: "운영국 문서고 · 사본"
+    }
+  },
+  E05: {
+    no: "E05", name: "수정된 회원 명부", where: "CHAPTER 2 · 기록 보관실", ch: 2,
+    tags: ["문서", "기록 삭제"],
+    summary: "서윤재의 이름이 사건 사흘 뒤 지워졌다. 지운 필체는 원본 작성자와 다르다.",
+    link: "기록 삭제 정황 · E07과 연결하면 삭제 시점의 의도",
+    doc: {
+      head: ["회원 명부", "2014년도 · 사본"],
+      title: "명부 107면 (발췌)",
+      rows: [
+        "서윤재 · 기록 담당 · 등록 2011.03.02 · <span class='redact'>삭제된 항목</span>",
+        "이민아 · 상담 대상 · 등록 2013.08.17 · 비고: <b>상담 종결</b> (2014.11.26)",
+        "107면 하단: 삭제 일자 <b>2014.11.24</b> · 삭제자 서명 없음",
+        "삭제된 글자 위에 덧쓴 필체 — 명부 원본 필체와 불일치",
+        "이민아 항목 옆 여백: 연필로 ‘기록 확인’ 이라는 짧은 메모"
+      ],
+      note: "명부는 사건 이후 두 번 열람되었다. 두 번째 열람 기록에는 이름이 없다.",
+      stamp: "사본 · 대조 필요",
+      sig: "보관 조지운"
+    }
+  },
+  E06: {
+    no: "E06", name: "이민아 상담 기록", where: "CHAPTER 2 · 기록 보관실", ch: 2,
+    tags: ["상담", "이민아"],
+    summary: "이민아가 남긴 ‘제가 사라지면, 기록을 먼저 확인해 주세요’라는 문장. 날짜가 덧쓰여 있다.",
+    link: "이민아의 도움 요청 · E12(원본)와 대조",
+    doc: {
+      head: ["상담 기록", "대상 이민아 · 상담자 우희재"],
+      title: "2014.11.19 상담 (수정본)",
+      quote: "“제가 사라지면, 기록을 먼저 확인해 주세요.”",
+      rows: [
+        "호소 내용: 회비 강요 · 개인 상담 내용의 무단 열람 · 외부 유출 위협",
+        "요청 사항: 상담 기록과 운영 자료를 외부에 제출하고 싶다.",
+        "상담자 의견: <span class='redact'>삭제된 문단</span>",
+        "작성일: 2014.11.19 → <b>2014.11.26</b> 으로 덧쓰여 있음 (잉크 상이)",
+        "여백: ‘서윤재’ 라는 이름이 연필로 두 번 적혀 있다."
+      ],
+      note: "상담 이후 이민아는 시설에 두 번 더 왔다. 두 번째 방문은 출입 기록에 없다.",
+      stamp: "수정본 · 원본 대조 필요",
+      sig: "상담 담당 우희재"
+    }
+  },
+  E07: {
+    no: "E07", name: "서윤재 개인 메모", where: "CHAPTER 2 · 기록 보관실 개인 서류", ch: 2,
+    tags: ["필체", "실종 전 준비"],
+    summary: "자료를 세 곳에 나눠 보관했다는 메모. 서윤재가 자신의 실종을 예상했음을 보여준다.",
+    link: "실종 전 준비 정황 · E05의 삭제 필체와 대조",
+    doc: {
+      head: ["개인 메모", "필체 감정 대상"],
+      title: "2014.11.20",
+      rows: [
+        "“자료는 세 곳에 나눠 두었다. 한 곳은 나, 한 곳은 기록실, 한 곳은 밖.”",
+        "“보고는 이미 올라갔다. 내일이면 전부 정리된다.”",
+        "“그날 지하에 있었던 사람은 여섯 명이 전부가 아니다.”",
+        "“내가 없어져도 기록은 남는다. 기록을 먼저 읽는 사람이 있어야 한다.”"
+      ],
+      note: "메모의 필체는 명부에서 이름을 지운 필체와 다르다. 작성일은 사건 하루 전이다.",
+      stamp: "필체 대조 완료",
+      sig: "서윤재"
+    }
+  },
+  E08: {
+    no: "E08", name: "시설 도면", where: "CHAPTER 3 · 통제실 벽면", ch: 3,
+    tags: ["도면", "구조"],
+    summary: "L-02 구역에는 후면 출입구가 하나 더 있다. 양춘봉의 설명과 다른 구조.",
+    link: "출입구와 통제 구조 · E09의 후면 개방과 연결",
+    doc: {
+      head: ["L-02 지하 구역 도면", "개정 2013.07"],
+      title: "구역 배치",
+      rows: [
+        "기록실 — 정문 1개 (외부 통제)",
+        "통제실 — 기록실과 연결 통로",
+        "후면 출입구 — <b>비상구</b> · 통제실에서만 개방 가능",
+        "비고: 후면 출입구는 정문 잠금과 별개로 작동한다.",
+        "손글씨 추가: ‘비상구 봉인’ (2014.11.18, K-03)"
+      ],
+      note: "양춘봉은 ‘기록실로 들어가는 문은 하나뿐’이라고 설명했다.",
+      stamp: "도면 · 개정본",
+      sig: "시설관리 K-03"
+    }
+  },
+  E09: {
+    no: "E09", name: "수동 조작 기록", where: "CHAPTER 3 · 통제실 조작 패널", ch: 3,
+    tags: ["기록", "조작"],
+    summary: "22:03 잠금, 22:38 기록 장치 수동 정지, 23:02 후면 출입구 개방 — 모두 K-03 권한.",
+    link: "양춘봉의 진술 모순 · 조작 기록만으로 조작자를 확정할 수는 없다",
+    doc: {
+      head: ["수동 조작 로그", "통제 패널 · L-02"],
+      title: "기록 장치 조작 이력",
+      rows: [
+        "22:03  출입문 수동 잠금 — K-03",
+        "22:38  기록 장치 <b>수동 정지</b> — K-03 (정전 아님 · 전원 유지)",
+        "23:02  후면 출입구 수동 개방 — K-03",
+        "23:04  후면 감지 센서 반응 — 1인 통과",
+        "23:11  감시 장치 전원 차단 — 수동"
+      ],
+      note: "모든 조작은 관리 권한으로만 가능하다. 다만 권한 코드는 두 사람이 공유하고 있었다.",
+      stamp: "로그 · 원본",
+      sig: "통제 패널 자동 기록"
+    }
+  },
+  E10: {
+    no: "E10", name: "CCTV 복원 영상", where: "CHAPTER 3 · 저장 장치 복원", ch: 3,
+    tags: ["영상", "후면 출입구"],
+    summary: "23:04, 후면 출입구로 나가는 한 사람. 얼굴은 확인되지 않고 서류 봉투를 들고 있다.",
+    link: "후면 출입구의 인물 · 서윤재일 가능성 (확정 불가)",
+    doc: {
+      head: ["복원 영상", "CAM-04 · 후면 출입구"],
+      title: "23:04:02 — 23:04:09",
+      rows: [
+        "인물 1명 · 검은 코트 · 오른손에 서류 봉투",
+        "얼굴: 상단 프레임 절단으로 <b>식별 불가</b>",
+        "보행: 왼쪽 다리를 약간 끌며 나간다",
+        "23:04:09  인물이 계단을 올라가 프레임 밖으로 사라짐",
+        "23:11  영상 소실 (장치 전원 차단)"
+      ],
+      note: "인물의 신원을 특정할 수 없다. 서윤재일 가능성은 있으나 확정 근거는 아니다.",
+      stamp: "복원 성공 · 42%",
+      sig: "복원 조영우"
+    }
+  },
+  E11: {
+    no: "E11", name: "수사 기록", where: "CHAPTER 3~4 · 조지운 보관 원본", ch: 3,
+    tags: ["수사", "이재형"],
+    summary: "실종 접수 기록. ‘자발적 이탈 가능성’ 판단. 참고인 진술 4건 중 1건만 반영.",
+    link: "이재형의 수사 판단 · 원본에만 있는 출입문 통제 진술",
+    doc: {
+      head: ["실종 사건 수사 기록", "2014-11-24 접수"],
+      title: "초기 수사 개요 (사본)",
+      rows: [
+        "접수: 2014.11.24 09:00 · 담당 이재형",
+        "판단: 자발적 이탈 가능성 높음 · 가족 연락 두절",
+        "참고인 진술 4건 · 기록 반영 <b>1건</b> (우희재)",
+        "누락: 이민아 관련 진술 · 시설 관계자 2인",
+        "원본 철에는 ‘출입문 통제 관련 진술’ 항목이 존재한다."
+      ],
+      note: "사본과 원본의 항목 수가 다르다. 원본은 조지운이 따로 보관하고 있었다.",
+      stamp: "원본 대조",
+      sig: "조지운 보관"
+    }
+  },
+  E12: {
+    no: "E12", name: "상담 기록 원본", where: "CHAPTER 4 · 조지운이 보관한 상자", ch: 4,
+    tags: ["상담", "원본"],
+    summary: "수정 전 원본. 우희재가 이민아의 요청을 알고도 보고하지 않았다는 기록이 남아 있다.",
+    link: "우희재의 기록 수정 · E06과의 차이",
+    doc: {
+      head: ["상담 기록 · 원본", "대상 이민아"],
+      title: "2014.11.19 상담 (원본)",
+      quote: "“제가 사라지면, 기록을 먼저 확인해 주세요.”",
+      rows: [
+        "요청 사항: 상담 기록과 운영 자료를 외부 기관에 제출하고 싶다.",
+        "상담자 의견: <b>외부 기관 신고가 필요하다.</b>",
+        "조치: 운영진 보고 <b>보류</b> — 상담자 판단",
+        "서명: 우희재 · 2014.11.19",
+        "여백: ‘이민아 씨에게 다시 연락할 것’ (체크되지 않음)"
+      ],
+      note: "수정본(E06)에서 이 문단이 삭제되었고, 날짜가 사건 이후로 옮겨졌다.",
+      stamp: "원본 · 보관자 조지운",
+      sig: "상담 담당 우희재"
+    }
+  },
+  E13: {
+    no: "E13", name: "복사된 내부 자료", where: "CHAPTER 4~5 · 조영우가 보관한 사본", ch: 4,
+    tags: ["사본", "조영우"],
+    summary: "12년 전 조영우가 서윤재에게 직접 받은 자료. 표지에 서윤재의 지시가 적혀 있다.",
+    link: "조영우가 받은 자료 · 보도되지 않은 내용",
+    doc: {
+      head: ["내부 자료 사본", "3부 중 3부 · 외부 전달본"],
+      title: "표지",
+      quote: "“세 번째 사본. 보도는 이 사람에게.”",
+      rows: [
+        "내부 회의록 사본 4장 — 자료 유출 의심 보고 (2014.11.20)",
+        "출입 기록 사본 2장 — L-02, 사건 당일",
+        "메모 1장 — ‘22:31, 안에 사람이 있었다. 아무도 묻지 않았다.’",
+        "봉투 겉면: 취재 작가 조영우"
+      ],
+      note: "이 사본에는 상담 기록이 없다. 서윤재는 상담 기록을 다른 곳에 넣었다.",
+      stamp: "사본 · 미보도",
+      sig: "전달 서윤재 → 조영우"
+    }
+  },
+  E14: {
+    no: "E14", name: "마지막 녹음", where: "CHAPTER 5 · 복원된 두 번째 트랙", ch: 5,
+    tags: ["음성", "서윤재"],
+    summary: "22:52, 서윤재 본인의 육성. 자신이 사라질 것을 알고 있었다.",
+    link: "서윤재의 실종 전 발언 · E15와 연결하면 생사 판단",
+    doc: {
+      head: ["음성 기록 · 2트랙", "22:52:18 — 22:53:02"],
+      title: "복원된 음성",
+      quote: "“누가 듣게 되면, 이걸 밖으로 내보내 주세요. 나는 아마 여기 없을 겁니다.”",
+      rows: [
+        "22:52:18  남성 음성 · 서윤재 (본인 확인 · 음성 대조)",
+        "22:52:41  “이민아 씨는 아직 안에 있습니다. 문을 열어 주세요.”",
+        "22:52:55  “그 사람은 나를 막지 않아. 다만 아무것도 하지 않을 뿐이지.”",
+        "22:53:02  발소리 · 문 닫히는 소리 후 종료"
+      ],
+      note: "시설 기록 장치는 22:38에 수동 정지되었으나, 이 파일은 개인 녹음기에 남아 있었다. 그는 자신의 실종을 예상했고, 남겨질 기록을 걱정했다.",
+      stamp: "복원 · 2트랙",
+      sig: "녹음기 내부 저장"
+    }
+  },
+  E15: {
+    no: "E15", name: "전송 기록", where: "CHAPTER 5 · 서윤재의 노트북", ch: 5,
+    tags: ["기록", "전송"],
+    summary: "사건 이후에도 서윤재의 계정에서 자료가 세 번 전송되었다. 사망을 단정할 수 없는 근거.",
+    link: "자료 전달의 실제 시점 · 실종과 사망의 구분",
+    doc: {
+      head: ["전송 이력", "계정 swj_archive"],
+      title: "외부 저장소 전송 기록",
+      rows: [
+        "2014.11.22 09:12  외부 저장소 A · 47건 · 성공",
+        "2014.11.24 23:40  외부 저장소 B · 12건 · 성공",
+        "2014.12.01 02:10  외부 저장소 C · 3건 · <b>예약 전송</b>",
+        "2026.12.16 23:5x  초대장 발송 기록 · 발신자 미상",
+        "접속 위치: 2014년 기록은 모두 L-02 구역 외부"
+      ],
+      note: "사건 다음 날 이후의 전송은 예약 전송일 수 있다. 사람이 살아 있었다는 증거는 아니다.",
+      stamp: "부분 열람",
+      sig: "기기 회수 · 조영우"
+    }
+  },
+  E16: {
+    no: "E16", name: "최종 보관 문서", where: "CHAPTER 6 · 숨겨진 보관함", ch: 6,
+    tags: ["지시문", "숨겨진 자료"],
+    summary: "서윤재가 남긴 것으로 보이는 지시문. 여섯 명을 모은 이유가 적혀 있다.",
+    link: "실종 이후의 단서 · 작성 시점과 전달 시점의 불일치",
+    doc: {
+      head: ["봉인 문서", "열람자 · 조영우"],
+      title: "지시문",
+      quote: "“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”",
+      rows: [
+        "이 문서를 읽고 있다면, 나는 이 자리에 없을 것이다.",
+        "여섯 명을 모은 것은 나를 찾기 위해서가 아니다. 그들이 무엇을 외면했는지 확인하기 위해서다.",
+        "기록은 한 번도 사라지지 않았다. 다만 아무도 읽지 않았을 뿐이다.",
+        "받는 이: 양춘봉 · 조하룡 · 이재형 · 조지운 · 우희재 · 조영우 — 그리고 한 사람.",
+        "작성 2014.11.20 / 전달 기록 2026.12.16 — 시점이 일치하지 않는다."
+      ],
+      note: "작성자는 서윤재로 추정된다. 그가 지금 살아 있는지는 이 문서로 확정할 수 없다.",
+      stamp: "봉인 · 최종",
+      sig: "서윤재 (추정)"
+    }
+  }
+};
+const EV_ORDER = ["E01","E02","E03","E04","E05","E06","E07","E08","E09","E10","E11","E12","E13","E14","E15","E16"];
+
+/* ── 진술·기록 노트 ─────────────────────────────────────── */
+const NOTE = {
+  T01: { no:"T01", name:"양춘봉의 퇴근 진술", where:"CHAPTER 3 · 통제실", who:"양춘봉",
+    summary:"“나는 밤 열 시 전에 나왔다. 그 뒤로는 이 건물에 없었다.”",
+    body:["“나는 밤 열 시 전에 나왔다. 그 뒤로는 이 건물에 없었다.”","문을 잠갔다는 이야기에는 답하지 않았다."] },
+  T02: { no:"T02", name:"양춘봉의 작업일지", where:"CHAPTER 3 · 통제실 책상", who:"양춘봉",
+    summary:"21:50 순찰 완료, 22:00 퇴근 기재. 서명 K-03.",
+    body:["2014.11.21","21:50 L-02 순찰 완료. 이상 없음.","22:00 퇴근. 야간 근무자 없음.","서명 K-03"] },
+  T03: { no:"T03", name:"조하룡의 부인", where:"CHAPTER 1 · 회의실", who:"조하룡",
+    summary:"“서윤재라는 이름은 처음 듣습니다.”",
+    body:["“서윤재라는 이름은 처음 듣습니다.”","“저는 조직의 운영을 도왔을 뿐입니다. 개별 회원과는 상담하지 않았어요.”"] },
+  T04: { no:"T04", name:"조하룡의 번복", where:"CHAPTER 1 · 회의실", who:"조하룡",
+    summary:"결재 문서 앞에서 “업무상 접촉은 있었습니다”로 진술을 바꿨다.",
+    body:["“업무상 접촉은 있었습니다. 결재 문서 정도입니다.”","“하지만 그 사람이 왜 사라졌는지는 저도 모릅니다. 그건 제 업무가 아니었어요.”"] },
+  T05: { no:"T05", name:"이재형의 진술", where:"CHAPTER 3 · 통제실", who:"이재형",
+    summary:"“수사 기록에 출입 통제 문제는 없었습니다.”",
+    body:["“수사 기록에 출입 통제 문제는 없었습니다.”","“자발적 이탈 가능성이 높다고 판단할 근거는 충분했어요.”"] },
+  T06: { no:"T06", name:"이재형의 번복", where:"CHAPTER 3 · 통제실", who:"이재형",
+    summary:"원본 앞에서 “항목이 누락된 건 맞습니다”라고 인정했다.",
+    body:["“……항목이 누락된 건 맞습니다.”","“그때는 그 진술을 결정적인 것으로 보지 않았어. 그게 내 판단이었어.”"] },
+  T07: { no:"T07", name:"조지운의 자백", where:"CHAPTER 2 · 기록 보관실", who:"조지운",
+    summary:"기록 일부를 수정했음을 인정. 서윤재의 이름을 지운 것은 자신이 아니라고 주장.",
+    body:["“일부는…… 제가 고쳤습니다.”","“잉크와 날짜가 맞지 않는 건, 원본을 그대로 두면 운영진이 먼저 가져갈 거라고 생각했기 때문입니다.”","“서윤재 씨 이름을 지운 건 제가 아닙니다.”"] },
+  T08: { no:"T08", name:"우희재의 자백", where:"CHAPTER 4 · 심문", who:"우희재",
+    summary:"이민아의 도움 요청을 알고 있었으나 공식 보고하지 않았다.",
+    body:["“이민아 씨가 도움을 요청하고 있었다는 건…… 알고 있었어요.”","“그때는 그게 최선이라고 생각했어요. 제가 개입하면 사람들이 더 다칠 거라고……”","“그 말이 지금도 제 변명이라는 걸 압니다.”"] },
+  T09: { no:"T09", name:"조영우의 자백", where:"CHAPTER 4 · 심문", who:"조영우",
+    summary:"서윤재에게 자료를 받았고, 보도하지 않았다.",
+    body:["“자료를 받았습니다. 12년 전에, 이 사람에게 직접.”","“보도하지 않았어요. 출처를 확인할 수 없다는 이유였습니다.”","“그 이유가 절반만 진실이라는 것도 압니다.”"] },
+  T10: { no:"T10", name:"양춘봉의 자백", where:"CHAPTER 4 · 심문", who:"양춘봉",
+    summary:"문을 열 수 있었지만 열지 않았다. 상부 지시를 기다렸다는 진술.",
+    body:["“……열 수 있었어.”","“열라고 하는 사람은 없었어. 기다리라고만 했지.”","“내가 문을 열었어도 상황이 달라졌을 거라는 보장은 없잖아.”"] },
+  T11: { no:"T11", name:"조영우의 과거 선택", where:"CHAPTER 5 · 회상", who:"조영우",
+    summary:"자료를 받은 날, 그는 보도를 미뤘다. 그 이유를 스스로 기록했다.",
+    body:[] }
+};
+
+/* ── 인물 파일 ───────────────────────────────────────────── */
+const PEOPLE = {
+  chunbong: {
+    key:"chunbong", name:"양춘봉", age:54, job:"전직 시설관리 책임자", code:"K-03",
+    face:["무뚝뚝함","현실적","고집이 셈"],
+    voice:"짧고 단정적이며 감정을 잘 드러내지 않음",
+    surface:"시키는 일만 했던 평범한 시설관리자",
+    quote:"“내가 문을 열었어도 상황이 달라졌을 거라는 보장은 없잖아.”",
+    reveal:[
+      { at:0, t:"사건 당일 지하 기록실 출입문을 관리했다. ‘상부 지시를 기다렸다’고 말한다." },
+      { at:3, t:"22시 이전에 퇴근했다고 진술했으나, 수동 조작 기록은 그 이후에도 남아 있다." },
+      { at:4, flag:"ch4_chunbong", t:"문을 열 수 있는 권한과 방법이 있었다. 열지 않았다." },
+      { at:6, t:"자신이 직접 누군가를 해치지 않았다는 이유로 책임을 부정한다." }
+    ]
+  },
+  harong: {
+    key:"harong", name:"조하룡", age:47, job:"전직 종교단체 운영 담당자", code:"—",
+    face:["능숙한 대화","통제 욕구","계산적"],
+    voice:"차분하고 예의 바르지만 상대의 질문을 다른 방향으로 돌림",
+    surface:"조직의 운영을 도왔을 뿐인 사람",
+    quote:"“조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠.”",
+    reveal:[
+      { at:0, t:"단체의 운영을 담당했다. 개별 회원과는 상담하지 않았다고 주장한다." },
+      { at:1, flag:"ch1_harong_admit", t:"서윤재와 업무상 접촉이 있었다. 결재 문서로 확인됨." },
+      { at:4, flag:"ch4_harong", t:"내부 자료 유출 가능성을 사전에 보고받았다." },
+      { at:6, t:"자신은 조직의 일부였을 뿐이라는 논리로 책임을 분산한다." }
+    ]
+  },
+  jaehyeong: {
+    key:"jaehyeong", name:"이재형", age:49, job:"전직 형사", code:"수사 담당",
+    face:["논리적","의심이 많음","자존심이 강함"],
+    voice:"질문을 되묻고 사실관계를 따짐",
+    surface:"사건과 관계없는 전직 경찰",
+    quote:"“당시 확보된 자료로는 그렇게 판단할 수밖에 없었어.”",
+    reveal:[
+      { at:0, t:"실종 사건 초기 수사에 관여했다는 사실을 먼저 밝히지 않았다." },
+      { at:3, flag:"ch3_jaehyeong", t:"수사 사본에서 출입 통제 관련 진술 항목이 누락된 것을 인정했다." },
+      { at:4, t:"실종자의 자발적 이탈 가능성을 높게 판단했고, 진술 검증이 부족했다." },
+      { at:6, t:"실수가 아니라 실수를 인정하지 않는 태도가 그의 문제다." }
+    ]
+  },
+  jiun: {
+    key:"jiun", name:"조지운", age:43, job:"전직 단체 기록 담당자", code:"기록",
+    face:["내성적","불안함","기억력이 좋음"],
+    voice:"말끝을 흐리고 확실하지 않은 표현을 자주 사용",
+    surface:"단순히 문서를 정리했던 직원",
+    quote:"“그걸 남겨두지 않았다면, 지금 아무것도 찾을 수 없었을 겁니다.”",
+    reveal:[
+      { at:1, t:"과거 문서를 정리해 온 사람. 조영우를 보면 먼저 시선을 피한다." },
+      { at:2, flag:"ch2_jiun", t:"출입 기록과 내부 문서 일부를 수정했다. 다만 조하룡의 지시만은 아니었다." },
+      { at:4, flag:"ch4_jiun", t:"이민아에게 불리한 자료가 사라지지 않도록 원본 일부를 따로 보관했다." },
+      { at:6, t:"은폐에 가담하면서 동시에 증거를 보존한 모순적인 인물이다." }
+    ]
+  },
+  heejae: {
+    key:"heejae", name:"우희재", age:40, job:"전직 상담 담당자", code:"상담",
+    face:["차분함","관찰력","감정 통제"],
+    voice:"상대의 감정을 먼저 인정한 뒤 본론을 피함",
+    surface:"신도들의 상담을 담당했던 사람",
+    quote:"“그때는 그게 최선이라고 생각했어요.”",
+    reveal:[
+      { at:0, t:"신도들의 상담을 담당했다. 대화를 중재하려 한다." },
+      { at:2, t:"이민아의 상담 기록을 작성하고 관리했다. 날짜가 수정되어 있다." },
+      { at:4, flag:"ch4_heejae", t:"이민아가 외부에 도움을 요청하고 있었다는 사실을 알고 있었다." },
+      { at:6, t:"자신이 누군가를 보호하려 했다고 믿지만, 책임을 피하려는 마음도 있었다." }
+    ]
+  },
+  yeongu: {
+    key:"yeongu", name:"조영우", age:34, job:"프리랜서 취재 작가 · 주인공", code:"나",
+    face:["신중함","관찰력","책임 회피"],
+    voice:"질문을 던지기보다 상대방이 말하도록 기다림",
+    surface:"사건을 취재했던 외부인",
+    quote:"“확인되지 않은 사실을 기사로 쓸 수는 없었어요.”",
+    reveal:[
+      { at:0, t:"12년 전 사건을 취재했다. 기사는 결정적인 내용을 제외하고 공개되었다." },
+      { at:1, t:"이재형이 그의 직업을 먼저 확인했다. 모두가 그를 알아보는 눈치다." },
+      { at:4, flag:"ch4_yeongu", t:"서윤재에게 직접 자료를 전달받았다. 보도하지 않았다." },
+      { at:6, t:"자료의 신뢰성 문제보다 자신의 경력이 흔들릴까 두려워했다." }
+    ]
+  },
+  yunjae: {
+    key:"yunjae", name:"서윤재", age:null, job:"실종자 · 전직 기록 담당", code:"실종",
+    face:["기록 담당","자료 복사","행방 불명"],
+    voice:"—",
+    surface:"개인적인 이유로 연락을 끊고 사라진 사람",
+    quote:"“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”",
+    reveal:[
+      { at:0, t:"12년 전 사라졌다. 단체의 기록 업무를 담당했고 내부 자료를 복사했다." },
+      { at:2, t:"자신의 실종을 예상한 메모를 남겼다. 자료를 세 곳에 나눠 보관했다." },
+      { at:5, t:"마지막 녹음에서 자신이 사라질 것을 알고 있었다." },
+      { at:6, t:"현재 생사는 확인되지 않는다. 기록만 남아 있다." }
+    ]
+  },
+  mina: {
+    key:"mina", name:"이민아", age:null, job:"핵심 참고인 · 전직 상담 대상", code:"참고인",
+    face:["문제 제기","도움 요청","기록"],
+    voice:"—",
+    surface:"단체 내부의 부당한 운영을 문제 삼았던 사람",
+    quote:"“제가 사라지면, 기록을 먼저 확인해 주세요.”",
+    reveal:[
+      { at:0, t:"사건 당일 지하 시설에서 서윤재와 접촉한 것으로 알려져 있다." },
+      { at:2, t:"상담 기록에 ‘제가 사라지면, 기록을 먼저 확인해 주세요’라는 문장을 남겼다." },
+      { at:4, t:"도움 요청은 여러 사람에게 전달되었고, 아무도 공식 보고하지 않았다." },
+      { at:6, t:"사건 당일 지하에서 구조 요청 후 은폐되었다. 사망으로 정리된다." }
+    ]
+  }
+};
+const PEOPLE_ORDER = ["chunbong","harong","jaehyeong","jiun","heejae","yeongu","yunjae","mina"];
+
+/* ── 엔딩 ────────────────────────────────────────────────── */
+const ENDINGS = {
+  normal: {
+    key:"normal", no:"ENDING 01", en:"NORMAL ENDING", title:"불완전한 탈출", art:"endEscape",
+    cond:"최종 선택에서 ‘일부의 책임만 공개’를 택했거나, 추리 보드를 완성하지 못한 채 자료를 공개했다.",
+    hint:"네 가지 주제를 모두 완성해야 완전한 공개가 가능하다.",
+    body:[
+      "나는 시설을 나왔다. 손에는 절반만 읽은 기록이 들려 있었다.",
+      "기사는 나갔다. 다만 내가 확인한 것의 절반도 담기지 않았다. 여섯 명은 각자의 방식으로 그것을 부인했고, 나는 더 캐묻지 않았다.",
+      "사건은 다시 미궁으로 돌아갔다. 사람들은 며칠 동안 그 이름을 검색했고, 곧 잊었다.",
+      "그리고 얼마 뒤, 휴대전화가 울렸다.",
+      "“아직 끝나지 않았습니다.”"
+    ]
+  },
+  bad: {
+    key:"bad", no:"ENDING 02", en:"BAD ENDING", title:"침묵의 대가", art:"endSilence",
+    cond:"자료를 폐기하고 사건을 덮는 선택.",
+    hint:"가장 조용한 선택.",
+    body:[
+      "자료는 폐기되었다. 여섯 명은 서로의 책임을 묻지 않기로 했다. 그것이 우리 모두에게 가장 편한 결론이었다.",
+      "나는 다시 기사를 쓰지 않았다. 12년 전에 그랬던 것처럼, 이번에도 이유는 그럴듯했다.",
+      "책상 위에 오래된 원고가 놓여 있다. 제목란은 비어 있다.",
+      "누군가 언젠가 이 제목을 채워 넣을까. 적어도 내가 살아 있는 동안은 아니다."
+    ]
+  },
+  true: {
+    key:"true", no:"ENDING 03", en:"TRUE ENDING", title:"검은 계시", art:"endTruth",
+    cond:"추리 보드 4개를 모두 완성하고 ‘모든 자료를 공개’를 선택.",
+    hint:"증거를 연결해 네 가지 주제를 모두 완성해야 한다.",
+    body:[
+      "나는 모든 기록을 공개했다. 편집도, 각주도, 면책 문구도 붙이지 않았다.",
+      "양춘봉은 문을 열 수 있었다고 말했다. 조하룡은 알고 있었다고 말했다. 이재형은 확인하지 않았다고 말했다. 조지운은 지웠고, 우희재는 침묵했고, 나는 쓰지 않았다.",
+      "여섯 명은 각자의 행동에 대한 책임을 피할 수 없게 되었다. 어느 누구도 다른 사람의 책임을 대신 지지 않았다.",
+      "서윤재의 행방은 여전히 밝혀지지 않았다. 실종은 실종으로 남았다. 다만 이번에는 아무도 그것을 ‘개인적인 사정’이라고 부르지 않는다."
+    ]
+  },
+  hidden: {
+    key:"hidden", no:"ENDING 04", en:"HIDDEN ENDING", title:"마지막 기록", art:"endRecord",
+    cond:"E16 최종 보관 문서를 발견하고 ‘서윤재의 행방을 끝까지 추적’을 선택.",
+    hint:"모든 증거를 모아야 열리는 마지막 문서가 있다.",
+    body:[
+      "봉인된 문서에는 여섯 명의 이름과, 그 아래 한 사람의 이름이 적혀 있었다. 이민아.",
+      "그리고 마지막 줄.",
+      "“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”",
+      "문서의 작성 시점과 전달 시점은 일치하지 않는다. 서윤재가 지금 살아 있는지, 아니면 이미 세상을 떠났는지는 확인할 수 없다.",
+      "나는 기록을 챙겨 시설을 나섰다. 추적은 여기서 시작된다. 어디까지 갈지는 아직 정하지 않았다.",
+      "“당신은 어디까지 진실을 알고 싶습니까?”"
+    ]
+  }
+};
+const ENDING_ORDER = ["normal","bad","true","hidden"];
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   검은 계시 · 스토리 1/3 — 프롤로그 · CHAPTER 1 · CHAPTER 2
+   ══════════════════════════════════════════════════════════════ */
+
+const STORY_A = [
+/* ══════════════════ PROLOGUE ══════════════════ */
+[
+  { type:"card", ch:0, art:"recordroom",
+    lines:[
+      "2014년 11월 21일, 지하 기록실에서 한 사람이 사라졌다.",
+      "남겨진 기록은 여섯 명의 이름을 가리킨다.",
+      "그리고 12년이 지난 지금, 여섯 명이 다시 이곳에 모였다."
+    ] },
+
+  { type:"scene", art:"recordroom", where:"L-02 지하 기록실 · 시각 미상",
+    lines:[
+      { s:"narr", t:"차가운 바닥이 등에 닿아 있었다. 천장의 형광등이 불규칙하게 깜빡였다." },
+      { s:"narr", t:"몸을 일으키자 머리가 지끈거렸다. 입안에서 녹슨 냄새가 났다." },
+      { s:"yeongu", t:"여기가…… 어디야?" },
+      { s:"narr", t:"주머니를 뒤졌다. 휴대전화는 전원이 켜지지 않았다. 배터리는 남아 있는데도, 화면은 검은 채로 가만히 있었다." },
+      { s:"narr", t:"어제의 마지막 기억이 없다. 집에서 나선 것까지는 기억나는데, 그 다음이 비어 있다." },
+      { s:"yeongu", t:"초대장……." },
+      { s:"narr", t:"봉투에 적힌 문장이 떠올랐다." },
+      { s:"sys", t:"“12년 전 당신이 보았던 것을 기억합니까? 당신이 숨긴 것은 아직 이곳에 남아 있습니다.”" },
+      { s:"narr", t:"발신자는 없었다. 종이도, 봉투도, 우표도 12년 전 것이 아니었다. 다만 문장만은——내가 잊고 있던 것을 정확히 알고 있었다." }
+    ] },
+
+  { type:"scene", art:"recordroom", where:"L-02 지하 기록실",
+    lines:[
+      { s:"narr", t:"방은 넓지 않다. 철제 선반 두 개, 오래된 책상 하나, 그리고 맞은편의 두꺼운 출입문." },
+      { s:"narr", t:"바닥에는 물에 젖은 서류가 흩어져 있고, 책상 위에는 낡은 녹음기와 금속 보관함이 놓여 있다." },
+      { s:"narr", t:"출입문은 닫혀 있다. 손잡이 옆의 전자 잠금장치에는 희미한 불이 들어와 있다." },
+      { s:"sys", t:"조사할 대상을 터치하면 기록을 확인할 수 있습니다." }
+    ] },
+
+  { type:"explore", art:"recordroom", where:"기록실 · 자유 조사",
+    desc:"네 곳을 조사해 이 방에 남겨진 기록을 확보한다. 필요한 것을 모두 확인해야 다음으로 넘어갈 수 있다.",
+    objects:[
+      { id:"paper", name:"책상 위 문서", x:50, y:52,
+        title:"책상 위 문서", sub:"젖은 종이 더미 · 출입 통제 로그", ev:"E01",
+        lines:[
+          "책상 위에 서류가 겹쳐져 있다. 대부분 물에 젖어 글자가 번졌지만, 맨 위 한 장은 형태가 남아 있다.",
+          "출입 통제 로그다. 사건 당일의 기록이 마지막 장에 붙어 있다.",
+          "22:03 — 수동 잠금, 담당 코드 K-03.",
+          "그 아래, 22:31에 ‘내부 호출 장치 작동’이라는 줄이 있다. 호출은 기록되었지만 내용은 남아 있지 않다."
+        ] },
+      { id:"recorder", name:"휴대용 녹음기", x:52, y:35,
+        title:"휴대용 녹음기", sub:"배터리 잔량 8%", ev:"E02",
+        lines:[
+          "버튼을 누르자 잡음이 흘러나온다. 테이프가 아니라 메모리 방식이지만, 파일 일부가 손상되어 있다.",
+          "여성의 목소리다. 말이 끊기고, 다시 이어진다.",
+          "“문을 열어 주세요. 여기 사람이 있어요. … 선생님, 제 말 들리세요? 저 사람이 문을 잠갔어요.”",
+          "녹음 시각은 22:31. 그 뒤로 12초의 공백이 있고, 아주 먼 곳에서 낮은 남성 음성으로 추정되는 소리가 한 번 지나간다."
+        ] },
+      { id:"cabinet", name:"금속 보관함", x:79, y:52,
+        title:"금속 보관함", sub:"잠김 · 최근에 열린 흔적",
+        lines:[
+          "보관함은 잠겨 있다. 손잡이 주변에 최근 누군가 쇠로 긁은 듯한 흔적이 남아 있다.",
+          "안쪽에서 종이가 부딪히는 소리가 난다. 내용물은 꺼낼 수 없다.",
+          "바닥에 작은 명찰 조각이 떨어져 있다. ‘서’ 자까지만 읽힌다.",
+          "명찰의 재질은 12년 전 단체가 쓰던 것과 같다. 이 방은 그때 이후로 정리된 적이 없다."
+        ] },
+      { id:"door", name:"출입문", x:19, y:38,
+        title:"출입문", sub:"외부에서 잠긴 흔적",
+        lines:[
+          "두꺼운 철문이다. 안쪽에는 손잡이가 있지만 돌아가지 않는다.",
+          "잠금장치의 표시창에는 ‘외부 잠금’이라는 문구가 떠 있다. 안에서 열 수 있는 방법은 없다.",
+          "문 아래쪽에 긁힌 자국이 여러 개 있다. 누군가 오래, 반복해서 문을 두드린 흔적이다.",
+          "자국은 오래되었다. 12년은 되었을까. 아니면 며칠 전일까."
+        ] }
+    ],
+    require:{ ev:["E01","E02"], objects:["paper","recorder","cabinet","door"] },
+    hint:"책상 문서와 녹음기를 확보하고, 보관함과 출입문까지 확인해야 한다." },
+
+  { type:"scene", art:"recordroom", where:"기록실 · 확보한 기록",
+    lines:[
+      { s:"narr", t:"손에 남은 것은 두 개의 기록뿐이다. 잠금 시각과 구조 요청 시각." },
+      { s:"narr", t:"그런데 이 두 가지를 나란히 놓자, 이상한 것이 보인다." },
+      { s:"yeongu", t:"문이 잠긴 게 10시 3분. 구조 요청이 10시 31분." },
+      { s:"yeongu", t:"그렇다면 이 방 안에는…… 문이 잠긴 뒤에도 사람이 있었다는 뜻이다." },
+      { s:"narr", t:"누가 잠갔는지는 아직 모른다. 누가 구조를 요청했는지도 모른다. 다만 두 기록이 서로를 설명한다는 것만은 분명하다." }
+    ] },
+
+  { type:"deduce", id:"P1", art:"recordroom", ch:0,
+    title:"첫 번째 추리 · 문은 언제 잠겼는가",
+    intro:[
+      "증거를 골라 연결하면, 두 기록이 만들어내는 사실이 보인다.",
+      "아직 범인을 특정하는 문제가 아니다. 기록이 무엇을 말하는지 읽는 연습이다."
+    ],
+    question:"출입 통제 기록과 녹음 파일을 연결하면 무엇을 알 수 있는가?",
+    need:2, answer:["E01","E02"],
+    wrongHint:"이 추리에 직접 관계된 기록이 아니다. 두 증거의 시간을 나란히 놓아 보자.",
+    conclusions:[
+      { t:"출입 통제 이후에도 지하 내부에 사람이 있었다.", ok:true,
+        why:"E01의 잠금 시각 22:03 이후에 E02의 구조 요청이 22:31에 발생했다. 문이 잠긴 뒤에도 안쪽에 사람이 있었다는 사실이 성립한다." },
+      { t:"녹음은 문이 잠기기 전에 만들어졌다.", ok:false,
+        why:"시각이 반대다. 잠금 22:03, 녹음 22:31. 이 결론은 기록의 시간 순서를 뒤집는다." },
+      { t:"문을 잠근 사람이 구조 요청을 했다.", ok:false,
+        why:"잠금은 외부에서, 구조 요청은 안쪽에서 일어났다. 두 행위의 위치가 다르므로 같은 사람이라고 볼 수 없다." },
+      { t:"담당자 코드 K-03의 주인이 서윤재다.", ok:false,
+        why:"담당자 코드만으로 사람을 특정할 수 없다. 코드는 여러 사람이 공유할 수 있고, 서윤재는 기록 담당이었다." }
+    ],
+    doneFlag:"solved_P1" },
+
+  { type:"scene", art:"recordroom", where:"기록실 · 잠금장치",
+    lines:[
+      { s:"narr", t:"두 기록을 수첩 한 장에 나란히 적었다. 그러자 방의 소리가 다르게 들리기 시작했다." },
+      { s:"narr", t:"문 너머에서 발소리가 났다. 두 사람의 발소리도 아니고, 한 사람의 것도 아닌 듯한, 느린 걸음." },
+      { s:"narr", t:"전자 잠금장치에서 짧은 신호음이 울렸다. 12년 동안 닫혀 있던 문이, 바깥쪽에서 열렸다." }
+    ] },
+
+  { type:"scene", art:"recordroom", where:"기록실 · 첫 번째 인물",
+    lines:[
+      { s:"narr", t:"들어온 사람은 문 옆에 서서 방을 한 번 훑었다. 손전등을 든 손이 아래로 내려갔다." },
+      { s:"chunbong", t:"거기 있었군." },
+      { s:"yeongu", t:"누구십니까?" },
+      { s:"chunbong", t:"그걸 내가 물어봐야 하는 거 아닌가." },
+      { s:"narr", t:"목소리는 낮고 짧았다. 이 방의 공기보다 더 오래된 것 같은 목소리였다." },
+      { s:"chunbong", t:"여기서 뭘 찾았어." },
+      { s:"narr", t:"대답하기 전에, 그는 이미 내 손에 든 종이를 보고 있었다." },
+      { s:"sys", t:"화면이 어두워진다." },
+      { s:"sys", t:"— PROLOGUE 종료 —" }
+    ] }
+],
+
+/* ══════════════════ CHAPTER 1 ══════════════════ */
+[
+  { type:"card", ch:1, art:"meeting" },
+
+  { type:"scene", art:"meeting", where:"L-02 회의실 · 다섯 명",
+    lines:[
+      { s:"narr", t:"회의실에는 다섯 명이 앉아 있었다. 긴 테이블, 오래된 의자, 천장의 등 하나." },
+      { s:"narr", t:"그리고 문이 열리자, 다섯 명이 동시에 나를 보았다. 그 반응이 조금씩 달랐다." },
+      { s:"narr", t:"가장 먼저 표정이 굳은 사람은 창가 쪽에 앉은 중년 남자였다. 조하룡이 들어오는 것을 본 것이 아니라, 내가 들어오는 것을 보고 굳었다." },
+      { s:"harong", t:"자, 오셨네요. 자리 아무 데나 앉으시죠." },
+      { s:"narr", t:"그 말에 테이블 끝의 남자가 고개를 들었다. 양춘봉이다. 그는 나를 알아보지 못하는 얼굴로, 다만 오래 나를 보았다." },
+      { s:"narr", t:"안쪽 구석의 남자는 시선을 피했다. 조지운. 손에는 문서철이 들려 있었다." },
+      { s:"jaehyeong", t:"실례합니다만, 직업이 어떻게 되시죠?" },
+      { s:"yeongu", t:"……프리랜서 취재 작가입니다." },
+      { s:"jaehyeong", t:"취재. 그렇군요." },
+      { s:"narr", t:"그는 더 묻지 않았다. 대신 테이블 위에 손을 포개고, 이미 답을 정한 사람처럼 앉아 있었다." },
+      { s:"heejae", t:"우선 서로 이야기를 나눠 보는 게 좋겠어요. 여기 계신 분들도 상황을 모르는 건 마찬가지일 테니까요." },
+      { s:"narr", t:"우희재다. 목소리는 차분했다. 그런데 그 차분함이, 오히려 이 방에서 가장 낯설었다." }
+    ] },
+
+  { type:"talk", art:"meeting", where:"회의실 · 자유 심문",
+    desc:"다섯 명에게 각각 질문할 수 있다. 모든 인물과 이야기해야 다음으로 넘어갈 수 있다.",
+    intro:[
+      { s:"narr", t:"테이블 위에는 초대장이 놓여 있다. 다섯 장. 문장은 모두 같다." },
+      { s:"sys", t:"인물을 선택해 질문하세요. 확보한 증거에 따라 대답이 달라질 수 있습니다." }
+    ],
+    persons:["chunbong","harong","jaehyeong","jiun","heejae"],
+    topics:{
+      chunbong:[
+        { id:"c1", q:"여기에는 왜 왔습니까?", sets:"talk_chunbong", a:[
+          { s:"chunbong", t:"초대장 받고 왔어." },
+          { s:"yeongu", t:"누가 보냈는지는 압니까?" },
+          { s:"chunbong", t:"몰라. 우편함에 꽂혀 있었어. 12년 만에 그 이름을 봤지." },
+          { s:"narr", t:"‘그 이름’이 무엇인지는 말하지 않았다." }
+        ]},
+        { id:"c2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
+          { s:"chunbong", t:"여기서 일했어. 관리 책임자." },
+          { s:"chunbong", t:"문 열고 닫고, 전기 들어오는지 보고. 그게 다야." },
+          { s:"yeongu", t:"지금도 그 기록이 남아 있습니까?" },
+          { s:"chunbong", t:"글쎄. 내 기억엔 없어." },
+          { s:"narr", t:"그는 손을 테이블 아래로 내렸다. 무언가를 감추는 손짓이라기보다, 오래된 습관처럼." }
+        ]},
+        { id:"c3", q:"서윤재라는 이름을 압니까?", a:[
+          { s:"chunbong", t:"이름은 들어봤어. 기록 담당이었지." },
+          { s:"yeongu", t:"어떤 사람이었습니까?" },
+          { s:"chunbong", t:"조용한 사람이었어. 말이 없고, 자주 야근하고." },
+          { s:"chunbong", t:"……그게 다야. 그 이상은 몰라." },
+          { s:"narr", t:"대답이 조금 빨라졌다. 준비된 대답은 빠르기 마련이다." }
+        ]},
+        { id:"c4", q:"오늘 초대장을 누가 보냈습니까?", a:[
+          { s:"chunbong", t:"모른다고 했잖아." },
+          { s:"chunbong", t:"그런데…… 문 안쪽에서 열었어. 밖에서 잠근 걸 내가 열었어." },
+          { s:"yeongu", t:"당신이 이 방에 있는 저를 꺼낸 겁니까?" },
+          { s:"chunbong", t:"열쇠가 있었으니까. 그게 이상한 건가." },
+          { s:"narr", t:"그는 문을 열 수 있었다고 말했다. 아무렇지 않게, 너무 아무렇지 않게." }
+        ]}
+      ],
+      harong:[
+        { id:"h1", q:"여기에는 왜 왔습니까?", sets:"talk_harong", a:[
+          { s:"harong", t:"저도 초대를 받았습니다. 이유는 모르고요." },
+          { s:"harong", t:"12년 전 일로 누군가 감정이 남아 있는 모양입니다. 그런 일은 흔하죠." },
+          { s:"narr", t:"‘그런 일’이라고 부르는 방식이 능숙했다. 이미 여러 번 그렇게 불러 본 사람의 말투다." }
+        ]},
+        { id:"h2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
+          { s:"harong", t:"몇 번 왔습니다. 운영 쪽 일로요." },
+          { s:"harong", t:"저는 현장 관리가 아니라 조직 운영을 맡았어요. 회원 관리, 일정, 그런 것들." },
+          { s:"yeongu", t:"지하 기록실에는요?" },
+          { s:"harong", t:"그곳은 기록 담당자들 영역이었습니다. 제가 들어갈 일은 없었어요." }
+        ]},
+        { id:"h3", q:"서윤재라는 이름을 압니까?", sets:"ch1_harong_deny", note:"T03", a:[
+          { s:"harong", t:"서윤재……." },
+          { s:"narr", t:"그는 잠깐 멈췄다. 이름을 기억해내는 시간이 아니라, 이름을 꺼낼지 결정하는 시간이었다." },
+          { s:"harong", t:"처음 듣는 이름입니다." },
+          { s:"narr", t:"방 안의 공기가 아주 조금 흔들렸다. 조지운이 고개를 들었다가 다시 숙였다." }
+        ]},
+        { id:"h4", q:"오늘 초대장을 누가 보냈습니까?", a:[
+          { s:"harong", t:"저도 궁금합니다. 우편으로 왔어요. 발신인은 없었습니다." },
+          { s:"harong", t:"혹시…… 취재를 하고 계신다면, 지금은 아닌 것 같네요. 상황이 상황이니." },
+          { s:"narr", t:"그는 내 직업을 기억하고 있었다. 이재형이 물었을 때, 조하룡은 이미 알고 있었다." }
+        ]}
+      ],
+      jaehyeong:[
+        { id:"j1", q:"여기에는 왜 왔습니까?", sets:"talk_jaehyeong", a:[
+          { s:"jaehyeong", t:"초대를 받았으니까 왔습니다. 그 이유가 궁금해서요." },
+          { s:"jaehyeong", t:"당신은요? 취재하러 왔습니까, 초대받아서 왔습니까?" },
+          { s:"yeongu", t:"……초대받았습니다." },
+          { s:"jaehyeong", t:"그렇군요. 그럼 우리는 같은 처지네요." },
+          { s:"narr", t:"같은 처지인 사람에게 직업을 먼저 묻지는 않는다." }
+        ]},
+        { id:"j2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
+          { s:"jaehyeong", t:"왔었죠. 실종 사건 때문에." },
+          { s:"yeongu", t:"수사에 참여하셨습니까?" },
+          { s:"jaehyeong", t:"초기 수사요. 접수하고, 참고인 조사하고, 그 정도." },
+          { s:"jaehyeong", t:"당시 확보된 자료로는 자발적 이탈로 보는 게 합리적이었습니다." },
+          { s:"narr", t:"‘합리적’이라는 단어를 그는 조금 크게 발음했다." }
+        ]},
+        { id:"j3", q:"서윤재라는 이름을 압니까?", a:[
+          { s:"jaehyeong", t:"실종자 이름이죠. 당연히 압니다." },
+          { s:"jaehyeong", t:"그런데 왜 저한테 그걸 묻죠? 제가 뭘 잘못했다고 생각하십니까?" },
+          { s:"yeongu", t:"그렇게 말한 적 없습니다." },
+          { s:"jaehyeong", t:"말하지 않아도 질문에는 의도가 있습니다." }
+        ]},
+        { id:"j4", q:"오늘 초대장을 누가 보냈습니까?", a:[
+          { s:"jaehyeong", t:"모릅니다. 대신 한 가지는 압니다." },
+          { s:"jaehyeong", t:"이 사람은 우리를 잘 압니다. 초대장 문장이 그렇습니다. ‘당신이 보았던 것’이라고 썼어요. 우리가 뭘 봤는지 아는 사람이 쓴 문장입니다." }
+        ]}
+      ],
+      jiun:[
+        { id:"g1", q:"여기에는 왜 왔습니까?", sets:"talk_jiun", a:[
+          { s:"jiun", t:"저는…… 그냥, 초대장이 와서요." },
+          { s:"jiun", t:"이상하지요. 12년이나 지났는데, 아직도 저한테 뭘 물어보려는 사람이 있다는 게." },
+          { s:"narr", t:"그의 손은 문서철 모서리를 계속 만지고 있었다. 종이가 닳을 정도로." }
+        ]},
+        { id:"g2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
+          { s:"jiun", t:"여기가 제 일터였어요. 기록 정리." },
+          { s:"jiun", t:"문서 받고, 분류하고, 보관하고. …그게 전부였습니다." },
+          { s:"yeongu", t:"기록을 고친 적은 있습니까?" },
+          { s:"jiun", t:"……그건, 나중에 이야기하죠. 지금은 아니에요." }
+        ]},
+        { id:"g3", q:"서윤재라는 이름을 압니까?", a:[
+          { s:"jiun", t:"같이 일했어요. 제가 여기 있던 마지막 해까지." },
+          { s:"jiun", t:"그 사람은…… 기록을 정말 꼼꼼하게 봤어요. 저보다 더." },
+          { s:"narr", t:"조지운은 나를 보지 않고 말했다. 마치 12년 전의 누군가에게 말하듯이." }
+        ]},
+        { id:"g4", q:"손에 든 문서철은 뭡니까?", sets:"ch1_doc", ev:"E04", a:[
+          { s:"jiun", t:"이거요……? 그냥, 오래된 문서예요." },
+          { s:"narr", t:"그는 잠시 망설이다가, 문서철을 테이블 위로 밀었다." },
+          { s:"jiun", t:"가져가세요. 어차피 여기 있는 사람들이 다 봐야 할 것 같아서요." },
+          { s:"narr", t:"표지에는 운영국 문서번호가 찍혀 있었다. 사건 7일 전, 조하룡의 결재 서명." },
+          { s:"sys", t:"증거 E04 ‘내부 결재 문서’를 확보했습니다." }
+        ]}
+      ],
+      heejae:[
+        { id:"w1", q:"여기에는 왜 왔습니까?", sets:"talk_heejae", a:[
+          { s:"heejae", t:"초대를 받았어요. 이유는…… 짐작 가는 게 없지는 않습니다." },
+          { s:"heejae", t:"많이 불편하시죠. 이런 자리에 불려 나오면 그럴 만해요." },
+          { s:"narr", t:"그녀는 나를 먼저 위로했다. 그리고 아무것도 말하지 않았다." }
+        ]},
+        { id:"w2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
+          { s:"heejae", t:"여기서 상담을 했어요. 신도분들 이야기를 듣는 일이었습니다." },
+          { s:"yeongu", t:"이민아라는 사람을 압니까?" },
+          { s:"heejae", t:"……그 이름은, 제가 답할 수 있는 게 아니에요." },
+          { s:"narr", t:"그녀의 시선이 아주 잠깐 테이블 위를 스쳤다. 무언가를 확인하는 사람의 눈이었다." }
+        ]},
+        { id:"w3", q:"서윤재라는 이름을 압니까?", a:[
+          { s:"heejae", t:"기록 담당이었죠. 상담 기록을 넘겨받는 일이 있었어요." },
+          { s:"heejae", t:"제가 아는 선에서는, 조용하고 성실한 분이었어요." },
+          { s:"narr", t:"‘제가 아는 선에서는’이라는 말을, 그녀는 습관처럼 붙였다." }
+        ]},
+        { id:"w4", q:"오늘 초대장을 누가 보냈습니까?", a:[
+          { s:"heejae", t:"모르겠어요. 다만…… 이 사람은 우리가 서로를 잊지 않았다는 걸 알고 있어요." },
+          { s:"heejae", t:"잊으려고 했던 사람이 누구인지도." }
+        ]}
+      ]
+    },
+    require:{ flags:["talk_chunbong","talk_harong","talk_jaehyeong","talk_jiun","talk_heejae","ch1_harong_deny"], ev:["E04"] },
+    hint:"다섯 명에게 모두 질문하고, 조지운의 문서철을 확보해야 한다. 조하룡의 ‘서윤재’ 답변도 확인해야 한다." },
+
+  { type:"talk", art:"meeting", where:"회의실 · 첫 번째 모순",
+    desc:"조하룡의 진술과 문서를 맞대어 본다. 증거를 제시해 그가 숨긴 사실을 확인한다.",
+    intro:[
+      { s:"narr", t:"문서철을 펼쳐 테이블 가운데에 놓았다. 결재 서명은 선명했다." },
+      { s:"harong", t:"그건 오래된 문서네요. 그런 문서가 왜 지금 문제가 되죠?" },
+      { s:"sys", t:"조하룡에게 증거를 제시하세요." }
+    ],
+    persons:["harong"],
+    topics:{
+      harong:[
+        { id:"r1", q:"이 문서의 결재 서명은 당신 것입니까?", a:[
+          { s:"harong", t:"제 서명으로 보이긴 하네요. 하지만 그걸로 제가 뭘 했다는 건 아니죠." },
+          { s:"narr", t:"그는 이미 문서를 읽었었다. 처음 보는 문서를 읽는 사람의 속도가 아니었다." }
+        ]},
+        { id:"r2", q:"방금 서윤재를 모른다고 하지 않았습니까?", a:[
+          { s:"harong", t:"……기억은 한 번에 돌아오지 않으니까요." },
+          { s:"narr", t:"대답을 들었지만, 그는 아직 인정하지 않았다. 문서가 필요하다." }
+        ]}
+      ]
+    },
+    present:{
+      harong:[
+        { item:"E04", sets:"ch1_harong_admit", note:"T04", a:[
+          { s:"narr", t:"결재 문서를 밀자, 조하룡의 시선이 서명란에 멈췄다." },
+          { s:"harong", t:"……업무상 접촉은 있었습니다." },
+          { s:"harong", t:"결재 문서 정도입니다. 그 사람이 올린 자료를 제가 승인하는 위치였어요." },
+          { s:"yeongu", t:"처음 듣는 이름이라고 하셨습니다." },
+          { s:"harong", t:"그랬죠. 나이가 들면 그런 게 있답니다." },
+          { s:"narr", t:"그는 웃지 않았다. 목소리만 아주 조금 낮아졌다." },
+          { s:"harong", t:"하지만 제가 아는 것은 여기까지입니다. 그 사람이 왜 사라졌는지는 저도 모릅니다. 그건 제 업무가 아니었어요." },
+          { s:"sys", t:"진술 T04 ‘조하룡의 번복’을 기록했습니다." }
+        ]}
+      ]
+    },
+    require:{ flags:["ch1_harong_admit"] },
+    hint:"조하룡에게 ‘서윤재’ 관련 진술을 확인한 뒤, 수첩에서 E04 내부 결재 문서를 제시해야 한다." },
+
+  { type:"scene", art:"meeting", where:"회의실 · 집단 갈등",
+    lines:[
+      { s:"harong", t:"좋습니다. 문서가 오래되었고, 제가 서명했다고 칩시다." },
+      { s:"harong", t:"그런데 운영을 돕는 사람이 문서에 서명하는 게 무슨 문제입니까? 그 문서가 사람을 사라지게 하진 않습니다." },
+      { s:"harong", t:"조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠." },
+      { s:"jaehyeong", t:"잠깐." },
+      { s:"jaehyeong", t:"문서 하나로 거짓말이라고 단정할 수는 없습니다. 하지만 결재 서명이 있는데 ‘이름을 모른다’고 한 건 사실이죠. 그건 기록으로 확인됩니다." },
+      { s:"harong", t:"그러면 제가 왜 그런 말을 했을까요. 12년 전 일을 기억하지 못해서일 수도 있지 않습니까." },
+      { s:"heejae", t:"두 분 다 진정하시고요. 우리가 여기서 서로를 심판하러 온 건 아니잖아요." },
+      { s:"narr", t:"조지운은 아무 말도 하지 않았다. 그는 테이블 아래를 보고 있었다. 내내." },
+      { s:"narr", t:"그리고 나는, 이 방에서 누구의 말을 믿을지 결정해야 한다는 것을 알았다." }
+    ] },
+
+  { type:"choice", art:"meeting", title:"누구의 말에 무게를 둘 것인가",
+    intro:[
+      "조하룡은 해명했고, 이재형은 유보했고, 우희재는 중재했고, 조지운은 침묵했다.",
+      "정답은 없다. 다만 이 선택이 이후 당신이 보는 방향을 정한다."
+    ],
+    options:[
+      { t:"조하룡의 해명을 일단 받아들인다.", s:"문서는 사실이지만, 그가 사람을 사라지게 한 것은 아니다.", sets:"judge_harong" },
+      { t:"이재형의 유보를 따른다.", s:"문서 하나로 결론을 내리지 않는다. 대신 기록을 더 모은다.", sets:"judge_jaehyeong" },
+      { t:"조지운의 침묵을 주목한다.", s:"말하지 않는 사람이 무엇을 두려워하는지 보는 쪽.", sets:"judge_jiun" },
+      { t:"기록 자체를 믿는다.", s:"사람의 말이 아니라 문서의 시간과 서명을 기준으로 삼는다.", sets:"judge_record" }
+    ],
+    after:[
+      { s:"narr", t:"결정을 내리자, 방 안의 시선이 조금씩 흩어졌다. 다시 테이블만 남았다." },
+      { s:"narr", t:"그때 테이블 아래에서 무언가가 발에 걸렸다." }
+    ] },
+
+  { type:"explore", art:"meeting", where:"회의실 · 테이블 아래",
+    desc:"테이블 아래에서 발견한 물체를 확인한다. 회의실에 남은 다른 흔적도 살펴볼 수 있다.",
+    objects:[
+      { id:"photo", name:"테이블 아래 사진", x:50, y:74,
+        title:"테이블 아래에서 나온 사진", sub:"젖은 인화지 · 2014년", ev:"E03",
+        lines:[
+          "발에 걸린 것은 사진이었다. 모서리가 접혀 있었고, 뒷면에 연필로 글씨가 있었다.",
+          "사진 속에는 여섯 명이 서 있다. 지하 기록실 정문 앞, 12년 전.",
+          "양춘봉, 조하룡, 이재형, 조지운, 우희재. 그리고 조영우——나.",
+          "나는 이 사진을 찍은 기억이 없다. 적어도, 이 사진에 서 있었다는 기억은.",
+          "뒷면에는 이렇게 적혀 있다. “이날 이곳에 있었던 사람은 여섯 명이 아니다.”"
+        ] },
+      { id:"board", name:"벽면 게시판", x:24, y:30,
+        title:"벽면 게시판", sub:"빈 게시판",
+        lines:[
+          "게시판에는 아무것도 붙어 있지 않다. 다만 압정 자국이 남아 있다. 여러 개가 겹쳐 있다.",
+          "누군가 오랫동안 여기에 무언가를 붙였다가, 모두 떼어 갔다."
+        ] },
+      { id:"chair", name:"깨진 의자", x:72, y:62,
+        title:"깨진 의자", sub:"한쪽 다리가 부러짐",
+        lines:[
+          "의자 하나가 넘어져 있다. 다리가 부러졌고, 부러진 면이 아직 날카롭다.",
+          "누군가 최근에 이 의자에 앉았다가 넘어진 것 같다. 이 방에 사람이 있었다는 뜻이다."
+        ] },
+      { id:"window", name:"창문", x:80, y:28,
+        title:"창문", sub:"외부와 연결되지 않음",
+        lines:[
+          "창문처럼 생겼지만, 바깥은 흙벽이다. 지하라는 것을 다시 확인시켜 주는 벽.",
+          "유리에는 손자국이 남아 있다. 안쪽에서 바깥을 향해 짚은 손."
+        ] }
+    ],
+    require:{ ev:["E03"], objects:["photo"] },
+    hint:"테이블 아래 사진을 확인해야 한다." },
+
+  { type:"scene", art:"meeting", where:"회의실 · 사진 뒷면",
+    lines:[
+      { s:"narr", t:"사진을 테이블 위에 올려놓자, 다섯 명의 표정이 동시에 달라졌다." },
+      { s:"chunbong", t:"……그 사진, 어디서 났어." },
+      { s:"jiun", t:"제가 찍은 게 아닙니다. 저는…… 그날 사진을 찍은 기억이……." },
+      { s:"heejae", t:"이 사진은 왜 여기에 있는 걸까요." },
+      { s:"jaehyeong", t:"질문은 그게 아닙니다. 저 사진에 우리가 있다는 게 문제죠." },
+      { s:"narr", t:"12년 전, 우리는 서로를 몰랐다. 적어도 그렇게 말해 왔다." },
+      { s:"narr", t:"하지만 사진 속 여섯 명은 같은 장소에 서 있다. 같은 날, 같은 시간에." },
+      { s:"sys", t:"— CHAPTER 1 종료 —" }
+    ] }
+],
+
+/* ══════════════════ CHAPTER 2 ══════════════════ */
+[
+  { type:"card", ch:2, art:"archive" },
+
+  { type:"scene", art:"archive", where:"L-02 기록 보관실 · 오후",
+    lines:[
+      { s:"narr", t:"기록 보관실은 회의실보다 두 배는 넓었다. 천장까지 닿는 선반이 두 줄로 늘어서 있고, 그 사이로 좁은 통로가 있다." },
+      { s:"narr", t:"공기는 종이와 먼지, 그리고 오래된 곰팡이 냄새가 섞여 있었다. 12년 동안 이 문은 열리지 않았을 것이다." },
+      { s:"harong", t:"여기 자료는 대부분 폐기 대상이었습니다. 시설이 문을 닫을 때 정리했어야 했는데, 그렇게 되지 못했죠." },
+      { s:"jaehyeong", t:"정리가 되지 않은 게 아니라, 정리하지 않은 겁니다. 폐기 기록이 없어요." },
+      { s:"narr", t:"조지운이 선반 하나 앞에 멈춰 섰다. 그는 손을 뻗지 않고, 한참 그 자리에 서 있었다." },
+      { s:"jiun", t:"……여기예요." }
+    ] },
+
+  { type:"explore", art:"archive", where:"기록 보관실 · 문서 복원",
+    desc:"네 가지 자료를 조사해 12년 전의 기록을 복원한다. 각 자료는 처음 보이는 내용과 추가로 발견되는 내용이 다르다.",
+    objects:[
+      { id:"roster", name:"회원 명부", x:24, y:52, ev:"E05",
+        title:"회원 명부", sub:"2014년도 · 사본", ev:"E05",
+        lines:[
+          "표지에 ‘2014년도 회원 명부’라고 적혀 있다. 107면을 펼치자 서윤재의 이름이 나온다.",
+          "이름 위에 먹칠이 되어 있다. 지운 뒤에 다른 필체로 덧쓴 흔적이 남아 있다.",
+          "삭제 일자는 2014년 11월 24일. 사건 사흘 뒤다.",
+          "바로 옆 칸, 이민아의 이름에는 ‘상담 종결’이라는 표시가 있다. 날짜는 11월 26일."
+        ] },
+      { id:"counsel", name:"상담 기록", x:44, y:44, ev:"E06",
+        title:"상담 기록", sub:"대상 이민아 · 상담자 우희재", ev:"E06",
+        lines:[
+          "상담 기록철은 색인 순서가 뒤바뀌어 있다. 누군가 급하게 꽂은 것처럼.",
+          "이민아의 기록에서 문장 하나가 눈에 들어온다. “제가 사라지면, 기록을 먼저 확인해 주세요.”",
+          "작성일은 2014년 11월 19일인데, 그 위에 11월 26일이라고 덧쓰여 있다. 잉크 색이 다르다.",
+          "상담자 의견란은 비어 있다. 무언가 지운 자국이 있다."
+        ] },
+      { id:"minutes", name:"내부 회의록", x:64, y:56,
+        title:"내부 회의록", sub:"2014년 11월 20일 · 운영국",
+        lines:[
+          "회의록은 11월 20일자다. 사건 하루 전.",
+          "안건: 내부 자료 관리 현황. 참석: 조하룡, 조지운, 외 2인.",
+          "“기록 담당자 1인이 최근 자료를 대량 열람한 사실이 확인됨. 유출 가능성 검토 필요.”",
+          "그 아래 손글씨로: “보고는 운영국에 구두로. 문서 남기지 말 것.”",
+          "이 문장은 회의록 본문과 필체가 다르다. 나중에 덧붙여진 것이다."
+        ] },
+      { id:"memo", name:"개인 서류", x:80, y:42, ev:"E07",
+        title:"개인 서류 뭉치", sub:"이름 없는 봉투", ev:"E07",
+        lines:[
+          "선반 맨 아래, 먼지가 가장 두껍게 쌓인 자리에 봉투가 있다. 겉면에 이름이 없다.",
+          "안에는 메모 세 장. 필체는 명부를 작성한 필체와 같다.",
+          "“자료는 세 곳에 나눠 두었다. 한 곳은 나, 한 곳은 기록실, 한 곳은 밖.”",
+          "“보고는 이미 올라갔다. 내일이면 전부 정리된다.”",
+          "“그날 지하에 있었던 사람은 여섯 명이 전부가 아니다.”"
+        ] }
+    ],
+    require:{ ev:["E05","E06","E07"], objects:["roster","counsel","minutes","memo"] },
+    hint:"회원 명부·상담 기록·내부 회의록·개인 서류를 모두 확인해야 한다." },
+
+  { type:"scene", art:"archive", where:"기록 보관실 · 이민아",
+    lines:[
+      { s:"narr", t:"상담 기록을 다시 펼쳤다. 이민아의 문장은 짧고 건조했다. 그래서 더 오래 남았다." },
+      { s:"narr", t:"“제가 사라지면, 기록을 먼저 확인해 주세요.”" },
+      { s:"yeongu", t:"이 문장을 쓴 사람은, 자신이 사라질 것을 예상하고 있었습니다." },
+      { s:"harong", t:"그런 문장은 누구나 쓸 수 있죠. 힘든 시기에는요." },
+      { s:"heejae", t:"……그런 문장은, 원래 잘 안 씁니다." },
+      { s:"narr", t:"우희재가 처음으로 조하룡의 말을 끊었다. 그리고 곧 입을 다물었다." },
+      { s:"narr", t:"조지운은 선반에 손을 대고 서 있었다. 손가락이 떨리고 있었다." }
+    ] },
+
+  { type:"talk", art:"archive", where:"기록 보관실 · 조지운 심문",
+    desc:"수정된 기록 앞에서 조지운을 추궁한다. 그는 부인하지만, 증거 앞에서는 물러선다.",
+    intro:[
+      { s:"narr", t:"나는 조지운을 선반 사이 통로로 데려갔다. 다른 사람들이 듣지 않는 곳으로." },
+      { s:"jiun", t:"……저한테 뭘 물어보시려고요." },
+      { s:"sys", t:"조지운의 진술을 확보한 뒤 증거를 제시하세요." }
+    ],
+    persons:["jiun"],
+    topics:{
+      jiun:[
+        { id:"g5", q:"기록을 수정했습니까?", sets:"ch2_jiun_deny", a:[
+          { s:"jiun", t:"……아니요. 저는 그냥 정리만 했습니다." },
+          { s:"jiun", t:"기록이 바뀌는 건, 그건 제가 손댈 수 있는 일이 아니에요." },
+          { s:"narr", t:"그는 대답하는 동안 내 손에 든 명부를 보지 않으려고 애썼다." }
+        ]},
+        { id:"g6", q:"서윤재의 이름을 지운 게 당신입니까?", a:[
+          { s:"jiun", t:"그건…… 제가 아닙니다." },
+          { s:"jiun", t:"지운 사람은 따로 있어요. 저는 그걸 막지 못했을 뿐입니다." }
+        ]},
+        { id:"g7", q:"이민아의 상담 기록은 왜 날짜가 바뀌었습니까?", a:[
+          { s:"jiun", t:"날짜가…… 바뀌었나요?" },
+          { s:"narr", t:"그는 알고 있었다. 다만 그 사실이 자신의 입에서 나오는 것을 두려워하고 있었다." }
+        ]}
+      ]
+    },
+    present:{
+      jiun:[
+        { item:"E05", need:"ch2_jiun_deny", sets:"ch2_jiun", note:"T07", a:[
+          { s:"narr", t:"명부를 펼쳐 그 앞에 놓았다. 삭제된 이름과 덧쓴 필체가 나란히 보였다." },
+          { s:"jiun", t:"……." },
+          { s:"jiun", t:"잉크가 다르다는 건, 저도 알고 있었습니다." },
+          { s:"jiun", t:"일부는…… 제가 고쳤습니다. 출입 기록이랑, 문서 몇 장." },
+          { s:"yeongu", t:"왜 고쳤습니까?" },
+          { s:"jiun", t:"원본을 그대로 두면 운영진이 먼저 가져갈 거라고 생각했어요. 그러면 아무것도 안 남으니까." },
+          { s:"jiun", t:"그래서 제가 손댈 수 있는 건 손대고, 손댈 수 없는 건…… 따로 빼 뒀습니다." },
+          { s:"yeongu", t:"서윤재의 이름을 지운 건 당신이 아닙니까?" },
+          { s:"jiun", t:"아니요. 그건 제가 아닙니다. 그 필체는…… 제 것이 아니에요." },
+          { s:"sys", t:"진술 T07 ‘조지운의 자백’을 기록했습니다." }
+        ]},
+        { item:"E07", need:"ch2_jiun", sets:"ch2_jiun_memo", a:[
+          { s:"narr", t:"개인 메모를 내밀자, 조지운이 처음으로 고개를 들었다." },
+          { s:"jiun", t:"이건…… 서윤재 씨 필체예요." },
+          { s:"jiun", t:"‘세 곳에 나눠 두었다’……. 그때 그 사람이 그러더군요. 하나는 제가 가져도 된다고." },
+          { s:"yeongu", t:"당신이 가져간 것은 어디에 있습니까?" },
+          { s:"jiun", t:"……아직 있습니다. 버리지 않았어요." },
+          { s:"narr", t:"그는 더 말하지 않았다. 하지만 손을 떨며 문서철을 끌어안는 모습이, 그가 무엇을 지키고 있는지 보여 주었다." }
+        ]}
+      ]
+    },
+    require:{ flags:["ch2_jiun"] },
+    hint:"조지운이 부인하는 진술을 확보한 뒤, 회원 명부(E05)를 제시해야 한다." },
+
+  { type:"scene", art:"archive", where:"기록 보관실 · 상담 기록의 날짜",
+    lines:[
+      { s:"narr", t:"조지운이 통로 끝으로 물러난 뒤, 우희재가 내 곁으로 조용히 왔다." },
+      { s:"heejae", t:"그 기록, 제가 쓴 거예요." },
+      { s:"yeongu", t:"날짜가 바뀌어 있습니다. 19일이 26일로." },
+      { s:"heejae", t:"……네." },
+      { s:"yeongu", t:"왜 바꾸셨습니까?" },
+      { s:"heejae", t:"그날 이후로 그 사람과 연락이 닿지 않았어요. 기록을 그대로 두면, 저도 설명해야 하는 사람이 되니까." },
+      { s:"yeongu", t:"설명을 피하신 겁니까?" },
+      { s:"heejae", t:"피했다고 생각하지 않았어요. 그때는 그게 최선이라고……." },
+      { s:"narr", t:"그녀는 말끝을 흐렸다. 12년 동안 같은 문장을 반복해 온 사람의 말투였다." },
+      { s:"narr", t:"이 방에서 가장 정중한 사람이, 가장 먼저 기록을 고친 사람이었다." }
+    ] },
+
+  { type:"deduce", id:"P2", art:"archive", ch:2,
+    title:"두 번째 추리 · 누가 기록을 수정했는가",
+    intro:[
+      "기록이 수정되었다는 사실은 확인됐다. 그러나 수정과 실종 사이에는 아직 거리가 있다.",
+      "성급한 결론을 피하는 것도 추리의 일부다."
+    ],
+    question:"기록이 수정된 사실만으로 조지운이 실종에 직접 관여했다고 판단할 수 있는가?",
+    need:2, answer:["E05","E07"],
+    wrongHint:"이 판단에 필요한 두 기록이 아니다. 이름이 지워진 명부와, 실종 전 작성된 메모를 함께 보자.",
+    conclusions:[
+      { t:"아니다. 수정은 확인되지만 직접 관여의 증거는 별도로 필요하다.", ok:true,
+        why:"E05로 기록 삭제는 확인되고 E07로 실종 전 준비 정황은 확인되지만, 두 기록 모두 조지운이 서윤재의 실종에 직접 가담했다는 사실은 말하지 않는다." },
+      { t:"그렇다. 기록을 지운 사람이 사람도 지웠을 것이다.", ok:false,
+        why:"기록 삭제와 신체적 가해는 다른 행위다. 그 사이를 잇는 증거가 아직 없다." },
+      { t:"그렇다. 서윤재의 이름을 지운 것은 조지운의 필체로 확인되었다.", ok:false,
+        why:"명부의 덧쓴 필체는 조지운의 필체와 일치하지 않는다. 그는 수정한 사실은 인정했지만 이름 삭제는 부인했다." },
+      { t:"아니다. 애초에 기록은 수정되지 않았다.", ok:false,
+        why:"잉크와 날짜가 다른 것은 확인된 사실이다. 수정 자체를 부정하면 E05와 E06의 대조 결과를 무시하게 된다." }
+    ],
+    doneFlag:"solved_P2" },
+
+  { type:"scene", art:"archive", where:"기록 보관실 · 반전",
+    lines:[
+      { s:"narr", t:"메모의 마지막 장을 다시 읽었다. 그 문장은 처음 읽었을 때보다 더 천천히, 더 무겁게 남았다." },
+      { s:"sys", t:"“그날 지하에 있었던 사람은 여섯 명이 전부가 아니다.”" },
+      { s:"yeongu", t:"……일곱 번째 사람이 있었다는 겁니까?" },
+      { s:"jiun", t:"저는 그날…… 여기 있었습니다. 기록을 고치러." },
+      { s:"jiun", t:"그런데 지하에는 저 말고도 사람이 있었어요. 제가 본 건 발소리뿐이었지만……." },
+      { s:"chunbong", t:"그만해." },
+      { s:"narr", t:"양춘봉이 통로 끝에 서 있었다. 언제 왔는지도 모르게." },
+      { s:"chunbong", t:"그 이야기는 여기서 하지 마. 아직 순서가 아니야." },
+      { s:"narr", t:"‘아직 순서가 아니야.’ 그가 무언가의 순서를 알고 있다는 뜻이었다." },
+      { s:"sys", t:"— CHAPTER 2 종료 —" }
+    ] }
+]
+];
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   검은 계시 · 스토리 2/3 — CHAPTER 3 · CHAPTER 4
+   ══════════════════════════════════════════════════════════════ */
+
+const STORY_B = [
+/* ══════════════════ CHAPTER 3 ══════════════════ */
+[
+  { type:"card", ch:3, art:"control" },
+
+  { type:"scene", art:"control", where:"L-02 통제실 · 오후",
+    lines:[
+      { s:"narr", t:"통제실은 기록실보다 좁고, 벽이 온통 모니터로 덮여 있었다. 대부분은 꺼져 있고, 두 개만 희미하게 켜져 있다." },
+      { s:"narr", t:"양춘봉이 문 옆에 서서 벽을 가리켰다. 손가락이 문 하나, 창 하나, 그리고 통로를 짚었다." },
+      { s:"chunbong", t:"여기가 통제실이야. 저 문이 기록실이고, 여기서 잠그고 열었지." },
+      { s:"chunbong", t:"기록실로 들어가는 문은 하나뿐이야. 다른 데로는 못 들어가." },
+      { s:"narr", t:"그 말이 끝나기도 전에, 이재형이 벽 쪽으로 걸어갔다." },
+      { s:"jaehyeong", t:"도면은 어디 있죠." },
+      { s:"chunbong", t:"……벽에 걸려 있었는데. 누가 치웠나." },
+      { s:"narr", t:"벽에는 못 자국만 남아 있었다. 누군가 도면을 떼어 간 흔적이었다." }
+    ] },
+
+  { type:"explore", art:"control", where:"통제실 · 기록 대조",
+    desc:"도면과 조작 기록, 작업일지, 저장 장치를 확인한다. 네 곳 모두 조사해야 한다.",
+    objects:[
+      { id:"wallMap", name:"시설 도면", x:24, y:30, ev:"E08",
+        title:"시설 도면", sub:"L-02 구역 · 개정 2013.07", ev:"E08",
+        lines:[
+          "도면은 선반 뒤에 말려 있었다. 누군가 급하게 밀어 넣은 것처럼 끝이 구겨져 있다.",
+          "L-02 구역은 세 부분으로 나뉜다. 기록실, 통제실, 그리고 후면 출입구.",
+          "후면 출입구는 도면에만 표시되어 있다. 벽면 안내도에는 없다.",
+          "도면 여백에 손글씨가 있다. ‘비상구 봉인 — 2014.11.18, K-03.’"
+        ] },
+      { id:"panel", name:"수동 조작 패널", x:70, y:52, ev:"E09",
+        title:"수동 조작 패널", sub:"L-02 · 조작 이력", ev:"E09",
+        lines:[
+          "패널은 낡았지만 작동한다. 관리자 모드로 들어가자 조작 이력이 나온다.",
+          "22:03 출입문 수동 잠금. 22:38 기록 장치 수동 정지. 23:02 후면 출입구 수동 개방.",
+          "세 줄 모두 같은 권한으로 기록되어 있다. K-03.",
+          "22:38의 정지는 정전이 아니다. 패널은 그때도 전원이 들어와 있었다. 누군가 손으로 멈춘 것이다."
+        ] },
+      { id:"worklog", name:"작업일지", x:38, y:64, note:"T02",
+        title:"양춘봉의 작업일지", sub:"2014년 11월 21일", note:"T02",
+        lines:[
+          "책상 위에 작업일지가 펼쳐져 있다. 마지막 장은 사건 당일이다.",
+          "“21:50 L-02 순찰 완료. 이상 없음. 22:00 퇴근. 야간 근무자 없음.”",
+          "서명은 K-03. 필체는 양춘봉의 것이다.",
+          "종이 아래에 눌린 자국이 있다. 무언가를 받쳐 쓰고, 그 종이를 치운 흔적."
+        ] },
+      { id:"cctv", name:"CCTV 저장 장치", x:77, y:38, flag:"cctv_found",
+        title:"CCTV 저장 장치", sub:"CAM-04 후면 출입구 · 손상",
+        lines:[
+          "모니터 아래 선반에 저장 장치가 있다. 전원이 꺼져 있고, 팬에서 먼지 냄새가 난다.",
+          "덮개를 열자 디스크가 두 개 들어 있다. 하나는 정상, 하나는 표면에 충격 자국이 있다.",
+          "충격 자국이 있는 디스크가 후면 출입구 영상을 담당한다. 복원이 필요하다."
+        ] }
+    ],
+    require:{ ev:["E08","E09"], notes:["T02"], objects:["wallMap","panel","worklog","cctv"] },
+    hint:"도면·조작 패널·작업일지·저장 장치를 모두 확인해야 한다." },
+
+  { type:"talk", art:"control", where:"통제실 · 양춘봉",
+    desc:"도면과 조작 기록을 앞에 두고 양춘봉의 진술을 받는다. 그의 말은 기록과 조금씩 어긋난다.",
+    intro:[
+      { s:"narr", t:"도면을 테이블 위에 펼쳤다. 양춘봉은 도면을 보지 않으려고 했다." },
+      { s:"chunbong", t:"그거 오래된 거야. 지금이랑 다를 수도 있어." },
+      { s:"jaehyeong", t:"2013년 개정본입니다. 2014년 사건보다 1년 앞서요." },
+      { s:"narr", t:"양춘봉은 대답하지 않았다." }
+    ],
+    persons:["chunbong"],
+    topics:{
+      chunbong:[
+        { id:"c5", q:"몇 시에 퇴근하셨습니까?", sets:"ch3_chunbong", note:"T01", a:[
+          { s:"chunbong", t:"밤 열 시 전에 나왔어." },
+          { s:"yeongu", t:"그 뒤로는 이 건물에 없었다는 겁니까?" },
+          { s:"chunbong", t:"……그래. 없었어." },
+          { s:"narr", t:"대답에 아주 짧은 틈이 있었다. 숨을 고르는 틈." },
+          { s:"sys", t:"진술 T01 ‘양춘봉의 퇴근 진술’을 기록했습니다." }
+        ]},
+        { id:"c6", q:"도면에는 후면 출입구가 있습니다.", needEv:"E08", sets:"ch3_backdoor", a:[
+          { s:"chunbong", t:"비상구. 봉인했어." },
+          { s:"yeongu", t:"봉인은 2014년 11월 18일, 당신 손으로 하셨습니다." },
+          { s:"chunbong", t:"……봉인했다고 한 적 없어. 그건 도면에 적힌 거야." },
+          { s:"narr", t:"그의 목소리가 조금 낮아졌다. 화가 난 사람의 목소리가 아니라, 계산이 어긋난 사람의 목소리였다." }
+        ]},
+        { id:"c7", q:"22시 3분에 문을 잠근 게 당신입니까?", a:[
+          { s:"chunbong", t:"기록에 그렇게 나오면 그런 거겠지." },
+          { s:"yeongu", t:"당신이 잠갔다는 겁니까?" },
+          { s:"chunbong", t:"권한은 여럿이 썼어. 나만 쓴 게 아니야." },
+          { s:"narr", t:"그는 인정하지도 부정하지도 않았다. 다만 책임의 폭을 조금씩 넓히고 있었다." }
+        ]}
+      ]
+    },
+    present:{
+      chunbong:[
+        { item:"E01", a:[
+          { s:"narr", t:"출입 통제 기록을 밀자, 그는 종이 위의 코드만 보았다." },
+          { s:"chunbong", t:"이건 내가 쓴 게 아니야. 기계가 쓴 거지." },
+          { s:"yeongu", t:"당신 권한으로 쓰인 기록입니다." },
+          { s:"chunbong", t:"권한을 쓴 건 나일 수도 있고 아닐 수도 있어." }
+        ]},
+        { item:"E08", a:[
+          { s:"chunbong", t:"도면은 도면일 뿐이야. 사람이 어떻게 움직였는지는 안 나와." },
+          { s:"narr", t:"그는 도면의 후면 출입구 부분을 손으로 가렸다. 아주 자연스럽게." }
+        ]}
+      ]
+    },
+    require:{ flags:["ch3_chunbong","ch3_backdoor"] },
+    hint:"양춘봉의 퇴근 시각을 확인하고, 도면(E08)을 근거로 후면 출입구를 물어야 한다." },
+
+  { type:"restore", art:"control", where:"통제실 · CCTV 복원",
+    desc:"충격을 받은 디스크에서 후면 출입구 영상을 복원한다.",
+    steps:[
+      { id:"s1", label:"디스크 상태 점검", lines:[
+        "충격을 받은 디스크를 분리해 리더에 연결했다. 인식은 되지만 파일 목록이 깨져 있다.",
+        "표면 오류가 앞쪽 섹터에 몰려 있다. 사건 당일 밤의 기록이 정확히 그 구간에 걸쳐 있다.",
+        "우회 경로로 접근하면 일부 프레임을 읽을 수 있을 것 같다."
+      ] },
+      { id:"s2", label:"손상 섹터 우회 복구", lines:[
+        "복구를 시작했다. 모니터에 초록색 진행 표시가 천천히 늘어난다.",
+        "17%…… 43%…… 68%…….",
+        "복구 도중, 재생되지 않는 프레임 사이에서 시각 정보가 하나씩 되살아난다.",
+        "복구율 42%. 영상 전체는 아니지만, 결정적인 구간은 남아 있다."
+      ] },
+      { id:"s3", label:"후면 출입구 프레임 추출", lines:[
+        "CAM-04, 23:04:02. 후면 출입구가 열리고, 한 사람이 나간다.",
+        "검은 코트. 오른손에 서류 봉투. 얼굴은 프레임 상단이 잘려 확인되지 않는다.",
+        "왼쪽 다리를 조금 끌며 걷는다. 계단을 올라가 화면 밖으로 사라진다.",
+        "23:11, 영상이 완전히 소실된다. 누군가 장치의 전원을 손으로 내린 시각이다."
+      ] }
+    ],
+    require:{ ev:["E10"] },
+    onDoneEv:"E10",
+    hint:"세 단계를 모두 완료하면 E10 CCTV 복원 영상을 확보한다." },
+
+  { type:"deduce", id:"P3", art:"control", ch:3,
+    title:"세 번째 추리 · 양춘봉의 진술은 사실인가",
+    intro:[
+      "퇴근 진술, 출입 통제 기록, 수동 조작 기록. 세 가지를 겹쳐 놓는다.",
+      "기록은 사람을 말해 주지 않는다. 다만 시간은 말해 준다."
+    ],
+    question:"양춘봉이 22시 이전에 시설을 떠났다는 진술은 기록과 일치하는가?",
+    need:3, answer:["T01","E01","E09"],
+    wrongHint:"세 가지가 필요하다. 그의 퇴근 진술, 출입 통제 기록, 수동 조작 기록.",
+    conclusions:[
+      { t:"기록과 충돌한다. 다만 조작 기록만으로 실제 조작자를 확정할 수는 없다.", ok:true,
+        why:"T01은 22시 이전 퇴근을 주장하지만 E01은 22:03 잠금, E09는 22:38과 23:02의 조작을 같은 권한으로 남긴다. 시간은 충돌한다. 그러나 권한 코드는 공유될 수 있으므로, 조작자가 곧 그 사람이라고 단정할 수는 없다." },
+      { t:"그가 22시 이후에도 시설에 있었다는 사실이 확정된다.", ok:false,
+        why:"기록은 권한 코드에 대한 것이지 사람에 대한 것이 아니다. 확정이라고 부르려면 조작자를 특정하는 증거가 더 필요하다." },
+      { t:"퇴근 진술이 맞다. 조작 기록이 잘못되었다.", ok:false,
+        why:"조작 기록은 패널이 자동으로 남긴 원본이다. 작업일지와 함께 대조하면 그는 22시 이후에도 기록을 남겼다." },
+      { t:"작업일지의 서명이 위조되었다.", ok:false,
+        why:"필체 대조에서 위조의 근거는 나오지 않았다. 서명은 그의 것으로 확인된다." }
+    ],
+    doneFlag:"solved_P3" },
+
+  { type:"talk", art:"control", where:"통제실 · 이재형 대질",
+    desc:"수사 기록과 시설 기록을 맞댄다. 이재형은 처음에는 시설 기록과 수사 기록을 구분하려 한다.",
+    intro:[
+      { s:"narr", t:"이재형은 벽에 기대어 팔짱을 끼고 있었다. 이 방에서 가장 편한 사람처럼." },
+      { s:"jaehyeong", t:"그 기록들, 제가 봐야 할 이유가 있습니까?" },
+      { s:"yeongu", t:"수사 기록에 출입 통제 문제가 없었다고 하셨습니다." },
+      { s:"jaehyeong", t:"없었습니다. 제가 기억하는 한은." },
+      { s:"sys", t:"이재형의 진술을 확보하고, 증거를 제시하세요." }
+    ],
+    persons:["jaehyeong"],
+    topics:{
+      jaehyeong:[
+        { id:"j5", q:"수사 기록을 직접 작성하셨습니까?", sets:"ch3_jae", note:"T05", a:[
+          { s:"jaehyeong", t:"초기 개요는 제가 썼습니다." },
+          { s:"jaehyeong", t:"참고인 진술은 네 건이었고, 기록에 반영된 건…… 한 건이었나." },
+          { s:"yeongu", t:"나머지 세 건은 왜 빠졌습니까?" },
+          { s:"jaehyeong", t:"중요하지 않다고 판단했으니까." },
+          { s:"narr", t:"그는 ‘판단’이라는 말을 피하지 않았다. 오히려 그 단어에 기대고 있었다." },
+          { s:"sys", t:"진술 T05를 기록했습니다." }
+        ]},
+        { id:"j6", q:"조지운이 보관한 원본을 확인하겠습니다.", need:"ch3_jae_deflect", ev:"E11", sets:"ch3_original", a:[
+          { s:"narr", t:"조지운이 통로 끝에서 고개를 끄덕였다. 그는 가방에서 얇은 철제 상자를 꺼냈다." },
+          { s:"jiun", t:"……원본입니다. 제가 보관했어요." },
+          { s:"narr", t:"상자 안에는 수사 기록의 사본이 들어 있었다. 표지에 ‘원본 대조’라는 도장이 찍혀 있다." },
+          { s:"sys", t:"증거 E11 ‘수사 기록’을 확보했습니다." }
+        ]}
+      ]
+    },
+    present:{
+      jaehyeong:[
+        { item:"E09", sets:"ch3_jae_deflect", a:[
+          { s:"narr", t:"수동 조작 기록을 밀자, 그는 한 번 읽고 고개를 저었다." },
+          { s:"jaehyeong", t:"이건 시설 기록입니다. 제가 쓴 수사 기록이 아니에요." },
+          { s:"jaehyeong", t:"시설에 문제가 있었다고 해서, 수사 기록에 그게 없었던 게 정당화되지는 않습니다. 하지만 지금 제가 부인할 건 그것뿐입니다." },
+          { s:"narr", t:"그의 말은 정확했다. 그래서 더 비켜 가는 것처럼 들렸다." },
+          { s:"narr", t:"조지운이 조용히 가방을 열었다." }
+        ]},
+        { item:"E11", need:"ch3_jae_deflect", sets:"ch3_jaehyeong", note:"T06", a:[
+          { s:"narr", t:"원본을 펼쳐 ‘출입문 통제 관련 진술’ 항목을 가리켰다. 사본에는 없던 항목이다." },
+          { s:"jaehyeong", t:"……." },
+          { s:"jaehyeong", t:"항목이 누락된 건 맞습니다." },
+          { s:"yeongu", t:"왜 누락하셨습니까?" },
+          { s:"jaehyeong", t:"그때는 그 진술을 결정적인 것으로 보지 않았어요. 그게 내 판단이었습니다." },
+          { s:"jaehyeong", t:"당시 확보된 자료로는 그렇게 판단할 수밖에 없었어." },
+          { s:"narr", t:"그는 마지막 문장을 세 번쯤 반복할 것처럼 말했다. 준비된 문장은 반복된다." },
+          { s:"sys", t:"진술 T06 ‘이재형의 번복’을 기록했습니다." }
+        ]}
+      ]
+    },
+    require:{ flags:["ch3_jae","ch3_jaehyeong"] },
+    hint:"이재형의 수사 기록 진술(T05)을 들은 뒤, E09를 제시하고 조지운의 원본(E11)을 확인해야 한다." },
+
+  { type:"scene", art:"cctv", where:"통제실 · 복원된 영상",
+    lines:[
+      { s:"narr", t:"복원된 영상을 모두 함께 보았다. 9초짜리 영상이 세 번 반복되었다." },
+      { s:"narr", t:"후면 출입구가 열리고, 검은 코트를 입은 사람이 나간다. 오른손에 서류 봉투. 얼굴은 보이지 않는다." },
+      { s:"heejae", t:"저 사람은……." },
+      { s:"jaehyeong", t:"얼굴이 안 나옵니다. 인상 착의만으로 특정할 수 없어요." },
+      { s:"chunbong", t:"저 자세……." },
+      { s:"narr", t:"양춘봉이 말을 하다 말았다. 그는 무언가를 알아본 사람의 얼굴이었다. 다만 그것을 말로 옮기는 순간, 자신의 책임도 함께 커진다는 것을 아는 얼굴이었다." },
+      { s:"yeongu", t:"서윤재입니까?" },
+      { s:"chunbong", t:"……모르겠어. 나는 저 사람 얼굴을 본 적이 없어." },
+      { s:"narr", t:"이 방의 여섯 명 중 누구도, 저 인물을 특정하지 못했다. 다만 모두가 같은 생각을 하고 있었다." },
+      { s:"sys", t:"— CHAPTER 3 종료 —" }
+    ] }
+],
+
+/* ══════════════════ CHAPTER 4 ══════════════════ */
+[
+  { type:"card", ch:4, art:"interrogation" },
+
+  { type:"scene", art:"interrogation", where:"L-02 통제실 · 심문",
+    lines:[
+      { s:"narr", t:"의자를 하나 가져다 놓고, 테이블을 가운데로 옮겼다. 더 이상 함께 앉아 있는 자리는 없었다." },
+      { s:"narr", t:"기록은 충분했다. 이제 필요한 것은 사람의 입에서 나오는 문장이었다." },
+      { s:"yeongu", t:"한 분씩 이야기하겠습니다. 준비되신 분부터." },
+      { s:"harong", t:"이런 방식은…… 효율적이지 않을 텐데요." },
+      { s:"jaehyeong", t:"효율은 상관없습니다. 기록이 남으면 됩니다." },
+      { s:"narr", t:"여섯 명이 각자의 자리에 앉았다. 나는 수첩을 펼쳤다." },
+      { s:"sys", t:"증거 제시는 순서가 중요합니다. 상대가 받아들일 준비가 되었을 때 제시해야 진술이 바뀝니다." }
+    ] },
+
+  { type:"talk", art:"interrogation", where:"심문 · 여섯 명", mode:"interrogation",
+    desc:"여섯 명을 각각 심문한다. 확보한 기록을 순서대로 제시해야 자백을 끌어낼 수 있다. 모든 인물의 진술을 확보해야 한다.",
+    intro:[
+      { s:"sys", t:"인물을 선택하고, 질문 또는 증거 제시로 진술을 확보하세요." },
+      { s:"sys", t:"증거를 너무 일찍 제시하면 상대는 방어적으로 변합니다. 순서를 확인하세요." }
+    ],
+    persons:["chunbong","harong","jaehyeong","jiun","heejae","yeongu"],
+    entry:{
+      chunbong:[
+        { s:"narr", t:"양춘봉은 팔을 테이블에 올리고 앉았다. 눈을 마주치지 않는다." },
+        { s:"chunbong", t:"물어볼 게 있으면 빨리 해." }
+      ],
+      harong:[
+        { s:"harong", t:"또 무슨 이야기를 하려는 겁니까." },
+        { s:"narr", t:"그는 여전히 정중했다. 정중함이 이 방에서 가장 단단한 방패였다." }
+      ],
+      jaehyeong:[
+        { s:"jaehyeong", t:"이번엔 뭘로 저를 몰아붙이려고 그러죠." },
+        { s:"narr", t:"그는 이미 자신이 무엇을 숨겼는지 알고 있었다." }
+      ],
+      jiun:[
+        { s:"jiun", t:"저는…… 아직 준비가……." },
+        { s:"narr", t:"조지운의 손에는 아직 그 문서철이 들려 있었다." }
+      ],
+      heejae:[
+        { s:"heejae", t:"괜찮아요. 천천히 하세요." },
+        { s:"narr", t:"그녀는 끝까지 나를 위로하려 했다. 그것이 그녀의 방식이다." }
+      ],
+      yeongu:[
+        { s:"narr", t:"마지막 의자는 비어 있었다. 내 자리였다." },
+        { s:"sys", t:"이제 남은 것은 당신 자신의 진술입니다." }
+      ]
+    },
+    topics:{
+      chunbong:[
+        { id:"c8", q:"퇴근했다고 하셨습니다. 그 뒤에 무엇을 하셨습니까?", a:[
+          { s:"chunbong", t:"집에 갔어. 그게 다야." },
+          { s:"narr", t:"그는 대답하면서 작업일지를 보지 않았다. 보면 안 된다는 것을 아는 사람처럼." }
+        ]}
+      ],
+      harong:[
+        { id:"h5", q:"자료 유출을 언제 알았습니까?", a:[
+          { s:"harong", t:"……그런 말은 하지 않았습니다." },
+          { s:"narr", t:"그의 손가락이 테이블을 한 번 두드렸다. 준비되지 않은 질문이었다." }
+        ]},
+        { id:"h6", q:"회의록에 ‘문서 남기지 말 것’이라고 적혀 있습니다.", needEv:"E07", a:[
+          { s:"harong", t:"그건…… 제가 쓴 문장이 아닐 수도 있습니다." },
+          { s:"yeongu", t:"필체는 당신 것으로 보입니다." },
+          { s:"harong", t:"필체라는 건 참 불확실한 증거죠." }
+        ]}
+      ],
+      jaehyeong:[
+        { id:"j7", q:"누락된 진술의 내용은 무엇이었습니까?", a:[
+          { s:"jaehyeong", t:"기억나지 않습니다." },
+          { s:"yeongu", t:"원본에는 항목만 남아 있고 내용은 비어 있습니다." },
+          { s:"jaehyeong", t:"그러면 저도 비어 있다고 말할 수밖에 없네요." }
+        ]}
+      ],
+      jiun:[
+        { id:"g8", q:"보관한 원본은 어디에 있습니까?", a:[
+          { s:"jiun", t:"……아직, 제가 가지고 있습니다." },
+          { s:"yeongu", t:"왜 지금까지 가지고 있었습니까?" },
+          { s:"jiun", t:"버리면…… 아무도 못 찾을 것 같아서요." }
+        ]}
+      ],
+      heejae:[
+        { id:"w5", q:"이민아의 도움 요청을 알고 있었습니까?", a:[
+          { s:"heejae", t:"그 질문은…… 제가 답하면 안 되는 것 같아요." },
+          { s:"narr", t:"그녀는 처음으로 시선을 피했다. 답을 모르는 사람의 얼굴이 아니었다." }
+        ]}
+      ],
+      yeongu:[
+        { id:"y1", q:"서윤재에게 자료를 받았습니까?", sets:"ch4_yeongu", ev:"E13", note:"T09", a:[
+          { s:"narr", t:"내 차례가 되자, 방 안이 조용해졌다. 여섯 명이 아니라 다섯 명이 나를 보고 있었다." },
+          { s:"yeongu", t:"……받았습니다. 12년 전에, 이 사람에게 직접." },
+          { s:"narr", t:"말하고 나서야, 그 문장이 얼마나 오래 목에 걸려 있었는지 알았다." },
+          { s:"yeongu", t:"자료에는 내부 회의록과 출입 기록 사본이 들어 있었습니다. 표지에 제 이름이 적혀 있었어요." },
+          { s:"jaehyeong", t:"그 자료를 왜 보도하지 않았습니까?" },
+          { s:"yeongu", t:"출처를 확인할 수 없었습니다. 확인되지 않은 사실을 기사로 쓸 수는 없었어요." },
+          { s:"narr", t:"그 말은 12년 동안 나를 지켜 준 문장이었다. 그리고 12년 동안 나를 가둔 문장이기도 했다." },
+          { s:"sys", t:"증거 E13 ‘복사된 내부 자료’를 확보했습니다." },
+          { s:"sys", t:"진술 T09 ‘조영우의 자백’을 기록했습니다." }
+        ]}
+      ]
+    },
+    present:{
+      chunbong:[
+        { item:"T01", sets:"ch4_cb1", a:[
+          { s:"narr", t:"먼저 그의 퇴근 진술을 소리 내어 읽었다." },
+          { s:"chunbong", t:"그래. 그렇게 말했지." },
+          { s:"yeongu", t:"그 말이 사실입니까?" },
+          { s:"chunbong", t:"……내가 한 말이야." }
+        ]},
+        { item:"T02", need:"ch4_cb1", sets:"ch4_cb2", a:[
+          { s:"narr", t:"작업일지를 펼쳤다. 21:50 순찰, 22:00 퇴근, 서명 K-03." },
+          { s:"chunbong", t:"……내가 쓴 거야." },
+          { s:"yeongu", t:"22시에 퇴근하셨다고 적혀 있습니다." },
+          { s:"chunbong", t:"그렇게 적었으면 그런 거지." },
+          { s:"narr", t:"그는 종이에서 눈을 떼지 않았다. 무언가를 세고 있는 사람처럼." }
+        ], early:[
+          { s:"chunbong", t:"그건 지금 볼 게 아니야." }
+        ]},
+        { item:"E01", need:"ch4_cb2", sets:"ch4_cb3", a:[
+          { s:"narr", t:"출입 통제 기록을 밀었다. 22:03, 수동 잠금, K-03." },
+          { s:"chunbong", t:"기록은 기록이지." },
+          { s:"yeongu", t:"22시에 퇴근하셨는데, 3분 뒤에 당신 권한으로 문이 잠겼습니다." },
+          { s:"chunbong", t:"권한은 여럿이 썼어." },
+          { s:"yeongu", t:"그럼 누가 썼습니까?" },
+          { s:"chunbong", t:"……." },
+          { s:"narr", t:"그가 처음으로 대답을 멈췄다. 대답을 고르는 멈춤이 아니라, 고를 것이 없는 멈춤." }
+        ], early:[
+          { s:"chunbong", t:"그 기록부터 꺼내면, 나는 할 말이 없어져." }
+        ]},
+        { item:"E02", need:"ch4_cb3", sets:"ch4_cb4", a:[
+          { s:"narr", t:"녹음기를 테이블 위에 올려놓고 재생했다. 문을 두드리는 소리, 그리고 여성의 목소리." },
+          { s:"narr", t:"“문을 열어 주세요. 여기 사람이 있어요.”" },
+          { s:"narr", t:"양춘봉이 눈을 감았다. 처음 보는 반응이었다." },
+          { s:"chunbong", t:"……그 목소리." },
+          { s:"yeongu", t:"들은 적이 있습니까?" },
+          { s:"chunbong", t:"들었어. 그날." },
+          { s:"narr", t:"방 안의 공기가 멈췄다." }
+        ], early:[
+          { s:"chunbong", t:"그 소리는…… 아직 듣고 싶지 않아." }
+        ]},
+        { item:"E09", need:"ch4_cb4", sets:"ch4_chunbong", note:"T10", a:[
+          { s:"narr", t:"마지막으로 수동 조작 기록을 펼쳤다. 세 줄의 시각이 나란히 보였다." },
+          { s:"narr", t:"22:03 잠금. 22:38 기록 장치 정지. 23:02 후면 출입구 개방." },
+          { s:"chunbong", t:"……." },
+          { s:"chunbong", t:"열 수 있었어." },
+          { s:"yeongu", t:"네?" },
+          { s:"chunbong", t:"문. 열 수 있었어. 비상구도 있었고, 열쇠도 있었어." },
+          { s:"chunbong", t:"열라고 하는 사람은 없었어. 기다리라고만 했지." },
+          { s:"yeongu", t:"누가 기다리라고 했습니까?" },
+          { s:"chunbong", t:"그건…… 말할 수 없어." },
+          { s:"chunbong", t:"내가 문을 열었어도 상황이 달라졌을 거라는 보장은 없잖아." },
+          { s:"narr", t:"그는 그 문장을 12년 동안 준비해 온 사람처럼 말했다. 스스로를 설득하기 위해서." },
+          { s:"sys", t:"진술 T10 ‘양춘봉의 자백’을 기록했습니다." }
+        ], early:[
+          { s:"chunbong", t:"그건…… 아직 그 이야기할 때가 아니야." }
+        ]}
+      ],
+      harong:[
+        { item:"E07", need:"ch1_harong_admit", sets:"ch4_harong", a:[
+          { s:"narr", t:"서윤재의 개인 메모를 밀었다. ‘보고는 이미 올라갔다. 내일이면 전부 정리된다.’" },
+          { s:"harong", t:"……이건 그 사람이 쓴 메모네요." },
+          { s:"yeongu", t:"보고는 누구에게 올라갔습니까?" },
+          { s:"harong", t:"……저에게 왔습니다." },
+          { s:"narr", t:"그가 처음으로 문장을 끝까지 말했다. 화제를 돌리지 않고." },
+          { s:"harong", t:"자료 유출 가능성은 사건 전에 보고받았어요. 막아야 한다고 생각했습니다." },
+          { s:"yeongu", t:"막으려고 무엇을 하셨습니까?" },
+          { s:"harong", t:"……아무것도 하지 않았습니다. 그게 가장 조용한 방법이었으니까." },
+          { s:"harong", t:"조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠." },
+          { s:"sys", t:"조하룡의 진술을 확보했습니다." }
+        ], early:[
+          { s:"harong", t:"그 문서는…… 조금 더 이야기한 뒤에 보죠." }
+        ]},
+        { item:"E04", a:[
+          { s:"harong", t:"그 결재는 이미 인정했습니다. 더 말할 것은 없습니다." }
+        ]}
+      ],
+      jaehyeong:[
+        { item:"E11", need:"ch3_jaehyeong", sets:"ch4_jaehyeong", a:[
+          { s:"narr", t:"원본과 사본을 나란히 놓았다. 한 줄이 통째로 사라져 있다." },
+          { s:"jaehyeong", t:"……제가 뺐습니다." },
+          { s:"yeongu", t:"왜입니까?" },
+          { s:"jaehyeong", t:"그 진술을 넣으면, 사건의 성격이 달라집니다. 단순 실종이 아니라 시설 내부 문제가 되죠." },
+          { s:"jaehyeong", t:"그러면 수사는 길어지고, 확인할 것도 많아집니다. 저는 그걸 감당할 자신이 없었어요." },
+          { s:"yeongu", t:"확인하지 않은 겁니까?" },
+          { s:"jaehyeong", t:"……확인하지 않았습니다. 그게 제 잘못입니다." },
+          { s:"narr", t:"그는 ‘잘못’이라는 단어를 처음으로 자기 입으로 말했다." },
+          { s:"sys", t:"이재형의 진술을 확보했습니다." }
+        ], early:[
+          { s:"jaehyeong", t:"그 기록은…… 조금 뒤에 보죠. 지금은 별로 보고 싶지 않습니다." }
+        ]}
+      ],
+      jiun:[
+        { item:"E05", need:"ch2_jiun", sets:"ch4_jiun", ev:"E12", a:[
+          { s:"narr", t:"명부의 삭제된 이름을 가리켰다. 조지운은 오래 그것을 보았다." },
+          { s:"jiun", t:"제가 보관한 게 있습니다." },
+          { s:"narr", t:"그는 문서철 안쪽에서 봉투를 꺼냈다. 상담 기록 원본이었다." },
+          { s:"jiun", t:"서윤재 씨가 맡긴 겁니다. ‘이건 사라지면 안 된다’고 했어요." },
+          { s:"yeongu", t:"그걸 남겨두지 않았다면?" },
+          { s:"jiun", t:"지금 아무것도 찾을 수 없었을 겁니다." },
+          { s:"sys", t:"증거 E12 ‘상담 기록 원본’을 확보했습니다." }
+        ], early:[
+          { s:"jiun", t:"그…… 그건 아직……." }
+        ]}
+      ],
+      heejae:[
+        { item:"E12", need:"ch4_jiun", sets:"ch4_heejae", note:"T08", a:[
+          { s:"narr", t:"원본을 펼쳤다. 상담자 의견란에는 ‘외부 기관 신고가 필요하다’고 적혀 있다." },
+          { s:"heejae", t:"……제 필체네요." },
+          { s:"yeongu", t:"이 문단은 수정본에서 삭제되었습니다." },
+          { s:"heejae", t:"네." },
+          { s:"heejae", t:"이민아 씨가 도움을 요청하고 있었다는 건…… 알고 있었어요." },
+          { s:"heejae", t:"그때는 그게 최선이라고 생각했어요. 제가 나서면 사람들이 더 다칠 거라고." },
+          { s:"yeongu", t:"누가 다쳤습니까?" },
+          { s:"heejae", t:"……그 말이 지금도 제 변명이라는 걸 압니다." },
+          { s:"narr", t:"그녀는 울지 않았다. 대신 아주 천천히 손을 모았다. 오래 준비해 온 사람의 손짓이었다." },
+          { s:"sys", t:"진술 T08 ‘우희재의 자백’을 기록했습니다." }
+        ], early:[
+          { s:"heejae", t:"그 기록은 제가 감당할 수 있을 때 보여 주세요." }
+        ]}
+      ]
+    },
+    require:{ flags:["ch4_chunbong","ch4_harong","ch4_jaehyeong","ch4_jiun","ch4_heejae","ch4_yeongu"] },
+    hint:"여섯 명 모두의 진술을 확보해야 한다. 양춘봉은 퇴근 진술(T01) → 작업일지(T02) → E01 → E02 → E09 순서로 제시해야 한다." },
+
+  { type:"scene", art:"interrogation", where:"심문 · 마지막 질문",
+    lines:[
+      { s:"narr", t:"심문이 끝나고, 여섯 명이 다시 테이블에 앉았다. 아무도 먼저 말하지 않았다." },
+      { s:"narr", t:"양춘봉은 문을 열 수 있었다고 말했다. 조하룡은 알고 있었다고 말했다. 이재형은 확인하지 않았다고 말했다." },
+      { s:"narr", t:"조지운은 지웠고, 우희재는 침묵했고, 나는 쓰지 않았다." },
+      { s:"heejae", t:"조영우 씨." },
+      { s:"narr", t:"우희재가 나를 불렀다. 처음으로 이름을 부르며." },
+      { s:"heejae", t:"당신은 그 사람을 마지막으로 언제 만났습니까?" },
+      { s:"narr", t:"대답하려 했는데, 목소리가 나오지 않았다." },
+      { s:"narr", t:"12년 전 그날. 자료를 받던 날. 그가 마지막으로 남긴 말." },
+      { s:"sys", t:"“확인되지 않은 사실을 기사로 쓸 수는 없어요.”" },
+      { s:"narr", t:"내가 그에게 한 말이었다." },
+      { s:"sys", t:"— CHAPTER 4 종료 —" }
+    ] }
+]
+];
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   검은 계시 · 스토리 3/3 — CHAPTER 5 · CHAPTER 6 · 엔딩
+   ══════════════════════════════════════════════════════════════ */
+
+const STORY_C = [
+/* ══════════════════ CHAPTER 5 ══════════════════ */
+[
+  { type:"card", ch:5, art:"corridor" },
+
+  { type:"scene", art:"corridor", where:"L-02 복도 · 밤",
+    lines:[
+      { s:"narr", t:"복도는 길었다. 벽에 붙은 문들은 모두 닫혀 있고, 천장의 등은 절반만 켜져 있다." },
+      { s:"narr", t:"조지운이 앞장섰다. 그는 이 건물의 구조를 몸으로 기억하고 있었다." },
+      { s:"jiun", t:"이쪽입니다. 예전에 녹음 자료를 보관하던 방이에요." },
+      { s:"harong", t:"이런 곳까지 남아 있었군요." },
+      { s:"jaehyeong", t:"폐기 기록이 없으니까요." },
+      { s:"narr", t:"방 안에는 테이프와 메모리 카드가 담긴 상자가 쌓여 있었다. 그리고 그 위에, 내가 이미 한 번 만진 녹음기가 놓여 있었다." },
+      { s:"narr", t:"녹음기에는 두 개의 트랙이 있었다. 첫 번째는 프롤로그에서 들은 구조 요청. 두 번째는 아직 열리지 않았다." }
+    ] },
+
+  { type:"restore", art:"corridor", where:"녹음실 · 두 번째 트랙",
+    desc:"녹음기의 두 번째 트랙을 복원한다. 서윤재가 남긴 목소리가 담겨 있다.",
+    steps:[
+      { id:"v1", label:"두 번째 트랙 확인", lines:[
+        "기기에는 두 개의 녹음 파일이 들어 있다. 하나는 22:31, 다른 하나는 22:52.",
+        "22:31은 구조 요청이다. 22:52는 파일 이름이 비어 있다. 길이는 44초.",
+        "재생을 시도하자 잡음만 나온다. 헤더가 손상되어 있다."
+      ] },
+      { id:"v2", label:"헤더 복구", lines:[
+        "손상된 헤더를 우회해 원본 스트림을 읽었다. 잡음 사이로 낮은 숨소리가 들린다.",
+        "목소리는 남성. 말이 느리고, 중간에 여러 번 멈춘다.",
+        "음성 대조 결과는 방 안의 다섯 명 중 누구와도 일치하지 않는다. 서윤재의 것으로 추정된다."
+      ] },
+      { id:"v3", label:"음성 재생", lines:[
+        "“누가 듣게 되면, 이걸 밖으로 내보내 주세요. 나는 아마 여기 없을 겁니다.”",
+        "“이민아 씨는 아직 안에 있습니다. 문을 열어 주세요.”",
+        "“그 사람은 나를 막지 않아. 다만 아무것도 하지 않을 뿐이지.”",
+        "그리고 짧은 발소리, 문이 닫히는 소리. 녹음은 거기서 끝난다."
+      ] }
+    ],
+    require:{ ev:["E14"] },
+    onDoneEv:"E14",
+    hint:"세 단계를 완료하면 E14 마지막 녹음을 확보한다." },
+
+  { type:"scene", art:"corridor", where:"녹음실 · 서윤재의 목소리",
+    lines:[
+      { s:"narr", t:"녹음이 끝나고도 아무도 말하지 않았다. 재생 버튼의 작은 불빛만 남아 있었다." },
+      { s:"heejae", t:"……자기가 없을 거라고, 알고 있었네요." },
+      { s:"chunbong", t:"그렇게 말했다고 해서, 내가 문을 안 연 게 달라지지는 않아." },
+      { s:"jaehyeong", t:"달라집니다. 적어도 기록은 달라집니다." },
+      { s:"narr", t:"나는 녹음기를 주머니에 넣었다. 12년 동안 이 목소리는 이 방에 있었다." }
+    ] },
+
+  { type:"scene", art:"corridor", where:"12년 전 · 자료 전달",
+    lines:[
+      { s:"narr", t:"눈을 감자 기억이 돌아왔다. 정확히는, 돌아오지 않으려 했던 기억." },
+      { s:"narr", t:"12년 전, 이 건물 밖의 작은 카페. 서윤재는 봉투를 테이블 아래로 밀었다." },
+      { s:"yunjae", t:"이건 제가 가진 것의 일부입니다. 나머지는 다른 곳에 있어요." },
+      { s:"yunjae", t:"사라지기 전에, 누군가는 이걸 읽어야 합니다." },
+      { s:"yeongu", t:"사라진다고요? 무슨 뜻입니까?" },
+      { s:"yunjae", t:"글자 그대로예요." },
+      { s:"narr", t:"그때 나는 대답을 고를 수 있었다. 세 가지 정도의 대답이 있었다." }
+    ] },
+
+  { type:"choice", art:"corridor", title:"12년 전, 나는 무엇이라고 말했나",
+    intro:[
+      "기억은 정확하지 않다. 다만 그날 내가 고른 문장이 지금까지 남아 있다.",
+      "어떤 대답을 골랐든, 결과는 달라지지 않았다. 다만 이유는 달라진다."
+    ],
+    options:[
+      { t:"“바로 기사로 쓰겠습니다.”", s:"자료의 가치를 먼저 본 대답.", sets:"ch5_choice_a",
+        a:[
+          { s:"yeongu", t:"바로 기사로 쓰겠습니다." },
+          { s:"yunjae", t:"……고맙습니다. 다만 확인이 먼저예요. 확인되지 않은 건 당신을 다치게 합니다." },
+          { s:"narr", t:"그는 웃었다. 안심한 사람의 웃음이 아니라, 아직 믿지 못하는 사람의 웃음이었다." }
+        ] },
+      { t:"“확인할 시간이 필요합니다.”", s:"가장 합리적으로 들리는 대답.", sets:"ch5_choice_b",
+        a:[
+          { s:"yeongu", t:"확인할 시간이 필요합니다." },
+          { s:"yunjae", t:"얼마나요?" },
+          { s:"yeongu", t:"……자료의 출처를 확인하고, 관계자에게 반론을 받고." },
+          { s:"yunjae", t:"그동안 저는 없을 겁니다." },
+          { s:"narr", t:"그는 화내지 않았다. 그게 더 오래 남았다." }
+        ] },
+      { t:"“이 자료의 출처가 어디입니까?”", s:"자료보다 사람을 먼저 의심한 대답.", sets:"ch5_choice_c",
+        a:[
+          { s:"yeongu", t:"이 자료의 출처가 어디입니까?" },
+          { s:"yunjae", t:"……저입니다." },
+          { s:"yeongu", t:"그걸 확인할 방법이 있습니까?" },
+          { s:"yunjae", t:"없습니다. 지금은요." },
+          { s:"narr", t:"그는 봉투를 다시 가져가지 않았다. 대신 아주 천천히 자리에서 일어났다." }
+        ] }
+    ],
+    after:[
+      { s:"narr", t:"그날 이후 그는 연락되지 않았다. 나는 기사를 썼다. 결정적인 문단은 빠져 있었다." },
+      { s:"narr", t:"‘확인되지 않은 사실을 기사로 쓸 수는 없었어요.’" },
+      { s:"narr", t:"합리적인 문장이었다. 다만 그 문장 뒤에 내가 진짜로 두려워한 것이 있었다." },
+      { s:"narr", t:"취재의 실패. 그리고 그것이 흔들어 놓을 내 경력." },
+      { s:"sys", t:"진술 T11 ‘조영우의 과거 선택’을 기록했습니다." }
+    ],
+    noteOnChoose:"T11" },
+
+  { type:"scene", art:"corridor", where:"녹음실 · 두 개의 진술",
+    lines:[
+      { s:"narr", t:"방으로 돌아오자, 조하룡과 이재형이 마주 보고 서 있었다." },
+      { s:"harong", t:"서윤재 씨는 단순히 자료를 유출하려던 게 아닙니다. 누군가에게 전달하려고 했어요." },
+      { s:"jaehyeong", t:"그 주장의 근거가 뭡니까." },
+      { s:"harong", t:"근거는…… 제가 알고 있는 것입니다." },
+      { s:"jaehyeong", t:"알고 있는 것과 기록은 다릅니다." },
+      { s:"narr", t:"두 사람 중 한 명은 그날의 실제 상황을 알고 있었다. 그리고 자신의 책임을 피하기 위해 일부를 왜곡하고 있었다." },
+      { s:"sys", t:"누구에게 더 캐물을지 선택하세요." }
+    ] },
+
+  { type:"choice", art:"corridor", title:"누구의 진술을 파고들 것인가",
+    intro:["두 사람의 말은 서로를 부정한다. 둘 다 완전히 정직하지는 않다."],
+    options:[
+      { t:"조하룡에게 ‘전달’의 상대를 캐묻는다.", s:"그가 무엇을 알고 있었는지 확인한다.", sets:"ch5_press_harong",
+        a:[
+          { s:"yeongu", t:"전달하려 했다면, 상대가 있었겠죠. 누구입니까?" },
+          { s:"harong", t:"……외부에 자료를 받을 사람이 있었습니다. 정확히 누구인지는 저도 듣지 못했어요." },
+          { s:"yeongu", t:"취재 기자였습니까?" },
+          { s:"harong", t:"글쎄요. 저는 이름을 듣지 못했습니다." },
+          { s:"narr", t:"그는 마지막까지 이름을 말하지 않았다. 그 이름이 이 방에 있다는 것을 알면서도." }
+        ] },
+      { t:"이재형의 판단 근거를 파고든다.", s:"그가 무엇을 외면했는지 확인한다.", sets:"ch5_press_jae",
+        a:[
+          { s:"yeongu", t:"자발적 이탈이라고 판단한 근거가 뭡니까?" },
+          { s:"jaehyeong", t:"현관 기록, 휴대전화 초기화, 주변 진술. 셋 다 이탈 쪽이었습니다." },
+          { s:"yeongu", t:"당시 누가 자료를 받았다는 이야기는 없었습니까?" },
+          { s:"jaehyeong", t:"……있었습니다. 다만 확인할 수 없다고 정리했어요." },
+          { s:"narr", t:"그는 ‘정리했다’는 말을 썼다. 수사에서 그 단어는 결론을 먼저 정했다는 뜻이었다." }
+        ] },
+      { t:"조지운에게 두 사람의 진술을 대조시킨다.", s:"기록을 아는 사람에게 직접 확인한다.", sets:"ch5_press_jiun",
+        a:[
+          { s:"yeongu", t:"두 사람 중 누구의 말이 기록과 맞습니까?" },
+          { s:"jiun", t:"……둘 다요. 그리고 둘 다 아니에요." },
+          { s:"jiun", t:"서윤재 씨는 자료를 전달했어요. 그리고 이재형 씨는 그 진술을 확인하지 않았어요." },
+          { s:"jiun", t:"두 사람 모두 자기 몫만 말하고 있어요." },
+          { s:"narr", t:"조지운은 이 방에서 가장 정확한 문장을, 가장 작은 목소리로 말했다." }
+        ] }
+    ],
+    after:[
+      { s:"narr", t:"진실은 두 사람의 말 사이에 있었다. 어느 쪽도 완전히 거짓은 아니었고, 어느 쪽도 완전히 진실은 아니었다." },
+      { s:"narr", t:"그리고 그 사이에서, 한 사람의 이름이 계속 빠져 있었다. 서윤재." }
+    ] },
+
+  { type:"explore", art:"corridor", where:"녹음실 · 서윤재의 흔적",
+    desc:"녹음실 한쪽에 서윤재의 것이 남아 있다. 사건 이후의 기록을 확인한다.",
+    objects:[
+      { id:"laptop", name:"서윤재의 노트북", x:30, y:56, ev:"E15",
+        title:"서윤재의 노트북", sub:"전원 어댑터 없음 · 배터리 잔량 3%", ev:"E15",
+        lines:[
+          "노트북은 덮인 채 먼지를 쓰고 있었다. 배터리가 조금 남아 있어 겨우 켜진다.",
+          "로그인 없이 열린 계정. 전송 이력이 남아 있다.",
+          "2014년 11월 22일 09:12, 외부 저장소 A로 47건. 11월 24일 23:40, 저장소 B로 12건. 12월 1일 02:10, 저장소 C로 3건.",
+          "마지막 전송은 ‘예약 전송’으로 표시되어 있다. 사람이 그 시각에 직접 보냈다는 뜻은 아니다."
+        ] },
+      { id:"clipping", name:"신문 스크랩", x:62, y:44,
+        title:"신문 스크랩", sub:"12년 전 기사 · 조영우",
+        lines:[
+          "벽에 붙은 신문 스크랩. 12년 전 내가 쓴 기사다.",
+          "제목은 ‘폐쇄된 시설, 남겨진 기록’. 결정적인 문단은 없다.",
+          "기사 옆에 누군가 연필로 이렇게 적어 두었다. “이 사람은 읽었는데, 쓰지 않았다.”",
+          "필체는 서윤재의 것이다."
+        ] },
+      { id:"box", name:"자료 상자", x:78, y:62,
+        title:"자료 상자", sub:"빈 상자 · 표지가 뜯김",
+        lines:[
+          "상자 하나가 비어 있다. 안쪽에 봉투 자국만 남아 있다.",
+          "표지에는 ‘3부 중 1부’라고 적혀 있다. 3부는 나에게 갔고, 2부는 어디에도 없다.",
+          "1부는 누가 가져갔을까. 이 방에 들어온 사람 중 하나일 것이다."
+        ] }
+    ],
+    require:{ ev:["E15"] },
+    hint:"서윤재의 노트북을 확인해 전송 기록을 확보해야 한다." },
+
+  { type:"scene", art:"document", where:"녹음실 · 메시지",
+    lines:[
+      { s:"narr", t:"노트북을 덮자, 내 휴대전화가 울렸다. 전원이 켜지지 않던 기기였다." },
+      { s:"narr", t:"화면에는 메시지 하나가 떠 있었다. 발신자는 표시되지 않는다." },
+      { s:"sys", t:"“당신은 그날의 기록을 가지고 있었다. 그런데 왜 아무것도 하지 않았습니까?”" },
+      { s:"narr", t:"답장을 보내려 했지만, 입력창은 사라졌다. 화면에는 시각만 남아 있다. 23:04." },
+      { s:"narr", t:"후면 출입구로 누군가 나간 시각과 같다." },
+      { s:"sys", t:"— CHAPTER 5 종료 —" }
+    ] }
+],
+
+/* ══════════════════ CHAPTER 6 ══════════════════ */
+[
+  { type:"card", ch:6, art:"void" },
+
+  { type:"scene", art:"void", where:"L-02 통제실 · 최종 추리",
+    lines:[
+      { s:"narr", t:"모인 기록을 테이블에 모두 펼쳤다. 열여섯 장. 12년의 시간이 종이 두께로 남아 있었다." },
+      { s:"narr", t:"이제 남은 것은 네 가지 질문이었다. 이 질문에 답하지 않으면, 어떤 선택도 반쪽이 된다." },
+      { s:"sys", t:"1. 이민아가 지하 시설에 있었던 이유" },
+      { s:"sys", t:"2. 출입문이 통제된 이유" },
+      { s:"sys", t:"3. 서윤재가 마지막으로 목격된 시점" },
+      { s:"sys", t:"4. 사건 이후 기록이 수정된 이유" },
+      { s:"yeongu", t:"이 네 가지를 맞히면…… 그때 결정하겠습니다." }
+    ] },
+
+  { type:"board", art:"void", where:"최종 추리 보드",
+    desc:"네 가지 주제를 모두 완성한다. 각 주제마다 관련 증거를 고르고, 그 증거들이 말하는 결론을 선택한다.",
+    topics:[
+      {
+        id:"B1", title:"이민아가 지하 시설에 있었던 이유",
+        question:"이민아는 왜 그날 지하 시설에 있었는가?",
+        need:2, answer:["E06","E12"],
+        wrongHint:"이민아 본인의 진술이 담긴 기록이 두 개 필요하다. 수정본과 원본.",
+        conclusions:[
+          { t:"이민아는 내부 운영 문제를 외부에 알리기 위해 서윤재와 만났다.", ok:true,
+            why:"E06과 E12는 같은 상담의 수정본과 원본이다. 두 기록 모두 그녀가 회비 강요와 개인정보 열람 문제를 제기하고 외부 제출을 요청했음을 보여 준다. 그녀가 지하에 있었던 이유는 협박이 아니라 자료 확보였다." },
+          { t:"이민아는 서윤재를 협박하기 위해 찾아갔다.", ok:false,
+            why:"상담 기록 어디에도 협박의 정황은 없다. 그녀는 도움을 요청한 쪽이다." },
+          { t:"이민아는 단체의 지시를 받고 자료를 감시하러 왔다.", ok:false,
+            why:"그녀는 단체의 문제를 제기한 사람이다. 지시를 받는 위치가 아니었다." },
+          { t:"이민아는 우연히 시설에 들렀다.", ok:false,
+            why:"상담 기록에는 사전에 약속한 만남의 정황이 남아 있다. 우연이 아니다." }
+        ]
+      },
+      {
+        id:"B2", title:"출입문이 통제된 이유",
+        question:"22:03에 출입문이 통제된 이유는 무엇인가?",
+        need:3, answer:["E01","E09","T10"],
+        wrongHint:"잠금 기록, 조작 기록, 그리고 그 조작을 인정한 진술이 필요하다.",
+        conclusions:[
+          { t:"상부의 지시를 기다리며 의도적으로 문을 열지 않았다.", ok:true,
+            why:"E01의 잠금과 E09의 후속 조작은 모두 K-03 권한으로 남았다. T10에서 양춘봉은 ‘열 수 있었지만 열지 않았다’고 인정했다. 통제는 사고가 아니라 대기였다." },
+          { t:"정전으로 잠금장치가 자동 작동했다.", ok:false,
+            why:"E09에 따르면 22:38의 장치 정지는 정전이 아니라 수동 조작이다. 전원은 유지되고 있었다." },
+          { t:"서윤재가 안에서 스스로 문을 잠갔다.", ok:false,
+            why:"E01은 잠금이 외부에서 이루어졌고, 외부 해제 시도가 권한 없음으로 거부되었다고 기록한다." },
+          { t:"설비 고장으로 문이 잠겼다.", ok:false,
+            why:"같은 패널에서 23:02에 후면 출입구가 정상적으로 개방되었다. 설비는 작동하고 있었다." }
+        ]
+      },
+      {
+        id:"B3", title:"서윤재가 마지막으로 목격된 시점",
+        question:"서윤재는 사건 당일 사망했다고 단정할 수 있는가?",
+        need:2, answer:["E10","E15"],
+        wrongHint:"후면 출입구 영상과, 사건 이후의 전송 기록을 함께 보자.",
+        conclusions:[
+          { t:"단정할 수 없다. 사건 이후에도 그가 남겼을 가능성이 있는 자료가 있다.", ok:true,
+            why:"E10은 23:04에 후면 출입구로 나간 인물을 보여 주지만 얼굴은 확인되지 않는다. E15는 사건 이후에도 전송이 있었다는 기록을 남긴다. 실종과 사망은 다른 결론이다." },
+          { t:"단정할 수 있다. 후면 출입구로 나간 사람이 곧 사망자다.", ok:false,
+            why:"그 인물의 신원이 확인되지 않았다. 신원 미상의 영상으로 사망을 단정할 수 없다." },
+          { t:"단정할 수 있다. 마지막 녹음에서 그는 죽음을 예고했다.", ok:false,
+            why:"E14에서 그는 자신이 ‘없을 것’이라고 말했지만, 그 표현은 잠적·이탈도 포함한다. 사망의 직접 증거가 아니다." },
+          { t:"단정할 수 없다. 애초에 그는 시설에 오지 않았다.", ok:false,
+            why:"E01과 E02는 그날 밤 시설 안에 사람이 있었음을 보여 준다. 그가 오지 않았다는 주장은 기록과 충돌한다." }
+        ]
+      },
+      {
+        id:"B4", title:"사건 이후 기록이 수정된 이유",
+        question:"사건 이후 기록이 수정된 이유는 무엇인가?",
+        need:3, answer:["E05","E11","E12"],
+        wrongHint:"명부, 수사 기록, 상담 기록 원본 — 세 기록의 수정 방향을 보자.",
+        conclusions:[
+          { t:"조직의 책임을 숨기고 수사를 축소하기 위해.", ok:true,
+            why:"E05는 이름 삭제, E12는 상담자 의견 삭제, E11은 진술 항목 누락을 보여 준다. 세 수정은 모두 조직과 수사 양쪽의 책임을 줄이는 방향으로 이루어졌다." },
+          { t:"실종 사건 자체를 조작하기 위해.", ok:false,
+            why:"수정은 사건을 새로 만들지 않았다. 이미 발생한 일의 책임을 분산시키는 방향이었다." },
+          { t:"유가족의 요청에 따른 정리였다.", ok:false,
+            why:"어떤 기록에도 유가족의 요청은 등장하지 않는다. 삭제는 서명 없이 이루어졌다." },
+          { t:"기록 보관 규정에 따른 정기 정리였다.", ok:false,
+            why:"정기 정리라면 폐기 기록이 남아야 한다. 이재형이 지적했듯 폐기 기록은 없다." }
+        ]
+      }
+    ],
+    require:{ board:4 },
+    hint:"네 가지 주제를 모두 완성해야 한다." },
+
+  { type:"scene", art:"document", where:"통제실 · 이민아의 행방",
+    lines:[
+      { s:"narr", t:"첫 번째 질문에 답하고 나자, 이재형이 수첩을 펼쳤다. 그는 이미 무언가를 확인해 둔 사람의 얼굴이었다." },
+      { s:"jaehyeong", t:"이민아라는 이름으로 실종 신고는 없었습니다. 제가 확인했습니다." },
+      { s:"yeongu", t:"그럼 공식적으로는 실종자가 아닙니까?" },
+      { s:"jaehyeong", t:"상담 종결. 그게 전부입니다." },
+      { s:"heejae", t:"제가 마지막 상담 기록을 11월 26일로 고쳤어요. 그때는 이미 연락이 닿지 않았습니다." },
+      { s:"jiun", t:"폐쇄 서류에…… 사망 1건이 있었습니다. 이름은 없었어요." },
+      { s:"narr", t:"방이 조용해졌다. 양춘봉이 테이블 위의 손을 내려다보고 있었다." },
+      { s:"chunbong", t:"새벽 다섯 시였어. 구급차가 왔어." },
+      { s:"yeongu", t:"당신이 문을 열어 준 겁니까?" },
+      { s:"chunbong", t:"……나밖에 없었어. 그때 건물에 있던 사람은." },
+      { s:"yeongu", t:"그 사람이 이민아였습니까?" },
+      { s:"chunbong", t:"얼굴은 못 봤어. 들것에 덮여 있었으니까." },
+      { s:"narr", t:"기록은 그날 밤 지하에서 구조 요청이 있었다는 것까지만 말한다. 그리고 그 요청은, 열리지 않은 문 앞에서 끝났다." },
+      { s:"narr", t:"이민아는 그날 밤 이후 공식 기록에서 사라졌다. 남은 것은 ‘상담 종결’이라는 두 글자와, 이름 없는 사망 1건뿐이다." },
+      { s:"sys", t:"확정 · 이민아는 사건 당일 지하에서 구조를 요청했고, 문은 열리지 않았다. 그녀의 행방은 이후 공식 기록에서 은폐되었으며, 사망으로 정리된다." }
+    ] },
+
+  { type:"scene", art:"document", where:"통제실 · 마지막 선반",
+    lines:[
+      { s:"narr", t:"네 가지 질문에 모두 답하고 나자, 조지운이 통제실 구석의 선반을 가리켰다." },
+      { s:"jiun", t:"……저기에, 제가 마지막으로 숨긴 게 있습니다." },
+      { s:"narr", t:"선반 뒤쪽 판이 떨어져 나갔다. 그 안쪽 벽에 작은 철제함이 박혀 있었다." },
+      { s:"narr", t:"뚜껑에는 봉인이 붙어 있다. 12년 동안 아무도 열지 않았다." }
+    ] },
+
+  { type:"explore", art:"document", where:"통제실 · 숨겨진 보관함",
+    desc:"봉인된 보관함을 연다.",
+    objects:[
+      { id:"vault", name:"봉인된 보관함", x:50, y:56, ev:"E16",
+        title:"봉인된 보관함", sub:"L-02 · 숨겨진 벽면", ev:"E16",
+        lines:[
+          "봉인을 뜯자 안에서 얇은 문서 한 장이 나온다. 접힌 자리가 오래되어 끊어질 것 같다.",
+          "서윤재의 필체다. 첫 줄은 이렇게 시작한다.",
+          "“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”",
+          "문서 아래에는 이름이 적혀 있다. 여섯 명, 그리고 한 사람. 이민아.",
+          "작성일은 2014년 11월 20일. 전달 기록은 2026년 12월 16일. 12년의 간격이 있다."
+        ] }
+    ],
+    require:{ objects:["vault"], evAllExcept:["E16"] },
+    hint:"모든 증거(E01~E16)를 확보해야 이 보관함이 열린다." },
+
+  { type:"scene", art:"document", where:"통제실 · 최종 대질",
+    lines:[
+      { s:"narr", t:"문서를 테이블 위에 놓았다. 여섯 명이 그것을 읽었다. 아무도 먼저 손을 대지 않았다." },
+      { s:"harong", t:"……이건, 12년 전 문서입니다." },
+      { s:"yeongu", t:"네. 작성일은 사건 하루 전입니다. 전달된 것은 사흘 전입니다." },
+      { s:"jaehyeong", t:"그럼 이 문서를 보낸 사람은……." },
+      { s:"yeongu", t:"모릅니다. 아직은." },
+      { s:"narr", t:"여섯 명에게 마지막으로 확인할 것이 남아 있었다. 각자가 인정할 것, 그리고 끝까지 부정할 것." }
+    ] },
+
+  { type:"talk", art:"interrogation", where:"최종 대질 · 여섯 명", mode:"interrogation",
+    desc:"여섯 명에게 마지막 진술을 받는다. 각자는 자신의 행동을 인정하지만, 다른 사실은 끝까지 부정한다.",
+    intro:[
+      { s:"sys", t:"여섯 명 모두에게 마지막 확인을 해야 한다." }
+    ],
+    persons:["chunbong","harong","jaehyeong","jiun","heejae","yeongu"],
+    topics:{
+      chunbong:[
+        { id:"f1", q:"당신의 책임을 인정하십니까?", sets:"fin_chunbong", a:[
+          { s:"chunbong", t:"문을 열 수 있었어. 안 열었어. 그건 내 책임이야." },
+          { s:"chunbong", t:"하지만 내가 그 사람을 해치지는 않았어. 그건 아니야." },
+          { s:"narr", t:"그는 마지막까지 ‘내가 직접 하지는 않았다’는 문장에 기대고 있었다." }
+        ]}
+      ],
+      harong:[
+        { id:"f2", q:"당신의 책임을 인정하십니까?", sets:"fin_harong", a:[
+          { s:"harong", t:"보고를 받았다는 것, 막지 않았다는 것. 인정합니다." },
+          { s:"harong", t:"하지만 제가 지시해서 일이 벌어진 건 아닙니다. 그 부분은 인정할 수 없어요." },
+          { s:"narr", t:"책임을 나누는 그의 방식은 끝까지 정확했다. 정확할수록 더 비겁해 보였다." }
+        ]}
+      ],
+      jaehyeong:[
+        { id:"f3", q:"당신의 책임을 인정하십니까?", sets:"fin_jaehyeong", a:[
+          { s:"jaehyeong", t:"항목을 누락한 것, 확인하지 않은 것. 제 잘못입니다." },
+          { s:"jaehyeong", t:"다만 의도적으로 사건을 덮으려 한 적은 없습니다. 그건 다릅니다." },
+          { s:"narr", t:"그는 실수는 인정했고, 태도는 인정하지 않았다." }
+        ]}
+      ],
+      jiun:[
+        { id:"f4", q:"당신의 책임을 인정하십니까?", sets:"fin_jiun", a:[
+          { s:"jiun", t:"기록을 고쳤습니다. 그건 제 책임이에요." },
+          { s:"jiun", t:"하지만 지운 건…… 제가 아닙니다. 그건 계속 말씀드릴 수밖에 없어요." },
+          { s:"narr", t:"그의 말은 12년 동안 같은 자리에 서 있었다. 흔들리지 않는 것과 멈춰 있는 것의 차이." }
+        ]}
+      ],
+      heejae:[
+        { id:"f5", q:"당신의 책임을 인정하십니까?", sets:"fin_heejae", a:[
+          { s:"heejae", t:"알고 있었고, 보고하지 않았어요. 그건 제 책임입니다." },
+          { s:"heejae", t:"다만 제가 그 사람을 해치려 했다고는 말하지 마세요. 그건 사실이 아니에요." },
+          { s:"narr", t:"그녀는 자신을 보호하려 했다고 믿었다. 그리고 그 믿음이, 결과적으로 아무도 보호하지 못했다." }
+        ]}
+      ],
+      yeongu:[
+        { id:"f6", q:"당신의 책임을 인정하십니까?", sets:"fin_yeongu", a:[
+          { s:"yeongu", t:"자료를 받았고, 쓰지 않았습니다. 그건 제 책임입니다." },
+          { s:"yeongu", t:"……그리고 그 이유가 확인이 아니었다는 것도, 이제는 압니다." },
+          { s:"narr", t:"여섯 명 중 마지막으로 인정한 사람은 나였다. 가장 늦게, 가장 조용히." }
+        ]}
+      ]
+    },
+    require:{ flags:["fin_chunbong","fin_harong","fin_jaehyeong","fin_jiun","fin_heejae","fin_yeongu"] },
+    hint:"여섯 명 모두의 마지막 진술을 받아야 한다." },
+
+  { type:"scene", art:"void", where:"L-02 통제실 · 기억",
+    lines:[
+      { s:"narr", t:"마지막 진술이 끝나고, 기억이 완전히 돌아왔다. 12년 동안 문장의 형태로만 남아 있던 것들이 장면이 되어 돌아왔다." },
+      { s:"narr", t:"서윤재는 자료를 전달하면서 이렇게 말했다." },
+      { s:"yunjae", t:"저는 이 기록이 세상에 나오는 것보다, 누군가 끝까지 읽는 것이 더 중요합니다." },
+      { s:"yunjae", t:"읽는 사람이 없으면, 기록은 그냥 종이예요." },
+      { s:"narr", t:"나는 그 말을 이해하지 못했다. 기사를 쓰는 사람에게 ‘읽는 사람’은 당연한 것이었으니까." },
+      { s:"narr", t:"12년이 지나서야 알았다. 그가 말한 것은 독자가 아니라, 책임을 읽는 사람이었다." },
+      { s:"narr", t:"나는 그 자료를 쓰지 않았다. 그는 사라졌다. 그리고 여섯 명은 각자의 일상으로 돌아갔다." }
+    ] },
+
+  { type:"scene", art:"document", where:"최종 문서 · 지시문",
+    lines:[
+      { s:"narr", t:"문서를 끝까지 읽었다. 마지막 문단은 다른 종이에 따로 적혀 있었다." },
+      { s:"sys", t:"“이 문서를 읽고 있다면, 나는 이 자리에 없을 것이다.”" },
+      { s:"sys", t:"“여섯 명을 모은 것은 나를 찾기 위해서가 아니다. 그들이 무엇을 외면했는지 확인하기 위해서다.”" },
+      { s:"sys", t:"“기록은 한 번도 사라지지 않았다. 다만 아무도 읽지 않았을 뿐이다.”" },
+      { s:"narr", t:"문서의 작성 시점과 전달 시점은 일치하지 않는다. 서윤재가 지금 살아 있는지, 아니면 이미 세상을 떠났는지는 이 문서로 확정할 수 없다." },
+      { s:"narr", t:"그가 남긴 것은 진실이 아니라, 진실을 읽는 방법이었다." },
+      { s:"narr", t:"이제 선택해야 한다. 어떤 방식으로 이 기록을 세상에 내놓을 것인가." }
+    ] },
+
+  { type:"scene", art:"void", where:"통제실 · 초대장",
+    lines:[
+      { s:"narr", t:"문서를 덮자, 전송 기록의 마지막 줄이 떠올랐다. 2026년 12월 16일. 발신자 미상." },
+      { s:"yeongu", t:"초대장 발송 기록의 저장소 주소가…… 2014년 전송 기록과 같습니다." },
+      { s:"jaehyeong", t:"그럼 이 초대장은 서윤재가 보낸 겁니까?" },
+      { s:"yeongu", t:"아닙니다. 이 문서는 12년 전에 작성됐고, 전달된 것은 사흘 전입니다." },
+      { s:"yeongu", t:"누군가 이 문서를 받아서, 여섯 명에게 보낸 겁니다." },
+      { s:"harong", t:"그게 누구입니까?" },
+      { s:"yeongu", t:"모릅니다. 다만 이 사람은 서윤재의 기록을 가지고 있었고, 그가 원한 방식대로 움직였습니다." },
+      { s:"narr", t:"문서 맨 아래에는 이렇게 적혀 있었다." },
+      { s:"sys", t:"“이 문서를 읽는 사람이, 여섯 명을 부른다.”" },
+      { s:"narr", t:"서윤재가 지금 살아 있는지, 아니면 이미 세상을 떠났는지는 확인할 수 없다." },
+      { s:"narr", t:"다만 그가 남긴 지시는 12년 뒤에도 정확히 실행되었다. 그것이 그에 대해 확인된 마지막 사실이다." }
+    ] },
+
+  { type:"endingChoice", art:"void", title:"마지막 선택",
+    intro:[
+      "네 가지 선택이 있다. 선택에 따라 이 사건의 끝이 달라진다.",
+      "선택하기 전에, 증거 수첩과 진행 상황을 다시 확인해도 좋다."
+    ],
+    options:[
+      { key:"true", t:"모든 자료를 외부에 공개한다.", s:"16개의 증거와 네 가지 추리를 모두 근거로 삼는다.", req:"board", fallback:"normal",
+        note:"추리 보드를 완성하지 못하면 ‘불완전한 탈출’로 끝난다." },
+      { key:"normal", t:"일부 인물의 책임만 공개한다.", s:"사건은 정리되지만, 기록의 절반은 남지 않는다." },
+      { key:"bad", t:"자료를 폐기하고 사건을 덮는다.", s:"가장 조용한 선택." },
+      { key:"hidden", t:"서윤재의 행방을 끝까지 추적한다.", s:"마지막 기록(E16)을 근거로 실종의 끝을 찾는다.", req:"E16" }
+    ]
+  },
+
+  { type:"theend" }
+]
+];
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   검은 계시 · 엔진 (상태 · 화면 · 심문 · 추리 · 엔딩)
+   ══════════════════════════════════════════════════════════════ */
+
+const STORY = [].concat(STORY_A, STORY_B, STORY_C);
+const SAVE_KEY = "blackRevelation_v3";
+
+const INIT = {
+  v: 3, screen: "title", ch: 0, beat: 0,
+  ev: [], notes: [], flags: {}, solved: {}, board: {}, freeAnswers: {}, freeGrades: {},
+  inspected: {}, talks: {}, restored: {}, picks: {},
+  endings: {}, maxCh: 0, ending: null
+};
+
+let state = loadState();
+let ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: null, top: true };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(INIT));
+    const s = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(INIT)), s);
+  } catch (e) { return JSON.parse(JSON.stringify(INIT)); }
+}
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+function $(sel) { return document.querySelector(sel); }
+
+function has(id) { return state.ev.indexOf(id) >= 0; }
+function hasNote(id) { return state.notes.indexOf(id) >= 0; }
+function flag(f) { return !!state.flags[f]; }
+function evCount() { return state.ev.length; }
+function boardSolved() { return STORY[6].filter(b => b.type === "board")[0].topics.filter(t => state.board[t.id]).length; }
+function endingCount() { return Object.keys(state.endings || {}).filter(k => state.endings[k]).length; }
+function totalEarned() { return evCount() + state.notes.length; }
+
+function addEv(id) {
+  if (!id || has(id)) return;
+  state.ev.push(id);
+  ui.msg = { cls: "ok", text: "증거 " + id + " · " + (EV[id] ? EV[id].name : "") + " — 수첩에 기록했습니다." };
+  save();
+}
+function addNote(id) {
+  if (!id || hasNote(id)) return;
+  if (!NOTE[id]) return;
+  state.notes.push(id);
+  save();
+}
+function setFlag(f) { if (f) state.flags[f] = true; }
+function pickBeat() { return STORY[state.ch] ? STORY[state.ch][state.beat] : null; }
+function beatKey() { return "c" + state.ch + "b" + state.beat; }
+
+/* ── 파생 상태 ──────────────────────────────────────────── */
+function personDone(beat, key) {
+  const need = (beat.require && beat.require.flags) || [];
+  const sets = [];
+  (beat.topics && beat.topics[key] ? beat.topics[key] : []).forEach(t => { if (t.sets) sets.push(t.sets); });
+  (beat.present && beat.present[key] ? beat.present[key] : []).forEach(p => { if (p.sets) sets.push(p.sets); });
+  const rel = sets.filter(s => need.indexOf(s) >= 0);
+  if (rel.length) return rel.every(f => flag(f));
+  const asked = (beat.topics && beat.topics[key] ? beat.topics[key] : []).filter(t => state.talks[t.id]).length;
+  const presented = (beat.present && beat.present[key] ? beat.present[key] : []).filter(p => state.flags["present_" + beatKey() + "_" + key + iso(p.item)]).length;
+  return asked > 0 || presented > 0;
+}
+function iso(s) { return String(s).replace(/[^A-Za-z0-9]/g, ""); }
+
+const FLAG_LABEL = {
+  talk_chunbong: "양춘봉과 대화", talk_harong: "조하룡과 대화", talk_jaehyeong: "이재형과 대화",
+  talk_jiun: "조지운과 대화", talk_heejae: "우희재와 대화",
+  ch1_harong_deny: "조하룡의 부인 진술 확보", ch1_harong_admit: "조하룡의 번복 진술 확보",
+  ch2_jiun: "조지운의 자백 확보", ch3_chunbong: "양춘봉의 퇴근 진술 확보",
+  ch3_backdoor: "후면 출입구 추궁", ch3_jae: "이재형의 수사 진술 확보",
+  ch3_jae_deflect: "이재형의 회피 진술", ch3_jaehyeong: "이재형의 번복 진술 확보",
+  ch4_chunbong: "양춘봉의 자백", ch4_harong: "조하룡의 자백", ch4_jaehyeong: "이재형의 자백",
+  ch4_jiun: "조지운의 원본 제출", ch4_heejae: "우희재의 자백", ch4_yeongu: "조영우의 자백",
+  fin_chunbong: "양춘봉 최종 진술", fin_harong: "조하룡 최종 진술", fin_jaehyeong: "이재형 최종 진술",
+  fin_jiun: "조지운 최종 진술", fin_heejae: "우희재 최종 진술", fin_yeongu: "조영우 최종 진술"
+};
+function gate(beat) {
+  const items = [];
+  if (!beat) return { ok: false, items: [] };
+  const r = beat.require || {};
+  (r.ev || []).forEach(id => items.push({ label: EV[id] ? "증거 " + id + " · " + EV[id].name : id, done: has(id) }));
+  (r.notes || []).forEach(id => items.push({ label: NOTE[id] ? "진술 " + id + " · " + NOTE[id].name : id, done: hasNote(id) }));
+  (r.objects || []).forEach(id => {
+    const o = (beat.objects || []).filter(x => x.id === id)[0];
+    items.push({ label: "조사 · " + (o ? o.name : id), done: !!state.inspected[beatKey() + ":" + id] });
+  });
+  (r.flags || []).forEach(f => {
+    items.push({ label: FLAG_LABEL[f] || ("확인 · " + f), done: flag(f) });
+  });
+  if (r.board && typeof r.board === "number") items.push({ label: "최종 추리 " + r.board + "개 주제", done: boardSolved() >= r.board });
+  if (r.allEv) items.push({ label: "모든 증거 확보 (16/16)", done: evCount() === 16 });
+  if (r.evAllExcept) {
+    const need = EV_ORDER.filter(id => r.evAllExcept.indexOf(id) < 0);
+    const got = need.filter(has).length;
+    items.push({ label: "모든 증거 확보 (" + got + " / " + need.length + ")", done: got === need.length });
+  }
+  if (beat.type === "deduce") items.push({ label: "추리 완료", done: !!state.solved[beat.id] });
+  if (beat.type === "restore") (beat.steps || []).forEach(st => items.push({ label: "복원 · " + st.label, done: !!state.restored[beatKey() + ":" + st.id] }));
+  if (beat.type === "choice") items.push({ label: "선택", done: state.picks[beatKey()] !== undefined });
+  if (beat.type === "endingChoice") items.push({ label: "엔딩 선택", done: false });
+  if (beat.type === "card" || beat.type === "scene" || beat.type === "theend") return { ok: true, items: [] };
+  return { ok: items.every(i => i.done), items };
+}
+
+/* ── 이동 ───────────────────────────────────────────────── */
+function go(screen) {
+  state.screen = screen;
+  ui.sheet = null; ui.sel = []; ui.boardOpen = null; ui.top = true;
+  save(); render();
+}
+function startNewGame() {
+  const kept = state.endings || {};
+  state = JSON.parse(JSON.stringify(INIT));
+  state.endings = kept;
+  state.screen = "game"; state.ch = 0; state.beat = 0;
+  ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: { cls: "", text: "새 게임을 시작했습니다." }, top: true };
+  save(); render();
+}
+function startChapter(n) {
+  if (n === 0 && state.maxCh > 0) { startNewGame(); return; }
+  state.ch = n; state.beat = 0; state.screen = "game";
+  ui.sheet = null; ui.sel = []; ui.log = null; ui.msg = null; ui.top = true;
+  save(); render();
+}
+function continueGame() {
+  if (state.ending) { state.screen = "ending"; }
+  else { state.screen = "game"; }
+  ui.top = true; render();
+}
+function nextBeat() {
+  const beat = pickBeat();
+  const g = gate(beat);
+  if (beat && beat.type !== "endingChoice" && !g.ok) {
+    ui.msg = { cls: "err", text: "아직 필요한 기록이 남아 있습니다." };
+    render(); return;
+  }
+  if (beat && beat.type === "endingChoice") return;
+  const list = STORY[state.ch];
+  if (state.beat < list.length - 1) {
+    state.beat++;
+  } else if (state.ch < 6) {
+    state.ch++; state.beat = 0;
+  }
+  if (state.ch > state.maxCh) state.maxCh = state.ch;
+  ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null;
+  save(); render();
+}
+function prevBeat() {
+  if (state.beat > 0) state.beat--;
+  else if (state.ch > 0) { state.ch--; state.beat = STORY[state.ch].length - 1; }
+  ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true;
+  save(); render();
+}
+function nav(tab) { ui.tab = tab; ui.sheet = null; ui.top = true; render(); }
+function sheet(kind, key) { ui.sheet = { kind: kind, key: key }; render(); }
+function closeSheet() { ui.sheet = null; render(); }
+
+/* ── 상호작용 ───────────────────────────────────────────── */
+function inspectObj(objId) {
+  const beat = pickBeat(); if (!beat || !beat.objects) return;
+  const o = beat.objects.filter(x => x.id === objId)[0]; if (!o) return;
+  state.inspected[beatKey() + ":" + objId] = true;
+  if (o.ev) addEv(o.ev);
+  if (o.note) addNote(o.note);
+  if (o.flag) setFlag(o.flag);
+  save();
+  sheet("object", objId);
+}
+function askTopic(person, topicId) {
+  const beat = pickBeat(); if (!beat || !beat.topics || !beat.topics[person]) return;
+  const t = beat.topics[person].filter(x => x.id === topicId)[0]; if (!t) return;
+  if (t.need && !flag(t.need)) return;
+  if (t.needEv && !has(t.needEv)) return;
+  state.talks[topicId] = true;
+  if (t.sets) setFlag(t.sets);
+  if (t.ev) addEv(t.ev);
+  if (t.note) addNote(t.note);
+  ui.log = { key: person, lines: t.a || [], title: t.q };
+  save(); render();
+}
+function presentOpen(person) { sheet("present", person); }
+function presentItem(itemId) {
+  const beat = pickBeat();
+  const person = ui.sheet ? ui.sheet.key : null;
+  if (!beat || !person) return;
+  ui.sheet = null;
+  const entries = (beat.present && beat.present[person]) || [];
+  const entry = entries.filter(e => e.item === itemId)[0];
+  const fallback = (beat.presentFallback && beat.presentFallback[person]) || [
+    { s: "narr", t: "제시된 기록을 보더니, 그는 잠시 말이 없었다. 별다른 반응은 없다." }
+  ];
+  if (!entry) {
+    ui.log = { key: person, lines: fallback, title: "증거 제시 · " + itemId };
+    save(); render(); return;
+  }
+  if (entry.need && !flag(entry.need)) {
+    ui.log = { key: person, lines: entry.early || [{ s: "narr", t: "그는 고개를 저었다. 아직 이 기록을 받아들일 준비가 되지 않은 것 같다." }], title: "증거 제시 · " + itemId };
+    save(); render(); return;
+  }
+  ui.log = { key: person, lines: entry.a || [], title: "증거 제시 · " + itemId };
+  state.flags["present_" + beatKey() + "_" + person + iso(itemId)] = true;
+  if (entry.sets) setFlag(entry.sets);
+  if (entry.ev) addEv(entry.ev);
+  if (entry.note) addNote(entry.note);
+  save(); render();
+}
+function chooseOption(idx) {
+  const beat = pickBeat(); if (!beat || !beat.options) return;
+  const o = beat.options[idx]; if (!o) return;
+  if (o.req === "E16" && !has("E16")) { ui.msg = { cls: "err", text: "아직 이 선택을 뒷받침할 기록이 없습니다." }; render(); return; }
+  if (o.sets) setFlag(o.sets);
+  state.picks[beatKey()] = idx;
+  if (beat.noteOnChoose) {
+    addNote(beat.noteOnChoose);
+    if (NOTE[beat.noteOnChoose] && o.a) NOTE[beat.noteOnChoose].body = o.a.map(l => (l.s === "yeongu" ? "나: " : "") + l.t);
+  }
+  ui.msg = null;
+  save(); render();
+}
+function toggleSel(id) {
+  const i = ui.sel.indexOf(id);
+  if (i >= 0) ui.sel.splice(i, 1); else ui.sel.push(id);
+  render();
+}
+function setSel(ids) { ui.sel = (ids || []).slice(); render(); }
+function submitDeduce() {
+  const beat = pickBeat(); if (!beat || beat.type !== "deduce") return;
+  if (ui.sel.length !== beat.need) { ui.msg = { cls: "err", text: "증거 " + beat.need + "개를 선택해야 합니다." }; render(); return; }
+  const a = beat.answer.slice().sort().join(","), b = ui.sel.slice().sort().join(",");
+  if (a !== b) {
+    ui.msg = { cls: "err", text: "선택한 증거가 이 추리에 맞지 않습니다. " + (beat.wrongHint || "다른 기록을 살펴보세요.") };
+    render(); return;
+  }
+  ui.msg = { cls: "ok", text: "증거 연결 성공. 이제 결론을 고르세요." };
+  state.flags["ded_ok_" + beat.id] = true;
+  save(); render();
+}
+function answerDeduce(idx) {
+  const beat = pickBeat(); if (!beat || beat.type !== "deduce") return;
+  const c = beat.conclusions[idx];
+  if (!c) return;
+  if (c.ok) {
+    state.solved[beat.id] = true;
+    if (beat.doneFlag) setFlag(beat.doneFlag);
+    ui.msg = { cls: "ok", text: "추리 성공. " + c.why };
+    save(); render();
+  } else {
+    ui.msg = { cls: "err", text: "틀렸습니다. " + c.why };
+    render();
+  }
+}
+function restoreStep(stepId) {
+  const beat = pickBeat(); if (!beat || beat.type !== "restore") return;
+  const st = beat.steps.filter(s => s.id === stepId)[0]; if (!st) return;
+  state.restored[beatKey() + ":" + stepId] = true;
+  const allDone = beat.steps.every(s2 => state.restored[beatKey() + ":" + s2.id]);
+  if (allDone && beat.onDoneEv) addEv(beat.onDoneEv);
+  ui.log = { key: "sys", lines: (st.lines || []).map(t => ({ s: "narr", t: t })), title: st.label };
+  save(); render();
+}
+function finishRestore() {
+  const beat = pickBeat(); if (!beat || beat.type !== "restore") return;
+  const all = beat.steps.every(s => state.restored[beatKey() + ":" + s.id]);
+  if (!all) { ui.msg = { cls: "err", text: "아직 복원 단계가 남아 있습니다." }; render(); return; }
+  if (beat.onDoneEv) addEv(beat.onDoneEv);
+  save(); render();
+}
+
+/* ── 최종 추리 보드 ─────────────────────────────────────── */
+function boardOpen(id) { ui.boardOpen = id; ui.sel = []; ui.msg = null; render(); }
+function boardToggle(id) {
+  const i = ui.sel.indexOf(id);
+  if (i >= 0) ui.sel.splice(i, 1); else ui.sel.push(id);
+  render();
+}
+function boardSubmit(topicId) {
+  const t = STORY[6].filter(b => b.type === "board")[0].topics.filter(x => x.id === topicId)[0];
+  if (ui.sel.length !== t.need) { ui.msg = { cls: "err", text: "증거 " + t.need + "개를 선택해야 합니다." }; render(); return; }
+  const a = t.answer.slice().sort().join(","), b = ui.sel.slice().sort().join(",");
+  if (a !== b) { ui.msg = { cls: "err", text: "이 주제에 필요한 기록이 아닙니다. " + t.wrongHint }; render(); return; }
+  state.flags["board_ok_" + topicId] = true;
+  ui.msg = { cls: "ok", text: "증거 연결 완료. 결론을 선택하세요." };
+  save(); render();
+}
+function boardAnswer(topicId, idx) {
+  const t = STORY[6].filter(b => b.type === "board")[0].topics.filter(x => x.id === topicId)[0];
+  const c = t.conclusions[idx]; if (!c) return;
+  if (!c.ok) { ui.msg = { cls: "err", text: "틀렸습니다. " + c.why }; render(); return; }
+  state.board[topicId] = true;
+  state.solved[topicId] = true;
+  ui.msg = { cls: "ok", text: "주제 완성. " + c.why };
+  ui.sel = []; ui.boardOpen = null;
+  save(); render();
+}
+
+/* ── 엔딩 ───────────────────────────────────────────────── */
+function chooseEnding(key) {
+  let final = key;
+  if (key === "true" && boardSolved() < 4) final = "normal";
+  if (key === "hidden" && !has("E16")) { ui.msg = { cls: "err", text: "아직 이 선택을 뒷받침할 기록이 없습니다." }; render(); return; }
+  state.endings[final] = true;
+  state.ending = final;
+  state.screen = "ending";
+  ui.sheet = null; ui.top = true;
+  save(); render();
+}
+function restartStory() {
+  const kept = state.endings || {};
+  state = JSON.parse(JSON.stringify(INIT));
+  state.endings = kept;
+  state.screen = "game"; state.ch = 0; state.beat = 0;
+  ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: { cls: "", text: "처음부터 다시 시작합니다. 엔딩 기록은 유지됩니다." }, top: true };
+  save(); render();
+}
+function replayEndingChoice() {
+  const list = STORY[6];
+  let idx = 0;
+  for (let i = 0; i < list.length; i++) if (list[i].type === "endingChoice") idx = i;
+  state.ch = 6; state.beat = idx; state.ending = null; state.screen = "game";
+  ui.top = true; render();
+}
+function viewEnding(key) { state.ending = key; state.screen = "ending"; ui.top = true; render(); }
+
+/* ── 초기화 ─────────────────────────────────────────────── */
+function askReset() { ui.sheet = { kind: "reset" }; render(); }
+function doReset() {
+  state = JSON.parse(JSON.stringify(INIT));
+  ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: { cls: "", text: "저장된 진행을 초기화했습니다." }, top: true };
+  save(); render();
+}
+
+/* ══════════════════════════════════════════════════════════
+   렌더링
+   ══════════════════════════════════════════════════════════ */
+function render() {
+  if (typeof globalThis !== "undefined" && globalThis.__BR_HEADLESS) return;
+  const s = state.screen;
+  const chLabel = $("#chLabel");
+  if (chLabel) chLabel.textContent = s === "game" || s === "notebook" || s === "people" || s === "status"
+    ? CHAPTERS[state.ch].kicker + " · " + String(state.ch).padStart(2, "0")
+    : (s === "ending" ? "ENDING" : (s === "endings" ? "ARCHIVE" : "CASE FILE"));
+  let html = "";
+  if (s === "title") html = titleHTML();
+  else if (s === "game") html = gameHTML();
+  else if (s === "notebook") html = notebookHTML();
+  else if (s === "people") html = peopleHTML();
+  else if (s === "status") html = statusHTML();
+  else if (s === "endings") html = endingsHTML();
+  else if (s === "ending") html = endingHTML();
+  else html = titleHTML();
+  const sc = $("#screen"); if (sc) sc.innerHTML = html;
+  const ov = $("#overlay"); if (ov) ov.innerHTML = ui.sheet ? sheetHTML() : "";
+  const tb = $("#tabs"); if (tb) tb.innerHTML = (s === "title") ? "" : tabsHTML();
+  if (ui.top) { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); ui.top = false; }
+}
+
+function tabsHTML() {
+  const on = state.screen;
+  return '<div class="in">' +
+    '<button class="' + (on === "game" ? "on" : "") + '" onclick="go(\'game\')"><span class="g">▤</span>현재</button>' +
+    '<button class="' + (on === "notebook" ? "on" : "") + '" onclick="go(\'notebook\')"><span class="g">◆</span>증거 <span class="c">' + evCount() + '/16</span></button>' +
+    '<button class="' + (on === "people" ? "on" : "") + '" onclick="go(\'people\')"><span class="g">◇</span>인물</button>' +
+    '<button class="' + (on === "status" ? "on" : "") + '" onclick="go(\'status\')"><span class="g">▣</span>진행</button>' +
+    '</div>';
+}
+
+function msgHTML() {
+  return ui.msg ? '<div class="notice ' + (ui.msg.cls || "") + '">' + ui.msg.text + '</div>' : "";
+}
+function linesHTML(lines) {
+  if (!lines || !lines.length) return "";
+  return lines.map(l => {
+    if (l.s === "narr") return '<div class="line narr"><div class="say">' + l.t + '</div></div>';
+    if (l.s === "sys") return '<div class="line sys"><div class="say">' + l.t + '</div></div>';
+    const p = PEOPLE[l.s];
+    const nm = p ? p.name : l.s;
+    const cls = l.s === "yeongu" ? "me" : "them";
+    return '<div class="line ' + cls + '"><span class="who">' + nm + '</span><div class="say">' + l.t + '</div></div>';
+  }).join("");
+}
+
+/* ── 타이틀 ─────────────────────────────────────────────── */
+function titleHTML() {
+  const started = state.maxCh > 0 || evCount() > 0;
+  const chs = CHAPTERS.map(c =>
+    '<button class="opt" ' + (c.n <= state.maxCh ? 'onclick="startChapter(' + c.n + ')"' : 'disabled') + '>' +
+    '<span class="k">' + (c.n === 0 ? "P" : c.n) + '</span><span><span class="t">' + c.title + '</span>' +
+    '<span class="s">' + c.kicker + ' · ' + c.tag + (c.n <= state.maxCh ? "" : " · 잠김") + '</span></span></button>').join("");
+  return '' +
+    '<div class="kicker">Psychological mystery · 2026</div>' +
+    '<h1>검은 계시</h1>' +
+    '<p class="dim">12년 전 사라진 한 사람. 그를 마지막으로 목격한 여섯 명. 그리고 그날의 진실을 기억하는 사람은 아무도 없다고 말한다.</p>' +
+    art("title") +
+    '<div class="panel tight"><div class="quote" style="margin:6px 0">“12년 전 당신이 보았던 것을 기억합니까?<br>당신이 숨긴 것은 아직 이곳에 남아 있습니다.”</div>' +
+    '<div class="dossier"><div class="cell"><span class="k">장르</span><span class="v">심리 스릴러 · 밀실 추리</span></div>' +
+    '<div class="cell"><span class="k">플레이 타임</span><span class="v">160~220분 (첫 회차)</span></div>' +
+    '<div class="cell"><span class="k">증거</span><span class="v">' + evCount() + ' / 16</span></div>' +
+    '<div class="cell"><span class="k">엔딩</span><span class="v">' + endingCount() + ' / 4</span></div></div></div>' +
+    '<div class="grid2" style="margin-top:12px">' +
+    '<button class="btn primary" onclick="askNewGame()">새 게임</button>' +
+    '<button class="btn" onclick="continueGame()" ' + (started ? "" : "disabled") + '>이어하기</button></div>' +
+    '<div class="dimline">CHAPTER SELECT</div>' + chs +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="go(\'status\')">진행 상황</button>' +
+    '<button class="btn ghost" onclick="viewEndings()">엔딩 도감</button></div>' +
+    '<button class="btn ghost wide" style="margin-top:9px" onclick="askReset()">저장된 진행 초기화</button>' +
+    '<p class="footnote">이 작품은 가상의 종교 단체와 사건을 다루는 창작물입니다.<br>등장인물·단체·사건은 모두 허구입니다.</p>';
+}
+
+/* ── 게임 화면 ──────────────────────────────────────────── */
+function gameHTML() {
+  const beat = pickBeat();
+  if (!beat) return '<div class="panel"><p>기록의 끝입니다.</p><button class="btn wide" onclick="replayEndingChoice()">마지막 선택으로</button></div>';
+  if (beat.type === "card") return cardHTML(beat);
+  const where = (beat.type === "scene" && beat.where) ? '<div class="kicker">' + beat.where + '</div>' : "";
+  let body = "";
+  if (beat.type === "scene") body = sceneHTML(beat);
+  else if (beat.type === "explore") body = exploreHTML(beat);
+  else if (beat.type === "talk") body = talkHTML(beat);
+  else if (beat.type === "deduce") body = deduceHTML(beat);
+  else if (beat.type === "restore") body = restoreHTML(beat);
+  else if (beat.type === "board") body = boardHTML(beat);
+  else if (beat.type === "choice") body = choiceHTML(beat);
+  else if (beat.type === "endingChoice") body = endingChoiceHTML(beat);
+  else if (beat.type === "theend") body = '<div class="panel"><p>이야기가 끝났습니다.</p></div>';
+  return where + body;
+}
+
+function cardHTML(beat) {
+  const c = CHAPTERS[beat.ch];
+  return '<div class="kicker">' + c.kicker + ' / 06</div>' +
+    '<h1>' + c.title + '</h1>' +
+    '<p class="dim">' + c.tag + '</p>' +
+    art(beat.art || c.art) +
+    '<div class="panel"><div class="quote">' + c.quote + '</div>' +
+    (beat.lines ? linesHTML(beat.lines.map(t => ({ s: "narr", t: t }))) : "") + '</div>' +
+    '<button class="btn primary wide" onclick="nextBeat()">기록을 열다</button>' +
+    prevHTML();
+}
+
+function prevHTML() {
+  if (state.ch === 0 && state.beat === 0) return "";
+  return '<button class="btn ghost wide" style="margin-top:8px" onclick="prevBeat()">← 이전 기록</button>';
+}
+
+function footerHTML(beat) {
+  const g = gate(beat);
+  let h = "";
+  if (!g.ok && g.items.length) {
+    h += '<div class="panel tight"><div class="kicker">진행 조건</div><ul class="checklist">' +
+      g.items.map(i => '<li class="' + (i.done ? "done" : "") + '"><span class="m">' + (i.done ? "✓" : "·") + '</span>' + i.label + '</li>').join("") +
+      '</ul>' + (beat.hint ? '<p class="faint small" style="margin:8px 0 0">' + beat.hint + '</p>' : "") + '</div>';
+  }
+  if (beat.type === "choice" || beat.type === "endingChoice" || beat.type === "board" || beat.type === "talk" || beat.type === "deduce" || beat.type === "restore" || beat.type === "explore") {
+    h += '<div class="foot"><button class="btn primary wide" onclick="nextBeat()" ' + (g.ok ? "" : "disabled") + '>다음 기록 →</button>' + prevHTML() + '</div>';
+  } else {
+    h += '<div class="foot"><button class="btn primary wide" onclick="nextBeat()">계속 →</button>' + prevHTML() + '</div>';
+  }
+  return h;
+}
+
+function sceneHTML(beat) {
+  return (beat.art ? art(beat.art) : "") +
+    '<div class="panel">' + linesHTML(beat.lines) + '</div>' + msgHTML() + footerHTML(beat);
+}
+
+function exploreHTML(beat) {
+  const objs = beat.objects || [];
+  const spots = objs.map(o => {
+    const done = state.inspected[beatKey() + ":" + o.id];
+    return '<button class="hs ' + (done ? "done" : "") + '" style="left:' + o.x + '%;top:' + o.y + '%" onclick="inspectObj(\'' + o.id + '\')">' + o.name + (done ? " ✓" : "") + '</button>';
+  }).join("");
+  const list = objs.map(o => {
+    const done = state.inspected[beatKey() + ":" + o.id];
+    return '<button class="ev" onclick="inspectObj(\'' + o.id + '\')"><span class="id">' + (done ? "✓" : "·") + '</span>' +
+      '<span><span class="nm">' + o.name + '</span><span class="src">' + (o.sub || "") + (o.ev ? " · " + o.ev : "") + '</span></span></button>';
+  }).join("");
+  return '<h2>' + (beat.where || "조사") + '</h2>' +
+    '<div class="art">' + ART[beat.art]() + '<div class="grain"></div>' + spots + '<div class="hotnote">TAP TO INVESTIGATE</div></div>' +
+    '<p class="dim small">' + (beat.desc || "") + '</p>' +
+    '<div style="margin-top:10px">' + list + '</div>' + msgHTML() + footerHTML(beat);
+}
+
+function visibleTopics(beat, person) {
+  const list = (beat.topics && beat.topics[person]) ? beat.topics[person] : [];
+  return list.filter(t => {
+    if (t.need && !flag(t.need)) return false;
+    if (t.needEv && !has(t.needEv)) return false;
+    return true;
+  });
+}
+function talkHTML(beat) {
+  const persons = beat.persons || [];
+  const cur = ui.person && persons.indexOf(ui.person) >= 0 ? ui.person : persons[0];
+  ui.person = cur;
+  const p = PEOPLE[cur];
+  const chips = persons.map(k => {
+    const done = personDone(beat, k);
+    return '<button class="chip ' + (k === cur ? "on" : "") + '" onclick="ui.person=\'' + k + '\';render()">' + PEOPLE[k].name + (done ? " ✓" : "") + '</button>';
+  }).join("");
+  const topics = visibleTopics(beat, cur).map(t => {
+    const asked = state.talks[t.id];
+    return '<button class="opt ' + (asked ? "on" : "") + '" onclick="askTopic(\'' + cur + '\',\'' + t.id + '\')">' +
+      '<span class="k">Q</span><span><span class="t">' + t.q + '</span>' +
+      (asked ? '<span class="s">확인함</span>' : "") + '</span></button>';
+  }).join("");
+  const hasPresent = beat.present && beat.present[cur];
+  const log = (ui.log && ui.log.key === cur) ? '<div class="panel tight" style="background:#101318"><div class="kicker">' + (ui.log.title || "대화") + '</div>' + linesHTML(ui.log.lines) + '</div>' : '';
+  const entry = (beat.entry && beat.entry[cur] && !(ui.log && ui.log.key === cur)) ? '<div class="panel tight">' + linesHTML(beat.entry[cur]) + '</div>' : "";
+  return '<h2>' + (beat.where || "심문") + '</h2>' +
+    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : '') +
+    '<div class="chips">' + chips + '</div>' +
+    '<div class="panel">' +
+    '<div class="dossier"><div class="cell"><span class="k">인물</span><span class="v">' + p.name + ' · ' + p.job + '</span></div>' +
+    '<div class="cell"><span class="k">말투</span><span class="v" style="font-size:12px">' + p.voice + '</span></div></div>' +
+    entry +
+    topics +
+    (hasPresent ? '<button class="btn wide" style="margin-top:8px" onclick="presentOpen(\'' + cur + '\')">증거 제시</button>' : "") +
+    log + '</div>' + msgHTML() + footerHTML(beat);
+}
+
+function deduceHTML(beat) {
+  const ok = state.solved[beat.id];
+  const chips = poolItems().map(it => {
+    const on = ui.sel.indexOf(it.id) >= 0;
+    return '<button class="chip ' + (on ? "on" : "") + '" onclick="toggleSel(\'' + it.id + '\')">' + it.label + '</button>';
+  }).join("");
+  const connected = flag("ded_ok_" + beat.id) || ok;
+  const conclusions = connected ? beat.conclusions.map((c, i) =>
+    '<button class="opt" onclick="answerDeduce(' + i + ')"><span class="k">' + "ABCD"[i] + '</span><span class="t">' + c.t + '</span></button>').join("") : "";
+  return '<div class="kicker">DEDUCTION ' + beat.id + (beat.ch !== undefined ? " · CH" + beat.ch : "") + '</div>' +
+    '<h2>' + beat.title + '</h2>' +
+    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
+    '<div class="panel"><p>' + beat.question + '</p>' +
+    '<div class="kicker" style="margin-top:12px">증거 선택 · ' + ui.sel.length + ' / ' + beat.need + '</div>' +
+    '<div class="chips">' + chips + '</div>' +
+    '<button class="btn wide" style="margin-top:10px" onclick="submitDeduce()" ' + (connected ? "disabled" : "") + '>증거 연결</button>' +
+    (connected && !ok ? '<div class="dimline">결론 선택</div>' + conclusions : "") +
+    (ok ? '<div class="notice ok">추리를 완료했습니다. ' + (beat.conclusions.filter(c => c.ok)[0] || {}).why + '</div>' : "") +
+    '</div>' + msgHTML() + footerHTML(beat);
+}
+
+function restoreHTML(beat) {
+  const steps = beat.steps.map(st => {
+    const done = state.restored[beatKey() + ":" + st.id];
+    return '<button class="opt ' + (done ? "on" : "") + '" onclick="restoreStep(\'' + st.id + '\')">' +
+      '<span class="k">' + (done ? "✓" : "·") + '</span><span><span class="t">' + st.label + '</span>' +
+      (done ? '<span class="s">완료</span>' : "") + '</span></button>';
+  }).join("");
+  const all = beat.steps.every(s => state.restored[beatKey() + ":" + s.id]);
+  const log = (ui.log && ui.log.key === "sys") ? '<div class="panel tight">' + linesHTML(ui.log.lines) + '</div>' : "";
+  return '<div class="kicker">RESTORE</div><h2>' + (beat.where || "복원") + '</h2>' +
+    '<p class="dim small">' + (beat.desc || "") + '</p>' +
+    '<div class="panel">' + steps + log +
+    '<button class="btn primary wide" style="margin-top:10px" onclick="finishRestore()" ' + (all ? "" : "disabled") + '>복원 완료</button></div>' +
+    msgHTML() + footerHTML(beat);
+}
+
+function boardHTML(beat) {
+  const topics = beat.topics;
+  const done = topics.filter(t => state.board[t.id]).length;
+  const list = topics.map((t, i) => {
+    const ok = state.board[t.id];
+    return '<button class="opt ' + (ok ? "on" : "") + '" onclick="boardOpen(\'' + t.id + '\')">' +
+      '<span class="k">' + (i + 1) + '</span><span><span class="t">' + t.title + '</span>' +
+      '<span class="s">' + (ok ? "완성" : "증거 " + t.need + "개 연결 + 결론") + '</span></span>' +
+      '<span class="badge">' + (ok ? "완료" : "미완") + '</span></button>';
+  }).join("");
+  let panel = "";
+  if (ui.boardOpen) {
+    const t = topics.filter(x => x.id === ui.boardOpen)[0];
+    const connected = flag("board_ok_" + t.id) || state.board[t.id];
+    const chips = poolItems().map(it => {
+      const on = ui.sel.indexOf(it.id) >= 0;
+      return '<button class="chip ' + (on ? "on" : "") + '" onclick="boardToggle(\'' + it.id + '\')">' + it.label + '</button>';
+    }).join("");
+    panel = '<div class="panel" style="border-color:var(--amber2)">' +
+      '<div class="sheethead"><h2 style="margin:0">' + t.title + '</h2><button class="x" onclick="ui.boardOpen=null;render()">✕</button></div>' +
+      '<p class="small">' + t.question + '</p>' +
+      '<div class="kicker" style="margin-top:10px">증거 선택 · ' + ui.sel.length + ' / ' + t.need + '</div>' +
+      '<div class="chips">' + chips + '</div>' +
+      '<button class="btn wide" style="margin-top:10px" onclick="boardSubmit(\'' + t.id + '\')" ' + (connected ? "disabled" : "") + '>증거 연결</button>' +
+      (connected && !state.board[t.id] ? '<div class="dimline">결론 선택</div>' + t.conclusions.map((c, i) =>
+        '<button class="opt" onclick="boardAnswer(\'' + t.id + '\',' + i + ')"><span class="k">' + "ABCD"[i] + '</span><span class="t">' + c.t + '</span></button>').join("") : "") +
+      (state.board[t.id] ? '<div class="notice ok">주제를 완성했습니다.</div>' : "") +
+      '</div>';
+  }
+  return '<div class="kicker">FINAL BOARD</div><h2>' + (beat.where || "최종 추리 보드") + '</h2>' +
+    '<p class="dim small">' + (beat.desc || "") + '</p>' +
+    '<div class="meter"><i style="width:' + Math.round(done / topics.length * 100) + '%"></i></div>' +
+    '<p class="faint small">' + done + ' / ' + topics.length + ' 주제 완성</p>' +
+    list + panel + msgHTML() + footerHTML(beat);
+}
+
+function choiceHTML(beat) {
+  const picked = state.picks[beatKey()];
+  const chosen = picked !== undefined ? beat.options[picked] : null;
+  const opts = beat.options.map((o, i) => {
+    const on = picked === i;
+    return '<button class="opt ' + (on ? "on" : "") + '" onclick="chooseOption(' + i + ')">' +
+      '<span class="k">' + "ABCD"[i] + '</span><span><span class="t">' + o.t + '</span>' +
+      (o.s ? '<span class="s">' + o.s + '</span>' : "") + '</span>' + (on ? '<span class="badge">선택</span>' : "") + '</button>';
+  }).join("");
+  const result = chosen ? '<div class="panel">' + linesHTML(chosen.a || []) + linesHTML(beat.after || []) + '</div>' : "";
+  return '<div class="kicker">DECISION</div><h2>' + beat.title + '</h2>' +
+    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
+    '<div class="panel">' + opts + '</div>' + result + msgHTML() + footerHTML(beat);
+}
+
+function endingChoiceHTML(beat) {
+  const boardOk = boardSolved() >= 4;
+  const hiddenOk = has("E16");
+  const opts = beat.options.map((o, i) => {
+    const locked = (o.key === "hidden" && !hiddenOk);
+    const warn = (o.key === "true" && !boardOk);
+    return '<button class="opt ' + (locked ? "lock" : "") + '" ' + (locked ? "disabled" : 'onclick="chooseEnding(\'' + o.key + '\')"') + '>' +
+      '<span class="k">' + "ABCD"[i] + '</span><span><span class="t">' + o.t + '</span>' +
+      (o.s ? '<span class="s">' + o.s + '</span>' : "") +
+      (warn ? '<span class="s" style="color:#d8c9a6">⚠ ' + o.note + '</span>' : "") +
+      (locked ? '<span class="s" style="color:#d98b85">E16 최종 보관 문서가 필요합니다.</span>' : "") +
+      '</span></button>';
+  }).join("");
+  return '<div class="kicker">EPILOGUE</div><h2>' + beat.title + '</h2>' +
+    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : "") +
+    '<div class="panel"><div class="dossier">' +
+    '<div class="cell"><span class="k">증거</span><span class="v">' + evCount() + ' / 16</span></div>' +
+    '<div class="cell"><span class="k">최종 추리</span><span class="v">' + boardSolved() + ' / 4</span></div></div>' +
+    opts + '</div>' + msgHTML();
+}
+
+/* ── 증거 수첩 ──────────────────────────────────────────── */
+function notebookHTML() {
+  const evs = EV_ORDER.filter(id => has(id)).map(id => evRow(id)).join("");
+  const lockedCount = 16 - evCount();
+  const notes = state.notes.map(id => {
+    const n = NOTE[id];
+    return '<button class="ev" onclick="sheet(\'note\',\'' + id + '\')"><span class="id">' + n.no + '</span>' +
+      '<span><span class="nm">' + n.name + '</span><span class="src">' + n.where + '</span></span></button>';
+  }).join("");
+  return '<div class="kicker">EVIDENCE LOG</div><h1>증거 수첩</h1>' +
+    '<p class="dim">확보한 증거와 진술을 검토한다. 증거를 눌러 원문을 확인할 수 있다.</p>' +
+    '<div class="meter"><i style="width:' + Math.round(evCount() / 16 * 100) + '%"></i></div>' +
+    '<p class="faint small">증거 ' + evCount() + ' / 16 · 진술 ' + state.notes.length + ' / 11</p>' +
+    (evCount() ? evs : '<div class="panel"><p>아직 확보한 증거가 없습니다. 기록실을 조사하세요.</p></div>') +
+    (lockedCount > 0 ? '<div class="notice">미확보 증거 ' + lockedCount + '건. 챕터를 진행하며 확보할 수 있습니다.</div>' : '<div class="notice ok">모든 증거를 확보했습니다.</div>') +
+    '<div class="dimline">진술 · 기록</div>' + (notes || '<p class="faint small">아직 기록한 진술이 없습니다.</p>') +
+    '<button class="btn ghost wide" style="margin-top:14px" onclick="go(\'game\')">← 현재 장면으로</button>';
+}
+function evRow(id) {
+  const e = EV[id];
+  return '<button class="ev" onclick="sheet(\'ev\',\'' + id + '\')"><span class="id">' + e.no + '</span>' +
+    '<span><span class="nm">' + e.name + '</span><span class="src">' + e.where + '</span></span></button>';
+}
+
+/* ── 인물 ───────────────────────────────────────────────── */
+function peopleHTML() {
+  const list = PEOPLE_ORDER.map(k => {
+    const p = PEOPLE[k];
+    const revealed = p.reveal.filter(r => (r.at <= state.ch) || (r.flag && flag(r.flag)));
+    const tag = k === "yeongu" ? "나" : (k === "yunjae" ? "실종" : (k === "mina" ? "참고인" : "증인"));
+    return '<button class="person" onclick="sheet(\'person\',\'' + k + '\')">' +
+      '<span class="av">' + p.name.slice(-2, -1) + '</span>' +
+      '<span><span class="nm">' + p.name + (p.age ? ' <span class="faint small">' + p.age + '세</span>' : '') + '</span>' +
+      '<span class="jb">' + p.job + '</span></span>' +
+      '<span class="st">' + tag + '</span></button>';
+  }).join("");
+  return '<div class="kicker">DOSSIER</div><h1>인물 파일</h1>' +
+    '<p class="dim">챕터가 진행되면서 확인된 정보가 갱신된다.</p>' + list +
+    '<button class="btn ghost wide" style="margin-top:14px" onclick="go(\'game\')">← 현재 장면으로</button>';
+}
+
+/* ── 진행 ───────────────────────────────────────────────── */
+function statusHTML() {
+  const solved = ["P1", "P2", "P3"].filter(id => state.solved[id]).length;
+  const bad = boardSolved();
+  const chs = CHAPTERS.map(c => '<li class="' + (c.n <= state.maxCh ? "done" : "") + '"><span class="m">' + (c.n <= state.maxCh ? "✓" : "·") + '</span>' + c.kicker + ' · ' + c.title + '</li>').join("");
+  const ends = ENDING_ORDER.map(k => '<li class="' + (state.endings[k] ? "done" : "") + '"><span class="m">' + (state.endings[k] ? "✓" : "·") + '</span>' + ENDINGS[k].title + (state.endings[k] ? "" : " — 미발견") + '</li>').join("");
+  return '<div class="kicker">CASE STATUS</div><h1>진행 상황</h1>' +
+    '<div class="panel"><div class="stat"><span>증거 확보</span><b>' + evCount() + ' / 16</b></div>' +
+    '<div class="stat"><span>진술 기록</span><b>' + state.notes.length + ' / 11</b></div>' +
+    '<div class="stat"><span>챕터 추리</span><b>' + solved + ' / 3</b></div>' +
+    '<div class="stat"><span>최종 추리 주제</span><b>' + bad + ' / 4</b></div>' +
+    '<div class="stat"><span>엔딩</span><b>' + endingCount() + ' / 4</b></div></div>' +
+    '<div class="panel"><div class="kicker">CHAPTERS</div><ul class="checklist">' + chs + '</ul></div>' +
+    '<div class="panel"><div class="kicker">ENDINGS</div><ul class="checklist">' + ends + '</ul>' +
+    '<button class="btn ghost wide" style="margin-top:10px" onclick="viewEndings()">엔딩 도감 열기</button></div>' +
+    '<div class="row"><button class="btn ghost" onclick="go(\'game\')">← 현재 장면으로</button>' +
+    '<button class="btn ghost" onclick="go(\'title\')">타이틀로</button></div>';
+}
+
+/* ── 엔딩 도감 ──────────────────────────────────────────── */
+function viewEndings() { state.screen = "endings"; ui.top = true; render(); }
+function endingsHTML() {
+  const cards = ENDING_ORDER.map(k => {
+    const e = ENDINGS[k], got = !!state.endings[k];
+    return '<div class="panel" style="' + (got ? "" : "opacity:.6") + '">' +
+      '<div class="kicker">' + e.no + ' · ' + e.en + '</div>' +
+      '<h2 style="margin-bottom:4px">' + (got ? e.title : "???") + '</h2>' +
+      '<p class="small dim">' + (got ? e.cond : "조건: " + e.hint) + '</p>' +
+      (got ? '<button class="btn ghost wide" onclick="viewEnding(\'' + k + '\')">다시 보기</button>' : "") +
+      '</div>';
+  }).join("");
+  return '<div class="kicker">ENDING COLLECTION</div><h1>엔딩 도감</h1>' +
+    '<p class="dim">' + endingCount() + ' / 4 엔딩을 확인했습니다.</p>' + cards +
+    '<button class="btn ghost wide" onclick="go(\'title\')">← 타이틀로</button>';
+}
+
+/* ── 엔딩 화면 ──────────────────────────────────────────── */
+function endingHTML() {
+  const e = ENDINGS[state.ending || "normal"];
+  if (!e) return titleHTML();
+  return '<div class="endcard"><div class="art">' + ART[e.art]() + '<div class="grain"></div><div class="seal">CASE CLOSED</div></div>' +
+    '<div class="body"><div class="endnum">' + e.no + '</div><div class="endtitle">' + e.title + '</div>' +
+    '<div class="enden">' + e.en + '</div>' +
+    '<div style="margin-top:16px">' + e.body.map(p => '<p>' + p + '</p>').join("") + '</div></div></div>' +
+    '<div class="notice ok">엔딩 도감에 기록되었습니다. (' + endingCount() + ' / 4)</div>' +
+    '<div class="grid2"><button class="btn" onclick="viewEndings()">엔딩 도감</button>' +
+    '<button class="btn primary" onclick="replayEndingChoice()">마지막 선택 다시</button></div>' +
+    '<button class="btn ghost wide" style="margin-top:9px" onclick="restartStory()">처음부터 다시 플레이</button>' +
+    '<p class="footnote">' + e.cond + '</p>';
+}
+
+/* ── 시트(모달) ─────────────────────────────────────────── */
+function sheetHTML() {
+  const s = ui.sheet;
+  let body = "";
+  if (s.kind === "ev") body = evSheet(s.key);
+  else if (s.kind === "note") body = noteSheet(s.key);
+  else if (s.kind === "person") body = personSheet(s.key);
+  else if (s.kind === "object") body = objectSheet(s.key);
+  else if (s.kind === "present") body = presentSheet(s.key);
+  else if (s.kind === "reset") body = resetSheet();
+  else if (s.kind === "newgame") body = newGameSheet();
+  else body = "";
+  return '<div class="sheetwrap"><div class="sheet"><div class="grab"></div>' + body + '</div></div>';
+}
+
+function docHTML(d) {
+  if (!d) return "";
+  return '<div class="doc"><div class="dh"><span>' + d.head[0] + '</span><span>' + d.head[1] + '</span></div>' +
+    '<h4>' + d.title + '</h4>' +
+    (d.quote ? '<p style="font-family:var(--serif);font-size:15px;color:#3a3126">' + d.quote + '</p>' : "") +
+    (d.rows || []).map(r => '<p>' + r + '</p>').join("") +
+    (d.note ? '<p style="margin-top:12px;color:#5c4d35;font-size:12.5px">※ ' + d.note + '</p>' : "") +
+    (d.stamp ? '<div class="stamp">' + d.stamp + '</div>' : "") +
+    (d.sig ? '<div class="sig">' + d.sig + '</div>' : "") + '</div>';
+}
+function evSheet(id) {
+  const e = EV[id];
+  if (!e) return "";
+  return '<div class="sheethead"><div><div class="kicker">' + e.no + ' · 증거</div><h2 style="margin:0">' + e.name + '</h2></div>' +
+    '<button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<p class="faint small">' + e.where + '</p>' + docHTML(e.doc) +
+    '<div class="panel tight"><div class="kicker">연결되는 사실</div><p class="small" style="margin:0">' + e.link + '</p></div>' +
+    '<p class="small dim" style="margin-top:10px">' + e.summary + '</p>' +
+    '<button class="btn primary wide" onclick="closeSheet()">닫기</button>';
+}
+function noteSheet(id) {
+  const n = NOTE[id];
+  if (!n) return "";
+  return '<div class="sheethead"><div><div class="kicker">' + n.no + ' · 진술</div><h2 style="margin:0">' + n.name + '</h2></div>' +
+    '<button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<p class="faint small">' + n.where + '</p>' +
+    '<div class="panel tight">' + (n.body.length ? n.body.map(t => '<p class="small" style="margin:0 0 8px">' + t + '</p>').join("") : '<p class="small dim">아직 기록된 내용이 없다.</p>') + '</div>' +
+    '<button class="btn primary wide" onclick="closeSheet()">닫기</button>';
+}
+function personSheet(k) {
+  const p = PEOPLE[k];
+  if (!p) return "";
+  const revealed = p.reveal.filter(r => (r.at <= state.ch) || (r.flag && flag(r.flag)));
+  return '<div class="sheethead"><div><div class="kicker">PERSON FILE · ' + p.code + '</div><h2 style="margin:0">' + p.name + '</h2></div>' +
+    '<button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<div class="dossier"><div class="cell"><span class="k">나이</span><span class="v">' + (p.age ? p.age + '세' : "—") + '</span></div>' +
+    '<div class="cell"><span class="k">직업</span><span class="v">' + p.job + '</span></div></div>' +
+    '<div class="panel tight"><div class="kicker">겉으로 보이는 모습</div><p class="small" style="margin:0">' + p.surface + '</p></div>' +
+    '<div class="panel tight"><div class="kicker">확인된 사실</div><ul class="checklist">' +
+    revealed.map(r => '<li class="done"><span class="m">·</span>' + r.t + '</li>').join("") + '</ul></div>' +
+    '<div class="quote">' + p.quote + '</div>' +
+    '<button class="btn primary wide" onclick="closeSheet()">닫기</button>';
+}
+function objectSheet(id) {
+  const beat = pickBeat();
+  const o = beat && beat.objects ? beat.objects.filter(x => x.id === id)[0] : null;
+  if (!o) return "";
+  return '<div class="sheethead"><div><div class="kicker">INVESTIGATE</div><h2 style="margin:0">' + o.title + '</h2></div>' +
+    '<button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<p class="faint small">' + (o.sub || "") + '</p>' +
+    '<div class="panel">' + (o.lines || []).map(t => '<p>' + t + '</p>').join("") + '</div>' +
+    (o.ev ? '<div class="notice ok">증거 ' + o.ev + ' · ' + EV[o.ev].name + ' 확보</div>' : "") +
+    (o.note ? '<div class="notice ok">진술 ' + o.note + ' · ' + NOTE[o.note].name + ' 기록</div>' : "") +
+    '<button class="btn primary wide" onclick="closeSheet()">확인</button>';
+}
+function poolItems() {
+  const items = EV_ORDER.filter(id => has(id)).map(id => ({ id: id, label: id + " " + EV[id].name }));
+  state.notes.forEach(id => { if (NOTE[id]) items.push({ id: id, label: NOTE[id].no + " " + NOTE[id].name }); });
+  return items;
+}
+function presentSheet(person) {
+  const p = PEOPLE[person];
+  const items = poolItems();
+  return '<div class="sheethead"><div><div class="kicker">PRESENT EVIDENCE</div><h2 style="margin:0">' + p.name + '에게 제시</h2></div>' +
+    '<button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<p class="small dim">제시할 기록을 선택하세요. 상대가 받아들일 준비가 되지 않았다면 진술은 바뀌지 않습니다.</p>' +
+    items.map(it => '<button class="ev" onclick="presentItem(\'' + it.id + '\')"><span class="id">' + it.id + '</span>' +
+      '<span><span class="nm">' + it.label.replace(it.id + " ", "") + '</span><span class="src">' + (EV[it.id] ? "증거" : "진술") + '</span></span></button>').join("") +
+    '<button class="btn ghost wide" style="margin-top:8px" onclick="closeSheet()">취소</button>';
+}
+function newGameSheet() {
+  return '<div class="sheethead"><div><div class="kicker">NEW GAME</div><h2 style="margin:0">새 게임</h2></div><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<p>지금까지의 진행과 엔딩 도감이 초기화됩니다. 이어서 하려면 취소하세요.</p>' +
+    '<div class="row"><button class="btn danger" onclick="startNewGame()">새로 시작</button><button class="btn ghost" onclick="closeSheet()">취소</button></div>';
+}
+function resetSheet() {
+  return '<div class="sheethead"><div><div class="kicker">RESET</div><h2 style="margin:0">진행 초기화</h2></div><button class="x" onclick="closeSheet()">✕</button></div>' +
+    '<p>저장된 진행, 증거, 엔딩 도감이 모두 사라집니다. 되돌릴 수 없습니다.</p>' +
+    '<div class="row"><button class="btn danger" onclick="doReset()">초기화</button><button class="btn ghost" onclick="closeSheet()">취소</button></div>';
+}
+function askNewGame() {
+  if (state.maxCh > 0 || evCount() > 0) { ui.sheet = { kind: "newgame" }; render(); return; }
+  startNewGame();
+}
+
+
+/* ── 2026 rebuild: free-response deduction + explicit evidence review ── */
+function sceneVisual(name){
+ const labels={recordroom:'L-02 / RECORD ROOM',meeting:'INTERVIEW ROOM',archive:'ARCHIVE / 2014',control:'CONTROL ROOM',interrogation:'INTERROGATION',corridor:'LOWER CORRIDOR',void:'CASE BOARD',document:'SEALED FILE'};
+ return '<div class="scene-art"><div class="ceiling"></div><div class="light"></div><div class="door"></div><div class="desk"></div><div class="paper"></div><div class="silhouette"></div><div class="scene-label">'+(labels[name]||'BLACK REVELATION')+'</div></div>';
+}
+Object.keys(ART).forEach(function(k){ART[k]=function(){return sceneVisual(k);};});
+function art(name){return sceneVisual(name);}
+function inspectObj(objId){
+ const beat=pickBeat(); if(!beat||!beat.objects)return;
+ const o=beat.objects.find(x=>x.id===objId); if(!o)return;
+ state.inspected[beatKey()+":"+objId]=true; save(); sheet("object",objId);
+}
+function registerObject(objId){
+ const beat=pickBeat(); if(!beat||!beat.objects)return;
+ const o=beat.objects.find(x=>x.id===objId); if(!o)return;
+ if(o.ev)addEv(o.ev); if(o.note)addNote(o.note);
+ state.inspected[beatKey()+":"+objId]=true; save();
+ ui.sheet=null; ui.msg={cls:"ok",text:"검토한 자료를 사건 기록 목록에 등록했습니다."}; render();
+}
+function objectSheet(id){
+ const beat=pickBeat(); const o=beat&&beat.objects?beat.objects.find(x=>x.id===id):null; if(!o)return "";
+ const registered=(o.ev&&has(o.ev))||(o.note&&hasNote(o.note));
+ return '<div class="sheethead"><div><div class="kicker">DOCUMENT REVIEW / '+(o.ev||o.note||'FIELD NOTE')+'</div><h2 style="margin:0">'+o.title+'</h2></div><button class="x" onclick="closeSheet()">✕</button></div>'+
+ '<p class="faint small">'+(o.sub||'현장 기록')+'</p><div class="dossier-paper">'+(o.lines||[]).map(t=>'<p>'+t+'</p>').join('')+'</div>'+
+ (o.ev?'<div class="case-file"><div class="meta">EVIDENCE CANDIDATE · '+o.ev+'</div><p>'+EV[o.ev].name+' 자료입니다. 내용을 검토한 뒤 직접 사건 기록 목록에 등록하세요.</p></div>':'')+
+ (o.note?'<div class="case-file"><div class="meta">STATEMENT · '+o.note+'</div><p>'+NOTE[o.note].name+' 기록입니다. 내용을 검토한 뒤 직접 사건 기록 목록에 등록하세요.</p></div>':'')+
+ (registered?'<div class="notice ok">이미 사건 기록 목록에 등록된 자료입니다.</div>':(o.ev||o.note?'<button class="btn primary wide" onclick="registerObject(\''+id+'\')">검토 완료 · 사건 기록에 등록</button>':'<div class="notice">현장 메모를 확인했습니다. 별도 증거 등록 대상은 아닙니다.</div>'))+
+ '<button class="btn ghost wide" style="margin-top:8px" onclick="closeSheet()">닫기</button>';
+}
+function exploreHTML(beat){
+ const objs=beat.objects||[];
+ const list=objs.map(o=>{
+  const done=!!state.inspected[beatKey()+":"+o.id]; const got=(o.ev&&has(o.ev))||(o.note&&hasNote(o.note));
+  return '<button class="ev '+(done?'opened':'')+'" onclick="inspectObj(\''+o.id+'\')"><span class="id">'+(got?'✓':(done?'◉':'·'))+'</span><span><span class="nm">'+o.name+'</span><span class="src">'+(o.sub||'현장 자료')+(o.ev?' · '+o.ev:'')+(o.note?' · '+o.note:'')+'</span></span><span class="badge">'+(got?'등록됨':(done?'열람함':'열람'))+'</span></button>';
+ }).join('');
+ return '<div class="kicker">FIELD REVIEW / CHAPTER '+String(state.ch).padStart(2,'0')+'</div><h2>'+(beat.where||'현장 자료 검토')+'</h2>'+sceneVisual(beat.art)+
+ '<p class="dim small">'+(beat.desc||'현장에 남은 자료를 하나씩 열람하세요. 자료를 열었다고 자동으로 증거가 등록되지는 않습니다. 내용을 확인한 뒤 직접 등록해야 합니다.')+'</p>'+list+msgHTML()+footerHTML(beat);
+}
+const FREE_RUBRICS={
+ P1:[['22:03','잠금'],['22:31','구조 요청','녹음'],['잠긴 뒤','잠금 이후','안에 사람','내부에 사람','문 안']],
+ P2:[['수정','삭제','지워'],['직접 증거','직접 관여','단정할 수 없','확정할 수 없','증명하지 못']],
+ P3:[['22:03','22:38','23:02'],['퇴근','진술과 충돌','시간이 맞지','기록과 충돌'],['공유','두 사람','코드만','조작자를 특정','확정할 수 없']],
+ B1:[['회비 강요','개인정보','운영 문제','내부 문제'],['외부 제출','외부에 알리','서윤재와','자료 확보','도움을 요청']],
+ B2:[['22:03','K-03','잠금'],['22:38','23:02','수동 조작','후면 출입구'],['열 수 있었','열지 않았','대기','의도적으로']],
+ B3:[['23:04','후면 출입구','나간 인물'],['얼굴','신원','확인되지 않','식별 불가'],['전송','사건 이후','사망 단정','단정할 수 없','실종과 사망']],
+ B4:[['명부','이름 삭제','E05'],['상담 기록','E12','의견 삭제'],['수사 기록','진술 누락','E11','책임을 줄','은폐']]
+};
+function evaluateFree(id,answer){
+ const groups=FREE_RUBRICS[id]||[]; const a=(answer||'').toLowerCase();
+ const hits=groups.map(g=>g.some(k=>a.includes(k.toLowerCase())));
+ return {hits:hits,score:hits.filter(Boolean).length,total:groups.length,pass:hits.filter(Boolean).length>=Math.min(2,groups.length)};
+}
+function saveFreeAnswer(id,answer){state.freeAnswers=state.freeAnswers||{};state.freeAnswers[id]=answer;save();}
+function submitFreeDeduction(id){
+ const el=document.getElementById('free-'+id); const answer=el?el.value.trim():'';
+ if(answer.length<20){ui.msg={cls:'err',text:'판단 근거를 포함해 20자 이상으로 작성해 주세요.'};render();return;}
+ saveFreeAnswer(id,answer); const g=evaluateFree(id,answer);
+ state.freeGrades=state.freeGrades||{};state.freeGrades[id]=g; save();
+ if(g.pass){
+  if(id.startsWith('B')){state.board[id]=true;state.solved[id]=true;}
+  else {state.solved[id]=true;const b=pickBeat();if(b&&b.doneFlag)setFlag(b.doneFlag);}
+  ui.msg={cls:'ok',text:'핵심 논리 요소를 확인했습니다. 작성한 답변은 기록에 저장됩니다.'};save();
+ }else{ui.msg={cls:'',text:'아직 핵심 근거가 충분하지 않습니다. 표시된 항목을 확인하고 답변을 보완해 보세요. 정답 문장을 그대로 쓸 필요는 없습니다.'};}
+ render();
+}
+function freeAnswerPanel(id,title,question,intro,done){
+ const answer=(state.freeAnswers&&state.freeAnswers[id])||''; const grade=(state.freeGrades&&state.freeGrades[id])||null; const rubric=FREE_RUBRICS[id]||[];
+ const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정본과 메모의 내용을 대조했는가','수정 사실만으로 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 제기한 내부 문제를 파악했는가','외부 제출 및 서윤재와의 접점을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','양춘봉의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
+ const checks=labels[id]||[];
+ return '<div class="kicker">WRITTEN DEDUCTION / '+id+'</div><h2>'+title+'</h2>'+(intro?'<div class="panel">'+linesHTML(intro)+'</div>':'')+
+ '<div class="case-file"><div class="meta">QUESTION</div><h3>'+question+'</h3><p>관련 자료는 아래 증거 수첩에서 다시 열람할 수 있습니다. 본인의 판단을 문장으로 설명하세요.</p></div>'+
+ '<textarea class="answer-area" id="free-'+id+'" placeholder="예: 기록을 시간 순서대로 보면 ... 따라서 ... 다만 ..." oninput="saveFreeAnswer(\''+id+'\',this.value)">'+escapeHTML(answer)+'</textarea>'+
+ '<div class="scoreline">'+(grade?'현재 검토 결과 · '+grade.score+' / '+grade.total+' 핵심 요소':'답변은 자동 저장됩니다 · 핵심 요소를 기준으로 자체 검토')+'</div>'+
+ '<div class="rubric">'+checks.map((l,i)=>'<div class="rubric-item '+(grade&&grade.hits[i]?'hit':'')+'">'+l+'</div>').join('')+'</div>'+
+ '<button class="btn primary wide" onclick="submitFreeDeduction(\''+id+'\')">답변 제출 · 논리 검토</button>'+
+ (done?'<div class="notice ok">이 추리는 완료했습니다. 답변을 수정해 다시 제출할 수 있습니다.</div>':'')+
+ '<p class="faint small">자동 검토는 답변에 포함된 핵심 개념을 확인하는 보조 기능입니다. 표현이 달라도 논리가 맞다면 스스로 근거를 점검할 수 있도록 기준을 공개합니다.</p>';
+}
+function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function deduceHTML(beat){return freeAnswerPanel(beat.id,beat.title,beat.question,beat.intro,!!state.solved[beat.id])+msgHTML()+footerHTML(beat);}
+function boardHTML(beat){
+ const topics=beat.topics; const done=topics.filter(t=>state.board[t.id]).length;
+ const list=topics.map((t,i)=>'<div class="case-file"><div class="meta">FINAL QUESTION / '+String(i+1).padStart(2,'0')+'</div><h3>'+t.title+'</h3><p>'+t.question+'</p><div class="scoreline">'+(state.board[t.id]?'완료':'미작성 / 검토 필요')+'</div><button class="btn '+(state.board[t.id]?'':'primary')+' wide" onclick="openFinalAnswer(\''+t.id+'\')">'+(state.board[t.id]?'답변 다시 보기 / 수정':'직접 추리 작성')+'</button></div>').join('');
+ const current=ui.boardOpen?topics.find(t=>t.id===ui.boardOpen):null;
+ const panel=current?freeAnswerPanel(current.id,current.title,current.question,[],!!state.board[current.id]):'';
+ return '<div class="kicker">FINAL CASE REPORT</div><h2>'+beat.where+'</h2><p class="dim small">네 가지 질문에 자신의 판단을 직접 작성하세요. 증거를 선택하거나 정답 보기를 고르는 방식은 없습니다.</p><div class="meter"><i style="width:'+Math.round(done/topics.length*100)+'%"></i></div><p class="faint small">최종 추리 '+done+' / '+topics.length+'</p>'+list+(current?'<div class="panel">'+panel+'<button class="btn ghost wide" onclick="ui.boardOpen=null;render()">목록으로 돌아가기</button></div>':'')+msgHTML()+footerHTML(beat);
+}
+function openFinalAnswer(id){ui.boardOpen=id;ui.msg=null;render();}
+
+/* init */
+render();
+if (typeof globalThis !== "undefined") {
+  globalThis.BR = {
+    get state() { return state; }, gate: gate, pickBeat: pickBeat, boardSolved: boardSolved,
+    setSel: setSel, personDone: personDone,
+    STORY: STORY, EV: EV, NOTE: NOTE, PEOPLE: PEOPLE, ENDINGS: ENDINGS, CHAPTERS: CHAPTERS
+  };
+}
+
+</script>
 </body>
 </html>
