@@ -2239,13 +2239,13 @@ const ROOM_EVENTS={
     const dc = (hc ? 11 : 10) + Math.floor(Math.max(0, d-6)/12);
     const hp1 = hc ? 14 : 10, hp2 = hc ? 12 : 8, gold = hc ? 35 : 25;
     return [
-      {label:'숨을 참고 압박을 버틴다', check:{stat:'str',dc:dc},
+      {label:'숨을 참고 압박을 버틴다', check:{stat:'str',dc:dc}, next:'room', clearEnc:true,
         win:{text:'벽이 눌러오는 무게를 어깨와 팔로 받아 낸다. 돌이 물러나고, 몸속에 힘이 한 겹 남는다.', fx:{str:1}},
         lose:{text:'압박에 무릎이 꺾인다. 갈비뼈가 울리고, 숨이 끊긴다.', fx:{hp:-hp1}, debuff:{k:'bleed',p:0.4}}},
-      {label:'몸을 낮춰 틈으로 빠져나간다', check:{stat:'agi',dc:dc},
+      {label:'몸을 낮춰 틈으로 빠져나간다', check:{stat:'agi',dc:dc}, next:'room', clearEnc:true,
         win:{text:'벽이 닫히기 전에 몸을 접어 틈을 빠져나간다. 발끝이 가벼워진다.', fx:{agi:1}},
         lose:{text:'틈이 생각보다 좁았다. 어깨가 돌에 쓸리고 나서야 빠져나온다.', fx:{hp:-hp2}}},
-      {label:'가방의 금화를 바쳐 길을 연다', need:{gold:gold}, gold:-gold,
+      {label:'가방의 금화를 바쳐 길을 연다', need:{gold:gold}, gold:-gold, next:'room', clearEnc:true,
         result:'돌 틈에 금화를 밀어 넣자 굴이 잠깐 숨을 멈춘다. 길이 열렸다. 공기는 여전히 무겁다.'}
     ];
   }}
@@ -2282,8 +2282,8 @@ function crisisChance(d){
 function routeOf(){ return ROUTE_EVENTS[S.flags.originRoute] ? S.flags.originRoute : null; }
 function rollRoomEvent(roomId){
   const r=roomOf(roomId); if(!r || roomId==='merchant') return null;
-  /* 위기 이벤트: 방 종류와 무관하게 터질 수 있고, 같은 이벤트가 연달아 나오지는 않는다 */
-  if(S.flags.lastRoomEvent !== 'abyss_pressure' && Math.random() < crisisChance(S.depth||1)) return {id:'abyss_pressure'};
+  /* 위기 이벤트: 비전투 방에서만 방을 막고 먼저 등장 (전투방은 이미 불안정한 전장 존재) */
+  if(!r.fight && S.flags.lastRoomEvent !== 'abyss_pressure' && Math.random() < crisisChance(S.depth||1)) return {id:'abyss_pressure'};
   if(Math.random()>=EVENT_RATE) return null;
   const byType={combat:['traveler','echo'],treasure:['merchant','cache','traveler'],spring:['springwhisper','traveler'],riddle:['echo','traveler','cache']};
   let ids=(byType[r.type]||['traveler','echo']).slice();
@@ -3269,6 +3269,11 @@ function activeNode(){
       }) : [];
       const eventText = event ? ['【'+event.title+'】 '+(typeof event.text === 'function' ? event.text() : event.text)] : [];
       const baseText = typeof r.text === 'function' ? r.text() : (r.text||[]);
+      if(S.enc && S.enc.id === 'abyss_pressure' && event && !f){
+        return { act:'위기 · 심연의 압박', title:event.title, art:r.art || 'maze',
+          text:[typeof event.text === 'function' ? event.text() : event.text],
+          choices:function(){ return eventChoices; }, fight:null, room:true };
+      }
       const actLabel = S.room === 'merchant' ? ('유령 상인 · 보유 '+(S.gold||0)+' 금화') : (TYPE[S.roomType] ? TYPE[S.roomType].n : '굴');
       return { act:actLabel, title:r.title,
         art:(r.type === 'combat' ? (r.art || 'battle') : r.art), text:baseText.concat(eventText),
@@ -3419,6 +3424,7 @@ function normalAct(c, node){
   Object.keys(S.flags).forEach(function(k){
     if(flagsBefore[k] === undefined && FLAG_TEXT[k] && FLAG_TEXT[k] !== true) logPush('events', { d:S.depth, n:FLAG_TEXT[k] });
   });
+  if(c.clearEnc) S.enc = null;
   if(S.hp <= 0) next = 'ending_ash';
   finishChoice({ text:text, next:next, roll:roll, gains:gained, before:before, pre:pre });
 }
