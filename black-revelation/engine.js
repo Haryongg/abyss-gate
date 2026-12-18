@@ -65,16 +65,16 @@ function personDone(beat, key) {
 function iso(s) { return String(s).replace(/[^A-Za-z0-9]/g, ""); }
 
 const FLAG_LABEL = {
-  talk_chunbong: "양춘봉과 대화", talk_harong: "조하룡과 대화", talk_jaehyeong: "이재형과 대화",
-  talk_jiun: "조지운과 대화", talk_heejae: "우희재와 대화",
-  ch1_harong_deny: "조하룡의 부인 진술 확보", ch1_harong_admit: "조하룡의 번복 진술 확보",
-  ch2_jiun: "조지운의 자백 확보", ch3_chunbong: "양춘봉의 퇴근 진술 확보",
-  ch3_backdoor: "후면 출입구 추궁", ch3_jae: "이재형의 수사 진술 확보",
-  ch3_jae_deflect: "이재형의 회피 진술", ch3_jaehyeong: "이재형의 번복 진술 확보",
-  ch4_chunbong: "양춘봉의 자백", ch4_harong: "조하룡의 자백", ch4_jaehyeong: "이재형의 자백",
-  ch4_jiun: "조지운의 원본 제출", ch4_heejae: "우희재의 자백", ch4_yeongu: "조영우의 자백",
-  fin_chunbong: "양춘봉 최종 진술", fin_harong: "조하룡 최종 진술", fin_jaehyeong: "이재형 최종 진술",
-  fin_jiun: "조지운 최종 진술", fin_heejae: "우희재 최종 진술", fin_yeongu: "조영우 최종 진술"
+  talk_taeseok: "강태석과 대화", talk_dohyeon: "백도현과 대화", talk_jaehyeok: "한재혁과 대화",
+  talk_jihun: "오지훈과 대화", talk_suyeon: "임수연과 대화",
+  ch1_dohyeon_deny: "백도현의 부인 진술 확보", ch1_dohyeon_admit: "백도현의 번복 진술 확보",
+  ch2_jihun: "오지훈의 자백 확보", ch3_taeseok: "강태석의 퇴근 진술 확보",
+  ch3_backdoor: "후면 출입구 추궁", ch3_jaehyeok_qa: "한재혁의 수사 진술 확보",
+  ch3_jaehyeok_deflect: "한재혁의 회피 진술", ch3_jaehyeok: "한재혁의 번복 진술 확보",
+  ch4_taeseok: "강태석의 자백", ch4_dohyeon: "백도현의 자백", ch4_jaehyeok: "한재혁의 자백",
+  ch4_jihun: "오지훈의 원본 제출", ch4_suyeon: "임수연의 자백", ch4_yeongjin: "박영진의 자백",
+  fin_taeseok: "강태석 최종 진술", fin_dohyeon: "백도현 최종 진술", fin_jaehyeok: "한재혁 최종 진술",
+  fin_jihun: "오지훈 최종 진술", fin_suyeon: "임수연 최종 진술", fin_yeongjin: "박영진 최종 진술"
 };
 function gate(beat) {
   const items = [];
@@ -214,7 +214,7 @@ function chooseOption(idx) {
   state.picks[beatKey()] = idx;
   if (beat.noteOnChoose) {
     addNote(beat.noteOnChoose);
-    if (NOTE[beat.noteOnChoose] && o.a) NOTE[beat.noteOnChoose].body = o.a.map(l => (l.s === "yeongu" ? "나: " : "") + l.t);
+    if (NOTE[beat.noteOnChoose] && o.a) NOTE[beat.noteOnChoose].body = o.a.map(l => (l.s === "yeongjin" ? "나: " : "") + l.t);
   }
   ui.msg = null;
   save(); render();
@@ -376,7 +376,7 @@ function linesHTML(lines) {
     if (l.s === "sys") return '<div class="line sys"><div class="say">' + l.t + '</div></div>';
     const p = PEOPLE[l.s];
     const nm = p ? p.name : l.s;
-    const cls = l.s === "yeongu" ? "me" : "them";
+    const cls = l.s === "yeongjin" ? "me" : "them";
     return '<div class="line ' + cls + '"><span class="who">' + nm + '</span><div class="say">' + l.t + '</div></div>';
   }).join("");
 }
@@ -658,7 +658,7 @@ function peopleHTML() {
   const list = PEOPLE_ORDER.map(k => {
     const p = PEOPLE[k];
     const revealed = p.reveal.filter(r => (r.at <= state.ch) || (r.flag && flag(r.flag)));
-    const tag = k === "yeongu" ? "나" : (k === "yunjae" ? "실종" : (k === "mina" ? "참고인" : "증인"));
+    const tag = k === "yeongjin" ? "나" : (k === "yunjae" ? "실종" : (k === "mina" ? "참고인" : "증인"));
     return '<button class="person" onclick="sheet(\'person\',\'' + k + '\')">' +
       '<span class="av">' + p.name.slice(-2, -1) + '</span>' +
       '<span><span class="nm">' + p.name + (p.age ? ' <span class="faint small">' + p.age + '세</span>' : '') + '</span>' +

@@ -181,7 +181,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,11,14,.94);
   backdrop-filter:blur(12px);border-top:1px solid var(--line);
   padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
-.tabs .in{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabs .in{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .tabs button{background:transparent;border:0;border-radius:10px;padding:7px 2px;color:var(--faint);
   font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;letter-spacing:.02em}
 .tabs button .g{font-size:15px;line-height:1;color:inherit}
@@ -284,6 +284,50 @@ h1,h2,h3,.endtitle{font-family:var(--serif)!important;letter-spacing:.035em!impo
 .scoreline{font:11px monospace;letter-spacing:.1em;color:#c5a16a;margin:10px 0}
 .ev.opened{border-color:#92774f!important}
 @media(max-width:520px){.scene-art{min-height:178px}.scene-art .door{width:29%;right:8%}.scene-art .silhouette{left:48%;width:18%}.case-file{padding:12px}}
+
+/* ── 인물 초상화 · 표정 ───────────────────────── */
+.portrait-stage{position:relative;margin:10px 0 14px;border:1px solid #3b444b;background:#080b0f;overflow:hidden;aspect-ratio:16/9;max-height:320px;isolation:isolate}
+.portrait-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.02);filter:saturate(.9) contrast(1.05)}
+.portrait-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,13,.08) 0%,rgba(7,9,13,0) 38%,rgba(7,9,13,.86) 100%),radial-gradient(120% 85% at 50% 32%,transparent 45%,rgba(0,0,0,.58) 100%)}
+.portrait-cap{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;z-index:3}
+.portrait-cap .pn{font-family:var(--serif);font-size:19px;letter-spacing:.05em;color:#ece4d4;text-shadow:0 2px 10px #000}
+.portrait-cap .ps{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#c6a36a;border:1px solid #8e7048;padding:2px 7px;border-radius:3px;background:rgba(9,11,14,.6);white-space:nowrap}
+.portrait-cap .ps.hot{color:#f2b7ac;border-color:#a8453f;background:rgba(68,18,15,.72);box-shadow:0 0 12px rgba(168,69,63,.35)}
+.portrait-stage.shaken{border-color:#8a4a3f;box-shadow:0 0 0 1px rgba(168,69,63,.28),0 14px 32px #000a}
+.portrait-stage.shaken .portrait-shade{background:linear-gradient(180deg,rgba(46,12,10,.22) 0%,rgba(7,9,13,0) 35%,rgba(7,9,13,.88) 100%),radial-gradient(120% 85% at 50% 32%,transparent 36%,rgba(24,5,4,.76) 100%)}
+.portrait-stage.shaken .portrait-img{filter:contrast(1.16) saturate(.8) brightness(.93);animation:portraitShake 3.2s ease-in-out infinite}
+@keyframes portraitShake{0%,100%{transform:translate3d(0,0,0) scale(1.035)}8%{transform:translate3d(-1.4px,.3px,0) scale(1.035)}16%{transform:translate3d(1.2px,-.3px,0) scale(1.035)}24%{transform:translate3d(-.9px,.2px,0) scale(1.035)}32%{transform:translate3d(.8px,.2px,0) scale(1.035)}40%{transform:translate3d(-.4px,0,0) scale(1.035)}48%{transform:translate3d(0,0,0) scale(1.035)}}
+.person .av.av-img{padding:0;overflow:hidden}
+.person .av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+
+/* ── 반박 컷인 · 오답 연출 ─────────────────────── */
+.fx{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.fx-hit .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff8e6 0%,#f3e3bd 40%,rgba(243,227,189,0) 78%);opacity:0;animation:fxFlash .55s ease-out forwards}
+.fx-hit .banner{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%) skewY(-2deg);padding:16px 12px 14px;text-align:center;background:linear-gradient(90deg,rgba(9,11,14,0) 0%,rgba(9,11,14,.94) 14%,rgba(9,11,14,.94) 86%,rgba(9,11,14,0) 100%);border-top:1px solid #c6a36a;border-bottom:1px solid #c6a36a;box-shadow:0 -18px 50px rgba(0,0,0,.5),0 18px 50px rgba(0,0,0,.5);opacity:0;animation:fxBanner 1.65s cubic-bezier(.2,.72,.2,1) forwards}
+.fx-hit .b-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.34em;color:#c6a36a;margin-bottom:4px}
+.fx-hit .b-title{font-family:var(--serif);font-weight:600;font-size:clamp(27px,7.4vw,42px);line-height:1.2;letter-spacing:.12em;color:#f5ecda;text-shadow:0 0 22px rgba(198,163,106,.55),0 3px 10px #000}
+.fx-hit .b-sub{font-size:12px;letter-spacing:.04em;color:#c7bead;margin-top:5px;padding:0 10px}
+@keyframes fxFlash{0%{opacity:.9}100%{opacity:0}}
+@keyframes fxBanner{0%{opacity:0;transform:translateY(-50%) translateX(-9%) skewY(-2deg) scaleX(.94)}10%{opacity:1;transform:translateY(-50%) translateX(0) skewY(-2deg) scaleX(1)}76%{opacity:1;transform:translateY(-50%) translateX(0) skewY(-2deg) scaleX(1)}100%{opacity:0;transform:translateY(-50%) translateX(5%) skewY(-2deg) scaleX(1.03)}}
+.fx-miss .edge{position:absolute;inset:0;box-shadow:inset 0 0 0 3px rgba(168,69,63,.9),inset 0 0 110px rgba(120,24,20,.62);background:radial-gradient(circle at 50% 50%,rgba(120,24,20,0) 55%,rgba(120,24,20,.28) 100%);animation:fxMiss .58s ease-out forwards}
+@keyframes fxMiss{0%{opacity:1}18%{opacity:1}100%{opacity:0}}
+#app.fx-shake{animation:fxShake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes fxShake{0%,100%{transform:translate3d(0,0,0)}12%{transform:translate3d(-6px,1px,0)}24%{transform:translate3d(5px,1px,0)}36%{transform:translate3d(-4px,1px,0)}48%{transform:translate3d(4px,0,0)}60%{transform:translate3d(-2px,0,0)}72%{transform:translate3d(2px,0,0)}86%{transform:translate3d(-1px,0,0)}}
+
+/* ── 사건 타임라인 보드 ───────────────────────── */
+.tl-phase{margin:16px 0 4px}
+.tl-phasehead{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--amber);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
+.tl-item{display:grid;grid-template-columns:86px 16px minmax(0,1fr);gap:0 8px;padding-top:8px}
+.tl-time{font-family:var(--mono);font-size:10.5px;line-height:1.5;color:#d8c39a;text-align:right;padding-top:10px;letter-spacing:.01em;word-break:keep-all}
+.tl-rail{position:relative;display:flex;justify-content:center}
+.tl-rail:before{content:"";position:absolute;top:0;bottom:-10px;width:1px;background:var(--line2)}
+.tl-item:first-child .tl-rail:before{top:14px}
+.tl-rail i{position:relative;z-index:1;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-top:14px;box-shadow:0 0 0 3px rgba(198,163,106,.16)}
+.tl-card{background:linear-gradient(145deg,#171d24,#0e1217);border:1px solid #343d46;border-radius:4px;padding:10px 12px;box-shadow:0 8px 20px #0005}
+.tl-title{font-size:13.5px;color:#efe8da;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.45}
+.tl-src{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:#c6a36a;border:1px solid #8e7048;border-radius:3px;padding:1px 5px;background:rgba(9,11,14,.55);line-height:1.3;cursor:pointer}
+.tl-text{font-size:12.5px;color:#b9c0c6;line-height:1.68;margin-top:4px}
+@media(max-width:420px){.tl-item{grid-template-columns:64px 14px minmax(0,1fr);gap:0 6px}.tl-time{font-size:9.5px}}
 </style>
 
 </head>
@@ -411,7 +455,7 @@ const EV = {
       ],
       note: "해제 요청은 남아 있지 않다. 22:47에 안에서 손잡이를 돌린 흔적은 있지만, 잠금이 밖에 걸려 있어 문은 열리지 않았다.",
       stamp: "보존본 · 열람 제한",
-      sig: "기록 담당 서윤재 / 관리 책임 양춘봉"
+      sig: "기록 담당 서윤재 / 관리 책임 강태석"
     }
   },
   E02: {
@@ -447,26 +491,26 @@ const EV = {
       rows: [
         "촬영 장소: L-02 지하 기록실 정문 앞",
         "촬영 시각: 2014.11.21 20:52 (추정)",
-        "인원: 6명 · 양춘봉 · 조하룡 · 이재형 · 조지운 · 우희재 · 조영우",
+        "인원: 6명 · 강태석 · 백도현 · 한재혁 · 오지훈 · 임수연 · 박영진",
         "구도 오른쪽 끝: 인물의 그림자가 하나 더 겹쳐 있다",
         "뒷면 필체: 서윤재의 필체와 일치 (E07 대조)"
       ],
       note: "찍힌 여섯은 서로 다른 자리에서 ‘그날 처음 봤다’고 말했다. 이 사진은 그 말을 반쯤 지운다.",
       stamp: "현장 유품",
-      sig: "회수 · 조영우"
+      sig: "회수 · 박영진"
     }
   },
   E04: {
-    no: "E04", name: "내부 결재 문서", where: "CHAPTER 1 · 조지운의 문서철", ch: 1,
-    tags: ["문서", "조하룡"],
-    summary: "조하룡의 결재 서명과 서윤재의 이름이 나란히 적힌 운영 문서. 사건 일주일 전에 만들어진 문서다.",
-    link: "조하룡이 ‘처음 듣는 이름’이라고 한 말과 정면으로 부딪힌다.",
+    no: "E04", name: "내부 결재 문서", where: "CHAPTER 1 · 오지훈의 문서철", ch: 1,
+    tags: ["문서", "백도현"],
+    summary: "백도현의 결재 서명과 서윤재의 이름이 나란히 적힌 운영 문서. 사건 일주일 전에 만들어진 문서다.",
+    link: "백도현이 ‘처음 듣는 이름’이라고 한 말과 정면으로 부딪힌다.",
     doc: {
       head: ["새벽의 증언회 · 운영국", "문서번호 새벽-운영-2014-117"],
       title: "자료 열람 범위 조정의 건",
       rows: [
         "기안: 서윤재 (기록 담당)",
-        "결재: <b>조하룡</b> (운영 담당) · 2014.11.14 승인",
+        "결재: <b>백도현</b> (운영 담당) · 2014.11.14 승인",
         "내용: 기록 담당의 L-02 구역 열람 권한을 상시로 확대한다.",
         "사유: 내부 감사 대응 및 자료 정리",
         "비고: 열람 결과는 운영국에 구두 보고한다."
@@ -493,7 +537,7 @@ const EV = {
       ],
       note: "이 명부는 사건 뒤로 두 번 펼쳐졌다. 두 번째 열람 기록에는 서윤재의 이름이 없다.",
       stamp: "사본 · 대조 필요",
-      sig: "보관 조지운"
+      sig: "보관 오지훈"
     }
   },
   E06: {
@@ -502,7 +546,7 @@ const EV = {
     summary: "이민아가 남긴 ‘제가 사라지면, 기록을 먼저 확인해 주세요’라는 문장. 날짜가 덧쓰여 있다.",
     link: "E12의 원본과 맞대면, 지워진 문단이 그대로 드러난다.",
     doc: {
-      head: ["상담 기록", "대상 이민아 · 상담자 우희재"],
+      head: ["상담 기록", "대상 이민아 · 상담자 임수연"],
       title: "2014.11.19 상담 (수정본)",
       quote: "“제가 사라지면, 기록을 먼저 확인해 주세요.”",
       rows: [
@@ -514,7 +558,7 @@ const EV = {
       ],
       note: "여백에 두 번 더 찾아왔다는 메모가 있다. 그중 두 번째 방문은 출입 기록 어디에도 없다.",
       stamp: "수정본 · 원본 대조 필요",
-      sig: "상담 담당 우희재"
+      sig: "상담 담당 임수연"
     }
   },
   E07: {
@@ -539,7 +583,7 @@ const EV = {
   E08: {
     no: "E08", name: "시설 도면", where: "CHAPTER 3 · 통제실 벽면", ch: 3,
     tags: ["도면", "구조"],
-    summary: "L-02 구역에는 후면 출입구가 하나 더 있다. 양춘봉의 설명과 다른 구조.",
+    summary: "L-02 구역에는 후면 출입구가 하나 더 있다. 강태석의 설명과 다른 구조.",
     link: "E09의 23:02 개방 기록과 맞물린다. 문은 하나가 아니었다.",
     doc: {
       head: ["L-02 지하 구역 도면", "개정 2013.07"],
@@ -551,7 +595,7 @@ const EV = {
         "비고: 후면 출입구는 정문 잠금과 별개로 작동한다.",
         "손글씨 추가: ‘비상구 봉인’ (2014.11.18, K-03)"
       ],
-      note: "양춘봉은 ‘들어가는 문은 하나뿐’이라고 했다. 이 도면은 그 말을 반박한다.",
+      note: "강태석은 ‘들어가는 문은 하나뿐’이라고 했다. 이 도면은 그 말을 반박한다.",
       stamp: "도면 · 개정본",
       sig: "시설관리 K-03"
     }
@@ -560,7 +604,7 @@ const EV = {
     no: "E09", name: "수동 조작 기록", where: "CHAPTER 3 · 통제실 조작 패널", ch: 3,
     tags: ["기록", "조작"],
     summary: "22:03 잠금, 22:38 기록 장치 수동 정지, 23:02 후면 출입구 개방. 셋 다 K-03 권한이다.",
-    link: "양춘봉의 퇴근 진술과 어긋난다. 다만 이 기록만으로 그를 조작자로 못 박을 수는 없다.",
+    link: "강태석의 퇴근 진술과 어긋난다. 다만 이 기록만으로 그를 조작자로 못 박을 수는 없다.",
     doc: {
       head: ["수동 조작 로그", "통제 패널 · L-02"],
       title: "기록 장치 조작 이력",
@@ -593,33 +637,33 @@ const EV = {
       ],
       note: "누구인지 특정할 수 없다. 서윤재일 수는 있어도, 그걸 확정할 근거는 없다.",
       stamp: "복원 성공 · 42%",
-      sig: "복원 조영우"
+      sig: "복원 박영진"
     }
   },
   E11: {
-    no: "E11", name: "수사 기록", where: "CHAPTER 3~4 · 조지운 보관 원본", ch: 3,
-    tags: ["수사", "이재형"],
+    no: "E11", name: "수사 기록", where: "CHAPTER 3~4 · 오지훈 보관 원본", ch: 3,
+    tags: ["수사", "한재혁"],
     summary: "실종 접수 기록. ‘자발적 이탈 가능성’ 판단. 참고인 진술 4건 중 1건만 반영.",
-    link: "사본에는 없는 항목이 원본에는 있다. 이재형의 판단이 흔들린다.",
+    link: "사본에는 없는 항목이 원본에는 있다. 한재혁의 판단이 흔들린다.",
     doc: {
       head: ["실종 사건 수사 기록", "2014-11-24 접수"],
       title: "초기 수사 개요 (사본)",
       rows: [
-        "접수: 2014.11.24 09:00 · 담당 이재형",
+        "접수: 2014.11.24 09:00 · 담당 한재혁",
         "판단: 자발적 이탈 가능성 높음 · 가족 연락 두절",
-        "참고인 진술 4건 · 기록 반영 <b>1건</b> (우희재)",
+        "참고인 진술 4건 · 기록 반영 <b>1건</b> (임수연)",
         "누락: 이민아 관련 진술 · 시설 관계자 2인",
         "원본 철에는 ‘출입문 통제 관련 진술’ 항목이 존재한다."
       ],
-      note: "사본과 원본의 항목 수가 다르다. 원본은 조지운이 따로 빼 두었다.",
+      note: "사본과 원본의 항목 수가 다르다. 원본은 오지훈이 따로 빼 두었다.",
       stamp: "원본 대조",
-      sig: "조지운 보관"
+      sig: "오지훈 보관"
     }
   },
   E12: {
-    no: "E12", name: "상담 기록 원본", where: "CHAPTER 4 · 조지운이 보관한 상자", ch: 4,
+    no: "E12", name: "상담 기록 원본", where: "CHAPTER 4 · 오지훈이 보관한 상자", ch: 4,
     tags: ["상담", "원본"],
-    summary: "수정 전 원본. 우희재가 이민아의 요청을 알고도 보고하지 않았다는 기록이 남아 있다.",
+    summary: "수정 전 원본. 임수연이 이민아의 요청을 알고도 보고하지 않았다는 기록이 남아 있다.",
     link: "E06과 나란히 놓으면, 지워진 문단이 그대로 드러난다.",
     doc: {
       head: ["상담 기록 · 원본", "대상 이민아"],
@@ -629,18 +673,18 @@ const EV = {
         "요청 사항: 상담 기록과 운영 자료를 외부 기관에 제출하고 싶다.",
         "상담자 의견: <b>외부 기관 신고가 필요하다.</b>",
         "조치: 운영진 보고 <b>보류</b> · 상담자 판단",
-        "서명: 우희재 · 2014.11.19",
+        "서명: 임수연 · 2014.11.19",
         "여백: ‘이민아 씨에게 다시 연락할 것’ (체크되지 않음)"
       ],
       note: "수정본(E06)에서는 이 문단이 사라졌고, 날짜도 사건 뒤로 옮겨졌다.",
-      stamp: "원본 · 보관자 조지운",
-      sig: "상담 담당 우희재"
+      stamp: "원본 · 보관자 오지훈",
+      sig: "상담 담당 임수연"
     }
   },
   E13: {
-    no: "E13", name: "복사된 내부 자료", where: "CHAPTER 4~5 · 조영우가 보관한 사본", ch: 4,
-    tags: ["사본", "조영우"],
-    summary: "12년 전 조영우가 서윤재에게 직접 받은 자료. 표지에 서윤재의 지시가 적혀 있다.",
+    no: "E13", name: "복사된 내부 자료", where: "CHAPTER 4~5 · 박영진이 보관한 사본", ch: 4,
+    tags: ["사본", "박영진"],
+    summary: "12년 전 박영진이 서윤재에게 직접 받은 자료. 표지에 서윤재의 지시가 적혀 있다.",
     link: "내가 받은 자료. 그리고 한 번도 쓰지 않은 내용.",
     doc: {
       head: ["내부 자료 사본", "3부 중 3부 · 외부 전달본"],
@@ -650,11 +694,11 @@ const EV = {
         "내부 회의록 사본 4장 · 자료 유출 의심 보고 (2014.11.20)",
         "출입 기록 사본 2장 · L-02, 사건 당일",
         "메모 1장 · ‘22:31, 안에 사람이 있었다. 아무도 묻지 않았다.’",
-        "봉투 겉면: 취재 작가 조영우"
+        "봉투 겉면: 취재 작가 박영진"
       ],
       note: "이 사본에는 상담 기록이 없다. 서윤재는 그건 다른 곳에 넣었다.",
       stamp: "사본 · 미보도",
-      sig: "전달 서윤재 → 조영우"
+      sig: "전달 서윤재 → 박영진"
     }
   },
   E14: {
@@ -694,7 +738,7 @@ const EV = {
       ],
       note: "사건 다음 날 이후의 전송은 예약 전송일 수 있다. 살아 있었다는 증거는 아니다. 그렇다고 죽었다는 증거도 아니다.",
       stamp: "부분 열람",
-      sig: "기기 회수 · 조영우"
+      sig: "기기 회수 · 박영진"
     }
   },
   E16: {
@@ -703,14 +747,14 @@ const EV = {
     summary: "서윤재가 남긴 것으로 보이는 지시문. 여섯 명을 모은 이유가 적혀 있다.",
     link: "쓴 날과 도착한 날이 12년 벌어져 있다. 그 사이에 누가 있었는지는 아직 모른다.",
     doc: {
-      head: ["봉인 문서", "열람자 · 조영우"],
+      head: ["봉인 문서", "열람자 · 박영진"],
       title: "지시문",
       quote: "“사라진 사람을 찾는 것보다, 사라지게 만든 이유를 찾는 것이 먼저다.”",
       rows: [
         "이 문서를 읽고 있다면, 나는 이 자리에 없을 것이다.",
         "여섯 명을 모은 것은 나를 찾기 위해서가 아니다. 그들이 무엇을 외면했는지 확인하기 위해서다.",
         "기록은 한 번도 사라지지 않았다. 다만 아무도 읽지 않았을 뿐이다.",
-        "받는 이: 양춘봉 · 조하룡 · 이재형 · 조지운 · 우희재 · 조영우 · 그리고 한 사람.",
+        "받는 이: 강태석 · 백도현 · 한재혁 · 오지훈 · 임수연 · 박영진 · 그리고 한 사람.",
         "작성 2014.11.20 / 전달 기록 2026.12.16 · 시점이 맞지 않는다."
       ],
       note: "쓴 사람은 서윤재로 보인다. 그가 지금 살아 있는지는 이 종이로 알 수 없다.",
@@ -723,45 +767,45 @@ const EV_ORDER = ["E01","E02","E03","E04","E05","E06","E07","E08","E09","E10","E
 
 /* ── 진술·기록 노트 ─────────────────────────────────────── */
 const NOTE = {
-  T01: { no:"T01", name:"양춘봉의 퇴근 진술", where:"CHAPTER 3 · 통제실", who:"양춘봉",
+  T01: { no:"T01", name:"강태석의 퇴근 진술", where:"CHAPTER 3 · 통제실", who:"강태석",
     summary:"“나는 밤 열 시 전에 나왔다. 그 뒤로는 이 건물에 없었다.”",
     body:["“나는 밤 열 시 전에 나왔다. 그 뒤로는 이 건물에 없었다.”","문을 잠갔다는 이야기에는 답하지 않았다."] },
-  T02: { no:"T02", name:"양춘봉의 작업일지", where:"CHAPTER 3 · 통제실 책상", who:"양춘봉",
+  T02: { no:"T02", name:"강태석의 작업일지", where:"CHAPTER 3 · 통제실 책상", who:"강태석",
     summary:"21:50 순찰 완료, 22:00 퇴근 기재. 서명 K-03.",
     body:["2014.11.21","21:50 L-02 순찰 완료. 이상 없음.","22:00 퇴근. 야간 근무자 없음.","서명 K-03"] },
-  T03: { no:"T03", name:"조하룡의 부인", where:"CHAPTER 1 · 회의실", who:"조하룡",
+  T03: { no:"T03", name:"백도현의 부인", where:"CHAPTER 1 · 회의실", who:"백도현",
     summary:"“서윤재라는 이름은 처음 듣습니다.”",
     body:["“서윤재라는 이름은 처음 듣습니다.”","“저는 조직의 운영을 도왔을 뿐입니다. 개별 회원과는 상담하지 않았어요.”"] },
-  T04: { no:"T04", name:"조하룡의 번복", where:"CHAPTER 1 · 회의실", who:"조하룡",
+  T04: { no:"T04", name:"백도현의 번복", where:"CHAPTER 1 · 회의실", who:"백도현",
     summary:"결재 문서 앞에서 “업무상 접촉은 있었습니다”로 진술을 바꿨다.",
     body:["“업무상 접촉은 있었습니다. 결재 문서 정도입니다.”","“하지만 그 사람이 왜 사라졌는지는 저도 모릅니다. 그건 제 업무가 아니었어요.”"] },
-  T05: { no:"T05", name:"이재형의 진술", where:"CHAPTER 3 · 통제실", who:"이재형",
+  T05: { no:"T05", name:"한재혁의 진술", where:"CHAPTER 3 · 통제실", who:"한재혁",
     summary:"“수사 기록에 출입 통제 문제는 없었습니다.”",
     body:["“수사 기록에 출입 통제 문제는 없었습니다.”","“자발적 이탈 가능성이 높다고 판단할 근거는 충분했어요.”"] },
-  T06: { no:"T06", name:"이재형의 번복", where:"CHAPTER 3 · 통제실", who:"이재형",
+  T06: { no:"T06", name:"한재혁의 번복", where:"CHAPTER 3 · 통제실", who:"한재혁",
     summary:"원본 앞에서 “항목이 누락된 건 맞습니다”라고 인정했다.",
     body:["“……항목이 누락된 건 맞습니다.”","“그때는 그 진술을 결정적인 것으로 보지 않았어. 그게 내 판단이었어.”"] },
-  T07: { no:"T07", name:"조지운의 자백", where:"CHAPTER 2 · 기록 보관실", who:"조지운",
+  T07: { no:"T07", name:"오지훈의 자백", where:"CHAPTER 2 · 기록 보관실", who:"오지훈",
     summary:"기록 일부를 수정했음을 인정. 서윤재의 이름을 지운 것은 자신이 아니라고 주장.",
     body:["“일부는…… 제가 고쳤습니다.”","“잉크와 날짜가 맞지 않는 건, 원본을 그대로 두면 운영진이 먼저 가져갈 거라고 생각했기 때문입니다.”","“서윤재 씨 이름을 지운 건 제가 아닙니다.”"] },
-  T08: { no:"T08", name:"우희재의 자백", where:"CHAPTER 4 · 심문", who:"우희재",
+  T08: { no:"T08", name:"임수연의 자백", where:"CHAPTER 4 · 심문", who:"임수연",
     summary:"이민아의 도움 요청을 알고 있었으나 공식 보고하지 않았다.",
     body:["“이민아 씨가 도움을 요청하고 있었다는 건…… 알고 있었어요.”","“그때는 그게 최선이라고 생각했어요. 제가 개입하면 사람들이 더 다칠 거라고……”","“그 말이 지금도 제 변명이라는 걸 압니다.”"] },
-  T09: { no:"T09", name:"조영우의 자백", where:"CHAPTER 4 · 심문", who:"조영우",
+  T09: { no:"T09", name:"박영진의 자백", where:"CHAPTER 4 · 심문", who:"박영진",
     summary:"서윤재에게 자료를 받았고, 보도하지 않았다.",
     body:["“자료를 받았습니다. 12년 전에, 이 사람에게 직접.”","“보도하지 않았어요. 출처를 확인할 수 없다는 이유였습니다.”","“그 이유가 절반만 진실이라는 것도 압니다.”"] },
-  T10: { no:"T10", name:"양춘봉의 자백", where:"CHAPTER 4 · 심문", who:"양춘봉",
+  T10: { no:"T10", name:"강태석의 자백", where:"CHAPTER 4 · 심문", who:"강태석",
     summary:"문을 열 수 있었지만 열지 않았다. 상부 지시를 기다렸다는 진술.",
     body:["“……열 수 있었어.”","“열라고 하는 사람은 없었어. 기다리라고만 했지.”","“내가 문을 열었어도 상황이 달라졌을 거라는 보장은 없잖아.”"] },
-  T11: { no:"T11", name:"조영우의 과거 선택", where:"CHAPTER 5 · 회상", who:"조영우",
+  T11: { no:"T11", name:"박영진의 과거 선택", where:"CHAPTER 5 · 회상", who:"박영진",
     summary:"자료를 받은 날, 나는 보도를 미뤘다. 그날 고른 말이 아직 남아 있다.",
     body:[] }
 };
 
 /* ── 인물 파일 ───────────────────────────────────────────── */
 const PEOPLE = {
-  chunbong: {
-    key:"chunbong", name:"양춘봉", age:54, job:"전직 시설관리 책임자", code:"K-03",
+  taeseok: {
+    key:"taeseok", name:"강태석", age:54, job:"전직 시설관리 책임자", code:"K-03",
     face:["무뚝뚝함","현실적","고집이 셈"],
     voice:"짧고 단정적이며 감정을 잘 드러내지 않음",
     surface:"시키는 일만 했던 평범한 시설관리자",
@@ -769,51 +813,51 @@ const PEOPLE = {
     reveal:[
       { at:0, t:"사건 당일 지하 기록실 출입문을 관리했다. ‘상부 지시를 기다렸다’고 말한다." },
       { at:3, t:"22시 이전에 퇴근했다고 진술했으나, 수동 조작 기록은 그 이후에도 남아 있다." },
-      { at:4, flag:"ch4_chunbong", t:"문을 열 수 있는 권한과 방법이 있었다. 열지 않았다." },
+      { at:4, flag:"ch4_taeseok", t:"문을 열 수 있는 권한과 방법이 있었다. 열지 않았다." },
       { at:6, t:"끝까지 ‘내가 직접 한 건 아니다’만 되풀이한다." }
     ]
   },
-  harong: {
-    key:"harong", name:"조하룡", age:47, job:"전직 종교단체 운영 담당자", code:"—",
+  dohyeon: {
+    key:"dohyeon", name:"백도현", age:47, job:"전직 종교단체 운영 담당자", code:"—",
     face:["능숙한 대화","통제 욕구","계산적"],
     voice:"차분하고 예의 바르지만 상대의 질문을 다른 방향으로 돌림",
     surface:"조직의 운영을 도왔을 뿐인 사람",
     quote:"“조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠.”",
     reveal:[
       { at:0, t:"단체의 운영을 담당했다. 개별 회원과는 상담하지 않았다고 주장한다." },
-      { at:1, flag:"ch1_harong_admit", t:"서윤재와 업무상 접촉이 있었다. 결재 문서로 확인됨." },
-      { at:4, flag:"ch4_harong", t:"내부 자료 유출 가능성을 사전에 보고받았다." },
+      { at:1, flag:"ch1_dohyeon_admit", t:"서윤재와 업무상 접촉이 있었다. 결재 문서로 확인됨." },
+      { at:4, flag:"ch4_dohyeon", t:"내부 자료 유출 가능성을 사전에 보고받았다." },
       { at:6, t:"‘나는 조직의 일부였을 뿐’이라는 말로 책임을 잘게 쪼갠다." }
     ]
   },
-  jaehyeong: {
-    key:"jaehyeong", name:"이재형", age:49, job:"전직 형사", code:"수사 담당",
+  jaehyeok: {
+    key:"jaehyeok", name:"한재혁", age:49, job:"전직 형사", code:"수사 담당",
     face:["논리적","의심이 많음","자존심이 강함"],
     voice:"질문을 되묻고 사실관계를 따짐",
     surface:"사건과 관계없는 전직 경찰",
     quote:"“당시 확보된 자료로는 그렇게 판단할 수밖에 없었어.”",
     reveal:[
       { at:0, t:"실종 사건 초기 수사에 관여했다는 사실을 먼저 밝히지 않았다." },
-      { at:3, flag:"ch3_jaehyeong", t:"수사 사본에서 출입 통제 관련 진술 항목이 누락된 것을 인정했다." },
+      { at:3, flag:"ch3_jaehyeok", t:"수사 사본에서 출입 통제 관련 진술 항목이 누락된 것을 인정했다." },
       { at:4, t:"실종자의 자발적 이탈 가능성을 높게 판단했고, 진술 검증이 부족했다." },
       { at:6, t:"문제는 실수가 아니라, 실수를 끝까지 인정하지 않는 태도다." }
     ]
   },
-  jiun: {
-    key:"jiun", name:"조지운", age:43, job:"전직 단체 기록 담당자", code:"기록",
+  jihun: {
+    key:"jihun", name:"오지훈", age:43, job:"전직 단체 기록 담당자", code:"기록",
     face:["내성적","불안함","기억력이 좋음"],
     voice:"말끝을 흐리고 확실하지 않은 표현을 자주 사용",
     surface:"단순히 문서를 정리했던 직원",
     quote:"“그걸 남겨두지 않았다면, 지금 아무것도 찾을 수 없었을 겁니다.”",
     reveal:[
-      { at:1, t:"과거 문서를 정리해 온 사람. 조영우를 보면 먼저 시선을 피한다." },
-      { at:2, flag:"ch2_jiun", t:"출입 기록과 내부 문서 일부를 수정했다. 다만 조하룡의 지시만은 아니었다." },
-      { at:4, flag:"ch4_jiun", t:"이민아에게 불리한 자료가 사라지지 않도록 원본 일부를 따로 보관했다." },
+      { at:1, t:"과거 문서를 정리해 온 사람. 박영진을 보면 먼저 시선을 피한다." },
+      { at:2, flag:"ch2_jihun", t:"출입 기록과 내부 문서 일부를 수정했다. 다만 백도현의 지시만은 아니었다." },
+      { at:4, flag:"ch4_jihun", t:"이민아에게 불리한 자료가 사라지지 않도록 원본 일부를 따로 보관했다." },
       { at:6, t:"숨기는 데 가담하고, 동시에 증거를 남겼다. 앞뒤가 안 맞는 사람이다." }
     ]
   },
-  heejae: {
-    key:"heejae", name:"우희재", age:40, job:"전직 상담 담당자", code:"상담",
+  suyeon: {
+    key:"suyeon", name:"임수연", age:40, job:"전직 상담 담당자", code:"상담",
     face:["차분함","관찰력","감정 통제"],
     voice:"상대의 감정을 먼저 인정한 뒤 본론을 피함",
     surface:"신도들의 상담을 담당했던 사람",
@@ -821,20 +865,20 @@ const PEOPLE = {
     reveal:[
       { at:0, t:"신도들의 상담을 담당했다. 대화를 중재하려 한다." },
       { at:2, t:"이민아의 상담 기록을 작성하고 관리했다. 날짜가 수정되어 있다." },
-      { at:4, flag:"ch4_heejae", t:"이민아가 외부에 도움을 요청하고 있었다는 사실을 알고 있었다." },
+      { at:4, flag:"ch4_suyeon", t:"이민아가 외부에 도움을 요청하고 있었다는 사실을 알고 있었다." },
       { at:6, t:"자기가 누군가를 지켰다고 믿는다. 그 마음 밑에 책임을 피하려는 마음도 있었다." }
     ]
   },
-  yeongu: {
-    key:"yeongu", name:"조영우", age:34, job:"프리랜서 취재 작가 · 주인공", code:"나",
+  yeongjin: {
+    key:"yeongjin", name:"박영진", age:34, job:"프리랜서 취재 작가 · 주인공", code:"나",
     face:["신중함","관찰력","책임 회피"],
     voice:"질문을 던지기보다 상대방이 말하도록 기다림",
     surface:"사건을 취재했던 외부인",
     quote:"“확인되지 않은 사실을 기사로 쓸 수는 없었어요.”",
     reveal:[
       { at:0, t:"12년 전 사건을 취재했다. 기사는 결정적인 내용을 제외하고 공개되었다." },
-      { at:1, t:"이재형이 그의 직업을 먼저 확인했다. 모두가 그를 알아보는 눈치다." },
-      { at:4, flag:"ch4_yeongu", t:"서윤재에게 직접 자료를 전달받았다. 보도하지 않았다." },
+      { at:1, t:"한재혁이 그의 직업을 먼저 확인했다. 모두가 그를 알아보는 눈치다." },
+      { at:4, flag:"ch4_yeongjin", t:"서윤재에게 직접 자료를 전달받았다. 보도하지 않았다." },
       { at:6, t:"자료가 틀릴까 봐가 아니라, 경력이 흔들릴까 봐 무서웠다." }
     ]
   },
@@ -865,7 +909,115 @@ const PEOPLE = {
     ]
   }
 };
-const PEOPLE_ORDER = ["chunbong","harong","jaehyeong","jiun","heejae","yeongu","yunjae","mina"];
+const PEOPLE_ORDER = ["taeseok","dohyeon","jaehyeok","jihun","suyeon","yeongjin","yunjae","mina"];
+/* ── 인물 초상화 (char-{id}-normal.png / char-{id}-shaken.png) ── */
+const CHAR_IMG = {
+  taeseok: { normal: "char-taeseok-normal.png", shaken: "char-taeseok-shaken.png" },
+  dohyeon: { normal: "char-dohyeon-normal.png", shaken: "char-dohyeon-shaken.png" },
+  jaehyeok: { normal: "char-jaehyeok-normal.png", shaken: "char-jaehyeok-shaken.png" },
+  jihun: { normal: "char-jihun-normal.png", shaken: "char-jihun-shaken.png" },
+  suyeon: { normal: "char-suyeon-normal.png", shaken: "char-suyeon-shaken.png" },
+  yeongjin: { normal: "char-yeongjin-normal.png", shaken: "char-yeongjin-shaken.png" }
+};
+
+/* ── 사건 타임라인 보드 ────────────────────────────────────
+   확보한 증거(E)·진술(T) 출처가 있는 항목만 시간순으로 드러난다. */
+const TIMELINE = [
+  { phase: "사건 전 · 2014년 11월", items: [
+    { time: "2014.11.14", title: "열람 권한 확대 결재", src: "E04",
+      text: "운영 담당 백도현의 결재로 서윤재(기록 담당)의 L-02 구역 열람 권한이 상시로 확대됐다. 사유는 내부 감사 대응 및 자료 정리." },
+    { time: "2014.11.14", title: "백도현의 부인", src: "T03",
+      text: "“서윤재라는 이름은 처음 듣습니다.” 개별 회원과는 상담하지 않았고 조직의 운영을 도왔을 뿐이라고 말했다." },
+    { time: "2014.11.14", title: "백도현의 번복", src: "T04",
+      text: "결재 문서 앞에서 “업무상 접촉은 있었습니다”라며 진술을 바꿨다. “그 사람이 왜 사라졌는지는 저도 모릅니다.”" },
+    { time: "2014.11.18", title: "비상구 봉인", src: "E08",
+      text: "시설 도면 여백에 ‘비상구 봉인(2014.11.18, K-03)’이라는 손글씨가 남아 있다. L-02에는 정문과 별개로 작동하는 후면 출입구(비상구)가 하나 더 있다." },
+    { time: "2014.11.19", title: "이민아 상담 기록", src: "E06",
+      text: "“제가 사라지면, 기록을 먼저 확인해 주세요.” 작성일이 2014.11.26으로 덧쓰여 있고(잉크 상이), 상담자 의견란은 비어 있다." },
+    { time: "2014.11.19", title: "상담 기록 원본", src: "E12",
+      text: "상담자 의견: ‘외부 기관 신고가 필요하다.’ 조치: 운영진 보고 ‘보류’. 서명: 임수연. 수정본(E06)에서 이 문단이 사라졌다." },
+    { time: "2014.11.19", title: "임수연의 자백", src: "T08",
+      text: "이민아가 도움을 요청하고 있었다는 사실을 알고 있었으나 공식 보고하지 않았다." },
+    { time: "2014.11.20", title: "서윤재의 개인 메모", src: "E07",
+      text: "“자료는 세 곳에 나눠 두었다. 한 곳은 나, 한 곳은 기록실, 한 곳은 밖.” “보고는 이미 올라갔다. 내일이면 전부 정리된다.”" },
+    { time: "2014.11.20", title: "세 번째 사본 전달", src: "E13",
+      text: "“세 번째 사본. 보도는 이 사람에게.” 내부 회의록 사본 4장, 출입 기록 사본 2장, 메모 1장이 취재 작가 박영진에게 전달됐다." },
+    { time: "2014.11.20", title: "박영진의 자백", src: "T09",
+      text: "서윤재에게 직접 자료를 받았으나, 출처를 확인할 수 없다는 이유로 보도하지 않았다." },
+    { time: "2014.11.20", title: "박영진의 과거 선택", src: "T11",
+      text: "자료를 받은 날, 보도를 미뤘다. “확인되지 않은 사실을 기사로 쓸 수는 없어요.”" },
+    { time: "2014.11.20", title: "최종 보관 문서 작성", src: "E16",
+      text: "작성일 2014.11.20 · 전달 기록 2026.12.16. 받는 이로 여섯 명과 ‘그리고 한 사람’이 적혀 있다. 쓴 날과 도착한 날이 12년 벌어져 있다." }
+  ]},
+  { phase: "사건 당일 · 2014년 11월 21일", items: [
+    { time: "20:52", title: "단체 사진 촬영", src: "E03",
+      text: "여섯 명이 L-02 지하 기록실 정문 앞에 모였다. 구도 오른쪽 끝에 한 사람의 그림자가 더 겹쳐 있다. 뒷면에는 ‘이날 이곳에 있었던 사람은 여섯 명이 아니다’라고 적혀 있다." },
+    { time: "21:50", title: "L-02 순찰 완료", src: "T02",
+      text: "작업일지: ‘21:50 L-02 순찰 완료. 이상 없음.’ 서명 K-03." },
+    { time: "22:00", title: "퇴근 기재", src: "T02",
+      text: "작업일지: ‘22:00 퇴근. 야간 근무자 없음.’" },
+    { time: "22:00 이전", title: "강태석의 퇴근 진술", src: "T01",
+      text: "“나는 밤 열 시 전에 나왔다. 그 뒤로는 이 건물에 없었다.” 문을 잠갔다는 이야기에는 답하지 않았다." },
+    { time: "22:03", title: "출입문 수동 잠금", src: "E01",
+      text: "L-02 기록실 출입문이 밖에서 수동으로 잠겼다. 담당 코드는 K-03." },
+    { time: "22:03", title: "수동 조작 로그 · 잠금", src: "E09",
+      text: "출입문 수동 잠금이 K-03 권한으로 기록됐다. 이어지는 조작도 모두 같은 권한(K-03)이다." },
+    { time: "22:03 무렵", title: "강태석의 자백 — 문을 열지 않았다", src: "T10",
+      text: "문을 열 수 있는 권한과 방법이 있었다. “열 수 있었어. 열라고 하는 사람은 없었어. 기다리라고만 했지.”" },
+    { time: "22:31", title: "내부 호출 장치 작동", src: "E01",
+      text: "기록실 내부 호출 장치가 작동했다. 음성만 기록되고 내용은 보존되지 않았다." },
+    { time: "22:31", title: "구조 요청 녹음", src: "E02",
+      text: "여성 음성: “문을 열어 주세요. 여기 사람이 있어요. … 저 사람이 문을 잠갔어요.” 22:31:53, 먼 거리에서 판독 불가능한 남성 저음이 지나간다." },
+    { time: "22:38", title: "기록 장치 수동 정지", src: "E09",
+      text: "기록 장치가 수동으로 멈췄다. 정전이 아니라 전원이 유지된 상태에서 K-03 권한으로 정지됐다." },
+    { time: "22:47", title: "내부 손잡이 작동 · 개방 실패", src: "E01",
+      text: "안쪽에서 손잡이를 돌린 흔적이 있지만, 잠금이 밖에 걸려 문은 열리지 않았다." },
+    { time: "22:52", title: "서윤재의 마지막 녹음", src: "E14",
+      text: "서윤재 본인의 음성. “이민아 씨는 아직 안에 있습니다. 문을 열어 주세요.” “그 사람은 나를 막지 않아. 다만 아무것도 하지 않을 뿐이지.”" },
+    { time: "23:02", title: "후면 출입구 수동 개방", src: "E09",
+      text: "후면 출입구가 K-03 권한으로 수동 개방됐다." },
+    { time: "23:02", title: "후면 출입구 개방 기록", src: "E01",
+      text: "출입 통제 로그: 23:02 후면 출입구 수동 개방 · 코드 K-03." },
+    { time: "23:04", title: "후면 감지 센서 반응", src: "E09",
+      text: "후면 감지 센서가 반응했다. 통과 인원은 1명." },
+    { time: "23:04", title: "CCTV · 한 사람이 나가다", src: "E10",
+      text: "검은 코트의 한 사람이 오른손에 서류 봉투를 들고 후면 출입구로 나갔다. 얼굴은 상단 프레임 절단으로 식별 불가. 왼쪽 다리를 약간 끌며 걸었다." },
+    { time: "23:11", title: "감시 장치 전원 차단", src: "E09",
+      text: "감시 장치 전원이 수동으로 차단됐다." },
+    { time: "23:11", title: "영상 소실", src: "E10",
+      text: "CCTV 영상이 23:11에 완전히 소실됐다." },
+    { time: "23:11", title: "L-02 구역 감시 장치 응답 없음", src: "E01",
+      text: "출입 통제 로그의 마지막 줄: 23:11 L-02 구역 감시 장치 응답 없음." }
+  ]},
+  { phase: "사건 이후 · 2014년 11월 ~ 12월", items: [
+    { time: "2014.11.22 09:12", title: "외부 저장소 A 전송", src: "E15",
+      text: "서윤재의 계정(swj_archive)에서 외부 저장소 A로 47건이 전송됐다. 접속 위치는 L-02 구역 외부." },
+    { time: "2014.11.24", title: "회원 명부에서 이름 삭제", src: "E05",
+      text: "서윤재의 이름이 삭제됐다. 삭제 일자 2014.11.24 · 삭제자 서명 없음. 덧쓴 필체는 명부 원본 필체와 다르다." },
+    { time: "2014.11.24 09:00", title: "실종 사건 접수", src: "E11",
+      text: "담당 한재혁. 판단은 ‘자발적 이탈 가능성 높음’. 참고인 진술 4건 중 기록 반영은 1건(임수연)뿐이고, 이민아 관련 진술과 시설 관계자 2인의 진술이 누락됐다." },
+    { time: "2014.11.24", title: "한재혁의 진술", src: "T05",
+      text: "“수사 기록에 출입 통제 문제는 없었습니다.” 참고인 진술 4건 중 1건만 반영됐다고 말했다." },
+    { time: "2014.11.24", title: "한재혁의 번복", src: "T06",
+      text: "원본 앞에서 “항목이 누락된 건 맞습니다”라고 인정했다." },
+    { time: "2014.11.24", title: "오지훈의 자백", src: "T07",
+      text: "출입 기록과 문서 일부를 수정했음을 인정했다. “서윤재 씨 이름을 지운 건 제가 아닙니다.”" },
+    { time: "2014.11.24 23:40", title: "외부 저장소 B 전송", src: "E15",
+      text: "서윤재의 계정에서 외부 저장소 B로 12건이 전송됐다." },
+    { time: "2014.11.26", title: "이민아 ‘상담 종결’", src: "E05",
+      text: "회원 명부의 이민아 항목에 ‘상담 종결(2014.11.26)’ 표시가 붙었다." },
+    { time: "2014.11.26", title: "상담 기록 날짜 덧씀", src: "E06",
+      text: "작성일 2014.11.19가 2014.11.26으로 덧쓰였다. 잉크 색이 다르다." },
+    { time: "2014.12.01 02:10", title: "외부 저장소 C 예약 전송", src: "E15",
+      text: "3건이 예약 전송으로 등록됐다. 그 시각에 누가 직접 보냈다는 뜻은 아니다." }
+  ]},
+  { phase: "12년 뒤 · 2026년 12월", items: [
+    { time: "2026.12.16", title: "초대장 발송 기록", src: "E15",
+      text: "초대장 발송 기록이 남았다. 발신자는 미상이다." },
+    { time: "2026.12.16", title: "최종 보관 문서 전달", src: "E16",
+      text: "2014년에 작성된 문서가 2026년 12월 16일에 전달됐다. 작성 시점과 전달 시점이 12년 벌어져 있다." }
+  ]}
+];
 
 /* ── 엔딩 ────────────────────────────────────────────────── */
 const ENDINGS = {
@@ -898,11 +1050,11 @@ const ENDINGS = {
     hint:"증거를 연결해 네 가지 주제를 모두 완성해야 한다.",
     body:[
       "나는 모든 기록을 공개했다. 편집도, 각주도, 면책 문구도 붙이지 않았다.",
-      "양춘봉은 문을 열 수 있었는데 열지 않았다고 했다.",
-      "조하룡은 보고를 받고도 막지 않았다고 했다.",
-      "이재형은 수사 기록에서 한 줄을 빼먹은 걸 인정했다.",
-      "조지운은 기록을 고쳤다고 했다. 대신 이름을 지운 건 자기 손이 아니라고 했다.",
-      "우희재는 도움 요청을 알고도 보고하지 않았다.",
+      "강태석은 문을 열 수 있었는데 열지 않았다고 했다.",
+      "백도현은 보고를 받고도 막지 않았다고 했다.",
+      "한재혁은 수사 기록에서 한 줄을 빼먹은 걸 인정했다.",
+      "오지훈은 기록을 고쳤다고 했다. 대신 이름을 지운 건 자기 손이 아니라고 했다.",
+      "임수연은 도움 요청을 알고도 보고하지 않았다.",
       "그리고 나는, 자료를 받고도 쓰지 않았다.",
       "아무도 다른 사람 몫을 대신 지지 않았다. 그게 이 사건의 끝이었다.",
       "서윤재의 행방은 여전히 밝혀지지 않았다. 실종은 실종으로 남았다. 다만 이번에는 아무도 그것을 ‘개인적인 사정’이라고 부르지 않는다."
@@ -956,10 +1108,10 @@ const STORY_A = [
     lines:[
       { s:"narr", t:"차가운 바닥이 등에 닿아 있었다. 천장 형광등이 불규칙하게 깜빡였다." },
       { s:"narr", t:"몸을 일으키자 머리가 지끈거렸다. 입안에서 녹슨 쇠 맛이 났다." },
-      { s:"yeongu", t:"여기가…… 어디야." },
+      { s:"yeongjin", t:"여기가…… 어디야." },
       { s:"narr", t:"주머니를 뒤졌다. 휴대전화는 켜지지 않았다. 배터리는 남아 있는데 화면만 검은 채였다." },
       { s:"narr", t:"어제 마지막 기억이 없다. 집을 나서기까지는 기억나는데, 그 뒤가 통 비어 있다." },
-      { s:"yeongu", t:"초대장……." },
+      { s:"yeongjin", t:"초대장……." },
       { s:"narr", t:"봉투에 적힌 문장이 떠올랐다." },
       { s:"sys", t:"“12년 전 당신이 보았던 것을 기억합니까? 당신이 숨긴 것은 아직 이곳에 남아 있습니다.”" },
       { s:"narr", t:"발신인은 없었다. 종이도 봉투도 우표도 12년 전 것이 아니었다. 그런데 그 문장은, 내가 잊고 있던 것을 정확히 짚고 있었다." }
@@ -1016,8 +1168,8 @@ const STORY_A = [
     lines:[
       { s:"narr", t:"손에 남은 건 종이 두 장이었다. 잠금 시각과 구조 요청 시각." },
       { s:"narr", t:"나란히 놓자 이상한 게 보였다." },
-      { s:"yeongu", t:"문이 잠긴 게 10시 3분. 구조 요청이 10시 31분." },
-      { s:"yeongu", t:"그러면 이 방 안에는…… 문이 잠긴 뒤에도 사람이 있었다는 거잖아." },
+      { s:"yeongjin", t:"문이 잠긴 게 10시 3분. 구조 요청이 10시 31분." },
+      { s:"yeongjin", t:"그러면 이 방 안에는…… 문이 잠긴 뒤에도 사람이 있었다는 거잖아." },
       { s:"narr", t:"누가 잠갔는지는 아직 몰랐다. 소리친 사람이 누구인지도. 그래도 두 장이 같은 밤을 말하고 있다는 것만은 알겠다." }
     ] },
 
@@ -1052,11 +1204,11 @@ const STORY_A = [
   { type:"scene", art:"recordroom", where:"기록실 · 첫 번째 인물",
     lines:[
       { s:"narr", t:"들어온 사람은 문 옆에 서서 방을 한 번 훑었다. 손전등을 든 손이 아래로 내려갔다." },
-      { s:"chunbong", t:"거기 있었군." },
-      { s:"yeongu", t:"누구십니까?" },
-      { s:"chunbong", t:"그걸 내가 물어봐야 하는 거 아닌가." },
+      { s:"taeseok", t:"거기 있었군." },
+      { s:"yeongjin", t:"누구십니까?" },
+      { s:"taeseok", t:"그걸 내가 물어봐야 하는 거 아닌가." },
       { s:"narr", t:"목소리는 낮고 짧았다. 이 방의 공기보다 더 오래된 것 같은 목소리였다." },
-      { s:"chunbong", t:"여기서 뭘 찾았어." },
+      { s:"taeseok", t:"여기서 뭘 찾았어." },
       { s:"narr", t:"대답하기 전에, 그는 이미 내 손에 든 종이를 보고 있었다." },
       { s:"sys", t:"화면이 어두워진다." },
       { s:"sys", t:"— PROLOGUE 종료 —" }
@@ -1071,16 +1223,16 @@ const STORY_A = [
     lines:[
       { s:"narr", t:"회의실에는 다섯 명이 앉아 있었다. 긴 테이블, 오래된 의자, 천장의 등 하나." },
       { s:"narr", t:"문이 열리자 다섯이 한꺼번에 나를 봤다. 그런데 다섯 개의 얼굴이 다 달랐다." },
-      { s:"narr", t:"제일 먼저 굳은 건 창가에 앉은 중년 남자였다. 조하룡. 문 쪽을 보다가, 나를 보고 얼굴이 닫혔다." },
-      { s:"harong", t:"자, 오셨네요. 자리 아무 데나 앉으시죠." },
-      { s:"narr", t:"테이블 끝에서 남자 하나가 고개를 들었다. 양춘봉. 알아보지 못하는 얼굴로, 한참 나를 봤다." },
-      { s:"narr", t:"안쪽 구석의 남자는 시선을 피했다. 조지운. 손에는 문서철이 들려 있었다." },
-      { s:"jaehyeong", t:"실례합니다만, 직업이 어떻게 되시죠?" },
-      { s:"yeongu", t:"……프리랜서 취재 작가입니다." },
-      { s:"jaehyeong", t:"취재. 그렇군요." },
+      { s:"narr", t:"제일 먼저 굳은 건 창가에 앉은 중년 남자였다. 백도현. 문 쪽을 보다가, 나를 보고 얼굴이 닫혔다." },
+      { s:"dohyeon", t:"자, 오셨네요. 자리 아무 데나 앉으시죠." },
+      { s:"narr", t:"테이블 끝에서 남자 하나가 고개를 들었다. 강태석. 알아보지 못하는 얼굴로, 한참 나를 봤다." },
+      { s:"narr", t:"안쪽 구석의 남자는 시선을 피했다. 오지훈. 손에는 문서철이 들려 있었다." },
+      { s:"jaehyeok", t:"실례합니다만, 직업이 어떻게 되시죠?" },
+      { s:"yeongjin", t:"……프리랜서 취재 작가입니다." },
+      { s:"jaehyeok", t:"취재. 그렇군요." },
       { s:"narr", t:"그는 더 묻지 않았다. 테이블 위에 손을 포개고, 답을 이미 정해 둔 사람처럼 앉아 있었다." },
-      { s:"heejae", t:"우선 서로 이야기를 나눠 보는 게 좋겠어요. 여기 계신 분들도 상황을 모르는 건 마찬가지일 테니까요." },
-      { s:"narr", t:"우희재다. 목소리는 차분했다. 그런데 그 차분함이, 오히려 이 방에서 가장 낯설었다." }
+      { s:"suyeon", t:"우선 서로 이야기를 나눠 보는 게 좋겠어요. 여기 계신 분들도 상황을 모르는 건 마찬가지일 테니까요." },
+      { s:"narr", t:"임수연이다. 목소리는 차분했다. 그런데 그 차분함이, 오히려 이 방에서 가장 낯설었다." }
     ] },
 
   { type:"talk", art:"meeting", where:"회의실 · 자유 심문",
@@ -1089,197 +1241,197 @@ const STORY_A = [
       { s:"narr", t:"테이블 위에 초대장이 놓여 있었다. 다섯 장. 문장은 다 같았다." },
       { s:"sys", t:"인물을 골라 물어보세요. 가진 기록에 따라 대답이 달라집니다." }
     ],
-    persons:["chunbong","harong","jaehyeong","jiun","heejae"],
+    persons:["taeseok","dohyeon","jaehyeok","jihun","suyeon"],
     topics:{
-      chunbong:[
-        { id:"c1", q:"여기에는 왜 왔습니까?", sets:"talk_chunbong", a:[
-          { s:"chunbong", t:"초대장 받고 왔어." },
-          { s:"yeongu", t:"누가 보냈는지는 압니까?" },
-          { s:"chunbong", t:"몰라. 우편함에 꽂혀 있었어. 12년 만에 그 이름을 봤지." },
+      taeseok:[
+        { id:"c1", q:"여기에는 왜 왔습니까?", sets:"talk_taeseok", a:[
+          { s:"taeseok", t:"초대장 받고 왔어." },
+          { s:"yeongjin", t:"누가 보냈는지는 압니까?" },
+          { s:"taeseok", t:"몰라. 우편함에 꽂혀 있었어. 12년 만에 그 이름을 봤지." },
           { s:"narr", t:"‘그 이름’이 무엇인지는 말하지 않았다." }
         ]},
         { id:"c2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
-          { s:"chunbong", t:"여기서 일했어. 관리 책임자." },
-          { s:"chunbong", t:"문 열고 닫고, 전기 들어오는지 보고. 그게 다야." },
-          { s:"yeongu", t:"지금도 그 기록이 남아 있습니까?" },
-          { s:"chunbong", t:"글쎄. 내 기억엔 없어." },
+          { s:"taeseok", t:"여기서 일했어. 관리 책임자." },
+          { s:"taeseok", t:"문 열고 닫고, 전기 들어오는지 보고. 그게 다야." },
+          { s:"yeongjin", t:"지금도 그 기록이 남아 있습니까?" },
+          { s:"taeseok", t:"글쎄. 내 기억엔 없어." },
           { s:"narr", t:"그는 손을 테이블 아래로 내렸다. 무언가를 감추는 손짓이라기보다, 오래된 습관처럼." }
         ]},
         { id:"c3", q:"서윤재라는 이름을 압니까?", a:[
-          { s:"chunbong", t:"이름은 들어봤어. 기록 담당이었지." },
-          { s:"yeongu", t:"어떤 사람이었습니까?" },
-          { s:"chunbong", t:"조용한 사람이었어. 말이 없고, 자주 야근하고." },
-          { s:"chunbong", t:"……그게 다야. 그 이상은 몰라." },
+          { s:"taeseok", t:"이름은 들어봤어. 기록 담당이었지." },
+          { s:"yeongjin", t:"어떤 사람이었습니까?" },
+          { s:"taeseok", t:"조용한 사람이었어. 말이 없고, 자주 야근하고." },
+          { s:"taeseok", t:"……그게 다야. 그 이상은 몰라." },
           { s:"narr", t:"대답이 반 박자 빨라졌다. 준비해 둔 말은 늘 그렇다." }
         ]},
         { id:"c4", q:"오늘 초대장을 누가 보냈습니까?", a:[
-          { s:"chunbong", t:"모른다고 했잖아." },
-          { s:"chunbong", t:"그런데…… 문 안쪽에서 열었어. 밖에서 잠근 걸 내가 열었어." },
-          { s:"yeongu", t:"당신이 이 방에 있는 저를 꺼낸 겁니까?" },
-          { s:"chunbong", t:"열쇠가 있었으니까. 그게 이상한 건가." },
+          { s:"taeseok", t:"모른다고 했잖아." },
+          { s:"taeseok", t:"그런데…… 문 안쪽에서 열었어. 밖에서 잠근 걸 내가 열었어." },
+          { s:"yeongjin", t:"당신이 이 방에 있는 저를 꺼낸 겁니까?" },
+          { s:"taeseok", t:"열쇠가 있었으니까. 그게 이상한 건가." },
           { s:"narr", t:"그는 문을 열 수 있었다고 말했다. 아무렇지 않게, 너무 아무렇지 않게." }
         ]}
       ],
-      harong:[
-        { id:"h1", q:"여기에는 왜 왔습니까?", sets:"talk_harong", a:[
-          { s:"harong", t:"저도 초대를 받았습니다. 이유는 모르고요." },
-          { s:"harong", t:"12년 전 일로 누군가 감정이 남아 있는 모양입니다. 그런 일은 흔하죠." },
+      dohyeon:[
+        { id:"h1", q:"여기에는 왜 왔습니까?", sets:"talk_dohyeon", a:[
+          { s:"dohyeon", t:"저도 초대를 받았습니다. 이유는 모르고요." },
+          { s:"dohyeon", t:"12년 전 일로 누군가 감정이 남아 있는 모양입니다. 그런 일은 흔하죠." },
           { s:"narr", t:"‘그런 일’. 그렇게 부르는 게 아주 익숙한 입이었다." }
         ]},
         { id:"h2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
-          { s:"harong", t:"몇 번 왔습니다. 운영 쪽 일로요." },
-          { s:"harong", t:"저는 현장 관리가 아니라 조직 운영을 맡았어요. 회원 관리, 일정, 그런 것들." },
-          { s:"yeongu", t:"지하 기록실에는요?" },
-          { s:"harong", t:"그곳은 기록 담당자들 영역이었습니다. 제가 들어갈 일은 없었어요." }
+          { s:"dohyeon", t:"몇 번 왔습니다. 운영 쪽 일로요." },
+          { s:"dohyeon", t:"저는 현장 관리가 아니라 조직 운영을 맡았어요. 회원 관리, 일정, 그런 것들." },
+          { s:"yeongjin", t:"지하 기록실에는요?" },
+          { s:"dohyeon", t:"그곳은 기록 담당자들 영역이었습니다. 제가 들어갈 일은 없었어요." }
         ]},
-        { id:"h3", q:"서윤재라는 이름을 압니까?", sets:"ch1_harong_deny", note:"T03", a:[
-          { s:"harong", t:"서윤재……." },
+        { id:"h3", q:"서윤재라는 이름을 압니까?", sets:"ch1_dohyeon_deny", note:"T03", a:[
+          { s:"dohyeon", t:"서윤재……." },
           { s:"narr", t:"그는 잠깐 멈췄다. 이름을 떠올리는 시간이 아니라, 꺼낼지 말지 정하는 시간이었다." },,
-          { s:"harong", t:"처음 듣는 이름입니다." },
-          { s:"narr", t:"방 안의 공기가 아주 조금 흔들렸다. 조지운이 고개를 들었다가 다시 숙였다." }
+          { s:"dohyeon", t:"처음 듣는 이름입니다." },
+          { s:"narr", t:"방 안의 공기가 아주 조금 흔들렸다. 오지훈이 고개를 들었다가 다시 숙였다." }
         ]},
         { id:"h4", q:"오늘 초대장을 누가 보냈습니까?", a:[
-          { s:"harong", t:"저도 궁금합니다. 우편으로 왔어요. 발신인은 없었습니다." },
-          { s:"harong", t:"혹시…… 취재를 하고 계신다면, 지금은 아닌 것 같네요. 상황이 상황이니." },
-          { s:"narr", t:"이재형이 물었을 때, 조하룡은 이미 알고 있는 얼굴이었다." }
+          { s:"dohyeon", t:"저도 궁금합니다. 우편으로 왔어요. 발신인은 없었습니다." },
+          { s:"dohyeon", t:"혹시…… 취재를 하고 계신다면, 지금은 아닌 것 같네요. 상황이 상황이니." },
+          { s:"narr", t:"한재혁이 물었을 때, 백도현은 이미 알고 있는 얼굴이었다." }
         ]}
       ],
-      jaehyeong:[
-        { id:"j1", q:"여기에는 왜 왔습니까?", sets:"talk_jaehyeong", a:[
-          { s:"jaehyeong", t:"초대를 받았으니까 왔습니다. 그 이유가 궁금해서요." },
-          { s:"jaehyeong", t:"당신은요? 취재하러 왔습니까, 초대받아서 왔습니까?" },
-          { s:"yeongu", t:"……초대받았습니다." },
-          { s:"jaehyeong", t:"그렇군요. 그럼 우리는 같은 처지네요." },
+      jaehyeok:[
+        { id:"j1", q:"여기에는 왜 왔습니까?", sets:"talk_jaehyeok", a:[
+          { s:"jaehyeok", t:"초대를 받았으니까 왔습니다. 그 이유가 궁금해서요." },
+          { s:"jaehyeok", t:"당신은요? 취재하러 왔습니까, 초대받아서 왔습니까?" },
+          { s:"yeongjin", t:"……초대받았습니다." },
+          { s:"jaehyeok", t:"그렇군요. 그럼 우리는 같은 처지네요." },
           { s:"narr", t:"같은 처지인 사람에게 직업을 먼저 묻지는 않는다." }
         ]},
         { id:"j2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
-          { s:"jaehyeong", t:"왔었죠. 실종 사건 때문에." },
-          { s:"yeongu", t:"수사에 참여하셨습니까?" },
-          { s:"jaehyeong", t:"초기 수사요. 접수하고, 참고인 조사하고, 그 정도." },
-          { s:"jaehyeong", t:"당시 확보된 자료로는 자발적 이탈로 보는 게 합리적이었습니다." },
+          { s:"jaehyeok", t:"왔었죠. 실종 사건 때문에." },
+          { s:"yeongjin", t:"수사에 참여하셨습니까?" },
+          { s:"jaehyeok", t:"초기 수사요. 접수하고, 참고인 조사하고, 그 정도." },
+          { s:"jaehyeok", t:"당시 확보된 자료로는 자발적 이탈로 보는 게 합리적이었습니다." },
           { s:"narr", t:"‘합리적’이라는 단어를 그는 조금 크게 발음했다." }
         ]},
         { id:"j3", q:"서윤재라는 이름을 압니까?", a:[
-          { s:"jaehyeong", t:"실종자 이름이죠. 당연히 압니다." },
-          { s:"jaehyeong", t:"그런데 왜 저한테 그걸 묻죠? 제가 뭘 잘못했다고 생각하십니까?" },
-          { s:"yeongu", t:"그렇게 말한 적 없습니다." },
-          { s:"jaehyeong", t:"말하지 않아도 질문에는 의도가 있습니다." }
+          { s:"jaehyeok", t:"실종자 이름이죠. 당연히 압니다." },
+          { s:"jaehyeok", t:"그런데 왜 저한테 그걸 묻죠? 제가 뭘 잘못했다고 생각하십니까?" },
+          { s:"yeongjin", t:"그렇게 말한 적 없습니다." },
+          { s:"jaehyeok", t:"말하지 않아도 질문에는 의도가 있습니다." }
         ]},
         { id:"j4", q:"오늘 초대장을 누가 보냈습니까?", a:[
-          { s:"jaehyeong", t:"모릅니다. 대신 한 가지는 압니다." },
-          { s:"jaehyeong", t:"이 사람은 우리를 잘 압니다. 초대장 문장이 그렇습니다. ‘당신이 보았던 것’이라고 썼어요. 우리가 뭘 봤는지 아는 사람이 쓴 문장입니다." }
+          { s:"jaehyeok", t:"모릅니다. 대신 한 가지는 압니다." },
+          { s:"jaehyeok", t:"이 사람은 우리를 잘 압니다. 초대장 문장이 그렇습니다. ‘당신이 보았던 것’이라고 썼어요. 우리가 뭘 봤는지 아는 사람이 쓴 문장입니다." }
         ]}
       ],
-      jiun:[
-        { id:"g1", q:"여기에는 왜 왔습니까?", sets:"talk_jiun", a:[
-          { s:"jiun", t:"저는…… 그냥, 초대장이 와서요." },
-          { s:"jiun", t:"이상하지요. 12년이나 지났는데, 아직도 저한테 뭘 물어보려는 사람이 있다는 게." },
+      jihun:[
+        { id:"g1", q:"여기에는 왜 왔습니까?", sets:"talk_jihun", a:[
+          { s:"jihun", t:"저는…… 그냥, 초대장이 와서요." },
+          { s:"jihun", t:"이상하지요. 12년이나 지났는데, 아직도 저한테 뭘 물어보려는 사람이 있다는 게." },
           { s:"narr", t:"그의 손은 문서철 모서리를 계속 만지고 있었다. 종이가 닳을 정도로." }
         ]},
         { id:"g2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
-          { s:"jiun", t:"여기가 제 일터였어요. 기록 정리." },
-          { s:"jiun", t:"문서 받고, 분류하고, 보관하고. …그게 전부였습니다." },
-          { s:"yeongu", t:"기록을 고친 적은 있습니까?" },
-          { s:"jiun", t:"……그건, 나중에 이야기하죠. 지금은 아니에요." }
+          { s:"jihun", t:"여기가 제 일터였어요. 기록 정리." },
+          { s:"jihun", t:"문서 받고, 분류하고, 보관하고. …그게 전부였습니다." },
+          { s:"yeongjin", t:"기록을 고친 적은 있습니까?" },
+          { s:"jihun", t:"……그건, 나중에 이야기하죠. 지금은 아니에요." }
         ]},
         { id:"g3", q:"서윤재라는 이름을 압니까?", a:[
-          { s:"jiun", t:"같이 일했어요. 제가 여기 있던 마지막 해까지." },
-          { s:"jiun", t:"그 사람은…… 기록을 정말 꼼꼼하게 봤어요. 저보다 더." },
-          { s:"narr", t:"조지운은 나를 보지 않고 말했다. 마치 12년 전의 누군가에게 말하듯이." }
+          { s:"jihun", t:"같이 일했어요. 제가 여기 있던 마지막 해까지." },
+          { s:"jihun", t:"그 사람은…… 기록을 정말 꼼꼼하게 봤어요. 저보다 더." },
+          { s:"narr", t:"오지훈은 나를 보지 않고 말했다. 마치 12년 전의 누군가에게 말하듯이." }
         ]},
         { id:"g4", q:"손에 든 문서철은 뭡니까?", sets:"ch1_doc", ev:"E04", a:[
-          { s:"jiun", t:"이거요……? 그냥, 오래된 문서예요." },
+          { s:"jihun", t:"이거요……? 그냥, 오래된 문서예요." },
           { s:"narr", t:"그는 잠시 망설이다가, 문서철을 테이블 위로 밀었다." },
-          { s:"jiun", t:"가져가세요. 어차피 여기 있는 사람들이 다 봐야 할 것 같아서요." },
-          { s:"narr", t:"표지에는 운영국 문서번호가 찍혀 있었다. 사건 7일 전, 조하룡의 결재 서명." },
+          { s:"jihun", t:"가져가세요. 어차피 여기 있는 사람들이 다 봐야 할 것 같아서요." },
+          { s:"narr", t:"표지에는 운영국 문서번호가 찍혀 있었다. 사건 7일 전, 백도현의 결재 서명." },
           { s:"sys", t:"증거 E04 ‘내부 결재 문서’를 확보했습니다." }
         ]}
       ],
-      heejae:[
-        { id:"w1", q:"여기에는 왜 왔습니까?", sets:"talk_heejae", a:[
-          { s:"heejae", t:"초대를 받았어요. 이유는…… 짐작 가는 게 없지는 않습니다." },
-          { s:"heejae", t:"많이 불편하시죠. 이런 자리에 불려 나오면 그럴 만해요." },
+      suyeon:[
+        { id:"w1", q:"여기에는 왜 왔습니까?", sets:"talk_suyeon", a:[
+          { s:"suyeon", t:"초대를 받았어요. 이유는…… 짐작 가는 게 없지는 않습니다." },
+          { s:"suyeon", t:"많이 불편하시죠. 이런 자리에 불려 나오면 그럴 만해요." },
           { s:"narr", t:"그녀는 나를 먼저 위로했다. 그리고 아무것도 말하지 않았다." }
         ]},
         { id:"w2", q:"12년 전 이 시설에 와본 적 있습니까?", a:[
-          { s:"heejae", t:"여기서 상담을 했어요. 신도분들 이야기를 듣는 일이었어요." },,
-          { s:"yeongu", t:"이민아라는 사람을 압니까?" },
-          { s:"heejae", t:"……그 이름은, 제가 답할 수 있는 게 아니에요." },
+          { s:"suyeon", t:"여기서 상담을 했어요. 신도분들 이야기를 듣는 일이었어요." },,
+          { s:"yeongjin", t:"이민아라는 사람을 압니까?" },
+          { s:"suyeon", t:"……그 이름은, 제가 답할 수 있는 게 아니에요." },
           { s:"narr", t:"그녀의 시선이 아주 잠깐 테이블 위를 스쳤다. 무언가를 확인하는 사람의 눈이었다." }
         ]},
         { id:"w3", q:"서윤재라는 이름을 압니까?", a:[
-          { s:"heejae", t:"기록 담당이었죠. 상담 기록을 넘겨받는 일이 있었어요." },
-          { s:"heejae", t:"제가 아는 선에서는, 조용하고 성실한 분이었어요." },
+          { s:"suyeon", t:"기록 담당이었죠. 상담 기록을 넘겨받는 일이 있었어요." },
+          { s:"suyeon", t:"제가 아는 선에서는, 조용하고 성실한 분이었어요." },
           { s:"narr", t:"‘제가 아는 선에서는’이라는 말을, 그녀는 습관처럼 붙였다." }
         ]},
         { id:"w4", q:"오늘 초대장을 누가 보냈습니까?", a:[
-          { s:"heejae", t:"모르겠어요. 다만…… 이 사람은 우리가 서로를 잊지 않았다는 걸 알고 있어요." },
-          { s:"heejae", t:"잊으려고 했던 사람이 누구인지도." }
+          { s:"suyeon", t:"모르겠어요. 다만…… 이 사람은 우리가 서로를 잊지 않았다는 걸 알고 있어요." },
+          { s:"suyeon", t:"잊으려고 했던 사람이 누구인지도." }
         ]}
       ]
     },
-    require:{ flags:["talk_chunbong","talk_harong","talk_jaehyeong","talk_jiun","talk_heejae","ch1_harong_deny","ch1_doc"], ev:["E04"] },
-    hint:"각 인물의 ‘필수 확인’ 질문을 완료하고, 조지운의 문서철을 확보해야 한다. 조하룡의 ‘서윤재’ 답변도 확인해야 한다." },
+    require:{ flags:["talk_taeseok","talk_dohyeon","talk_jaehyeok","talk_jihun","talk_suyeon","ch1_dohyeon_deny","ch1_doc"], ev:["E04"] },
+    hint:"각 인물의 ‘필수 확인’ 질문을 완료하고, 오지훈의 문서철을 확보해야 한다. 백도현의 ‘서윤재’ 답변도 확인해야 한다." },
 
   { type:"talk", art:"meeting", where:"회의실 · 첫 번째 모순",
-    desc:"조하룡의 진술과 문서를 맞대어 본다. 증거를 제시해 그가 숨긴 사실을 확인한다.",
+    desc:"백도현의 진술과 문서를 맞대어 본다. 증거를 제시해 그가 숨긴 사실을 확인한다.",
     intro:[
       { s:"narr", t:"문서철을 펼쳐 테이블 가운데에 놓았다. 결재 서명은 선명했다." },
-      { s:"harong", t:"그건 오래된 문서네요. 그런 문서가 왜 지금 문제가 되죠?" },
-      { s:"sys", t:"조하룡에게 기록을 내밀어 보세요." }
+      { s:"dohyeon", t:"그건 오래된 문서네요. 그런 문서가 왜 지금 문제가 되죠?" },
+      { s:"sys", t:"백도현에게 기록을 내밀어 보세요." }
     ],
-    persons:["harong"],
+    persons:["dohyeon"],
     topics:{
-      harong:[
+      dohyeon:[
         { id:"r1", q:"이 문서의 결재 서명은 당신 것입니까?", a:[
-          { s:"harong", t:"제 서명으로 보이긴 하네요. 하지만 그걸로 제가 뭘 했다는 건 아니죠." },
+          { s:"dohyeon", t:"제 서명으로 보이긴 하네요. 하지만 그걸로 제가 뭘 했다는 건 아니죠." },
           { s:"narr", t:"그는 이미 문서를 읽었었다. 처음 보는 문서를 읽는 사람의 속도가 아니었다." }
         ]},
         { id:"r2", q:"방금 서윤재를 모른다고 하지 않았습니까?", a:[
-          { s:"harong", t:"……기억은 한 번에 돌아오지 않으니까요." },
+          { s:"dohyeon", t:"……기억은 한 번에 돌아오지 않으니까요." },
           { s:"narr", t:"대답을 들었지만, 그는 아직 인정하지 않았다. 문서가 필요하다." }
         ]}
       ]
     },
     present:{
-      harong:[
-        { item:"E04", sets:"ch1_harong_admit", note:"T04", a:[
-          { s:"narr", t:"결재 문서를 밀자, 조하룡의 시선이 서명란에 멈췄다." },
-          { s:"harong", t:"……업무상 접촉은 있었습니다." },
-          { s:"harong", t:"결재 문서 정도입니다. 그 사람이 올린 자료를 제가 승인하는 위치였어요." },
-          { s:"yeongu", t:"처음 듣는 이름이라고 하셨습니다." },
-          { s:"harong", t:"그랬죠. 나이가 들면 그런 게 있답니다." },
+      dohyeon:[
+        { item:"E04", sets:"ch1_dohyeon_admit", note:"T04", a:[
+          { s:"narr", t:"결재 문서를 밀자, 백도현의 시선이 서명란에 멈췄다." },
+          { s:"dohyeon", t:"……업무상 접촉은 있었습니다." },
+          { s:"dohyeon", t:"결재 문서 정도입니다. 그 사람이 올린 자료를 제가 승인하는 위치였어요." },
+          { s:"yeongjin", t:"처음 듣는 이름이라고 하셨습니다." },
+          { s:"dohyeon", t:"그랬죠. 나이가 들면 그런 게 있답니다." },
           { s:"narr", t:"그는 웃지 않았다. 목소리만 아주 조금 낮아졌다." },
-          { s:"harong", t:"하지만 제가 아는 것은 여기까지입니다. 그 사람이 왜 사라졌는지는 저도 모릅니다. 그건 제 업무가 아니었어요." },
-          { s:"sys", t:"진술 T04 ‘조하룡의 번복’을 기록했습니다." }
+          { s:"dohyeon", t:"하지만 제가 아는 것은 여기까지입니다. 그 사람이 왜 사라졌는지는 저도 모릅니다. 그건 제 업무가 아니었어요." },
+          { s:"sys", t:"진술 T04 ‘백도현의 번복’을 기록했습니다." }
         ]}
       ]
     },
-    require:{ flags:["ch1_harong_admit"] },
-    hint:"조하룡에게 ‘서윤재’ 관련 진술을 확인한 뒤, 수첩에서 E04 내부 결재 문서를 제시해야 한다." },
+    require:{ flags:["ch1_dohyeon_admit"] },
+    hint:"백도현에게 ‘서윤재’ 관련 진술을 확인한 뒤, 수첩에서 E04 내부 결재 문서를 제시해야 한다." },
 
   { type:"scene", art:"meeting", where:"회의실 · 집단 갈등",
     lines:[
-      { s:"harong", t:"좋습니다. 문서가 오래되었고, 제가 서명했다고 칩시다." },
-      { s:"harong", t:"그런데 운영을 돕는 사람이 문서에 서명하는 게 무슨 문제입니까? 그 문서가 사람을 사라지게 하진 않습니다." },
-      { s:"harong", t:"조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠." },
-      { s:"jaehyeong", t:"잠깐." },
-      { s:"jaehyeong", t:"문서 하나로 거짓말이라고 단정할 수는 없습니다. 다만 서명이 있는데 이름을 모른다고 했죠. 그건 기록으로 확인됩니다." },
-      { s:"harong", t:"그러면 제가 왜 그런 말을 했을까요. 12년 전 일을 기억하지 못해서일 수도 있지 않습니까." },
-      { s:"heejae", t:"두 분 다 진정하시고요. 우리가 여기서 서로를 심판하러 온 건 아니잖아요." },
-      { s:"narr", t:"조지운은 아무 말도 하지 않았다. 그는 테이블 아래를 보고 있었다. 내내." },
+      { s:"dohyeon", t:"좋습니다. 문서가 오래되었고, 제가 서명했다고 칩시다." },
+      { s:"dohyeon", t:"그런데 운영을 돕는 사람이 문서에 서명하는 게 무슨 문제입니까? 그 문서가 사람을 사라지게 하진 않습니다." },
+      { s:"dohyeon", t:"조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠." },
+      { s:"jaehyeok", t:"잠깐." },
+      { s:"jaehyeok", t:"문서 하나로 거짓말이라고 단정할 수는 없습니다. 다만 서명이 있는데 이름을 모른다고 했죠. 그건 기록으로 확인됩니다." },
+      { s:"dohyeon", t:"그러면 제가 왜 그런 말을 했을까요. 12년 전 일을 기억하지 못해서일 수도 있지 않습니까." },
+      { s:"suyeon", t:"두 분 다 진정하시고요. 우리가 여기서 서로를 심판하러 온 건 아니잖아요." },
+      { s:"narr", t:"오지훈은 아무 말도 하지 않았다. 그는 테이블 아래를 보고 있었다. 내내." },
       { s:"narr", t:"이 방에서 누구 말을 믿을지, 이제 정해야 한다." }
     ] },
 
   { type:"choice", art:"meeting", title:"누구의 말에 무게를 둘 것인가",
     intro:[
-      "조하룡은 해명했고, 이재형은 유보했고, 우희재는 중재했고, 조지운은 침묵했다.",
+      "백도현은 해명했고, 한재혁은 유보했고, 임수연은 중재했고, 오지훈은 침묵했다.",
       "정답은 없다. 다만 이 선택이 이후 당신이 보는 방향을 정한다."
     ],
     options:[
-      { t:"조하룡의 해명을 일단 받아들인다.", s:"문서는 사실이지만, 그가 사람을 사라지게 한 것은 아니다.", sets:"judge_harong" },
-      { t:"이재형의 유보를 따른다.", s:"문서 하나로 결론을 내리지 않는다. 대신 기록을 더 모은다.", sets:"judge_jaehyeong" },
-      { t:"조지운의 침묵을 주목한다.", s:"말하지 않는 사람이 무엇을 두려워하는지 보는 쪽.", sets:"judge_jiun" },
+      { t:"백도현의 해명을 일단 받아들인다.", s:"문서는 사실이지만, 그가 사람을 사라지게 한 것은 아니다.", sets:"judge_dohyeon" },
+      { t:"한재혁의 유보를 따른다.", s:"문서 하나로 결론을 내리지 않는다. 대신 기록을 더 모은다.", sets:"judge_jaehyeok" },
+      { t:"오지훈의 침묵을 주목한다.", s:"말하지 않는 사람이 무엇을 두려워하는지 보는 쪽.", sets:"judge_jihun" },
       { t:"기록 자체를 믿는다.", s:"사람의 말이 아니라 문서의 시간과 서명을 기준으로 삼는다.", sets:"judge_record" }
     ],
     after:[
@@ -1295,7 +1447,7 @@ const STORY_A = [
         lines:[
           "발에 걸린 것은 사진이었다. 모서리가 접혀 있었고, 뒷면에 연필로 글씨가 있었다.",
           "사진 속에는 여섯 명이 서 있다. 지하 기록실 정문 앞, 12년 전.",
-          "양춘봉, 조하룡, 이재형, 조지운, 우희재. 그리고 조영우. 나.",
+          "강태석, 백도현, 한재혁, 오지훈, 임수연. 그리고 박영진. 나.",
           "나는 이 사진을 찍은 기억이 없다. 적어도, 이 사진에 서 있었다는 기억은.",
           "뒷면에는 이렇게 적혀 있다. “이날 이곳에 있었던 사람은 여섯 명이 아니다.”"
         ] },
@@ -1324,10 +1476,10 @@ const STORY_A = [
   { type:"scene", art:"meeting", where:"회의실 · 사진 뒷면",
     lines:[
       { s:"narr", t:"사진을 테이블 위에 올려놓자, 다섯 명의 표정이 동시에 달라졌다." },
-      { s:"chunbong", t:"……그 사진, 어디서 났어." },
-      { s:"jiun", t:"제가 찍은 게 아닙니다. 저는…… 그날 사진을 찍은 기억이……." },
-      { s:"heejae", t:"이 사진은 왜 여기에 있는 걸까요." },
-      { s:"jaehyeong", t:"질문은 그게 아닙니다. 저 사진에 우리가 있다는 게 문제죠." },
+      { s:"taeseok", t:"……그 사진, 어디서 났어." },
+      { s:"jihun", t:"제가 찍은 게 아닙니다. 저는…… 그날 사진을 찍은 기억이……." },
+      { s:"suyeon", t:"이 사진은 왜 여기에 있는 걸까요." },
+      { s:"jaehyeok", t:"질문은 그게 아닙니다. 저 사진에 우리가 있다는 게 문제죠." },
       { s:"narr", t:"12년 전, 우리는 서로를 몰랐다. 적어도 그렇게 말해 왔다." },
       { s:"narr", t:"하지만 사진 속 여섯 명은 같은 장소에 서 있다. 같은 날, 같은 시간에." },
       { s:"sys", t:"— CHAPTER 1 종료 —" }
@@ -1342,10 +1494,10 @@ const STORY_A = [
     lines:[
       { s:"narr", t:"기록 보관실은 회의실보다 두 배는 넓었다. 천장까지 닿는 선반이 두 줄로 늘어서 있고, 그 사이로 좁은 통로가 있다." },
       { s:"narr", t:"공기에 종이와 먼지, 오래된 곰팡이 냄새가 섞여 있었다. 12년 동안 이 문은 열리지 않았을 것이다." },
-      { s:"harong", t:"여기 자료는 대부분 폐기 대상이었습니다. 시설이 문을 닫을 때 정리했어야 했는데, 그렇게 되지 못했죠." },
-      { s:"jaehyeong", t:"정리가 되지 않은 게 아니라, 정리하지 않은 겁니다. 폐기 기록이 없어요." },
-      { s:"narr", t:"조지운이 선반 하나 앞에 멈춰 섰다. 그는 손을 뻗지 않고, 한참 그 자리에 서 있었다." },
-      { s:"jiun", t:"……여기예요." }
+      { s:"dohyeon", t:"여기 자료는 대부분 폐기 대상이었습니다. 시설이 문을 닫을 때 정리했어야 했는데, 그렇게 되지 못했죠." },
+      { s:"jaehyeok", t:"정리가 되지 않은 게 아니라, 정리하지 않은 겁니다. 폐기 기록이 없어요." },
+      { s:"narr", t:"오지훈이 선반 하나 앞에 멈춰 섰다. 그는 손을 뻗지 않고, 한참 그 자리에 서 있었다." },
+      { s:"jihun", t:"……여기예요." }
     ] },
 
   { type:"explore", art:"archive", where:"기록 보관실 · 문서 복원",
@@ -1360,7 +1512,7 @@ const STORY_A = [
           "바로 옆 칸, 이민아의 이름에는 ‘상담 종결’이라는 표시가 있다. 날짜는 11월 26일."
         ] },
       { id:"counsel", name:"상담 기록", x:44, y:44,
-        title:"상담 기록", sub:"대상 이민아 · 상담자 우희재", ev:"E06",
+        title:"상담 기록", sub:"대상 이민아 · 상담자 임수연", ev:"E06",
         lines:[
           "상담 기록철은 색인 순서가 뒤바뀌어 있다. 누군가 급하게 꽂은 것처럼.",
           "이민아의 기록에서 문장 하나가 눈에 들어온다. “제가 사라지면, 기록을 먼저 확인해 주세요.”",
@@ -1371,7 +1523,7 @@ const STORY_A = [
         title:"내부 회의록", sub:"2014년 11월 20일 · 운영국",
         lines:[
           "회의록은 11월 20일자다. 사건 하루 전.",
-          "안건: 내부 자료 관리 현황. 참석: 조하룡, 조지운, 외 2인.",
+          "안건: 내부 자료 관리 현황. 참석: 백도현, 오지훈, 외 2인.",
           "“기록 담당자 1인이 최근 자료를 대량 열람한 사실이 확인됨. 유출 가능성 검토 필요.”",
           "그 아래 손글씨로: “보고는 운영국에 구두로. 문서 남기지 말 것.”",
           "이 문장은 회의록 본문과 필체가 다르다. 나중에 덧붙여진 것이다."
@@ -1393,75 +1545,75 @@ const STORY_A = [
     lines:[
       { s:"narr", t:"상담 기록을 다시 펼쳤다. 이민아의 문장은 짧고 건조했다. 그래서 더 오래 남았다." },
       { s:"narr", t:"“제가 사라지면, 기록을 먼저 확인해 주세요.”" },
-      { s:"yeongu", t:"이 문장을 쓴 사람은, 자신이 사라질 것을 예상하고 있었습니다." },
-      { s:"harong", t:"그런 문장은 누구나 쓸 수 있죠. 힘든 시기에는요." },
-      { s:"heejae", t:"……그런 문장은, 원래 잘 안 써요." },,
-      { s:"narr", t:"우희재가 처음으로 조하룡의 말을 끊었다. 그리고 곧 입을 다물었다." },
-      { s:"narr", t:"조지운은 선반에 손을 대고 서 있었다. 손가락이 떨리고 있었다." }
+      { s:"yeongjin", t:"이 문장을 쓴 사람은, 자신이 사라질 것을 예상하고 있었습니다." },
+      { s:"dohyeon", t:"그런 문장은 누구나 쓸 수 있죠. 힘든 시기에는요." },
+      { s:"suyeon", t:"……그런 문장은, 원래 잘 안 써요." },,
+      { s:"narr", t:"임수연이 처음으로 백도현의 말을 끊었다. 그리고 곧 입을 다물었다." },
+      { s:"narr", t:"오지훈은 선반에 손을 대고 서 있었다. 손가락이 떨리고 있었다." }
     ] },
 
-  { type:"talk", art:"archive", where:"기록 보관실 · 조지운 심문",
-    desc:"수정된 기록 앞에서 조지운을 추궁한다. 그는 부인하지만, 증거 앞에서는 물러선다.",
+  { type:"talk", art:"archive", where:"기록 보관실 · 오지훈 심문",
+    desc:"수정된 기록 앞에서 오지훈을 추궁한다. 그는 부인하지만, 증거 앞에서는 물러선다.",
     intro:[
-      { s:"narr", t:"나는 조지운을 선반 사이 통로로 데려갔다. 다른 사람들이 듣지 않는 곳으로." },
-      { s:"jiun", t:"……저한테 뭘 물어보시려고요." },
-      { s:"sys", t:"조지운의 진술을 확보한 뒤 증거를 제시하세요." }
+      { s:"narr", t:"나는 오지훈을 선반 사이 통로로 데려갔다. 다른 사람들이 듣지 않는 곳으로." },
+      { s:"jihun", t:"……저한테 뭘 물어보시려고요." },
+      { s:"sys", t:"오지훈의 진술을 확보한 뒤 증거를 제시하세요." }
     ],
-    persons:["jiun"],
+    persons:["jihun"],
     topics:{
-      jiun:[
-        { id:"g5", q:"기록을 수정했습니까?", sets:"ch2_jiun_deny", a:[
-          { s:"jiun", t:"……아니요. 저는 그냥 정리만 했습니다." },
-          { s:"jiun", t:"기록이 바뀌는 건, 그건 제가 손댈 수 있는 일이 아니에요." },
+      jihun:[
+        { id:"g5", q:"기록을 수정했습니까?", sets:"ch2_jihun_deny", a:[
+          { s:"jihun", t:"……아니요. 저는 그냥 정리만 했습니다." },
+          { s:"jihun", t:"기록이 바뀌는 건, 그건 제가 손댈 수 있는 일이 아니에요." },
           { s:"narr", t:"그는 대답하는 동안 내 손에 든 명부를 보지 않으려고 애썼다." }
         ]},
         { id:"g6", q:"서윤재의 이름을 지운 게 당신입니까?", a:[
-          { s:"jiun", t:"그건…… 제가 아닙니다." },
-          { s:"jiun", t:"지운 사람은 따로 있어요. 저는 그걸 막지 못했을 뿐입니다." }
+          { s:"jihun", t:"그건…… 제가 아닙니다." },
+          { s:"jihun", t:"지운 사람은 따로 있어요. 저는 그걸 막지 못했을 뿐입니다." }
         ]},
         { id:"g7", q:"이민아의 상담 기록은 왜 날짜가 바뀌었습니까?", a:[
-          { s:"jiun", t:"날짜가…… 바뀌었나요?" },
+          { s:"jihun", t:"날짜가…… 바뀌었나요?" },
           { s:"narr", t:"그는 알고 있었다. 자기 입에서 그 말이 나오는 게 무서운 거다." }
         ]}
       ]
     },
     present:{
-      jiun:[
-        { item:"E05", need:"ch2_jiun_deny", sets:"ch2_jiun", note:"T07", a:[
+      jihun:[
+        { item:"E05", need:"ch2_jihun_deny", sets:"ch2_jihun", note:"T07", a:[
           { s:"narr", t:"명부를 펼쳐 그 앞에 놓았다. 삭제된 이름과 덧쓴 필체가 나란히 보였다." },
-          { s:"jiun", t:"……." },
-          { s:"jiun", t:"잉크가 다르다는 건, 저도 알고 있었습니다." },
-          { s:"jiun", t:"일부는…… 제가 고쳤습니다. 출입 기록이랑, 문서 몇 장." },
-          { s:"yeongu", t:"왜 고쳤습니까?" },
-          { s:"jiun", t:"원본을 그대로 두면 운영진이 먼저 가져갈 거라고 생각했어요. 그러면 아무것도 안 남으니까." },
-          { s:"jiun", t:"그래서 제가 손댈 수 있는 건 손대고, 손댈 수 없는 건…… 따로 빼 뒀습니다." },
-          { s:"yeongu", t:"서윤재의 이름을 지운 건 당신이 아닙니까?" },
-          { s:"jiun", t:"아니요. 그건 제가 아닙니다. 그 필체는…… 제 것이 아니에요." },
-          { s:"sys", t:"진술 T07 ‘조지운의 자백’을 기록했습니다." }
+          { s:"jihun", t:"……." },
+          { s:"jihun", t:"잉크가 다르다는 건, 저도 알고 있었습니다." },
+          { s:"jihun", t:"일부는…… 제가 고쳤습니다. 출입 기록이랑, 문서 몇 장." },
+          { s:"yeongjin", t:"왜 고쳤습니까?" },
+          { s:"jihun", t:"원본을 그대로 두면 운영진이 먼저 가져갈 거라고 생각했어요. 그러면 아무것도 안 남으니까." },
+          { s:"jihun", t:"그래서 제가 손댈 수 있는 건 손대고, 손댈 수 없는 건…… 따로 빼 뒀습니다." },
+          { s:"yeongjin", t:"서윤재의 이름을 지운 건 당신이 아닙니까?" },
+          { s:"jihun", t:"아니요. 그건 제가 아닙니다. 그 필체는…… 제 것이 아니에요." },
+          { s:"sys", t:"진술 T07 ‘오지훈의 자백’을 기록했습니다." }
         ]},
-        { item:"E07", need:"ch2_jiun", sets:"ch2_jiun_memo", a:[
-          { s:"narr", t:"개인 메모를 내밀자, 조지운이 처음으로 고개를 들었다." },
-          { s:"jiun", t:"이건…… 서윤재 씨 필체예요." },
-          { s:"jiun", t:"‘세 곳에 나눠 두었다’……. 그때 그 사람이 그러더군요. 하나는 제가 가져도 된다고." },
-          { s:"yeongu", t:"당신이 가져간 것은 어디에 있습니까?" },
-          { s:"jiun", t:"……아직 있습니다. 버리지 않았어요." },
+        { item:"E07", need:"ch2_jihun", sets:"ch2_jihun_memo", a:[
+          { s:"narr", t:"개인 메모를 내밀자, 오지훈이 처음으로 고개를 들었다." },
+          { s:"jihun", t:"이건…… 서윤재 씨 필체예요." },
+          { s:"jihun", t:"‘세 곳에 나눠 두었다’……. 그때 그 사람이 그러더군요. 하나는 제가 가져도 된다고." },
+          { s:"yeongjin", t:"당신이 가져간 것은 어디에 있습니까?" },
+          { s:"jihun", t:"……아직 있습니다. 버리지 않았어요." },
           { s:"narr", t:"그는 더 말하지 않았다. 그래도 손을 떨며 문서철을 끌어안고 있었다. 그게 답이었다." }
         ]}
       ]
     },
-    require:{ flags:["ch2_jiun"] },
-    hint:"조지운이 부인하는 진술을 확보한 뒤, 회원 명부(E05)를 제시해야 한다." },
+    require:{ flags:["ch2_jihun"] },
+    hint:"오지훈이 부인하는 진술을 확보한 뒤, 회원 명부(E05)를 제시해야 한다." },
 
   { type:"scene", art:"archive", where:"기록 보관실 · 상담 기록의 날짜",
     lines:[
-      { s:"narr", t:"조지운이 통로 끝으로 물러난 뒤, 우희재가 내 곁으로 조용히 왔다." },
-      { s:"heejae", t:"그 기록, 제가 쓴 거예요." },
-      { s:"yeongu", t:"날짜가 바뀌어 있습니다. 19일이 26일로." },
-      { s:"heejae", t:"……네." },
-      { s:"yeongu", t:"왜 바꾸셨습니까?" },
-      { s:"heejae", t:"그날 이후로 그 사람과 연락이 닿지 않았어요. 기록을 그대로 두면, 저도 설명해야 하는 사람이 되니까." },
-      { s:"yeongu", t:"설명을 피하신 겁니까?" },
-      { s:"heejae", t:"피했다고 생각하지 않았어요. 그때는 그게 최선이라고……." },
+      { s:"narr", t:"오지훈이 통로 끝으로 물러난 뒤, 임수연이 내 곁으로 조용히 왔다." },
+      { s:"suyeon", t:"그 기록, 제가 쓴 거예요." },
+      { s:"yeongjin", t:"날짜가 바뀌어 있습니다. 19일이 26일로." },
+      { s:"suyeon", t:"……네." },
+      { s:"yeongjin", t:"왜 바꾸셨습니까?" },
+      { s:"suyeon", t:"그날 이후로 그 사람과 연락이 닿지 않았어요. 기록을 그대로 두면, 저도 설명해야 하는 사람이 되니까." },
+      { s:"yeongjin", t:"설명을 피하신 겁니까?" },
+      { s:"suyeon", t:"피했다고 생각하지 않았어요. 그때는 그게 최선이라고……." },
       { s:"narr", t:"그녀는 말끝을 흐렸다. 12년 동안 같은 문장을 반복해 온 사람의 말투였다." },
       { s:"narr", t:"이 방에서 제일 정중한 사람이, 제일 먼저 기록을 고친 사람이었다." },
     ] },
@@ -1472,16 +1624,16 @@ const STORY_A = [
       "기록이 고쳐진 건 확인했다. 그런데 수정과 실종 사이에는 아직 거리가 있다.",
       "서두를 이유는 없다."
     ],
-    question:"기록이 수정된 사실만으로 조지운이 실종에 직접 관여했다고 판단할 수 있는가?",
+    question:"기록이 수정된 사실만으로 오지훈이 실종에 직접 관여했다고 판단할 수 있는가?",
     need:2, answer:["E05","E07"],
     wrongHint:"이 판단에 필요한 두 기록이 아니다. 이름이 지워진 명부와, 실종 전 작성된 메모를 함께 보자.",
     conclusions:[
       { t:"아니다. 수정은 확인되지만 직접 관여의 증거는 별도로 필요하다.", ok:true,
-        why:"E05로 기록 삭제는 확인되고 E07로 실종 전 준비 정황은 확인되지만, 두 기록 모두 조지운이 서윤재의 실종에 직접 가담했다는 사실은 말하지 않는다." },
+        why:"E05로 기록 삭제는 확인되고 E07로 실종 전 준비 정황은 확인되지만, 두 기록 모두 오지훈이 서윤재의 실종에 직접 가담했다는 사실은 말하지 않는다." },
       { t:"그렇다. 기록을 지운 사람이 사람도 지웠을 것이다.", ok:false,
         why:"기록 삭제와 신체적 가해는 다른 행위다. 그 사이를 잇는 증거가 아직 없다." },
-      { t:"그렇다. 서윤재의 이름을 지운 것은 조지운의 필체로 확인되었다.", ok:false,
-        why:"명부의 덧쓴 필체는 조지운의 필체와 일치하지 않는다. 그는 수정한 사실은 인정했지만 이름 삭제는 부인했다." },
+      { t:"그렇다. 서윤재의 이름을 지운 것은 오지훈의 필체로 확인되었다.", ok:false,
+        why:"명부의 덧쓴 필체는 오지훈의 필체와 일치하지 않는다. 그는 수정한 사실은 인정했지만 이름 삭제는 부인했다." },
       { t:"아니다. 애초에 기록은 수정되지 않았다.", ok:false,
         why:"잉크와 날짜가 다른 것은 확인된 사실이다. 수정 자체를 부정하면 E05와 E06의 대조 결과를 무시하게 된다." }
     ],
@@ -1491,12 +1643,12 @@ const STORY_A = [
     lines:[
       { s:"narr", t:"메모의 마지막 장을 다시 읽었다. 그 문장은 처음 읽었을 때보다 더 천천히, 더 무겁게 남았다." },
       { s:"sys", t:"“그날 지하에 있었던 사람은 여섯 명이 전부가 아니다.”" },
-      { s:"yeongu", t:"……일곱 번째 사람이 있었다는 겁니까?" },
-      { s:"jiun", t:"저는 그날…… 여기 있었습니다. 기록을 고치러." },
-      { s:"jiun", t:"그런데 지하에는 저 말고도 사람이 있었어요. 제가 본 건 발소리뿐이었지만……." },
-      { s:"chunbong", t:"그만해." },
-      { s:"narr", t:"양춘봉이 통로 끝에 서 있었다. 언제 왔는지도 모르게." },
-      { s:"chunbong", t:"그 이야기는 여기서 하지 마. 아직 순서가 아니야." },
+      { s:"yeongjin", t:"……일곱 번째 사람이 있었다는 겁니까?" },
+      { s:"jihun", t:"저는 그날…… 여기 있었습니다. 기록을 고치러." },
+      { s:"jihun", t:"그런데 지하에는 저 말고도 사람이 있었어요. 제가 본 건 발소리뿐이었지만……." },
+      { s:"taeseok", t:"그만해." },
+      { s:"narr", t:"강태석이 통로 끝에 서 있었다. 언제 왔는지도 모르게." },
+      { s:"taeseok", t:"그 이야기는 여기서 하지 마. 아직 순서가 아니야." },
       { s:"narr", t:"‘아직 순서가 아니야.’ 이 사람은 순서를 알고 있었다." },
       { s:"sys", t:"— CHAPTER 2 종료 —" }
     ] }
@@ -1517,12 +1669,12 @@ const STORY_B = [
   { type:"scene", art:"control", where:"L-02 통제실 · 오후",
     lines:[
       { s:"narr", t:"통제실은 기록실보다 좁고, 벽이 온통 모니터로 덮여 있었다. 대부분은 꺼져 있고, 두 개만 희미하게 켜져 있다." },
-      { s:"narr", t:"양춘봉이 문 옆에 서서 벽을 가리켰다. 손가락이 문 하나, 창 하나, 그리고 통로를 짚었다." },
-      { s:"chunbong", t:"여기가 통제실이야. 저 문이 기록실이고, 여기서 잠그고 열었지." },
-      { s:"chunbong", t:"기록실로 들어가는 문은 하나뿐이야. 다른 데로는 못 들어가." },
-      { s:"narr", t:"그 말이 끝나기도 전에, 이재형이 벽 쪽으로 걸어갔다." },
-      { s:"jaehyeong", t:"도면은 어디 있죠." },
-      { s:"chunbong", t:"……벽에 걸려 있었는데. 누가 치웠나." },
+      { s:"narr", t:"강태석이 문 옆에 서서 벽을 가리켰다. 손가락이 문 하나, 창 하나, 그리고 통로를 짚었다." },
+      { s:"taeseok", t:"여기가 통제실이야. 저 문이 기록실이고, 여기서 잠그고 열었지." },
+      { s:"taeseok", t:"기록실로 들어가는 문은 하나뿐이야. 다른 데로는 못 들어가." },
+      { s:"narr", t:"그 말이 끝나기도 전에, 한재혁이 벽 쪽으로 걸어갔다." },
+      { s:"jaehyeok", t:"도면은 어디 있죠." },
+      { s:"taeseok", t:"……벽에 걸려 있었는데. 누가 치웠나." },
       { s:"narr", t:"벽에는 못 자국만 남아 있었다. 누군가 도면을 떼어 간 흔적이었다." }
     ] },
 
@@ -1546,11 +1698,11 @@ const STORY_B = [
           "22:38의 정지는 정전이 아니다. 패널은 그때도 전원이 들어와 있었다. 누군가 손으로 멈춘 것이다."
         ] },
       { id:"worklog", name:"작업일지", x:38, y:64, note:"T02",
-        title:"양춘봉의 작업일지", sub:"2014년 11월 21일", note:"T02",
+        title:"강태석의 작업일지", sub:"2014년 11월 21일", note:"T02",
         lines:[
           "책상 위에 작업일지가 펼쳐져 있다. 마지막 장은 사건 당일이다.",
           "“21:50 L-02 순찰 완료. 이상 없음. 22:00 퇴근. 야간 근무자 없음.”",
-          "서명은 K-03. 필체는 양춘봉의 것이다.",
+          "서명은 K-03. 필체는 강태석의 것이다.",
           "종이 아래에 눌린 자국이 있다. 무언가를 받쳐 쓰고, 그 종이를 치운 흔적."
         ] },
       { id:"cctv", name:"CCTV 저장 장치", x:77, y:38, flag:"cctv_found",
@@ -1564,54 +1716,54 @@ const STORY_B = [
     require:{ ev:["E08","E09"], notes:["T02"], objects:["wallMap","panel","worklog","cctv"] },
     hint:"도면·조작 패널·작업일지·저장 장치를 모두 확인해야 한다." },
 
-  { type:"talk", art:"control", where:"통제실 · 양춘봉",
-    desc:"도면과 조작 기록을 앞에 두고 양춘봉의 진술을 받는다. 그의 말은 기록과 조금씩 어긋난다.",
+  { type:"talk", art:"control", where:"통제실 · 강태석",
+    desc:"도면과 조작 기록을 앞에 두고 강태석의 진술을 받는다. 그의 말은 기록과 조금씩 어긋난다.",
     intro:[
-      { s:"narr", t:"도면을 테이블 위에 펼쳤다. 양춘봉은 도면을 보지 않으려고 했다." },
-      { s:"chunbong", t:"그거 오래된 거야. 지금이랑 다를 수도 있어." },
-      { s:"jaehyeong", t:"2013년 개정본입니다. 2014년 사건보다 1년 앞서요." },
-      { s:"narr", t:"양춘봉은 대답하지 않았다." }
+      { s:"narr", t:"도면을 테이블 위에 펼쳤다. 강태석은 도면을 보지 않으려고 했다." },
+      { s:"taeseok", t:"그거 오래된 거야. 지금이랑 다를 수도 있어." },
+      { s:"jaehyeok", t:"2013년 개정본입니다. 2014년 사건보다 1년 앞서요." },
+      { s:"narr", t:"강태석은 대답하지 않았다." }
     ],
-    persons:["chunbong"],
+    persons:["taeseok"],
     topics:{
-      chunbong:[
-        { id:"c5", q:"몇 시에 퇴근하셨습니까?", sets:"ch3_chunbong", note:"T01", a:[
-          { s:"chunbong", t:"밤 열 시 전에 나왔어." },
-          { s:"yeongu", t:"그 뒤로는 이 건물에 없었다는 겁니까?" },
-          { s:"chunbong", t:"……그래. 없었어." },
+      taeseok:[
+        { id:"c5", q:"몇 시에 퇴근하셨습니까?", sets:"ch3_taeseok", note:"T01", a:[
+          { s:"taeseok", t:"밤 열 시 전에 나왔어." },
+          { s:"yeongjin", t:"그 뒤로는 이 건물에 없었다는 겁니까?" },
+          { s:"taeseok", t:"……그래. 없었어." },
           { s:"narr", t:"대답에 아주 짧은 틈이 있었다. 숨을 고르는 틈." },
-          { s:"sys", t:"진술 T01 ‘양춘봉의 퇴근 진술’을 기록했습니다." }
+          { s:"sys", t:"진술 T01 ‘강태석의 퇴근 진술’을 기록했습니다." }
         ]},
         { id:"c6", q:"도면에는 후면 출입구가 있습니다.", needEv:"E08", sets:"ch3_backdoor", a:[
-          { s:"chunbong", t:"비상구. 봉인했어." },
-          { s:"yeongu", t:"봉인은 2014년 11월 18일, 당신 손으로 하셨습니다." },
-          { s:"chunbong", t:"……봉인했다고 한 적 없어. 그건 도면에 적힌 거야." },
+          { s:"taeseok", t:"비상구. 봉인했어." },
+          { s:"yeongjin", t:"봉인은 2014년 11월 18일, 당신 손으로 하셨습니다." },
+          { s:"taeseok", t:"……봉인했다고 한 적 없어. 그건 도면에 적힌 거야." },
           { s:"narr", t:"그의 목소리가 조금 낮아졌다. 화가 난 사람의 목소리가 아니라, 계산이 어긋난 사람의 목소리였다." }
         ]},
         { id:"c7", q:"22시 3분에 문을 잠근 게 당신입니까?", a:[
-          { s:"chunbong", t:"기록에 그렇게 나오면 그런 거겠지." },
-          { s:"yeongu", t:"당신이 잠갔다는 겁니까?" },
-          { s:"chunbong", t:"권한은 여럿이 썼어. 나만 쓴 게 아니야." },
+          { s:"taeseok", t:"기록에 그렇게 나오면 그런 거겠지." },
+          { s:"yeongjin", t:"당신이 잠갔다는 겁니까?" },
+          { s:"taeseok", t:"권한은 여럿이 썼어. 나만 쓴 게 아니야." },
           { s:"narr", t:"인정하지도, 부정하지도 않았다. 대신 책임의 폭을 조금씩 넓히고 있었다." }
         ]}
       ]
     },
     present:{
-      chunbong:[
+      taeseok:[
         { item:"E01", a:[
           { s:"narr", t:"출입 통제 기록을 밀자, 그는 종이 위의 코드만 보았다." },
-          { s:"chunbong", t:"이건 내가 쓴 게 아니야. 기계가 쓴 거지." },
-          { s:"yeongu", t:"당신 권한으로 쓰인 기록입니다." },
-          { s:"chunbong", t:"권한을 쓴 건 나일 수도 있고 아닐 수도 있어." }
+          { s:"taeseok", t:"이건 내가 쓴 게 아니야. 기계가 쓴 거지." },
+          { s:"yeongjin", t:"당신 권한으로 쓰인 기록입니다." },
+          { s:"taeseok", t:"권한을 쓴 건 나일 수도 있고 아닐 수도 있어." }
         ]},
         { item:"E08", a:[
-          { s:"chunbong", t:"도면은 도면일 뿐이야. 사람이 어떻게 움직였는지는 안 나와." },
+          { s:"taeseok", t:"도면은 도면일 뿐이야. 사람이 어떻게 움직였는지는 안 나와." },
           { s:"narr", t:"그는 도면의 후면 출입구 부분을 손으로 가렸다. 아주 자연스럽게." }
         ]}
       ]
     },
-    require:{ flags:["ch3_chunbong","ch3_backdoor"] },
-    hint:"양춘봉의 퇴근 시각을 확인하고, 도면(E08)을 근거로 후면 출입구를 물어야 한다." },
+    require:{ flags:["ch3_taeseok","ch3_backdoor"] },
+    hint:"강태석의 퇴근 시각을 확인하고, 도면(E08)을 근거로 후면 출입구를 물어야 한다." },
 
   { type:"restore", art:"control", where:"통제실 · CCTV 복원",
     desc:"충격을 받은 디스크에서 후면 출입구 영상을 복원한다.",
@@ -1639,12 +1791,12 @@ const STORY_B = [
     hint:"세 단계를 모두 완료하면 E10 CCTV 복원 영상을 확보한다." },
 
   { type:"deduce", id:"P3", art:"control", ch:3,
-    title:"세 번째 추리 · 양춘봉의 진술은 사실인가",
+    title:"세 번째 추리 · 강태석의 진술은 사실인가",
     intro:[
       "퇴근했다는 말, 출입 통제 기록, 수동 조작 기록. 셋을 겹쳐 놓는다.",
       "기록은 사람을 말해 주지 않는다. 시간은 말해 준다."
     ],
-    question:"양춘봉이 22시 이전에 시설을 떠났다는 진술은 기록과 일치하는가?",
+    question:"강태석이 22시 이전에 시설을 떠났다는 진술은 기록과 일치하는가?",
     need:3, answer:["T01","E01","E09"],
     wrongHint:"세 가지가 필요하다. 그의 퇴근 진술, 출입 통제 기록, 수동 조작 기록.",
     conclusions:[
@@ -1659,68 +1811,68 @@ const STORY_B = [
     ],
     doneFlag:"solved_P3" },
 
-  { type:"talk", art:"control", where:"통제실 · 이재형 대질",
-    desc:"수사 기록과 시설 기록을 맞댄다. 이재형은 처음에는 시설 기록과 수사 기록을 구분하려 한다.",
+  { type:"talk", art:"control", where:"통제실 · 한재혁 대질",
+    desc:"수사 기록과 시설 기록을 맞댄다. 한재혁은 처음에는 시설 기록과 수사 기록을 구분하려 한다.",
     intro:[
-      { s:"narr", t:"이재형은 벽에 기대어 팔짱을 끼고 있었다. 이 방에서 가장 편한 사람처럼." },
-      { s:"jaehyeong", t:"그 기록들, 제가 봐야 할 이유가 있습니까?" },
-      { s:"yeongu", t:"수사 기록에 출입 통제 문제가 없었다고 하셨습니다." },
-      { s:"jaehyeong", t:"없었습니다. 제가 기억하는 한은." },
-      { s:"sys", t:"이재형의 진술을 확보하고, 증거를 제시하세요." }
+      { s:"narr", t:"한재혁은 벽에 기대어 팔짱을 끼고 있었다. 이 방에서 가장 편한 사람처럼." },
+      { s:"jaehyeok", t:"그 기록들, 제가 봐야 할 이유가 있습니까?" },
+      { s:"yeongjin", t:"수사 기록에 출입 통제 문제가 없었다고 하셨습니다." },
+      { s:"jaehyeok", t:"없었습니다. 제가 기억하는 한은." },
+      { s:"sys", t:"한재혁의 진술을 확보하고, 증거를 제시하세요." }
     ],
-    persons:["jaehyeong"],
+    persons:["jaehyeok"],
     topics:{
-      jaehyeong:[
-        { id:"j5", q:"수사 기록을 직접 작성하셨습니까?", sets:"ch3_jae", note:"T05", a:[
-          { s:"jaehyeong", t:"초기 개요는 제가 썼습니다." },
-          { s:"jaehyeong", t:"참고인 진술은 네 건이었고, 기록에 반영된 건…… 한 건이었나." },
-          { s:"yeongu", t:"나머지 세 건은 왜 빠졌습니까?" },
-          { s:"jaehyeong", t:"중요하지 않다고 판단했으니까." },
+      jaehyeok:[
+        { id:"j5", q:"수사 기록을 직접 작성하셨습니까?", sets:"ch3_jaehyeok_qa", note:"T05", a:[
+          { s:"jaehyeok", t:"초기 개요는 제가 썼습니다." },
+          { s:"jaehyeok", t:"참고인 진술은 네 건이었고, 기록에 반영된 건…… 한 건이었나." },
+          { s:"yeongjin", t:"나머지 세 건은 왜 빠졌습니까?" },
+          { s:"jaehyeok", t:"중요하지 않다고 판단했으니까." },
           { s:"narr", t:"그는 ‘판단’이라는 말을 피하지 않았다. 오히려 그 단어에 기대고 있었다." },
           { s:"sys", t:"진술 T05를 기록했습니다." }
         ]},
-        { id:"j6", q:"조지운이 보관한 원본을 확인하겠습니다.", need:"ch3_jae_deflect", ev:"E11", sets:"ch3_original", a:[
-          { s:"narr", t:"조지운이 통로 끝에서 고개를 끄덕였다. 그는 가방에서 얇은 철제 상자를 꺼냈다." },
-          { s:"jiun", t:"……원본입니다. 제가 보관했어요." },
+        { id:"j6", q:"오지훈이 보관한 원본을 확인하겠습니다.", need:"ch3_jaehyeok_deflect", ev:"E11", sets:"ch3_original", a:[
+          { s:"narr", t:"오지훈이 통로 끝에서 고개를 끄덕였다. 그는 가방에서 얇은 철제 상자를 꺼냈다." },
+          { s:"jihun", t:"……원본입니다. 제가 보관했어요." },
           { s:"narr", t:"상자 안에는 수사 기록의 사본이 들어 있었다. 표지에 ‘원본 대조’라는 도장이 찍혀 있다." },
           { s:"sys", t:"증거 E11 ‘수사 기록’을 확보했습니다." }
         ]}
       ]
     },
     present:{
-      jaehyeong:[
-        { item:"E09", sets:"ch3_jae_deflect", a:[
+      jaehyeok:[
+        { item:"E09", sets:"ch3_jaehyeok_deflect", a:[
           { s:"narr", t:"수동 조작 기록을 밀자, 그는 한 번 읽고 고개를 저었다." },
-          { s:"jaehyeong", t:"이건 시설 기록입니다. 제가 쓴 수사 기록이 아니에요." },
-          { s:"jaehyeong", t:"시설에 문제가 있었다고 수사 기록이 정당해지는 건 아닙니다. 그래도 제가 부인할 건 그것뿐입니다." },
+          { s:"jaehyeok", t:"이건 시설 기록입니다. 제가 쓴 수사 기록이 아니에요." },
+          { s:"jaehyeok", t:"시설에 문제가 있었다고 수사 기록이 정당해지는 건 아닙니다. 그래도 제가 부인할 건 그것뿐입니다." },
           { s:"narr", t:"그의 말은 정확했다. 그래서 더 비켜 가는 것처럼 들렸다." },
-          { s:"narr", t:"조지운이 조용히 가방을 열었다." }
+          { s:"narr", t:"오지훈이 조용히 가방을 열었다." }
         ]},
-        { item:"E11", need:"ch3_jae_deflect", sets:"ch3_jaehyeong", note:"T06", a:[
+        { item:"E11", need:"ch3_jaehyeok_deflect", sets:"ch3_jaehyeok", note:"T06", a:[
           { s:"narr", t:"원본을 펼쳐 ‘출입문 통제 관련 진술’ 항목을 가리켰다. 사본에는 없던 항목이다." },
-          { s:"jaehyeong", t:"……." },
-          { s:"jaehyeong", t:"항목이 누락된 건 맞습니다." },
-          { s:"yeongu", t:"왜 누락하셨습니까?" },
-          { s:"jaehyeong", t:"그때는 그 진술을 결정적인 것으로 보지 않았어요. 그게 내 판단이었습니다." },
-          { s:"jaehyeong", t:"당시 확보된 자료로는 그렇게 판단할 수밖에 없었어." },
+          { s:"jaehyeok", t:"……." },
+          { s:"jaehyeok", t:"항목이 누락된 건 맞습니다." },
+          { s:"yeongjin", t:"왜 누락하셨습니까?" },
+          { s:"jaehyeok", t:"그때는 그 진술을 결정적인 것으로 보지 않았어요. 그게 내 판단이었습니다." },
+          { s:"jaehyeok", t:"당시 확보된 자료로는 그렇게 판단할 수밖에 없었어." },
           { s:"narr", t:"그는 마지막 문장을 세 번쯤 반복할 것처럼 말했다. 준비된 문장은 반복된다." },
-          { s:"sys", t:"진술 T06 ‘이재형의 번복’을 기록했습니다." }
+          { s:"sys", t:"진술 T06 ‘한재혁의 번복’을 기록했습니다." }
         ]}
       ]
     },
-    require:{ flags:["ch3_jae","ch3_jaehyeong"] },
-    hint:"이재형의 수사 기록 진술(T05)을 들은 뒤, E09를 제시하고 조지운의 원본(E11)을 확인해야 한다." },
+    require:{ flags:["ch3_jaehyeok_qa","ch3_jaehyeok"] },
+    hint:"한재혁의 수사 기록 진술(T05)을 들은 뒤, E09를 제시하고 오지훈의 원본(E11)을 확인해야 한다." },
 
   { type:"scene", art:"cctv", where:"통제실 · 복원된 영상",
     lines:[
       { s:"narr", t:"복원된 영상을 모두 함께 보았다. 9초짜리 영상이 세 번 반복되었다." },
       { s:"narr", t:"후면 출입구가 열리고, 검은 코트를 입은 사람이 나간다. 오른손에 서류 봉투. 얼굴은 보이지 않는다." },
-      { s:"heejae", t:"저 사람은……." },
-      { s:"jaehyeong", t:"얼굴이 안 나옵니다. 인상 착의만으로 특정할 수 없어요." },
-      { s:"chunbong", t:"저 자세……." },
-      { s:"narr", t:"양춘봉이 말을 하다 말았다. 뭔가 알아본 얼굴이었다. 그런데 그걸 입 밖에 내는 순간 자기 책임도 같이 커진다는 걸 아는 얼굴이기도 했다." },
-      { s:"yeongu", t:"서윤재입니까?" },
-      { s:"chunbong", t:"……모르겠어. 나는 저 사람 얼굴을 본 적이 없어." },
+      { s:"suyeon", t:"저 사람은……." },
+      { s:"jaehyeok", t:"얼굴이 안 나옵니다. 인상 착의만으로 특정할 수 없어요." },
+      { s:"taeseok", t:"저 자세……." },
+      { s:"narr", t:"강태석이 말을 하다 말았다. 뭔가 알아본 얼굴이었다. 그런데 그걸 입 밖에 내는 순간 자기 책임도 같이 커진다는 걸 아는 얼굴이기도 했다." },
+      { s:"yeongjin", t:"서윤재입니까?" },
+      { s:"taeseok", t:"……모르겠어. 나는 저 사람 얼굴을 본 적이 없어." },
       { s:"narr", t:"여섯 중 누구도 그 사람을 짚지 못했다. 그래도 여섯이 같은 생각을 하고 있다는 건 알겠다." },
       { s:"sys", t:"— CHAPTER 3 종료 —" }
     ] }
@@ -1734,9 +1886,9 @@ const STORY_B = [
     lines:[
       { s:"narr", t:"의자를 하나 가져다 놓고, 테이블을 가운데로 옮겼다. 더 이상 함께 앉아 있는 자리는 없었다." },
       { s:"narr", t:"기록은 충분했다. 이제 필요한 것은 사람의 입에서 나오는 문장이었다." },
-      { s:"yeongu", t:"한 분씩 이야기하겠습니다. 준비되신 분부터." },
-      { s:"harong", t:"이런 방식은…… 효율적이지 않을 텐데요." },
-      { s:"jaehyeong", t:"효율은 상관없습니다. 기록이 남으면 됩니다." },
+      { s:"yeongjin", t:"한 분씩 이야기하겠습니다. 준비되신 분부터." },
+      { s:"dohyeon", t:"이런 방식은…… 효율적이지 않을 텐데요." },
+      { s:"jaehyeok", t:"효율은 상관없습니다. 기록이 남으면 됩니다." },
       { s:"narr", t:"여섯 명이 각자의 자리에 앉았다. 나는 수첩을 펼쳤다." },
       { s:"sys", t:"증거는 순서가 중요합니다. 상대가 받아들일 준비가 됐을 때 내밀어야 말이 바뀝니다." }
     ] },
@@ -1747,216 +1899,216 @@ const STORY_B = [
       { s:"sys", t:"인물을 선택하고, 질문 또는 증거 제시로 진술을 확보하세요." },
       { s:"sys", t:"너무 일찍 내밀면 상대가 문을 닫습니다. 순서를 보세요." }
     ],
-    persons:["chunbong","harong","jaehyeong","jiun","heejae","yeongu"],
+    persons:["taeseok","dohyeon","jaehyeok","jihun","suyeon","yeongjin"],
     entry:{
-      chunbong:[
-        { s:"narr", t:"양춘봉은 팔을 테이블에 올리고 앉았다. 눈을 마주치지 않는다." },
-        { s:"chunbong", t:"물어볼 게 있으면 빨리 해." }
+      taeseok:[
+        { s:"narr", t:"강태석은 팔을 테이블에 올리고 앉았다. 눈을 마주치지 않는다." },
+        { s:"taeseok", t:"물어볼 게 있으면 빨리 해." }
       ],
-      harong:[
-        { s:"harong", t:"또 무슨 이야기를 하려는 겁니까." },
+      dohyeon:[
+        { s:"dohyeon", t:"또 무슨 이야기를 하려는 겁니까." },
         { s:"narr", t:"그는 여전히 정중했다. 정중함이 이 방에서 가장 단단한 방패였다." }
       ],
-      jaehyeong:[
-        { s:"jaehyeong", t:"이번엔 뭘로 저를 몰아붙이려고 그러죠." },
+      jaehyeok:[
+        { s:"jaehyeok", t:"이번엔 뭘로 저를 몰아붙이려고 그러죠." },
         { s:"narr", t:"그는 이미 자신이 무엇을 숨겼는지 알고 있었다." }
       ],
-      jiun:[
-        { s:"jiun", t:"저는…… 아직 준비가……." },
-        { s:"narr", t:"조지운의 손에는 아직 그 문서철이 들려 있었다." }
+      jihun:[
+        { s:"jihun", t:"저는…… 아직 준비가……." },
+        { s:"narr", t:"오지훈의 손에는 아직 그 문서철이 들려 있었다." }
       ],
-      heejae:[
-        { s:"heejae", t:"괜찮아요. 천천히 하세요." },
+      suyeon:[
+        { s:"suyeon", t:"괜찮아요. 천천히 하세요." },
         { s:"narr", t:"그녀는 끝까지 나를 달래려 들었다. 그게 이 사람의 습관이었다." }
       ],
-      yeongu:[
+      yeongjin:[
         { s:"narr", t:"마지막 의자는 비어 있었다. 내 자리였다." },
         { s:"sys", t:"이제 남은 것은 당신 자신의 진술입니다." }
       ]
     },
     topics:{
-      chunbong:[
+      taeseok:[
         { id:"c8", q:"퇴근했다고 하셨습니다. 그 뒤에 무엇을 하셨습니까?", a:[
-          { s:"chunbong", t:"집에 갔어. 그게 다야." },
+          { s:"taeseok", t:"집에 갔어. 그게 다야." },
           { s:"narr", t:"그는 대답하면서 작업일지를 보지 않았다. 보면 안 된다는 것을 아는 사람처럼." }
         ]}
       ],
-      harong:[
+      dohyeon:[
         { id:"h5", q:"자료 유출을 언제 알았습니까?", a:[
-          { s:"harong", t:"……그런 말은 하지 않았습니다." },
+          { s:"dohyeon", t:"……그런 말은 하지 않았습니다." },
           { s:"narr", t:"그의 손가락이 테이블을 한 번 두드렸다. 준비되지 않은 질문이었다." }
         ]},
         { id:"h6", q:"회의록에 ‘문서 남기지 말 것’이라고 적혀 있습니다.", needEv:"E07", a:[
-          { s:"harong", t:"그건…… 제가 쓴 문장이 아닐 수도 있습니다." },
-          { s:"yeongu", t:"필체는 당신 것으로 보입니다." },
-          { s:"harong", t:"필체라는 건 참 불확실한 증거죠." }
+          { s:"dohyeon", t:"그건…… 제가 쓴 문장이 아닐 수도 있습니다." },
+          { s:"yeongjin", t:"필체는 당신 것으로 보입니다." },
+          { s:"dohyeon", t:"필체라는 건 참 불확실한 증거죠." }
         ]}
       ],
-      jaehyeong:[
+      jaehyeok:[
         { id:"j7", q:"누락된 진술의 내용은 무엇이었습니까?", a:[
-          { s:"jaehyeong", t:"기억나지 않습니다." },
-          { s:"yeongu", t:"원본에는 항목만 남아 있고 내용은 비어 있습니다." },
-          { s:"jaehyeong", t:"그러면 저도 비어 있다고 말할 수밖에 없네요." }
+          { s:"jaehyeok", t:"기억나지 않습니다." },
+          { s:"yeongjin", t:"원본에는 항목만 남아 있고 내용은 비어 있습니다." },
+          { s:"jaehyeok", t:"그러면 저도 비어 있다고 말할 수밖에 없네요." }
         ]}
       ],
-      jiun:[
+      jihun:[
         { id:"g8", q:"보관한 원본은 어디에 있습니까?", a:[
-          { s:"jiun", t:"……아직, 제가 가지고 있습니다." },
-          { s:"yeongu", t:"왜 지금까지 가지고 있었습니까?" },
-          { s:"jiun", t:"버리면…… 아무도 못 찾을 것 같아서요." }
+          { s:"jihun", t:"……아직, 제가 가지고 있습니다." },
+          { s:"yeongjin", t:"왜 지금까지 가지고 있었습니까?" },
+          { s:"jihun", t:"버리면…… 아무도 못 찾을 것 같아서요." }
         ]}
       ],
-      heejae:[
+      suyeon:[
         { id:"w5", q:"이민아의 도움 요청을 알고 있었습니까?", a:[
-          { s:"heejae", t:"그 질문은…… 제가 답하면 안 되는 것 같아요." },
+          { s:"suyeon", t:"그 질문은…… 제가 답하면 안 되는 것 같아요." },
           { s:"narr", t:"그녀는 처음으로 시선을 피했다. 답을 모르는 사람의 얼굴이 아니었다." }
         ]}
       ],
-      yeongu:[
-        { id:"y1", q:"서윤재에게 자료를 받았습니까?", sets:"ch4_yeongu", ev:"E13", note:"T09", a:[
+      yeongjin:[
+        { id:"y1", q:"서윤재에게 자료를 받았습니까?", sets:"ch4_yeongjin", ev:"E13", note:"T09", a:[
           { s:"narr", t:"내 차례가 되자, 방 안이 조용해졌다. 여섯 명이 아니라 다섯 명이 나를 보고 있었다." },
-          { s:"yeongu", t:"……받았습니다. 12년 전에, 이 사람에게 직접." },
+          { s:"yeongjin", t:"……받았습니다. 12년 전에, 이 사람에게 직접." },
           { s:"narr", t:"말하고 나서야, 그 문장이 얼마나 오래 목에 걸려 있었는지 알았다." },
-          { s:"yeongu", t:"자료에는 내부 회의록과 출입 기록 사본이 들어 있었습니다. 표지에 제 이름이 적혀 있었어요." },
-          { s:"jaehyeong", t:"그 자료를 왜 보도하지 않았습니까?" },
-          { s:"yeongu", t:"출처를 확인할 수 없었습니다. 확인되지 않은 사실을 기사로 쓸 수는 없었어요." },
+          { s:"yeongjin", t:"자료에는 내부 회의록과 출입 기록 사본이 들어 있었습니다. 표지에 제 이름이 적혀 있었어요." },
+          { s:"jaehyeok", t:"그 자료를 왜 보도하지 않았습니까?" },
+          { s:"yeongjin", t:"출처를 확인할 수 없었습니다. 확인되지 않은 사실을 기사로 쓸 수는 없었어요." },
           { s:"narr", t:"그 말은 12년 동안 나를 지켜 준 문장이었다. 그리고 12년 동안 나를 가둔 문장이기도 했다." },
           { s:"sys", t:"증거 E13 ‘복사된 내부 자료’를 확보했습니다." },
-          { s:"sys", t:"진술 T09 ‘조영우의 자백’을 기록했습니다." }
+          { s:"sys", t:"진술 T09 ‘박영진의 자백’을 기록했습니다." }
         ]}
       ]
     },
     present:{
-      chunbong:[
-        { item:"T01", sets:"ch4_cb1", a:[
+      taeseok:[
+        { item:"T01", sets:"ch4_ts1", a:[
           { s:"narr", t:"먼저 그의 퇴근 진술을 소리 내어 읽었다." },
-          { s:"chunbong", t:"그래. 그렇게 말했지." },
-          { s:"yeongu", t:"그 말이 사실입니까?" },
-          { s:"chunbong", t:"……내가 한 말이야." }
+          { s:"taeseok", t:"그래. 그렇게 말했지." },
+          { s:"yeongjin", t:"그 말이 사실입니까?" },
+          { s:"taeseok", t:"……내가 한 말이야." }
         ]},
-        { item:"T02", need:"ch4_cb1", sets:"ch4_cb2", a:[
+        { item:"T02", need:"ch4_ts1", sets:"ch4_ts2", a:[
           { s:"narr", t:"작업일지를 펼쳤다. 21:50 순찰, 22:00 퇴근, 서명 K-03." },
-          { s:"chunbong", t:"……내가 쓴 거야." },
-          { s:"yeongu", t:"22시에 퇴근하셨다고 적혀 있습니다." },
-          { s:"chunbong", t:"그렇게 적었으면 그런 거지." },
+          { s:"taeseok", t:"……내가 쓴 거야." },
+          { s:"yeongjin", t:"22시에 퇴근하셨다고 적혀 있습니다." },
+          { s:"taeseok", t:"그렇게 적었으면 그런 거지." },
           { s:"narr", t:"그는 종이에서 눈을 떼지 않았다. 무언가를 세고 있는 사람처럼." }
         ], early:[
-          { s:"chunbong", t:"그건 지금 볼 게 아니야." }
+          { s:"taeseok", t:"그건 지금 볼 게 아니야." }
         ]},
-        { item:"E01", need:"ch4_cb2", sets:"ch4_cb3", a:[
+        { item:"E01", need:"ch4_ts2", sets:"ch4_ts3", a:[
           { s:"narr", t:"출입 통제 기록을 밀었다. 22:03, 수동 잠금, K-03." },
-          { s:"chunbong", t:"기록은 기록이지." },
-          { s:"yeongu", t:"22시에 퇴근하셨는데, 3분 뒤에 당신 권한으로 문이 잠겼습니다." },
-          { s:"chunbong", t:"권한은 여럿이 썼어." },
-          { s:"yeongu", t:"그럼 누가 썼습니까?" },
-          { s:"chunbong", t:"……." },
+          { s:"taeseok", t:"기록은 기록이지." },
+          { s:"yeongjin", t:"22시에 퇴근하셨는데, 3분 뒤에 당신 권한으로 문이 잠겼습니다." },
+          { s:"taeseok", t:"권한은 여럿이 썼어." },
+          { s:"yeongjin", t:"그럼 누가 썼습니까?" },
+          { s:"taeseok", t:"……." },
           { s:"narr", t:"그가 처음으로 대답을 멈췄다. 대답을 고르는 멈춤이 아니라, 고를 것이 없는 멈춤." }
         ], early:[
-          { s:"chunbong", t:"그 기록부터 꺼내면, 나는 할 말이 없어져." }
+          { s:"taeseok", t:"그 기록부터 꺼내면, 나는 할 말이 없어져." }
         ]},
-        { item:"E02", need:"ch4_cb3", sets:"ch4_cb4", a:[
+        { item:"E02", need:"ch4_ts3", sets:"ch4_ts4", a:[
           { s:"narr", t:"녹음기를 테이블 위에 올려놓고 재생했다. 문을 두드리는 소리, 그리고 여성의 목소리." },
           { s:"narr", t:"“문을 열어 주세요. 여기 사람이 있어요.”" },
-          { s:"narr", t:"양춘봉이 눈을 감았다. 처음 보는 반응이었다." },
-          { s:"chunbong", t:"……그 목소리." },
-          { s:"yeongu", t:"들은 적이 있습니까?" },
-          { s:"chunbong", t:"들었어. 그날." },
+          { s:"narr", t:"강태석이 눈을 감았다. 처음 보는 반응이었다." },
+          { s:"taeseok", t:"……그 목소리." },
+          { s:"yeongjin", t:"들은 적이 있습니까?" },
+          { s:"taeseok", t:"들었어. 그날." },
           { s:"narr", t:"방 안의 공기가 멈췄다." }
         ], early:[
-          { s:"chunbong", t:"그 소리는…… 아직 듣고 싶지 않아." }
+          { s:"taeseok", t:"그 소리는…… 아직 듣고 싶지 않아." }
         ]},
-        { item:"E09", need:"ch4_cb4", sets:"ch4_chunbong", note:"T10", a:[
+        { item:"E09", need:"ch4_ts4", sets:"ch4_taeseok", note:"T10", a:[
           { s:"narr", t:"마지막으로 수동 조작 기록을 펼쳤다. 세 줄의 시각이 나란히 보였다." },
           { s:"narr", t:"22:03 잠금. 22:38 기록 장치 정지. 23:02 후면 출입구 개방." },
-          { s:"chunbong", t:"……." },
-          { s:"chunbong", t:"열 수 있었어." },
-          { s:"yeongu", t:"네?" },
-          { s:"chunbong", t:"문. 열 수 있었어. 비상구도 있었고, 열쇠도 있었어." },
-          { s:"chunbong", t:"열라고 하는 사람은 없었어. 기다리라고만 했지." },
-          { s:"yeongu", t:"누가 기다리라고 했습니까?" },
-          { s:"chunbong", t:"그건…… 말할 수 없어." },
-          { s:"chunbong", t:"내가 문을 열었어도 상황이 달라졌을 거라는 보장은 없잖아." },
+          { s:"taeseok", t:"……." },
+          { s:"taeseok", t:"열 수 있었어." },
+          { s:"yeongjin", t:"네?" },
+          { s:"taeseok", t:"문. 열 수 있었어. 비상구도 있었고, 열쇠도 있었어." },
+          { s:"taeseok", t:"열라고 하는 사람은 없었어. 기다리라고만 했지." },
+          { s:"yeongjin", t:"누가 기다리라고 했습니까?" },
+          { s:"taeseok", t:"그건…… 말할 수 없어." },
+          { s:"taeseok", t:"내가 문을 열었어도 상황이 달라졌을 거라는 보장은 없잖아." },
           { s:"narr", t:"그는 그 문장을 12년 동안 준비해 온 사람처럼 말했다. 스스로를 설득하기 위해서." },
-          { s:"sys", t:"진술 T10 ‘양춘봉의 자백’을 기록했습니다." }
+          { s:"sys", t:"진술 T10 ‘강태석의 자백’을 기록했습니다." }
         ], early:[
-          { s:"chunbong", t:"그건…… 아직 그 이야기할 때가 아니야." }
+          { s:"taeseok", t:"그건…… 아직 그 이야기할 때가 아니야." }
         ]}
       ],
-      harong:[
-        { item:"E07", need:"ch1_harong_admit", sets:"ch4_harong", a:[
+      dohyeon:[
+        { item:"E07", need:"ch1_dohyeon_admit", sets:"ch4_dohyeon", a:[
           { s:"narr", t:"서윤재의 개인 메모를 밀었다. ‘보고는 이미 올라갔다. 내일이면 전부 정리된다.’" },
-          { s:"harong", t:"……이건 그 사람이 쓴 메모네요." },
-          { s:"yeongu", t:"보고는 누구에게 올라갔습니까?" },
-          { s:"harong", t:"……저에게 왔습니다." },
+          { s:"dohyeon", t:"……이건 그 사람이 쓴 메모네요." },
+          { s:"yeongjin", t:"보고는 누구에게 올라갔습니까?" },
+          { s:"dohyeon", t:"……저에게 왔습니다." },
           { s:"narr", t:"그가 처음으로 문장을 끝까지 말했다. 화제를 돌리지 않고." },
-          { s:"harong", t:"자료 유출 가능성은 사건 전에 보고받았어요. 막아야 한다고 생각했습니다." },
-          { s:"yeongu", t:"막으려고 무엇을 하셨습니까?" },
-          { s:"harong", t:"……아무것도 하지 않았습니다. 그게 가장 조용한 방법이었으니까." },
-          { s:"harong", t:"조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠." },
-          { s:"sys", t:"조하룡의 진술을 확보했습니다." }
+          { s:"dohyeon", t:"자료 유출 가능성은 사건 전에 보고받았어요. 막아야 한다고 생각했습니다." },
+          { s:"yeongjin", t:"막으려고 무엇을 하셨습니까?" },
+          { s:"dohyeon", t:"……아무것도 하지 않았습니다. 그게 가장 조용한 방법이었으니까." },
+          { s:"dohyeon", t:"조직이 잘못했다고 해서 그 안에 있던 모든 사람이 잘못한 건 아니죠." },
+          { s:"sys", t:"백도현의 진술을 확보했습니다." }
         ], early:[
-          { s:"harong", t:"그 문서는…… 조금 더 이야기한 뒤에 보죠." }
+          { s:"dohyeon", t:"그 문서는…… 조금 더 이야기한 뒤에 보죠." }
         ]},
         { item:"E04", a:[
-          { s:"harong", t:"그 결재는 이미 인정했습니다. 더 말할 것은 없습니다." }
+          { s:"dohyeon", t:"그 결재는 이미 인정했습니다. 더 말할 것은 없습니다." }
         ]}
       ],
-      jaehyeong:[
-        { item:"E11", need:"ch3_jaehyeong", sets:"ch4_jaehyeong", a:[
+      jaehyeok:[
+        { item:"E11", need:"ch3_jaehyeok", sets:"ch4_jaehyeok", a:[
           { s:"narr", t:"원본과 사본을 나란히 놓았다. 한 줄이 통째로 사라져 있다." },
-          { s:"jaehyeong", t:"……제가 뺐습니다." },
-          { s:"yeongu", t:"왜입니까?" },
-          { s:"jaehyeong", t:"그 진술을 넣으면, 사건의 성격이 달라집니다. 단순 실종이 아니라 시설 내부 문제가 되죠." },
-          { s:"jaehyeong", t:"그러면 수사는 길어지고, 확인할 것도 많아집니다. 저는 그걸 감당할 자신이 없었어요." },
-          { s:"yeongu", t:"확인하지 않은 겁니까?" },
-          { s:"jaehyeong", t:"……확인하지 않았습니다. 그게 제 잘못입니다." },
+          { s:"jaehyeok", t:"……제가 뺐습니다." },
+          { s:"yeongjin", t:"왜입니까?" },
+          { s:"jaehyeok", t:"그 진술을 넣으면, 사건의 성격이 달라집니다. 단순 실종이 아니라 시설 내부 문제가 되죠." },
+          { s:"jaehyeok", t:"그러면 수사는 길어지고, 확인할 것도 많아집니다. 저는 그걸 감당할 자신이 없었어요." },
+          { s:"yeongjin", t:"확인하지 않은 겁니까?" },
+          { s:"jaehyeok", t:"……확인하지 않았습니다. 그게 제 잘못입니다." },
           { s:"narr", t:"그는 ‘잘못’이라는 단어를 처음으로 자기 입으로 말했다." },
-          { s:"sys", t:"이재형의 진술을 확보했습니다." }
+          { s:"sys", t:"한재혁의 진술을 확보했습니다." }
         ], early:[
-          { s:"jaehyeong", t:"그 기록은…… 조금 뒤에 보죠. 지금은 별로 보고 싶지 않습니다." }
+          { s:"jaehyeok", t:"그 기록은…… 조금 뒤에 보죠. 지금은 별로 보고 싶지 않습니다." }
         ]}
       ],
-      jiun:[
-        { item:"E05", need:"ch2_jiun", sets:"ch4_jiun", ev:"E12", a:[
-          { s:"narr", t:"명부의 삭제된 이름을 가리켰다. 조지운은 오래 그것을 보았다." },
-          { s:"jiun", t:"제가 보관한 게 있습니다." },
+      jihun:[
+        { item:"E05", need:"ch2_jihun", sets:"ch4_jihun", ev:"E12", a:[
+          { s:"narr", t:"명부의 삭제된 이름을 가리켰다. 오지훈은 오래 그것을 보았다." },
+          { s:"jihun", t:"제가 보관한 게 있습니다." },
           { s:"narr", t:"그는 문서철 안쪽에서 봉투를 꺼냈다. 상담 기록 원본이었다." },
-          { s:"jiun", t:"서윤재 씨가 맡긴 겁니다. ‘이건 사라지면 안 된다’고 했어요." },
-          { s:"yeongu", t:"그걸 남겨두지 않았다면?" },
-          { s:"jiun", t:"지금 아무것도 찾을 수 없었을 겁니다." },
+          { s:"jihun", t:"서윤재 씨가 맡긴 겁니다. ‘이건 사라지면 안 된다’고 했어요." },
+          { s:"yeongjin", t:"그걸 남겨두지 않았다면?" },
+          { s:"jihun", t:"지금 아무것도 찾을 수 없었을 겁니다." },
           { s:"sys", t:"증거 E12 ‘상담 기록 원본’을 확보했습니다." }
         ], early:[
-          { s:"jiun", t:"그…… 그건 아직……." }
+          { s:"jihun", t:"그…… 그건 아직……." }
         ]}
       ],
-      heejae:[
-        { item:"E12", need:"ch4_jiun", sets:"ch4_heejae", note:"T08", a:[
+      suyeon:[
+        { item:"E12", need:"ch4_jihun", sets:"ch4_suyeon", note:"T08", a:[
           { s:"narr", t:"원본을 펼쳤다. 상담자 의견란에는 ‘외부 기관 신고가 필요하다’고 적혀 있다." },
-          { s:"heejae", t:"……제 필체네요." },
-          { s:"yeongu", t:"이 문단은 수정본에서 삭제되었습니다." },
-          { s:"heejae", t:"네." },
-          { s:"heejae", t:"이민아 씨가 도움을 요청하고 있었다는 건…… 알고 있었어요." },
-          { s:"heejae", t:"그때는 그게 최선이라고 생각했어요. 제가 나서면 사람들이 더 다칠 거라고." },
-          { s:"yeongu", t:"누가 다쳤습니까?" },
-          { s:"heejae", t:"……그 말이 지금도 제 변명이라는 걸 압니다." },
+          { s:"suyeon", t:"……제 필체네요." },
+          { s:"yeongjin", t:"이 문단은 수정본에서 삭제되었습니다." },
+          { s:"suyeon", t:"네." },
+          { s:"suyeon", t:"이민아 씨가 도움을 요청하고 있었다는 건…… 알고 있었어요." },
+          { s:"suyeon", t:"그때는 그게 최선이라고 생각했어요. 제가 나서면 사람들이 더 다칠 거라고." },
+          { s:"yeongjin", t:"누가 다쳤습니까?" },
+          { s:"suyeon", t:"……그 말이 지금도 제 변명이라는 걸 압니다." },
           { s:"narr", t:"그녀는 울지 않았다. 대신 아주 천천히 손을 모았다. 오래 준비해 온 사람의 손짓이었다." },
-          { s:"sys", t:"진술 T08 ‘우희재의 자백’을 기록했습니다." }
+          { s:"sys", t:"진술 T08 ‘임수연의 자백’을 기록했습니다." }
         ], early:[
-          { s:"heejae", t:"그 기록은 제가 감당할 수 있을 때 보여 주세요." }
+          { s:"suyeon", t:"그 기록은 제가 감당할 수 있을 때 보여 주세요." }
         ]}
       ]
     },
-    require:{ flags:["ch4_chunbong","ch4_harong","ch4_jaehyeong","ch4_jiun","ch4_heejae","ch4_yeongu"] },
-    hint:"여섯 명 모두의 진술을 확보해야 한다. 양춘봉은 퇴근 진술(T01) → 작업일지(T02) → E01 → E02 → E09 순서로 제시해야 한다." },
+    require:{ flags:["ch4_taeseok","ch4_dohyeon","ch4_jaehyeok","ch4_jihun","ch4_suyeon","ch4_yeongjin"] },
+    hint:"여섯 명 모두의 진술을 확보해야 한다. 강태석은 퇴근 진술(T01) → 작업일지(T02) → E01 → E02 → E09 순서로 제시해야 한다." },
 
   { type:"scene", art:"interrogation", where:"심문 · 마지막 질문",
     lines:[
       { s:"narr", t:"심문이 끝나고, 여섯 명이 다시 테이블에 앉았다. 아무도 먼저 말하지 않았다." },
-      { s:"narr", t:"양춘봉은 문을 열 수 있었다고 했다. 조하룡은 알고 있었다고 했다. 이재형은 확인하지 않았다고 했다." },
-      { s:"narr", t:"조지운은 기록을 고쳤다고 했다. 이름을 지운 건 자기 손이 아니라고도 했다. 우희재는 아무 말도 하지 않았다. 나는 자료를 쓰지 않았다." },
-      { s:"heejae", t:"조영우 씨." },
-      { s:"narr", t:"우희재가 나를 불렀다. 처음으로 이름을 부르며." },
-      { s:"heejae", t:"당신은 그 사람을 마지막으로 언제 만났습니까?" },
+      { s:"narr", t:"강태석은 문을 열 수 있었다고 했다. 백도현은 알고 있었다고 했다. 한재혁은 확인하지 않았다고 했다." },
+      { s:"narr", t:"오지훈은 기록을 고쳤다고 했다. 이름을 지운 건 자기 손이 아니라고도 했다. 임수연은 아무 말도 하지 않았다. 나는 자료를 쓰지 않았다." },
+      { s:"suyeon", t:"박영진 씨." },
+      { s:"narr", t:"임수연이 나를 불렀다. 처음으로 이름을 부르며." },
+      { s:"suyeon", t:"당신은 그 사람을 마지막으로 언제 만났습니까?" },
       { s:"narr", t:"대답하려 했는데, 목소리가 나오지 않았다." },
       { s:"narr", t:"12년 전 그날. 자료를 받던 날. 그가 마지막으로 남긴 말." },
       { s:"sys", t:"“확인되지 않은 사실을 기사로 쓸 수는 없어요.”" },
@@ -1980,10 +2132,10 @@ const STORY_C = [
   { type:"scene", art:"corridor", where:"L-02 복도 · 밤",
     lines:[
       { s:"narr", t:"복도는 길었다. 벽에 붙은 문들은 모두 닫혀 있고, 천장의 등은 절반만 켜져 있다." },
-      { s:"narr", t:"조지운이 앞장섰다. 그는 이 건물의 구조를 몸으로 기억하고 있었다." },
-      { s:"jiun", t:"이쪽입니다. 예전에 녹음 자료를 보관하던 방이에요." },
-      { s:"harong", t:"이런 곳까지 남아 있었군요." },
-      { s:"jaehyeong", t:"폐기 기록이 없으니까요." },
+      { s:"narr", t:"오지훈이 앞장섰다. 그는 이 건물의 구조를 몸으로 기억하고 있었다." },
+      { s:"jihun", t:"이쪽입니다. 예전에 녹음 자료를 보관하던 방이에요." },
+      { s:"dohyeon", t:"이런 곳까지 남아 있었군요." },
+      { s:"jaehyeok", t:"폐기 기록이 없으니까요." },
       { s:"narr", t:"방 안에는 테이프와 메모리 카드가 담긴 상자가 쌓여 있었다. 그리고 그 위에, 내가 이미 한 번 만진 녹음기가 놓여 있었다." },
       { s:"narr", t:"녹음기에는 두 개의 트랙이 있었다. 첫 번째는 프롤로그에서 들은 구조 요청. 두 번째는 아직 열리지 않았다." }
     ] },
@@ -2015,9 +2167,9 @@ const STORY_C = [
   { type:"scene", art:"corridor", where:"녹음실 · 서윤재의 목소리",
     lines:[
       { s:"narr", t:"녹음이 끝나고도 아무도 말하지 않았다. 재생 버튼의 작은 불빛만 남아 있었다." },
-      { s:"heejae", t:"……자기가 없을 거라고, 알고 있었네요." },
-      { s:"chunbong", t:"그렇게 말했다고 해서, 내가 문을 안 연 게 달라지지는 않아." },
-      { s:"jaehyeong", t:"달라집니다. 적어도 기록은 달라집니다." },
+      { s:"suyeon", t:"……자기가 없을 거라고, 알고 있었네요." },
+      { s:"taeseok", t:"그렇게 말했다고 해서, 내가 문을 안 연 게 달라지지는 않아." },
+      { s:"jaehyeok", t:"달라집니다. 적어도 기록은 달라집니다." },
       { s:"narr", t:"나는 녹음기를 주머니에 넣었다. 12년 동안 이 목소리는 이 방에 있었다." }
     ] },
 
@@ -2027,7 +2179,7 @@ const STORY_C = [
       { s:"narr", t:"12년 전, 이 건물 밖의 작은 카페. 서윤재는 봉투를 테이블 아래로 밀었다." },
       { s:"yunjae", t:"이건 제가 가진 것의 일부입니다. 나머지는 다른 곳에 있어요." },
       { s:"yunjae", t:"사라지기 전에, 누군가는 이걸 읽어야 합니다." },
-      { s:"yeongu", t:"사라진다고요? 무슨 뜻입니까?" },
+      { s:"yeongjin", t:"사라진다고요? 무슨 뜻입니까?" },
       { s:"yunjae", t:"글자 그대로예요." },
       { s:"narr", t:"그때 나는 대답을 고를 수 있었다. 세 가지 정도의 대답이 있었다." }
     ] },
@@ -2040,23 +2192,23 @@ const STORY_C = [
     options:[
       { t:"“바로 기사로 쓰겠습니다.”", s:"자료의 가치를 먼저 본 대답.", sets:"ch5_choice_a",
         a:[
-          { s:"yeongu", t:"바로 기사로 쓰겠습니다." },
+          { s:"yeongjin", t:"바로 기사로 쓰겠습니다." },
           { s:"yunjae", t:"……고맙습니다. 다만 확인이 먼저예요. 확인되지 않은 건 당신을 다치게 합니다." },
           { s:"narr", t:"그는 웃었다. 안심한 사람의 웃음이 아니라, 아직 믿지 못하는 사람의 웃음이었다." }
         ] },
       { t:"“확인할 시간이 필요합니다.”", s:"가장 합리적으로 들리는 대답.", sets:"ch5_choice_b",
         a:[
-          { s:"yeongu", t:"확인할 시간이 필요합니다." },
+          { s:"yeongjin", t:"확인할 시간이 필요합니다." },
           { s:"yunjae", t:"얼마나요?" },
-          { s:"yeongu", t:"……자료의 출처를 확인하고, 관계자에게 반론을 받고." },
+          { s:"yeongjin", t:"……자료의 출처를 확인하고, 관계자에게 반론을 받고." },
           { s:"yunjae", t:"그동안 저는 없을 겁니다." },
           { s:"narr", t:"그는 화내지 않았다. 그게 더 오래 남았다." }
         ] },
       { t:"“이 자료의 출처가 어디입니까?”", s:"자료보다 사람을 먼저 의심한 대답.", sets:"ch5_choice_c",
         a:[
-          { s:"yeongu", t:"이 자료의 출처가 어디입니까?" },
+          { s:"yeongjin", t:"이 자료의 출처가 어디입니까?" },
           { s:"yunjae", t:"……저입니다." },
-          { s:"yeongu", t:"그걸 확인할 방법이 있습니까?" },
+          { s:"yeongjin", t:"그걸 확인할 방법이 있습니까?" },
           { s:"yunjae", t:"없습니다. 지금은요." },
           { s:"narr", t:"그는 봉투를 다시 가져가지 않았다. 대신 아주 천천히 자리에서 일어났다." }
         ] }
@@ -2066,17 +2218,17 @@ const STORY_C = [
       { s:"narr", t:"‘확인되지 않은 사실을 기사로 쓸 수는 없었어요.’" },
       { s:"narr", t:"합리적인 문장이었다. 그 문장 뒤에 내가 진짜 무서워한 게 숨어 있었을 뿐이다." },
       { s:"narr", t:"취재의 실패. 그리고 그것이 흔들어 놓을 내 경력." },
-      { s:"sys", t:"진술 T11 ‘조영우의 과거 선택’을 기록했습니다." }
+      { s:"sys", t:"진술 T11 ‘박영진의 과거 선택’을 기록했습니다." }
     ],
     noteOnChoose:"T11" },
 
   { type:"scene", art:"corridor", where:"녹음실 · 두 개의 진술",
     lines:[
-      { s:"narr", t:"방으로 돌아오자, 조하룡과 이재형이 마주 보고 서 있었다." },
-      { s:"harong", t:"서윤재 씨는 단순히 자료를 유출하려던 게 아닙니다. 누군가에게 전달하려고 했어요." },
-      { s:"jaehyeong", t:"그 주장의 근거가 뭡니까." },
-      { s:"harong", t:"근거는…… 제가 알고 있는 것입니다." },
-      { s:"jaehyeong", t:"알고 있는 것과 기록은 다릅니다." },
+      { s:"narr", t:"방으로 돌아오자, 백도현과 한재혁이 마주 보고 서 있었다." },
+      { s:"dohyeon", t:"서윤재 씨는 단순히 자료를 유출하려던 게 아닙니다. 누군가에게 전달하려고 했어요." },
+      { s:"jaehyeok", t:"그 주장의 근거가 뭡니까." },
+      { s:"dohyeon", t:"근거는…… 제가 알고 있는 것입니다." },
+      { s:"jaehyeok", t:"알고 있는 것과 기록은 다릅니다." },
       { s:"narr", t:"둘 중 하나는 그날 상황을 알고 있다. 그리고 자기 몫을 덜어내려고 말을 고르고 있다." },
       { s:"sys", t:"누구에게 더 캐물을지 선택하세요." }
     ] },
@@ -2084,29 +2236,29 @@ const STORY_C = [
   { type:"choice", art:"corridor", title:"누구의 진술을 파고들 것인가",
     intro:["두 사람의 말은 서로를 부정한다. 둘 다 완전히 정직하지는 않다."],
     options:[
-      { t:"조하룡에게 ‘전달’의 상대를 캐묻는다.", s:"그가 무엇을 알고 있었는지 확인한다.", sets:"ch5_press_harong",
+      { t:"백도현에게 ‘전달’의 상대를 캐묻는다.", s:"그가 무엇을 알고 있었는지 확인한다.", sets:"ch5_press_dohyeon",
         a:[
-          { s:"yeongu", t:"전달하려 했다면, 상대가 있었겠죠. 누구입니까?" },
-          { s:"harong", t:"……외부에 자료를 받을 사람이 있었습니다. 정확히 누구인지는 저도 듣지 못했어요." },
-          { s:"yeongu", t:"취재 기자였습니까?" },
-          { s:"harong", t:"글쎄요. 저는 이름을 듣지 못했습니다." },
+          { s:"yeongjin", t:"전달하려 했다면, 상대가 있었겠죠. 누구입니까?" },
+          { s:"dohyeon", t:"……외부에 자료를 받을 사람이 있었습니다. 정확히 누구인지는 저도 듣지 못했어요." },
+          { s:"yeongjin", t:"취재 기자였습니까?" },
+          { s:"dohyeon", t:"글쎄요. 저는 이름을 듣지 못했습니다." },
           { s:"narr", t:"그는 마지막까지 이름을 말하지 않았다. 그 이름이 이 방에 있다는 것을 알면서도." }
         ] },
-      { t:"이재형의 판단 근거를 파고든다.", s:"그가 무엇을 외면했는지 확인한다.", sets:"ch5_press_jae",
+      { t:"한재혁의 판단 근거를 파고든다.", s:"그가 무엇을 외면했는지 확인한다.", sets:"ch5_press_jaehyeok",
         a:[
-          { s:"yeongu", t:"자발적 이탈이라고 판단한 근거가 뭡니까?" },
-          { s:"jaehyeong", t:"현관 기록, 휴대전화 초기화, 주변 진술. 셋 다 이탈 쪽이었습니다." },
-          { s:"yeongu", t:"당시 누가 자료를 받았다는 이야기는 없었습니까?" },
-          { s:"jaehyeong", t:"……있었습니다. 다만 확인할 수 없다고 정리했어요." },
+          { s:"yeongjin", t:"자발적 이탈이라고 판단한 근거가 뭡니까?" },
+          { s:"jaehyeok", t:"현관 기록, 휴대전화 초기화, 주변 진술. 셋 다 이탈 쪽이었습니다." },
+          { s:"yeongjin", t:"당시 누가 자료를 받았다는 이야기는 없었습니까?" },
+          { s:"jaehyeok", t:"……있었습니다. 다만 확인할 수 없다고 정리했어요." },
           { s:"narr", t:"그는 ‘정리했다’는 말을 썼다. 수사에서 그 말은, 결론을 먼저 정해 놓고 쓴 말이었다." }
         ] },
-      { t:"조지운에게 두 사람의 진술을 대조시킨다.", s:"기록을 아는 사람에게 직접 확인한다.", sets:"ch5_press_jiun",
+      { t:"오지훈에게 두 사람의 진술을 대조시킨다.", s:"기록을 아는 사람에게 직접 확인한다.", sets:"ch5_press_jihun",
         a:[
-          { s:"yeongu", t:"두 사람 중 누구의 말이 기록과 맞습니까?" },
-          { s:"jiun", t:"……둘 다요. 그리고 둘 다 아니에요." },
-          { s:"jiun", t:"서윤재 씨는 자료를 전달했어요. 그리고 이재형 씨는 그 진술을 확인하지 않았어요." },
-          { s:"jiun", t:"두 사람 모두 자기 몫만 말하고 있어요." },
-          { s:"narr", t:"조지운은 이 방에서 가장 정확한 문장을, 가장 작은 목소리로 말했다." }
+          { s:"yeongjin", t:"두 사람 중 누구의 말이 기록과 맞습니까?" },
+          { s:"jihun", t:"……둘 다요. 그리고 둘 다 아니에요." },
+          { s:"jihun", t:"서윤재 씨는 자료를 전달했어요. 그리고 한재혁 씨는 그 진술을 확인하지 않았어요." },
+          { s:"jihun", t:"두 사람 모두 자기 몫만 말하고 있어요." },
+          { s:"narr", t:"오지훈은 이 방에서 가장 정확한 문장을, 가장 작은 목소리로 말했다." }
         ] }
     ],
     after:[
@@ -2126,7 +2278,7 @@ const STORY_C = [
           "마지막 전송은 ‘예약 전송’으로 표시되어 있다. 그 시각에 누가 직접 보냈다는 뜻은 아니다."
         ] },
       { id:"clipping", name:"신문 스크랩", x:62, y:44,
-        title:"신문 스크랩", sub:"12년 전 기사 · 조영우",
+        title:"신문 스크랩", sub:"12년 전 기사 · 박영진",
         lines:[
           "벽에 붙은 신문 스크랩. 12년 전 내가 쓴 기사다.",
           "제목은 ‘폐쇄된 시설, 남겨진 기록’. 결정적인 문단은 없다.",
@@ -2167,7 +2319,7 @@ const STORY_C = [
       { s:"sys", t:"2. 출입문이 통제된 이유" },
       { s:"sys", t:"3. 서윤재가 마지막으로 목격된 시점" },
       { s:"sys", t:"4. 사건 이후 기록이 수정된 이유" },
-      { s:"yeongu", t:"이 네 가지를 맞히면…… 그때 결정하겠습니다." }
+      { s:"yeongjin", t:"이 네 가지를 맞히면…… 그때 결정하겠습니다." }
     ] },
 
   { type:"board", art:"void", where:"최종 추리 보드",
@@ -2196,7 +2348,7 @@ const STORY_C = [
         wrongHint:"잠금 기록, 조작 기록, 그리고 그 조작을 인정한 진술이 필요하다.",
         conclusions:[
           { t:"상부의 지시를 기다리며 의도적으로 문을 열지 않았다.", ok:true,
-            why:"E01의 잠금과 E09의 후속 조작은 모두 K-03 권한으로 남았다. T10에서 양춘봉은 ‘열 수 있었지만 열지 않았다’고 인정했다. 통제는 사고가 아니라 대기였다." },
+            why:"E01의 잠금과 E09의 후속 조작은 모두 K-03 권한으로 남았다. T10에서 강태석은 ‘열 수 있었지만 열지 않았다’고 인정했다. 통제는 사고가 아니라 대기였다." },
           { t:"정전으로 잠금장치가 자동 작동했다.", ok:false,
             why:"E09에 따르면 22:38의 장치 정지는 정전이 아니라 수동 조작이다. 전원은 유지되고 있었다." },
           { t:"서윤재가 안에서 스스로 문을 잠갔다.", ok:false,
@@ -2234,7 +2386,7 @@ const STORY_C = [
           { t:"유가족의 요청에 따른 정리였다.", ok:false,
             why:"어떤 기록에도 유가족의 요청은 등장하지 않는다. 삭제는 서명 없이 이루어졌다." },
           { t:"기록 보관 규정에 따른 정기 정리였다.", ok:false,
-            why:"정기 정리라면 폐기 기록이 남아야 한다. 이재형이 지적했듯 폐기 기록은 없다." }
+            why:"정기 정리라면 폐기 기록이 남아야 한다. 한재혁이 지적했듯 폐기 기록은 없다." }
         ]
       }
     ],
@@ -2243,28 +2395,28 @@ const STORY_C = [
 
   { type:"scene", art:"document", where:"통제실 · 이민아의 행방",
     lines:[
-      { s:"narr", t:"이민아의 상담 기록을 검토하고 나자, 이재형이 수첩을 펼쳤다. 그는 이미 무언가를 확인해 둔 사람의 얼굴이었다." },
-      { s:"yeongu", t:"상담 기록에 남은 건, 그녀가 문제를 밖에 알리려 했다는 것까지입니다. 그날 왜 지하에 갔는지, 서윤재를 실제로 만났는지는 거기 없습니다." },
-       { s:"jaehyeong", t:"이민아라는 이름으로 실종 신고는 없었습니다. 제가 확인했습니다." },
-      { s:"yeongu", t:"그럼 공식적으로는 실종자가 아닙니까?" },
-      { s:"jaehyeong", t:"상담 종결. 그게 전부입니다." },
-      { s:"heejae", t:"마지막 상담 기록을 11월 26일로 고친 게 저예요. 그때는 이미 연락이 안 됐어요." },
-      { s:"jiun", t:"폐쇄 서류에…… 사망 1건이 있었습니다. 이름은 없었어요." },
-      { s:"narr", t:"방이 조용해졌다. 양춘봉이 테이블 위의 손을 내려다보고 있었다." },
-      { s:"chunbong", t:"다음 날 새벽 다섯 시였어. 구급차가 왔어." },
-      { s:"yeongu", t:"당신이 문을 열어 준 겁니까?" },
-      { s:"chunbong", t:"……나밖에 없었어. 그때 건물에 있던 사람은." },
-      { s:"yeongu", t:"그 사람이 이민아였습니까?" },
-      { s:"chunbong", t:"얼굴은 못 봤어. 들것에 덮여 있었으니까." },
-      { s:"narr", t:"그날 밤 지하에서 누가 소리쳤다는 것까지는 기록에 있다. 그 목소리가 누구였는지는 없다. 들것에 실린 얼굴도 양춘봉은 보지 못했다." },
+      { s:"narr", t:"이민아의 상담 기록을 검토하고 나자, 한재혁이 수첩을 펼쳤다. 그는 이미 무언가를 확인해 둔 사람의 얼굴이었다." },
+      { s:"yeongjin", t:"상담 기록에 남은 건, 그녀가 문제를 밖에 알리려 했다는 것까지입니다. 그날 왜 지하에 갔는지, 서윤재를 실제로 만났는지는 거기 없습니다." },
+       { s:"jaehyeok", t:"이민아라는 이름으로 실종 신고는 없었습니다. 제가 확인했습니다." },
+      { s:"yeongjin", t:"그럼 공식적으로는 실종자가 아닙니까?" },
+      { s:"jaehyeok", t:"상담 종결. 그게 전부입니다." },
+      { s:"suyeon", t:"마지막 상담 기록을 11월 26일로 고친 게 저예요. 그때는 이미 연락이 안 됐어요." },
+      { s:"jihun", t:"폐쇄 서류에…… 사망 1건이 있었습니다. 이름은 없었어요." },
+      { s:"narr", t:"방이 조용해졌다. 강태석이 테이블 위의 손을 내려다보고 있었다." },
+      { s:"taeseok", t:"다음 날 새벽 다섯 시였어. 구급차가 왔어." },
+      { s:"yeongjin", t:"당신이 문을 열어 준 겁니까?" },
+      { s:"taeseok", t:"……나밖에 없었어. 그때 건물에 있던 사람은." },
+      { s:"yeongjin", t:"그 사람이 이민아였습니까?" },
+      { s:"taeseok", t:"얼굴은 못 봤어. 들것에 덮여 있었으니까." },
+      { s:"narr", t:"그날 밤 지하에서 누가 소리쳤다는 것까지는 기록에 있다. 그 목소리가 누구였는지는 없다. 들것에 실린 얼굴도 강태석은 보지 못했다." },
       { s:"narr", t:"그 뒤로 이민아의 이름은 공식 기록에 나오지 않는다. 남은 건 ‘상담 종결’ 네 글자와, 이름 없는 사망 한 건뿐이다." },
       { s:"sys", t:"확인된 것: 22:52 녹음에서 서윤재는 이민아가 아직 안에 있다고 말했다. 확인되지 않은 것: 22:31 구조 요청자의 신원, 다음 날 새벽 들것에 실린 사람의 신원. 이민아의 생사와 행방은 아직 모른다." }
     ] },
 
   { type:"scene", art:"document", where:"통제실 · 마지막 선반",
     lines:[
-      { s:"narr", t:"네 가지 질문에 모두 답하고 나자, 조지운이 통제실 구석의 선반을 가리켰다." },
-      { s:"jiun", t:"……저기에, 제가 마지막으로 숨긴 게 있습니다." },
+      { s:"narr", t:"네 가지 질문에 모두 답하고 나자, 오지훈이 통제실 구석의 선반을 가리켰다." },
+      { s:"jihun", t:"……저기에, 제가 마지막으로 숨긴 게 있습니다." },
       { s:"narr", t:"선반 뒤쪽 판이 떨어져 나갔다. 그 안쪽 벽에 작은 철제함이 박혀 있었다." },
       { s:"narr", t:"뚜껑에는 봉인이 붙어 있다. 12년 동안 아무도 열지 않았다." }
     ] },
@@ -2288,10 +2440,10 @@ const STORY_C = [
   { type:"scene", art:"document", where:"통제실 · 최종 대질",
     lines:[
       { s:"narr", t:"문서를 테이블 위에 놓았다. 여섯 명이 그것을 읽었다. 아무도 먼저 손을 대지 않았다." },
-      { s:"harong", t:"……이건, 12년 전 문서입니다." },
-      { s:"yeongu", t:"네. 작성일은 사건 하루 전입니다. 전달된 것은 사흘 전입니다." },
-      { s:"jaehyeong", t:"그럼 이 문서를 보낸 사람은……." },
-      { s:"yeongu", t:"모릅니다. 아직은." },
+      { s:"dohyeon", t:"……이건, 12년 전 문서입니다." },
+      { s:"yeongjin", t:"네. 작성일은 사건 하루 전입니다. 전달된 것은 사흘 전입니다." },
+      { s:"jaehyeok", t:"그럼 이 문서를 보낸 사람은……." },
+      { s:"yeongjin", t:"모릅니다. 아직은." },
       { s:"narr", t:"여섯 명에게 마지막으로 확인할 것이 남아 있었다. 각자가 인정할 것, 그리고 끝까지 부정할 것." }
     ] },
 
@@ -2300,52 +2452,52 @@ const STORY_C = [
     intro:[
       { s:"sys", t:"여섯 명 모두에게 마지막 확인을 해야 한다." }
     ],
-    persons:["chunbong","harong","jaehyeong","jiun","heejae","yeongu"],
+    persons:["taeseok","dohyeon","jaehyeok","jihun","suyeon","yeongjin"],
     topics:{
-      chunbong:[
-        { id:"f1", q:"당신의 책임을 인정하십니까?", sets:"fin_chunbong", a:[
-          { s:"chunbong", t:"문을 열 수 있었어. 안 열었어. 그건 내 책임이야." },
-          { s:"chunbong", t:"하지만 내가 그 사람을 해치지는 않았어. 그건 아니야." },
+      taeseok:[
+        { id:"f1", q:"당신의 책임을 인정하십니까?", sets:"fin_taeseok", a:[
+          { s:"taeseok", t:"문을 열 수 있었어. 안 열었어. 그건 내 책임이야." },
+          { s:"taeseok", t:"하지만 내가 그 사람을 해치지는 않았어. 그건 아니야." },
           { s:"narr", t:"그는 마지막까지 ‘내가 직접 하지는 않았다’는 문장에 기대고 있었다." }
         ]}
       ],
-      harong:[
-        { id:"f2", q:"당신의 책임을 인정하십니까?", sets:"fin_harong", a:[
-          { s:"harong", t:"보고를 받았다는 것, 막지 않았다는 것. 인정합니다." },
-          { s:"harong", t:"하지만 제가 지시해서 일이 벌어진 건 아닙니다. 그 부분은 인정할 수 없어요." },
+      dohyeon:[
+        { id:"f2", q:"당신의 책임을 인정하십니까?", sets:"fin_dohyeon", a:[
+          { s:"dohyeon", t:"보고를 받았다는 것, 막지 않았다는 것. 인정합니다." },
+          { s:"dohyeon", t:"하지만 제가 지시해서 일이 벌어진 건 아닙니다. 그 부분은 인정할 수 없어요." },
           { s:"narr", t:"책임을 나누는 그의 방식은 끝까지 정확했다. 정확할수록 더 비겁해 보였다." }
         ]}
       ],
-      jaehyeong:[
-        { id:"f3", q:"당신의 책임을 인정하십니까?", sets:"fin_jaehyeong", a:[
-          { s:"jaehyeong", t:"항목을 누락한 것, 확인하지 않은 것. 제 잘못입니다." },
-          { s:"jaehyeong", t:"다만 의도적으로 사건을 덮으려 한 적은 없습니다. 그건 다릅니다." },
+      jaehyeok:[
+        { id:"f3", q:"당신의 책임을 인정하십니까?", sets:"fin_jaehyeok", a:[
+          { s:"jaehyeok", t:"항목을 누락한 것, 확인하지 않은 것. 제 잘못입니다." },
+          { s:"jaehyeok", t:"다만 의도적으로 사건을 덮으려 한 적은 없습니다. 그건 다릅니다." },
           { s:"narr", t:"그는 실수는 인정했고, 태도는 인정하지 않았다." }
         ]}
       ],
-      jiun:[
-        { id:"f4", q:"당신의 책임을 인정하십니까?", sets:"fin_jiun", a:[
-          { s:"jiun", t:"기록을 고쳤습니다. 그건 제 책임이에요." },
-          { s:"jiun", t:"하지만 지운 건…… 제가 아닙니다. 그건 계속 말씀드릴 수밖에 없어요." },
+      jihun:[
+        { id:"f4", q:"당신의 책임을 인정하십니까?", sets:"fin_jihun", a:[
+          { s:"jihun", t:"기록을 고쳤습니다. 그건 제 책임이에요." },
+          { s:"jihun", t:"하지만 지운 건…… 제가 아닙니다. 그건 계속 말씀드릴 수밖에 없어요." },
           { s:"narr", t:"그의 말은 12년 동안 같은 자리에 서 있었다. 흔들리지 않는 것과 멈춰 있는 것의 차이." }
         ]}
       ],
-      heejae:[
-        { id:"f5", q:"당신의 책임을 인정하십니까?", sets:"fin_heejae", a:[
-          { s:"heejae", t:"알고 있었고, 보고하지 않았어요. 그건 제 책임입니다." },
-          { s:"heejae", t:"다만 제가 그 사람을 해치려 했다고는 말하지 마세요. 그건 사실이 아니에요." },
+      suyeon:[
+        { id:"f5", q:"당신의 책임을 인정하십니까?", sets:"fin_suyeon", a:[
+          { s:"suyeon", t:"알고 있었고, 보고하지 않았어요. 그건 제 책임입니다." },
+          { s:"suyeon", t:"다만 제가 그 사람을 해치려 했다고는 말하지 마세요. 그건 사실이 아니에요." },
           { s:"narr", t:"그녀는 자신을 보호하려 했다고 믿었다. 그리고 그 믿음이, 결과적으로 아무도 보호하지 못했다." }
         ]}
       ],
-      yeongu:[
-        { id:"f6", q:"당신의 책임을 인정하십니까?", sets:"fin_yeongu", a:[
-          { s:"yeongu", t:"자료를 받았고, 쓰지 않았습니다. 그건 제 책임입니다." },
-          { s:"yeongu", t:"……그리고 그 이유가 확인이 아니었다는 것도, 이제는 압니다." },
+      yeongjin:[
+        { id:"f6", q:"당신의 책임을 인정하십니까?", sets:"fin_yeongjin", a:[
+          { s:"yeongjin", t:"자료를 받았고, 쓰지 않았습니다. 그건 제 책임입니다." },
+          { s:"yeongjin", t:"……그리고 그 이유가 확인이 아니었다는 것도, 이제는 압니다." },
           { s:"narr", t:"여섯 명 중 마지막으로 인정한 사람은 나였다. 가장 늦게, 가장 조용히." }
         ]}
       ]
     },
-    require:{ flags:["fin_chunbong","fin_harong","fin_jaehyeong","fin_jiun","fin_heejae","fin_yeongu"] },
+    require:{ flags:["fin_taeseok","fin_dohyeon","fin_jaehyeok","fin_jihun","fin_suyeon","fin_yeongjin"] },
     hint:"여섯 명 모두의 마지막 진술을 받아야 한다." },
 
   { type:"scene", art:"void", where:"L-02 통제실 · 기억",
@@ -2373,12 +2525,12 @@ const STORY_C = [
   { type:"scene", art:"void", where:"통제실 · 초대장",
     lines:[
       { s:"narr", t:"오늘은 2026년 12월 19일이다. 문서를 덮자, 사흘 전인 12월 16일 전송 기록이 떠올랐다. 발신인은 여전히 없다." },
-      { s:"yeongu", t:"초대장 발송 기록의 저장소 주소가…… 2014년 전송 기록과 같습니다." },
-      { s:"jaehyeong", t:"그럼 이 초대장은 서윤재가 보낸 겁니까?" },
-      { s:"yeongu", t:"아닙니다. 이 문서는 12년 전에 작성됐고, 전달된 것은 사흘 전입니다." },
-      { s:"yeongu", t:"누군가 이 문서를 받아서, 여섯 명에게 보낸 겁니다." },
-      { s:"harong", t:"그게 누구입니까?" },
-      { s:"yeongu", t:"모릅니다. 다만 이 사람은 서윤재의 기록을 가지고 있었고, 그가 원한 방식대로 움직였습니다." },
+      { s:"yeongjin", t:"초대장 발송 기록의 저장소 주소가…… 2014년 전송 기록과 같습니다." },
+      { s:"jaehyeok", t:"그럼 이 초대장은 서윤재가 보낸 겁니까?" },
+      { s:"yeongjin", t:"아닙니다. 이 문서는 12년 전에 작성됐고, 전달된 것은 사흘 전입니다." },
+      { s:"yeongjin", t:"누군가 이 문서를 받아서, 여섯 명에게 보낸 겁니다." },
+      { s:"dohyeon", t:"그게 누구입니까?" },
+      { s:"yeongjin", t:"모릅니다. 다만 이 사람은 서윤재의 기록을 가지고 있었고, 그가 원한 방식대로 움직였습니다." },
       { s:"narr", t:"문서 맨 아래에는 이렇게 적혀 있었다." },
       { s:"sys", t:"“이 문서를 읽는 사람이, 여섯 명을 부른다.”" },
       { s:"narr", t:"서윤재가 지금 살아 있는지, 아니면 이미 세상을 떠났는지는 확인할 수 없다." },
@@ -2701,7 +2853,7 @@ const PRESSURE_STORY = [
     lines:[
       { s:"narr", t:"세 번째로 내민 자료 앞에서 상대는 더 이상 설명을 요구하지 않았다. 종이를 밀어내고 의자를 뒤로 당겼다." },
       { s:"narr", t:"이번 침묵은 달랐다. 아니라고 우기는 게 아니라, 뭘 보여줘도 안 믿겠다는 얼굴이었다." },
-      { s:"yeongu", t:"잠깐만요. 이 자료가 틀렸다면, 어떤 부분이 잘못됐는지 확인해야 합니다." },
+      { s:"yeongjin", t:"잠깐만요. 이 자료가 틀렸다면, 어떤 부분이 잘못됐는지 확인해야 합니다." },
       { s:"narr", t:"돌아온 대답은 짧았다." },
       { s:"sys", t:"“이제 당신이 가져오는 자료는 더 이상 확인하지 않겠습니다.”" },
       { s:"narr", t:"심문은 그 자리에서 중단됐다. 나는 다른 사람에게 가면 상황을 되돌릴 수 있을 거라고 생각했다." }
@@ -2709,17 +2861,17 @@ const PRESSURE_STORY = [
   { type:"scene", art:"meeting", where:"대체 분기 · 공동 대기실",
     lines:[
       { s:"narr", t:"다른 사람들도 이미 소식을 들은 뒤였다. 누가 먼저 말을 꺼내지도 않았다." },
-      { s:"harong", t:"우리가 무슨 말을 해도, 당신은 이미 결론을 정해 놓은 것 아닙니까?" },
-      { s:"jaehyeong", t:"자료가 진짜인지 따지는 것하고, 그걸로 사람을 몰아붙이는 건 다른 얘깁니다." },
+      { s:"dohyeon", t:"우리가 무슨 말을 해도, 당신은 이미 결론을 정해 놓은 것 아닙니까?" },
+      { s:"jaehyeok", t:"자료가 진짜인지 따지는 것하고, 그걸로 사람을 몰아붙이는 건 다른 얘깁니다." },
       { s:"narr", t:"누구도 새로운 진술을 보태지 않았다. 아직 확인되지 않은 사실을 더 캐물을수록, 남아 있던 신뢰마저 사라지고 있었다." },
-      { s:"yeongu", t:"내가 확인하려던 건 기록이었는데…… 어느 순간 사람들에게 내 판단을 인정하라고 요구하고 있었어." }
+      { s:"yeongjin", t:"내가 확인하려던 건 기록이었는데…… 어느 순간 사람들에게 내 판단을 인정하라고 요구하고 있었어." }
     ] },
   { type:"scene", art:"document", where:"대체 분기 · 임시 기록실",
     lines:[
       { s:"narr", t:"나는 혼자 남아 지금까지 확보한 수첩을 펼쳤다. 이미 손에 넣은 자료는 그대로 남아 있었다. 하지만 아직 얻지 못한 진술과 기록을 더는 요청할 수 없었다." },
       { s:"narr", t:"자료가 몇 개인지는 상관없었다. 서로 다른 기록을 맞대 보고, 모르는 건 모른다고 적어 두는 것. 그게 전부였다." },
       { s:"narr", t:"내가 놓친 증거가 무엇이었는지, 누가 마지막까지 사실을 말하려 했는지 이제 확인할 방법은 없었다." },
-      { s:"yeongu", t:"이 상태로 결론을 내리면, 또 다른 기록을 내 판단에 맞춰 읽게 될 거야." },
+      { s:"yeongjin", t:"이 상태로 결론을 내리면, 또 다른 기록을 내 판단에 맞춰 읽게 될 거야." },
       { s:"narr", t:"사건의 진실이 사라진 건 아니다. 내가 그 진실에 다가갈 길을 스스로 닫았을 뿐이다." }
     ] },
   { type:"scene", art:"corridor", where:"대체 분기 · 시설 출구",
@@ -2742,7 +2894,7 @@ const INIT = {
   v: 5, screen: "title", ch: 0, beat: 0,
   ev: [], notes: [], flags: {}, solved: {}, board: {}, freeAnswers: {}, freeGrades: {}, freeApproved: {},
   inspected: {}, talks: {}, presented: {}, wrongPresent: {}, guarded: {}, restored: {}, picks: {},
-  endings: {}, maxCh: 0, ending: null, pressureBranch: null, pressureBeat: 0
+  endings: {}, maxCh: 0, ending: null, pressureBranch: null, pressureBeat: 0, shaken: {}
 };
 
 let state = loadState();
@@ -2761,6 +2913,30 @@ function loadState() {
     merged.guarded = merged.guarded || {};
     merged.pressureBranch = merged.pressureBranch || null;
     merged.pressureBeat = Number(merged.pressureBeat || 0);
+    // 인물명·플래그 개편 이전 저장값(옛 인물 키)을 새 키로 옮긴다.
+    const legacyPerson = { chunbong:"taeseok", harong:"dohyeon", jaehyeong:"jaehyeok", jiun:"jihun", heejae:"suyeon", yeongu:"yeongjin" };
+    const legacyFlag = {
+      talk_chunbong:"talk_taeseok", talk_harong:"talk_dohyeon", talk_jaehyeong:"talk_jaehyeok", talk_jiun:"talk_jihun", talk_heejae:"talk_suyeon",
+      ch1_harong_deny:"ch1_dohyeon_deny", ch1_harong_admit:"ch1_dohyeon_admit",
+      ch2_jiun:"ch2_jihun", ch2_jiun_deny:"ch2_jihun_deny", ch2_jiun_memo:"ch2_jihun_memo",
+      ch3_chunbong:"ch3_taeseok", ch3_jae:"ch3_jaehyeok_qa", ch3_jae_deflect:"ch3_jaehyeok_deflect", ch3_jaehyeong:"ch3_jaehyeok",
+      ch4_chunbong:"ch4_taeseok", ch4_harong:"ch4_dohyeon", ch4_jaehyeong:"ch4_jaehyeok", ch4_jiun:"ch4_jihun", ch4_heejae:"ch4_suyeon", ch4_yeongu:"ch4_yeongjin",
+      ch4_cb1:"ch4_ts1", ch4_cb2:"ch4_ts2", ch4_cb3:"ch4_ts3", ch4_cb4:"ch4_ts4",
+      fin_chunbong:"fin_taeseok", fin_harong:"fin_dohyeon", fin_jaehyeong:"fin_jaehyeok", fin_jiun:"fin_jihun", fin_heejae:"fin_suyeon", fin_yeongu:"fin_yeongjin",
+      ch5_press_harong:"ch5_press_dohyeon", ch5_press_jae:"ch5_press_jaehyeok", ch5_press_jiun:"ch5_press_jihun",
+      judge_harong:"judge_dohyeon", judge_jaehyeong:"judge_jaehyeok", judge_jiun:"judge_jihun"
+    };
+    const migrateIdKey = k => String(k).replace(/(chunbong|harong|jaehyeong|jiun|heejae|yeongu)/g, m => legacyPerson[m]);
+    const renameKeys = obj => { const out = {}; Object.keys(obj || {}).forEach(k => { out[migrateIdKey(k)] = obj[k]; }); return out; };
+    merged.flags = {}; Object.keys((s && s.flags) || {}).forEach(k => { merged.flags[legacyFlag[k] || migrateIdKey(k)] = s.flags[k]; });
+    merged.shaken = merged.shaken || {};
+    Object.keys(merged.shaken).forEach(k => { if (legacyPerson[k]) { merged.shaken[legacyPerson[k]] = true; delete merged.shaken[k]; } });
+    merged.presented = renameKeys((s && s.presented) || merged.presented || {});
+    merged.wrongPresent = renameKeys((s && s.wrongPresent) || merged.wrongPresent || {});
+    merged.guarded = renameKeys((s && s.guarded) || merged.guarded || {});
+    if (merged.pressureBranch && merged.pressureBranch.triggerPerson && legacyPerson[merged.pressureBranch.triggerPerson]) {
+      merged.pressureBranch.triggerPerson = legacyPerson[merged.pressureBranch.triggerPerson];
+    }
     const oldWrongTotal = Object.values(merged.wrongPresent).reduce((n, v) => n + Number(v || 0), 0);
     if (oldWrongTotal >= 3 && !merged.pressureBranch && !merged.ending) {
       merged.pressureBranch = { active:true, triggerPerson:"", triggerItem:"", migrated:true };
@@ -2823,16 +2999,16 @@ function personDone(beat, key) {
 function iso(s) { return String(s).replace(/[^A-Za-z0-9]/g, ""); }
 
 const FLAG_LABEL = {
-  talk_chunbong: "양춘봉과 대화", talk_harong: "조하룡과 대화", talk_jaehyeong: "이재형과 대화",
-  talk_jiun: "조지운과 대화", talk_heejae: "우희재와 대화",
-  ch1_harong_deny: "조하룡의 부인 진술 확보", ch1_doc: "조지운의 문서철 전달", ch1_harong_admit: "조하룡의 번복 진술 확보",
-  ch2_jiun: "조지운의 자백 확보", ch3_chunbong: "양춘봉의 퇴근 진술 확보",
-  ch3_backdoor: "후면 출입구 추궁", ch3_jae: "이재형의 수사 진술 확보",
-  ch3_jae_deflect: "이재형의 회피 진술", ch3_jaehyeong: "이재형의 번복 진술 확보",
-  ch4_chunbong: "양춘봉의 자백", ch4_harong: "조하룡의 자백", ch4_jaehyeong: "이재형의 자백",
-  ch4_jiun: "조지운의 원본 제출", ch4_heejae: "우희재의 자백", ch4_yeongu: "조영우의 자백",
-  fin_chunbong: "양춘봉 최종 진술", fin_harong: "조하룡 최종 진술", fin_jaehyeong: "이재형 최종 진술",
-  fin_jiun: "조지운 최종 진술", fin_heejae: "우희재 최종 진술", fin_yeongu: "조영우 최종 진술"
+  talk_taeseok: "강태석과 대화", talk_dohyeon: "백도현과 대화", talk_jaehyeok: "한재혁과 대화",
+  talk_jihun: "오지훈과 대화", talk_suyeon: "임수연과 대화",
+  ch1_dohyeon_deny: "백도현의 부인 진술 확보", ch1_doc: "오지훈의 문서철 전달", ch1_dohyeon_admit: "백도현의 번복 진술 확보",
+  ch2_jihun: "오지훈의 자백 확보", ch3_taeseok: "강태석의 퇴근 진술 확보",
+  ch3_backdoor: "후면 출입구 추궁", ch3_jaehyeok_qa: "한재혁의 수사 진술 확보",
+  ch3_jaehyeok_deflect: "한재혁의 회피 진술", ch3_jaehyeok: "한재혁의 번복 진술 확보",
+  ch4_taeseok: "강태석의 자백", ch4_dohyeon: "백도현의 자백", ch4_jaehyeok: "한재혁의 자백",
+  ch4_jihun: "오지훈의 원본 제출", ch4_suyeon: "임수연의 자백", ch4_yeongjin: "박영진의 자백",
+  fin_taeseok: "강태석 최종 진술", fin_dohyeon: "백도현 최종 진술", fin_jaehyeok: "한재혁 최종 진술",
+  fin_jihun: "오지훈 최종 진술", fin_suyeon: "임수연 최종 진술", fin_yeongjin: "박영진 최종 진술"
 };
 function gate(beat) {
   const items = [];
@@ -2964,6 +3140,7 @@ function askTopic(person, topicId) {
   save(); render();
 }
 function presentOpen(person) { sheet("present", person); }
+function itemName(id) { return EV[id] ? id + " · " + EV[id].name : (NOTE[id] ? id + " · " + NOTE[id].name : id); }
 function wrongPresentCount(person) { return Number((state.wrongPresent || {})[person] || 0); }
 function totalWrongPresent() { return Object.values(state.wrongPresent || {}).reduce((n, v) => n + Number(v || 0), 0); }
 function isGuarded(person) { return !!(state.guarded || {})[person] || wrongPresentCount(person) >= 3; }
@@ -2971,6 +3148,10 @@ function registerWrongPresentation(person, itemId) {
   state.wrongPresent = state.wrongPresent || {};
   state.wrongPresent[person] = wrongPresentCount(person) + 1;
   const count = state.wrongPresent[person];
+  if (count >= 2) {
+    state.shaken = state.shaken || {};
+    state.shaken[person] = true;
+  }
   if (count >= 3) {
     state.guarded = state.guarded || {};
     state.guarded[person] = true;
@@ -3005,7 +3186,7 @@ function presentItem(itemId) {
   if (!entry) {
     if (isGuarded(person)) {
       ui.log = { key: person, lines: [{ s:"narr", t:"그는 기록을 보지도 않은 채 고개를 저었다. 이미 심문에 응할 생각이 없다는 걸 분명히 했다." }], title: "심문 거부 · 경계 상태" };
-      BR_SND.fail();
+      BR_SND.fail(); cutIn("miss");
       save(); render(); return;
     }
     // 다른 장면에서 이 인물에게 유효한 자료라면, 현재 대화의 맥락이 아닐 뿐 잘못된 증거로 세지 않는다.
@@ -3014,7 +3195,7 @@ function presentItem(itemId) {
       save(); render(); return;
     }
     const count = registerWrongPresentation(person, itemId);
-    BR_SND.fail();
+    BR_SND.fail(); cutIn("miss");
     state.presented[presentedKey] = true;
     if (totalWrongPresent() >= 3) { enterPressureBranch(person, itemId); return; }
     const lines = fallback.concat([{ s:"sys", t:"근거가 맞지 않는 자료 제시 · 전체 " + totalWrongPresent() + " / 3회. 세 번째 잘못된 제시부터 심문 붕괴 분기로 이어집니다." }]);
@@ -3023,7 +3204,7 @@ function presentItem(itemId) {
   }
   if (entry.need && !flag(entry.need)) {
     ui.log = { key: person, lines: entry.early || [{ s: "narr", t: "그는 고개를 저었다. 아직 이 기록을 받아들일 준비가 되지 않은 것 같다." }], title: "증거 제시 · " + itemId };
-    BR_SND.fail();
+    BR_SND.fail(); cutIn("miss");
     save(); render(); return;
   }
   ui.log = { key: person, lines: entry.a || [], title: "증거 제시 · " + itemId };
@@ -3033,6 +3214,8 @@ function presentItem(itemId) {
   if (entry.sets) setFlag(entry.sets);
   if (entry.ev) addEv(entry.ev);
   if (entry.note) addNote(entry.note);
+  if (entry.sets || entry.note) { state.shaken = state.shaken || {}; state.shaken[person] = true; }
+  cutIn("hit", "결정적 반박", itemName(itemId) + " · " + (PEOPLE[person] ? PEOPLE[person].name : person) + "의 진술이 흔들렸다", "DECISIVE REBUTTAL");
   save(); render();
 }
 function chooseOption(idx) {
@@ -3043,7 +3226,7 @@ function chooseOption(idx) {
   state.picks[beatKey()] = idx;
   if (beat.noteOnChoose) {
     addNote(beat.noteOnChoose);
-    if (NOTE[beat.noteOnChoose] && o.a) NOTE[beat.noteOnChoose].body = o.a.map(l => (l.s === "yeongu" ? "나: " : "") + l.t);
+    if (NOTE[beat.noteOnChoose] && o.a) NOTE[beat.noteOnChoose].body = o.a.map(l => (l.s === "yeongjin" ? "나: " : "") + l.t);
   }
   ui.msg = null;
   BR_SND.click();
@@ -3063,11 +3246,11 @@ function submitDeduce() {
   const a = beat.answer.slice().sort().join(","), b = ui.sel.slice().sort().join(",");
   if (a !== b) {
     ui.msg = { cls: "err", text: "선택한 증거가 이 추리에 맞지 않습니다. " + (beat.wrongHint || "다른 기록을 살펴보세요.") };
-    BR_SND.fail();
+    BR_SND.fail(); cutIn("miss");
     render(); return;
   }
   ui.msg = { cls: "ok", text: "증거 연결 성공. 이제 결론을 고르세요." };
-  BR_SND.ok();
+  BR_SND.ok(); cutIn("hit", "증거 연결", "기록끼리 맞물렸다 · 이제 결론을 고르세요", "EVIDENCE LINK");
   state.flags["ded_ok_" + beat.id] = true;
   save(); render();
 }
@@ -3079,11 +3262,11 @@ function answerDeduce(idx) {
     state.solved[beat.id] = true;
     if (beat.doneFlag) setFlag(beat.doneFlag);
     ui.msg = { cls: "ok", text: "추리 성공. " + c.why };
-    BR_SND.ok();
+    BR_SND.ok(); cutIn("hit", "모순 확인", "추리 적중 · " + beat.title, "DEDUCTION CONFIRMED");
     save(); render();
   } else {
     ui.msg = { cls: "err", text: "틀렸습니다. " + c.why };
-    BR_SND.fail();
+    BR_SND.fail(); cutIn("miss");
     render();
   }
 }
@@ -3115,20 +3298,20 @@ function boardSubmit(topicId) {
   const t = STORY[6].filter(b => b.type === "board")[0].topics.filter(x => x.id === topicId)[0];
   if (ui.sel.length !== t.need) { ui.msg = { cls: "err", text: "증거 " + t.need + "개를 선택해야 합니다." }; render(); return; }
   const a = t.answer.slice().sort().join(","), b = ui.sel.slice().sort().join(",");
-  if (a !== b) { ui.msg = { cls: "err", text: "이 주제에 필요한 기록이 아닙니다. " + t.wrongHint }; BR_SND.fail(); render(); return; }
+  if (a !== b) { ui.msg = { cls: "err", text: "이 주제에 필요한 기록이 아닙니다. " + t.wrongHint }; BR_SND.fail(); cutIn("miss"); render(); return; }
   state.flags["board_ok_" + topicId] = true;
   ui.msg = { cls: "ok", text: "증거 연결 완료. 결론을 선택하세요." };
-  BR_SND.ok();
+  BR_SND.ok(); cutIn("hit", "근거 연결", "주제 " + topicId + " · 결론을 고르세요", "EVIDENCE LINK");
   save(); render();
 }
 function boardAnswer(topicId, idx) {
   const t = STORY[6].filter(b => b.type === "board")[0].topics.filter(x => x.id === topicId)[0];
   const c = t.conclusions[idx]; if (!c) return;
-  if (!c.ok) { ui.msg = { cls: "err", text: "틀렸습니다. " + c.why }; BR_SND.fail(); render(); return; }
+  if (!c.ok) { ui.msg = { cls: "err", text: "틀렸습니다. " + c.why }; BR_SND.fail(); cutIn("miss"); render(); return; }
   state.board[topicId] = true;
   state.solved[topicId] = true;
   ui.msg = { cls: "ok", text: "주제 완성. " + c.why };
-  BR_SND.ok();
+  BR_SND.ok(); cutIn("hit", "모순 확인", "최종 추리 주제 " + topicId + " 완성", "CASE CONFIRMED");
   ui.sel = []; ui.boardOpen = null;
   save(); render();
 }
@@ -3187,8 +3370,8 @@ function render() {
   if (typeof globalThis !== "undefined" && globalThis.__BR_HEADLESS) return;
   const s = state.screen;
   const chLabel = $("#chLabel");
-  if (chLabel) chLabel.textContent = s === "game" || s === "notebook" || s === "people" || s === "status"
-    ? (state.pressureBranch && state.pressureBranch.active ? "ALTERNATE ROUTE · 심문 붕괴" : CHAPTERS[state.ch].kicker + " · " + String(state.ch).padStart(2, "0"))
+  if (chLabel) chLabel.textContent = s === "game" || s === "notebook" || s === "people" || s === "status" || s === "timeline"
+    ? (s === "timeline" ? "CASE TIMELINE" : (state.pressureBranch && state.pressureBranch.active ? "ALTERNATE ROUTE · 심문 붕괴" : CHAPTERS[state.ch].kicker + " · " + String(state.ch).padStart(2, "0")))
     : (s === "ending" ? "ENDING" : (s === "endings" ? "ARCHIVE" : "CASE FILE"));
   let html = "";
   if (s === "title") html = titleHTML();
@@ -3196,13 +3379,91 @@ function render() {
   else if (s === "notebook") html = notebookHTML();
   else if (s === "people") html = peopleHTML();
   else if (s === "status") html = statusHTML();
+  else if (s === "timeline") html = timelineHTML();
   else if (s === "endings") html = endingsHTML();
   else if (s === "ending") html = endingHTML();
   else html = titleHTML();
   const sc = $("#screen"); if (sc) sc.innerHTML = html;
-  const ov = $("#overlay"); if (ov) ov.innerHTML = ui.sheet ? sheetHTML() : "";
+  const fx = fxHTML();
+  const ov = $("#overlay"); if (ov) ov.innerHTML = (ui.sheet ? sheetHTML() : "") + fx;
+  if (fx && ov) {
+    const fxn = ov.querySelector(".fx");
+    if (fxn) setTimeout(function(){ if (fxn.parentNode) fxn.parentNode.removeChild(fxn); }, 1900);
+  }
   const tb = $("#tabs"); if (tb) tb.innerHTML = (s === "title") ? "" : tabsHTML();
+  const app = $("#app");
+  if (app && ui.fxShake) {
+    ui.fxShake = false;
+    app.classList.remove("fx-shake");
+    void app.offsetWidth;
+    app.classList.add("fx-shake");
+    setTimeout(function(){ const a = document.getElementById("app"); if (a) a.classList.remove("fx-shake"); }, 560);
+  }
   if (ui.top) { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); ui.top = false; }
+}
+
+/* ── 반박 컷인 · 오답 연출 ─────────────────────────────── */
+function cutIn(kind, title, sub, label) {
+  ui.fx = { kind: kind, title: title || "", sub: sub || "", label: label || (kind === "hit" ? "DECISIVE REBUTTAL" : "") };
+}
+function fxHTML() {
+  const f = ui.fx;
+  if (!f) return "";
+  ui.fx = null;
+  if (f.kind === "miss") { ui.fxShake = true; return '<div class="fx fx-miss" aria-hidden="true"><div class="edge"></div></div>'; }
+  return '<div class="fx fx-hit" aria-hidden="true"><div class="flash"></div><div class="banner">' +
+    '<div class="b-label">' + f.label + '</div>' +
+    '<div class="b-title">' + f.title + '</div>' +
+    (f.sub ? '<div class="b-sub">' + f.sub + '</div>' : '') + '</div></div>';
+}
+
+/* ── 인물 초상화 ───────────────────────────────────────── */
+function isShaken(person) {
+  if (!CHAR_IMG[person]) return false;
+  if (state.shaken && state.shaken[person]) return true;
+  if (isGuarded(person) || wrongPresentCount(person) >= 2) return true;
+  if (state.pressureBranch && state.pressureBranch.active && state.pressureBranch.triggerPerson === person) return true;
+  return false;
+}
+function portraitStage(person, shaken) {
+  const p = PEOPLE[person], im = CHAR_IMG[person];
+  if (!p || !im) return "";
+  const src = shaken ? im.shaken : im.normal;
+  return '<div class="portrait-stage' + (shaken ? " shaken" : "") + '" data-person="' + person + '" data-mood="' + (shaken ? "shaken" : "normal") + '">' +
+    '<img class="portrait-img' + (shaken ? " is-shaken" : "") + '" src="' + src + '" alt="' + p.name + ' 초상화" decoding="async">' +
+    '<div class="portrait-shade"></div>' +
+    '<div class="portrait-cap"><span class="pn">' + p.name + '</span><span class="ps' + (shaken ? " hot" : "") + '">' + (shaken ? "동요 · 압박 상태" : "평시") + '</span></div>' +
+    '</div>';
+}
+
+/* ── 사건 타임라인 보드 ───────────────────────────────── */
+function timelineRevealed(it) { return EV[it.src] ? has(it.src) : (NOTE[it.src] ? hasNote(it.src) : false); }
+function timelineStats() {
+  const all = [];
+  TIMELINE.forEach(ph => ph.items.forEach(it => all.push(it)));
+  return { got: all.filter(timelineRevealed).length, total: all.length };
+}
+function timelineHTML() {
+  const st = timelineStats();
+  let html = '<div class="kicker">CASE TIMELINE</div><h1>사건 타임라인</h1>' +
+    '<p class="dim">확보한 증거와 진술에서 확인된 시간만 순서대로 채워진다. 아직 확보하지 못한 단서의 시간대는 비어 있다.</p>' +
+    '<div class="meter"><i style="width:' + Math.round(st.got / st.total * 100) + '%"></i></div>' +
+    '<p class="faint small">확인된 시간대 · ' + st.got + ' / ' + st.total + ' 항목</p>';
+  TIMELINE.forEach(ph => {
+    const items = ph.items.filter(timelineRevealed);
+    if (!items.length) return;
+    html += '<div class="tl-phase"><div class="tl-phasehead">' + ph.phase + '</div>' + items.map(it =>
+      '<div class="tl-item"><div class="tl-time">' + it.time + '</div><div class="tl-rail"><i></i></div>' +
+      '<div class="tl-card"><div class="tl-title">' + it.title +
+      '<button class="tl-src" type="button" onclick="sheet(\'' + (EV[it.src] ? "ev" : "note") + '\',\'' + it.src + '\')">' + it.src + '</button></div>' +
+      '<div class="tl-text">' + it.text + '</div></div></div>').join("") + '</div>';
+  });
+  if (!st.got) html += '<div class="panel"><p>아직 확인된 시간대가 없습니다. 현장을 조사해 증거를 등록하세요.</p></div>';
+  const left = st.total - st.got;
+  html += (left > 0 ? '<div class="notice">아직 확보하지 못한 단서 ' + left + '건. 증거·진술을 모으면 빈 시간대가 자동으로 채워진다.</div>'
+                    : '<div class="notice ok">모든 시간대가 채워졌습니다.</div>');
+  html += '<button class="btn ghost wide" style="margin-top:14px" onclick="go(\'game\')">← 현재 장면으로</button>';
+  return html;
 }
 
 function tabsHTML() {
@@ -3210,6 +3471,7 @@ function tabsHTML() {
   return '<div class="in">' +
     '<button class="' + (on === "game" ? "on" : "") + '" onclick="go(\'game\')"><span class="g">▤</span>현재</button>' +
     '<button class="' + (on === "notebook" ? "on" : "") + '" onclick="go(\'notebook\')"><span class="g">◆</span>증거 <span class="c">' + evCount() + '/16</span></button>' +
+    '<button class="' + (on === "timeline" ? "on" : "") + '" onclick="go(\'timeline\')"><span class="g">◷</span>타임라인</button>' +
     '<button class="' + (on === "people" ? "on" : "") + '" onclick="go(\'people\')"><span class="g">◇</span>인물</button>' +
     '<button class="' + (on === "status" ? "on" : "") + '" onclick="go(\'status\')"><span class="g">▣</span>진행</button>' +
     '</div>';
@@ -3226,7 +3488,7 @@ function linesHTML(lines) {
     if (l.s === "sys") return '<div class="line sys"><div class="say">' + l.t + '</div></div>';
     const p = PEOPLE[l.s];
     const nm = p ? p.name : l.s;
-    const cls = l.s === "yeongu" ? "me" : "them";
+    const cls = l.s === "yeongjin" ? "me" : "them";
     return '<div class="line ' + cls + '"><span class="who">' + nm + '</span><div class="say">' + l.t + '</div></div>';
   }).join("");
 }
@@ -3364,9 +3626,11 @@ function talkHTML(beat) {
   const hasPresent = beat.present && beat.present[cur];
   const log = (ui.log && ui.log.key === cur) ? '<div class="panel tight" style="background:#101318"><div class="kicker">' + (ui.log.title || "대화") + '</div>' + linesHTML(ui.log.lines) + '</div>' : '';
   const entry = (beat.entry && beat.entry[cur] && !(ui.log && ui.log.key === cur)) ? '<div class="panel tight">' + linesHTML(beat.entry[cur]) + '</div>' : "";
+  const shaken = isShaken(cur);
   return '<h2>' + (beat.where || "심문") + '</h2>' +
-    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : '') +
+    portraitStage(cur, shaken) +
     '<div class="chips">' + chips + '</div>' +
+    (beat.intro ? '<div class="panel">' + linesHTML(beat.intro) + '</div>' : '') +
     '<div class="panel">' +
     '<div class="dossier" style="grid-template-columns:1fr"><div class="cell"><span class="k">인물</span><span class="v">' + p.name + ' · ' + p.job + '</span></div></div>' +
     entry +
@@ -3503,7 +3767,8 @@ function notebookHTML() {
     (evCount() ? evs : '<div class="panel"><p>아직 확보한 증거가 없습니다. 기록실을 조사하세요.</p></div>') +
     (lockedCount > 0 ? '<div class="notice">미확보 증거 ' + lockedCount + '건. 챕터를 진행하며 확보할 수 있습니다.</div>' : '<div class="notice ok">모든 증거를 확보했습니다.</div>') +
     '<div class="dimline">진술 · 기록</div>' + (notes || '<p class="faint small">아직 기록한 진술이 없습니다.</p>') +
-    '<button class="btn ghost wide" style="margin-top:14px" onclick="go(\'game\')">← 현재 장면으로</button>';
+    '<button class="btn ghost wide" style="margin-top:12px" onclick="go(\'timeline\')">◷ 사건 타임라인 보드 열기</button>' +
+    '<button class="btn ghost wide" style="margin-top:9px" onclick="go(\'game\')">← 현재 장면으로</button>';
 }
 function evRow(id) {
   const e = EV[id];
@@ -3516,9 +3781,9 @@ function peopleHTML() {
   const list = PEOPLE_ORDER.map(k => {
     const p = PEOPLE[k];
     const revealed = p.reveal.filter(r => (r.at <= state.ch) || (r.flag && flag(r.flag)));
-    const tag = k === "yeongu" ? "나" : (k === "yunjae" ? "실종" : (k === "mina" ? "참고인" : "증인"));
+    const tag = k === "yeongjin" ? "나" : (k === "yunjae" ? "실종" : (k === "mina" ? "참고인" : "증인"));
     return '<button class="person" onclick="sheet(\'person\',\'' + k + '\')">' +
-      '<span class="av">' + p.name.slice(-2, -1) + '</span>' +
+      (CHAR_IMG[k] ? '<span class="av av-img"><img src="' + CHAR_IMG[k].normal + '" alt="" loading="lazy"></span>' : '<span class="av">' + p.name.slice(-2, -1) + '</span>') +
       '<span><span class="nm">' + p.name + (p.age ? ' <span class="faint small">' + p.age + '세</span>' : '') + '</span>' +
       '<span class="jb">' + p.job + '</span></span>' +
       '<span class="st">' + tag + '</span></button>';
@@ -3831,16 +4096,16 @@ function submitFreeDeduction(id){
  state.freeAnswers[id]=answer;
  const g=evaluateFree(id,answer); state.freeGrades[id]=g;
  if(g.pass){
-  BR_SND.ok();
+  BR_SND.ok(); cutIn("hit", "모순 확인", "필수 논리 요소 " + g.score + " / " + g.total + " 충족", "DEDUCTION CONFIRMED");
   state.freeApproved[id]=answer;
   if(id.startsWith('B')){state.board[id]=true;state.solved[id]=true;}
   else {state.solved[id]=true;const b=pickBeat();if(b&&b.doneFlag)setFlag(b.doneFlag);}
   ui.msg={cls:'ok',text:'필수 논리 요소를 모두 확인했습니다. 답변과 완료 상태가 저장되었습니다.'};
  }else if(hadApproval){
-  BR_SND.fail();
+  BR_SND.fail(); cutIn("miss");
   ui.msg={cls:'',text:'이번 수정 답변은 아직 모든 논리 요소를 충족하지 못했습니다. 이전에 승인된 답변과 완료 상태는 유지됩니다.'};
  }else{
-  BR_SND.fail();
+  BR_SND.fail(); cutIn("miss");
   ui.msg={cls:'',text:'아직 핵심 근거가 충분하지 않습니다. 표시된 항목을 확인하고 답변을 보완해 보세요. 정답 문장을 그대로 쓸 필요는 없습니다.'};
  }
  save(); render();
@@ -3853,7 +4118,7 @@ function quickRefChips(id){
 }
 function freeAnswerPanel(id,title,question,intro,done){
  const answer=(state.freeAnswers&&state.freeAnswers[id])||''; const grade=(state.freeGrades&&state.freeGrades[id])||null; const rubric=FREE_RUBRICS[id]||[];
- const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정된 명부와 서윤재의 사전 메모를 대조했는가','기록 수정만으로 조지운의 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 회비 강요와 개인정보 열람 문제를 제기했음을 파악했는가','상담·운영 자료를 외부 기관에 제출하려 했음을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','양춘봉의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
+ const labels={P1:['잠금 시각을 정확히 파악했는가','구조 요청의 시각과 내용을 확인했는가','잠금 이후 내부에 사람이 있었다는 결론을 설명했는가'],P2:['기록 수정·삭제 사실을 확인했는가','수정된 명부와 서윤재의 사전 메모를 대조했는가','기록 수정만으로 오지훈의 실종 직접 관여를 단정할 수 없음을 설명했는가'],P3:['잠금·장치 정지·후면 개방 시각을 대조했는가','퇴근 진술과 기록의 충돌을 설명했는가','공유 권한만으로 실제 조작자를 확정할 수 없음을 설명했는가'],B1:['이민아가 회비 강요와 개인정보 열람 문제를 제기했음을 파악했는가','상담·운영 자료를 외부 기관에 제출하려 했음을 설명했는가'],B2:['출입 통제 기록을 확인했는가','후속 수동 조작을 시간 순서로 설명했는가','강태석의 진술에서 문을 열지 않았다는 점을 짚었는가'],B3:['후면 출입구 영상의 시각과 한계를 확인했는가','영상 속 인물의 신원이 불명확함을 설명했는가','사건 이후 전송 기록과 사망 단정의 한계를 설명했는가'],B4:['회원 명부의 수정 사실을 파악했는가','상담 기록 원본과 수정본을 대조했는가','수사 기록의 진술 누락과 책임 은폐 방향을 설명했는가']};
  const checks=labels[id]||[];
  const hintOn=!!(ui.showDeduceHint&&ui.showDeduceHint[id]);
  return '<div class="kicker">WRITTEN DEDUCTION / '+id+'</div><h2>'+title+'</h2>'+(intro?'<div class="panel">'+linesHTML(intro)+'</div>':'')+
