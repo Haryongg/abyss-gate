@@ -225,7 +225,8 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
 .vital.hp .vbar i{background:linear-gradient(90deg, color-mix(in srgb,var(--hp) 70%, #000 10%), var(--hp))}
 .vital.mp .vbar i{background:linear-gradient(90deg, color-mix(in srgb,var(--mp) 70%, #000 10%), var(--mp))}
 .vital .vn{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-2);min-width:64px;text-align:right;flex:0 0 auto}
-.sticky-hud{position:sticky;top:6px;z-index:30;display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:11px;
+.art-wrap.sm.combat-art{max-height:150px;aspect-ratio:16/9}
+.sticky-hud{position:sticky;top:calc(var(--bar-h, 56px) + 4px);z-index:28;display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:11px;
   background:color-mix(in srgb,var(--panel) 92%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border:1px solid color-mix(in srgb,var(--gold) 40%, var(--line));box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .sh-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
@@ -943,8 +944,8 @@ const SKILLS={
   inferno:{n:'화염 폭풍',cls:'mage',mp:30,stat:'int',bonus:4,dmg:30,el:'fire',combat:true,desc:'피해 +30 · 불'},
   icelance:{n:'빙결 창',cls:'mage',mp:16,stat:'int',bonus:3,dmg:16,el:'ice',evade:true,combat:true,desc:'피해 +16 · 얼음 · 반격 무효'},
   blizzard:{n:'빙하 폭풍',cls:'mage',mp:28,stat:'int',bonus:4,dmg:26,el:'ice',combat:true,desc:'피해 +26 · 얼음'},
-  boltchain:{n:'번개 사슬',cls:'mage',mp:18,stat:'int',bonus:4,dmg:19,el:'elec',combat:true,desc:'지능 +4, 피해 +19 · 번개'},
-  thunderfall:{n:'뢰전',cls:'mage',mp:28,stat:'int',bonus:5,dmg:27,el:'elec',combat:true,desc:'지능 +5, 피해 +27 · 번개'},
+  boltchain:{n:'번개 사슬',cls:'mage',mp:18,stat:'int',bonus:4,dmg:19,el:'elec',aoe:0.65,combat:true,desc:'지능 +4, 피해 +19 · 번개 · 광역(뒤 적 65%)'},
+  thunderfall:{n:'뢰전',cls:'mage',mp:28,stat:'int',bonus:5,dmg:27,el:'elec',aoe:0.8,combat:true,desc:'지능 +5, 피해 +27 · 번개 · 광역(뒤 적 80%)'},
   waterbless:{n:'물의 축복',cls:'archer',mp:12,stat:'agi',bonus:1,dmg:7,heal:16,el:'water',combat:true,desc:'피해 +7, HP 16 회복 · 물'},
   tidewhip:{n:'물의 채찍',cls:'archer',mp:10,stat:'agi',bonus:2,dmg:13,el:'water',combat:true,desc:'피해 +13 · 물'},
   emberarrow:{n:'불화살',cls:'archer',mp:12,stat:'agi',bonus:2,dmg:16,el:'fire',combat:true,desc:'피해 +16 · 불'},
@@ -994,7 +995,7 @@ const SPECS={
       desc:'서리 보주. 빙결 창과 빙하 폭풍. 반격을 얼려 버린다.',
       intro:'숨이 하얗게 얼어붙는다. 공기가 느려지고 적의 움직임이 먼저 보인다.'},
     {k:'storm', n:'전기 법사', tag:'마도서 · 관통', bonus:{int:1}, onlyWeapons:['book'], skills:['boltchain','thunderfall'],
-      desc:'뇌전 마도서. 번개 사슬과 뢰전. 판정이 높아 빗나가지 않는다.',
+      desc:'뇌전 마도서. 번개 사슬과 뢰전. 판정이 높고 무리에게 광역 피해를 준다.',
       intro:'손끝에서 파란 가지가 튄다. 소리는 반 박자 늦게 온다.'}
   ],
   archer:[
@@ -3531,7 +3532,7 @@ function combatChoices(node){
     const sk = SKILLS[id]; if(!sk || sk.combat === false) return;
     out.push({ kind:'skill', skill:id, label: sk.n, note: skillNote(sk), mp: skillMpCost(sk.mp),
       check:{ stat:sk.stat, dc: Math.max(7, dcBase-1) }, bonus: sk.bonus, dmgBonus:(sk.dmg||0),
-      guard: !!sk.guard, evade: !!sk.evade, el: sk.el || null, heal: sk.heal || 0,
+      guard: !!sk.guard, evade: !!sk.evade, el: sk.el || null, heal: sk.heal || 0, aoe: sk.aoe || 0,
       winText:'스킬이 정통으로 박힌다.', loseText:'스킬이 흐트러지고 빈틈이 벌어진다.' });
   });
   out.push({ kind:'guard', label:'방어 자세로 버틴다',
@@ -3701,6 +3702,15 @@ function combatAct(c, node){
     }
   }
   f.hp = Math.max(0, f.hp - dmg);
+  let aoeNote = '';
+  if(c.aoe && dmg > 0 && f.pack && f.pack.length){
+    const aoeDmg = Math.max(1, Math.round(dmg * c.aoe));
+    let aoeKilled = 0;
+    f.pack.forEach(function(px){ px.hp = Math.max(0, px.hp - aoeDmg); if(px.hp <= 0) aoeKilled++; });
+    f.pack = f.pack.filter(function(px){ return px.hp > 0; });
+    f.remain = (f.hp > 0 ? 1 : 0) + f.pack.length;
+    aoeNote = ' 번개가 뒤의 적에게도 번져 각각 ' + aoeDmg + '의 광역 피해' + (aoeKilled ? '(' + aoeKilled + '마리 쓰러짐)' : '') + '.';
+  }
 
   let healNote = 0;
   if(c.heal && S.hp > 0){
@@ -3823,7 +3833,7 @@ function combatAct(c, node){
   if(healNote > 0) out += ' HP '+healNote+' 회복.';
   if(mpRegen > 0) out += ' MP '+mpRegen+' 회복.';
   if(taken > 0) out += ' 반격으로 '+taken+'의 피해를 받았다.';
-  out += extra;
+  out += extra + aoeNote;
 
   const gains = [];
   let victory = false;
@@ -4291,6 +4301,7 @@ function scrollTop(){ try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch
 
 function render(){
   const root = $('root'); if(!root) return;
+  try{ const b=document.querySelector('.bar'); if(b && b.offsetHeight) document.documentElement.style.setProperty('--bar-h', b.offsetHeight+'px'); }catch(e){}
   const cc = $('codexCount'); if(cc) cc.textContent = codexCount()+'/'+ENDLIST.length;
   const rb = $('btnRestart'); if(rb) rb.hidden = (view === 'title');
   const sc = $('saveChip');
@@ -4493,12 +4504,28 @@ function playView(pulse){
   const fightOn = !!(S.fight && S.fight.log && S.fight.log.length);
   const tex = (node.text||[]).map(function(t){ return '<p>'+t+'</p>'; }).join('');
   const hurt = !!(pulse && pulse.taken > 0);
+  if(S.fight){
+    return '<section class="play">'
+     +'<div class="panel play-panel'+(hurt?' hurt':'')+'">'
+     +stickyHud()
+     +dungeonBanner()
+     +'<div class="art-wrap sm combat-art">'+artHTML(node.art||'gate')+'</div>'
+     +'<div class="scene-head"><span class="act">'+node.act+'</span><h2 class="node-title">'+node.title+'</h2></div>'
+     +enemyBar(pulse)
+     +debuffPromptBar()
+     +choicesBox(node)
+     +turnLog()
+     +(tex && !fightOn ? '<div class="prose">'+tex+'</div>' : '')
+     +plate()
+     +topToolsRow()
+     +saveTitleRow()
+     +'</div></section>';
+  }
   return '<section class="play">'
    +'<div class="panel play-panel'+(hurt?' hurt':'')+'">'
-   +(S.fight ? stickyHud() : '')
    +plate()
    +topToolsRow()
-   +(S.fight ? '' : quickPotionBar())
+   +quickPotionBar()
    +dungeonBanner()
    +lastBox()
    +'<div class="art-wrap sm">'+artHTML(node.art||'gate')+'</div>'

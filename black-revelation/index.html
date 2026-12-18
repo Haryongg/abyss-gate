@@ -3215,7 +3215,7 @@ function presentItem(itemId) {
   if (entry.ev) addEv(entry.ev);
   if (entry.note) addNote(entry.note);
   if (entry.sets || entry.note) { state.shaken = state.shaken || {}; state.shaken[person] = true; }
-  cutIn("hit", "결정적 반박", itemName(itemId) + " · " + (PEOPLE[person] ? PEOPLE[person].name : person) + "의 진술이 흔들렸다", "DECISIVE REBUTTAL");
+  cutIn("hit", "결정적 증거", itemName(itemId) + " · " + (PEOPLE[person] ? PEOPLE[person].name : person) + "의 진술이 흔들렸다", "DECISIVE EVIDENCE");
   save(); render();
 }
 function chooseOption(idx) {
@@ -3262,7 +3262,7 @@ function answerDeduce(idx) {
     state.solved[beat.id] = true;
     if (beat.doneFlag) setFlag(beat.doneFlag);
     ui.msg = { cls: "ok", text: "추리 성공. " + c.why };
-    BR_SND.ok(); cutIn("hit", "모순 확인", "추리 적중 · " + beat.title, "DEDUCTION CONFIRMED");
+    BR_SND.ok(); cutIn("hit", "추리 적중", "추리 완료 · " + beat.title, "DEDUCTION CONFIRMED");
     save(); render();
   } else {
     ui.msg = { cls: "err", text: "틀렸습니다. " + c.why };
@@ -3311,7 +3311,7 @@ function boardAnswer(topicId, idx) {
   state.board[topicId] = true;
   state.solved[topicId] = true;
   ui.msg = { cls: "ok", text: "주제 완성. " + c.why };
-  BR_SND.ok(); cutIn("hit", "모순 확인", "최종 추리 주제 " + topicId + " 완성", "CASE CONFIRMED");
+  BR_SND.ok(); cutIn("hit", "추리 적중", "최종 추리 주제 " + topicId + " 완성", "CASE CONFIRMED");
   ui.sel = []; ui.boardOpen = null;
   save(); render();
 }
@@ -4096,7 +4096,7 @@ function submitFreeDeduction(id){
  state.freeAnswers[id]=answer;
  const g=evaluateFree(id,answer); state.freeGrades[id]=g;
  if(g.pass){
-  BR_SND.ok(); cutIn("hit", "모순 확인", "필수 논리 요소 " + g.score + " / " + g.total + " 충족", "DEDUCTION CONFIRMED");
+  BR_SND.ok(); cutIn("hit", "추리 적중", "핵심 근거 " + g.score + " / " + g.total + " 충족", "DEDUCTION CONFIRMED");
   state.freeApproved[id]=answer;
   if(id.startsWith('B')){state.board[id]=true;state.solved[id]=true;}
   else {state.solved[id]=true;const b=pickBeat();if(b&&b.doneFlag)setFlag(b.doneFlag);}
