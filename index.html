@@ -411,7 +411,7 @@ html[data-theme="dark"] .btn.primary{color:#1a0e08}
   width:52px;height:52px;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
   padding:7px;gap:2px;background:linear-gradient(160deg,#f7ecd4,#dcc9a4);
   border:1px solid #b59a6d;box-shadow:0 8px 18px -10px rgba(0,0,0,.8), inset 0 1px 0 #fff8e8;
-  animation:tumble .7s cubic-bezier(.2,.8,.2,1) both;
+  animation:tumble .34s cubic-bezier(.2,.8,.2,1) both;
 }
 .die i{width:100%;height:100%;display:block;border-radius:50%}
 .die i.on{background:radial-gradient(circle at 35% 30%, #5a4026, #241a10)}
@@ -652,6 +652,63 @@ html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c
   .dcls{font-size:10.5px}
   .scene-head .node-title{font-size:19px}
 }
+
+/* ============ 심연의 각인 · 주사위/전투 연출 ============ */
+.impr-row{display:flex;flex-wrap:wrap;gap:5px;cursor:pointer}
+.impr-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:10.5px;line-height:1.35;
+  border:1px solid color-mix(in srgb,var(--arcane) 55%, transparent);
+  background:color-mix(in srgb,var(--arcane) 10%, transparent);color:var(--ink-2)}
+.impr-chip b{font-weight:700;color:var(--arcane)}
+.impr-chip em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:9.5px}
+.impr-chip em.up{color:var(--good)}
+.impr-chip em.dn{color:var(--bad)}
+.impr-chip em+em::before{content:"/";margin-right:4px;color:var(--ink-3)}
+.item.imprint{border-color:color-mix(in srgb,var(--arcane) 45%, transparent);background:color-mix(in srgb,var(--arcane) 7%, var(--panel-2))}
+.item.imprint .ic-wrap{border-color:color-mix(in srgb,var(--arcane) 45%, transparent);background:color-mix(in srgb,var(--arcane) 10%, transparent);color:var(--arcane)}
+.item .impr-l{font-size:11.5px;margin-top:3px;line-height:1.5;color:var(--ink-2)}
+.item .impr-l .up{color:var(--good);font-weight:600}
+.item .impr-l .dn{color:var(--bad);font-weight:600}
+.item .lore{font-size:11px;margin-top:3px;color:var(--ink-3);font-style:italic}
+
+/* 주사위 굴림 */
+.roll.fresh{animation:rollPop .32s cubic-bezier(.2,.8,.2,1) both}
+.roll.fresh .die{animation:diceRoll .34s cubic-bezier(.34,1.3,.5,1) both}
+.roll.fresh .roll-pct{display:inline-block;animation:numPop .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes diceRoll{
+  0%{transform:rotate(-40deg) scale(.55) translateY(-8px);opacity:.2}
+  35%{transform:rotate(26deg) scale(1.12) translateY(2px);opacity:1}
+  62%{transform:rotate(-12deg) scale(.97) translateY(-1px)}
+  82%{transform:rotate(5deg) scale(1.03)}
+  100%{transform:rotate(0) scale(1);opacity:1}
+}
+@keyframes rollPop{0%{transform:scale(.94);opacity:.5}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes numPop{0%{transform:translateY(4px) scale(.8);opacity:.3}45%{transform:translateY(-2px) scale(1.14);opacity:1}100%{transform:none;opacity:1}}
+
+/* 전투 타격 · 피격 */
+.enemy{position:relative}
+.enemy.hit{animation:enemyHit .34s cubic-bezier(.36,.07,.19,.97) both}
+.enemy.crit{animation:enemyCrit .42s cubic-bezier(.36,.07,.19,.97) both}
+.enemy.hit::after,.enemy.crit::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;animation:hitFlash .3s ease-out both}
+.enemy.hit::after{background:radial-gradient(circle at 50% 45%, rgba(255,220,190,.3), transparent 66%)}
+.enemy.crit::after{background:radial-gradient(circle at 50% 45%, rgba(255,236,190,.6), transparent 68%)}
+.dmg-pop{position:absolute;right:14px;top:22px;z-index:5;pointer-events:none;line-height:1;
+  font-family:'Hahmlet',serif;font-weight:800;font-size:24px;color:#fff1d6;
+  text-shadow:0 2px 10px rgba(0,0,0,.85), 0 0 14px var(--bad);
+  animation:dmgFloat .62s cubic-bezier(.2,.8,.2,1) both}
+.dmg-pop.crit{font-size:32px;color:#ffe08a;text-shadow:0 2px 12px rgba(0,0,0,.9), 0 0 20px var(--ember)}
+.dmg-pop.dodge{font-family:'Pretendard',sans-serif;font-size:12px;font-weight:600;right:16px;top:28px;color:var(--ink-2);text-shadow:none}
+@keyframes enemyHit{0%{transform:none}14%{transform:translateX(-7px) rotate(-.7deg)}34%{transform:translateX(6px) rotate(.55deg)}54%{transform:translateX(-4px)}76%{transform:translateX(2px)}100%{transform:none}}
+@keyframes enemyCrit{0%{transform:none;filter:brightness(1)}10%{transform:translateX(-10px) scale(1.015);filter:brightness(2) saturate(1.3)}30%{transform:translateX(9px) scale(1.01);filter:brightness(1.45)}50%{transform:translateX(-6px);filter:brightness(1.15)}72%{transform:translateX(3px);filter:brightness(1)}100%{transform:none;filter:brightness(1)}}
+@keyframes hitFlash{0%{opacity:1}100%{opacity:0}}
+@keyframes dmgFloat{0%{opacity:0;transform:translateY(10px) scale(.7)}18%{opacity:1;transform:translateY(-2px) scale(1.18)}55%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-24px) scale(.95)}}
+.play-panel.hurt{border-color:color-mix(in srgb,var(--bad) 75%, transparent);
+  animation:hurtShake .38s cubic-bezier(.36,.07,.19,.97) both;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 55%, transparent), 0 0 30px -8px var(--bad), var(--shadow)}
+.play-panel.hurt::before{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;z-index:1;
+  background:radial-gradient(120% 82% at 50% 50%, transparent 52%, color-mix(in srgb,var(--bad) 34%, transparent) 100%);
+  animation:hurtFlash .38s ease-out both}
+@keyframes hurtShake{0%{transform:none}12%{transform:translate(-6px,2px)}26%{transform:translate(5px,-2px)}42%{transform:translate(-4px,1px)}58%{transform:translate(3px,-1px)}76%{transform:translate(-1px,0)}100%{transform:none}}
+@keyframes hurtFlash{0%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1017,6 +1074,81 @@ const POTION={
   burnsalve:{n:'화상 연고',ic:'potion2',debuff:'burn',desc:'화상을 가라앉힌다'},
   panacea:{n:'만능 해독 물약',ic:'potion',all:true,hp:20,desc:'모든 상태이상 해제 · HP 20 회복'}
 };
+
+/* ---------- 심연의 각인: 장비 슬롯과 별개인 양날의 계약 (최대 3개) ----------
+   각인은 장점(boon)과 대가(bane)가 함께 붙는 패시브다. 새 모험을 시작하면 모두 지워진다. */
+const IMPRINT_MAX = 3;
+const IMPRINTS = {
+  blood_oath:{ n:'피의 맹세', ic:'heart', boon:'공격 피해 +30%', bane:'최대 HP -20%', bs:'공격 +30%', ds:'최대 HP -20%',
+    take:'손가락을 홈에 넣자 검은 문장이 손등을 타고 올라온다. 피가 한 모금 가벼워지고, 대신 주먹에 힘이 실린다. 최대 HP가 20% 줄고, 가하는 공격 피해가 30% 늘어난다.',
+    lore:'“피로 값을 치르고, 피로 갚아라.”' },
+  glass_dice:{ n:'유리 주사위', ic:'luck', boon:'판정 확률 +10%p', bane:'받는 피해 +20%', bs:'판정 +10%p', ds:'받는 피해 +20%',
+    take:'유리로 깎은 주사위가 제단 위에서 한 번 돌아 눈금을 손끝에 박는다. 판정 확률이 10%p 오르고, 대신 받는 피해가 20% 늘어난다. 유리는 얇아진 채로 남는다.',
+    lore:'“운은 유리다. 잘 굴리면 빛나고, 떨어뜨리면 다친다.”' },
+  mana_overload:{ n:'마력 과부하', ic:'int', boon:'스킬 피해 +35%', bane:'물약 회복량 -35%', bs:'스킬 +35%', ds:'물약 회복 -35%',
+    take:'마력이 홈을 넘쳐 손끝으로 흘러나온다. 스킬 피해가 35% 늘어나고, 대신 물약의 회복량이 35% 줄어든다. 물약의 향이 코끝에서 옅어진다.',
+    lore:'“넘치는 마력은 약이 아니라 불이다.”' },
+  madness_blade:{ n:'광기의 칼날', ic:'sword', boon:'치명타 확률 +15%p', bane:'방어력 -4', bs:'치명 +15%p', ds:'방어력 -4',
+    take:'칼날이 손안에서 낮게 속삭인다. 치명타 확률이 15%p 오르고, 대신 방어력이 4만큼 줄어든다. 갑옷 사이로 바람이 스몄다.',
+    lore:'“베는 자가 먼저 베인다. 겁이 없으면 갑옷도 없다.”' },
+  greed_stigma:{ n:'탐욕의 낙인', ic:'coin', boon:'금화 획득 +35%', bane:'상점 가격 +25%', bs:'금화 +35%', ds:'상점 +25%',
+    take:'손바닥에 동전 모양의 낙인이 찍힌다. 얻는 금화가 35% 늘고, 대신 상점 가격이 25% 오른다. 상인들의 눈도 함께 반짝인다.',
+    lore:'“쥔 손은 무겁고, 내민 손은 더 무겁다.”' },
+  abyss_patience:{ n:'심연의 인내', ic:'potion2', boon:'전투 매 턴 MP +2', bane:'심층 이동 시 HP -3', bs:'매 턴 MP +2', ds:'층 이동 HP -3',
+    take:'숨을 고르는 법을 몸에 새긴다. 전투에서 매 턴 MP가 2씩 돌아오고, 대신 심층을 내려갈 때마다 HP가 3씩 깎인다.',
+    lore:'“견디는 법을 배우면, 걷는 법을 잊는다.”' },
+  annihilation_oath:{ n:'절멸의 서약', ic:'skull', boon:'보스전 피해 +25%', bane:'회피율 -10%p', bs:'보스 +25%', ds:'회피 -10%p',
+    take:'거대한 것의 이름 옆에 자기 손을 얹는다. 보스에게 가하는 피해가 25% 늘고, 대신 회피율이 10%p 줄어든다. 그 앞에서는 발이 떼지지 않는다.',
+    lore:'“큰 것 앞에서만 강해지고, 대신 발이 떼지지 않는다.”' },
+  rift_pact:{ n:'균열의 계약', ic:'rune', boon:'스킬 MP 소모 -30%', bane:'받는 피해 +15%', bs:'스킬 MP -30%', ds:'받는 피해 +15%',
+    take:'룬의 틈을 자기 몸에 내준다. 스킬의 MP 소모가 30% 줄고, 대신 받는 피해가 15% 늘어난다. 상처가 더 깊이 남는다.',
+    lore:'“틈을 내주면 힘이 지름길로 흐른다.”' }
+};
+function hasImprint(id, st){ st = st || S; return !!(st && st.imprints && st.imprints.indexOf(id) >= 0); }
+function addImprint(id){
+  if(!IMPRINTS[id] || hasImprint(id)) return false;
+  S.imprints = S.imprints || [];
+  if(S.imprints.length >= IMPRINT_MAX) return false;
+  S.imprints.push(id);
+  if(typeof syncVitals === 'function') syncVitals(null);
+  return true;
+}
+function imprintCandidates(n){
+  const owned = (S && S.imprints) || [];
+  const pool = Object.keys(IMPRINTS).filter(function(id){ return owned.indexOf(id) < 0; });
+  for(let i=pool.length-1;i>0;i--){ const j=rnd(i+1); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  return pool.slice(0, Math.max(0, n));
+}
+function imprintTakeText(id){
+  const im = IMPRINTS[id];
+  if(!im || !addImprint(id)) return '각인이 스며들지 않는다.';
+  return im.take;
+}
+/* 각인 효과 계산에 쓰는 손잡이들 */
+function goldGain(n){ return (n > 0 && hasImprint('greed_stigma')) ? Math.round(n * 1.35) : n; }
+function shopPrice(base){ return hasImprint('greed_stigma') ? Math.round(base * 1.25) : base; }
+function potionHealAmt(base){ return Math.max(1, Math.round(base * (hasImprint('mana_overload') ? 0.65 : 1))); }
+function skillMpCost(base){ if(!base) return 0; return Math.max(1, Math.round(base * (hasImprint('rift_pact') ? 0.70 : 1))); }
+function imprintDmgMul(kind, f){
+  let m = 1;
+  if(hasImprint('blood_oath')) m *= 1.30;
+  if(kind === 'skill' && hasImprint('mana_overload')) m *= 1.35;
+  if(f && f.boss && hasImprint('annihilation_oath')) m *= 1.25;
+  return m;
+}
+function imprintTakenMul(){
+  let m = 1;
+  if(hasImprint('glass_dice')) m *= 1.20;
+  if(hasImprint('rift_pact')) m *= 1.15;
+  return m;
+}
+function imprintDepthTax(){
+  if(!hasImprint('abyss_patience')) return 0;
+  if(!(S.hp > 1)) return 0;
+  const loss = Math.min(3, S.hp - 1);
+  S.hp -= loss;
+  return loss;
+}
 
 /* 상태이상: 걸리면 3턴 동안 매 턴 HP가 줄고, 남은 턴은 상태판 뱃지로 보인다.
    치료는 해독제·붕대·화상 연고·만능 물약, 또는 샘물에서 씻는 것. */
@@ -1576,7 +1708,7 @@ function freshRun(){
   return { cls:null, spec:null, node:'origin', steps:0, jobDepth:1,
     base:{str:0,agi:0,int:0,luck:0}, perm:{str:0,agi:0,int:0,luck:0},
     hp:BAL.hpStart, hpMax:BAL.hpStart, mp:BAL.mpStart, mpMax:BAL.mpStart, gold:0,
-    bag:[], weapon:null, artifact:null, armor:null, specials:[], skills:[], flags:{}, fight:null, enc:null, ending:null,
+    bag:[], weapon:null, artifact:null, armor:null, specials:[], imprints:[], skills:[], flags:{}, fight:null, enc:null, ending:null,
     debuffs:{}, seenRooms:{}, seenMons:{}, log:emptyLog(),
     depth:1, route:[], room:null, roomType:null, tunnels:null, dungeon:null, midAt:5, finalAt:10, mode:'normal', statBank:0 };
 }
@@ -1585,6 +1717,7 @@ let view = 'title';
 /* 방금 고른 선택의 결말. 다음 장면 위쪽에 얹어 함께 보여 주고,
    다음 선택을 고르는 순간 내린다. (예전의 pending/계속 버튼을 대신한다) */
 let last = null;
+let fxPulse = null;   /* 직전 전투 행동의 타격·피격 연출 신호(렌더 한 번만 소비) */
 let savedRun = null;
 let restartArm = 0, startArm = 0, tapLock = 0;
 
@@ -1606,7 +1739,11 @@ function eff(k){ return effOf(S, k); }
    계수는 TUNE.deriv에 모아 두었다 — 밸런스 시뮬레이션에서 조정할 수 있다. */
 function overOf(st, k){ return Math.max(0, effOf(st, k) - 5); }
 function over(k){ return overOf(S, k); }
-function hpMaxOf(st){ return Math.max(35,(st.hpMax || BAL.hpStart) + Math.floor(Math.min(TUNE.deriv.capHp, overOf(st, 'str') * TUNE.deriv.hpPerStr)) - (spHas(st,'abyss_0')?10:0)); }
+function hpMaxOf(st){
+  let h = Math.max(35,(st.hpMax || BAL.hpStart) + Math.floor(Math.min(TUNE.deriv.capHp, overOf(st, 'str') * TUNE.deriv.hpPerStr)) - (spHas(st,'abyss_0')?10:0));
+  if(hasImprint('blood_oath', st)) h = Math.max(20, Math.round(h * 0.80));
+  return h;
+}
 function mpMaxOf(st){
   const art = (st.artifact && st.artifact.mpMax) ? st.artifact.mpMax : 0;
   return (st.mpMax || BAL.mpStart) + art + Math.floor(Math.min(TUNE.deriv.capMp, overOf(st, 'int') * TUNE.deriv.mpPerInt));
@@ -1615,8 +1752,8 @@ function hpMaxEff(){ return hpMaxOf(S); }
 function mpMaxEff(){ return mpMaxOf(S); }
 function strAtkBonus(){ return Math.floor(Math.min(TUNE.deriv.capAtk, over('str') * TUNE.deriv.atkPerStr)) + (hasSpecial('abyss_0')?2:0); }      /* 평타 피해 */
 function intMagicBonus(){ return Math.floor(Math.min(TUNE.deriv.capMagic, over('int') * TUNE.deriv.magicPerInt)); }  /* 스킬 피해 */
-function dodgeChance(){ return Math.min(TUNE.deriv.dodgeCap, over('agi') * TUNE.deriv.dodgePerAgi); }        /* % */
-function critChance(){ return Math.min(TUNE.deriv.critCap, TUNE.deriv.critBase + over('agi') * TUNE.deriv.critPerAgi); } /* % */
+function dodgeChance(){ return Math.max(0, Math.min(TUNE.deriv.dodgeCap, over('agi') * TUNE.deriv.dodgePerAgi) - (hasImprint('annihilation_oath')?10:0)); }        /* % */
+function critChance(){ return Math.min(95, Math.min(TUNE.deriv.critCap, TUNE.deriv.critBase + over('agi') * TUNE.deriv.critPerAgi) + (hasImprint('madness_blade')?15:0)); } /* % */
 function critMult(){ return TUNE.deriv.critMulBase + Math.min(TUNE.deriv.critMulCap, over('luck') * TUNE.deriv.critMulPerLuck); }
 function lootLuck(){ return Math.min(TUNE.deriv.lootCap, over('luck') * TUNE.deriv.lootPerLuck); }
 function defPower(){
@@ -1625,7 +1762,7 @@ function defPower(){
   if(S.weapon && S.weapon.kind === 'shield') d += 3 + Math.min(4, S.weapon.tier || 0);
   if(S.armor && S.armor.def) d += S.armor.def;
   if(hasSpecial('paladin_1')) d += 2;   /* 수호자의 문장 */
-  return d;
+  return Math.max(0, d - (hasImprint('madness_blade') ? 4 : 0));   /* 광기의 칼날: 방어력 -4 */
 }
 /* 최대치가 늘면 늘어난 만큼만 현재치가 따라 오른다(전직 보너스와 같은 규칙). */
 function vitalsNow(){ return { h:hpMaxEff(), m:mpMaxEff() }; }
@@ -1806,8 +1943,10 @@ function atkStat(){ return S.weapon ? (KINDSTAT[S.weapon.kind]||'str') : 'str'; 
 /* 깊이 조작: drop은 지금 바로 내려가는 심층, deep은 앞으로 걸어야 할 미로의 길이. */
 function warp(o){
   if(!o) return;
+  const d0 = S.depth || 1;
   if(o.drop){ const n = Math.max(0, Math.min(isHardcore()?40:29, S.depth + o.drop) - S.depth); S.depth += n; }
   if(o.deep) S.finalAt = Math.min(isHardcore()?40:20, (S.finalAt || 10) + o.deep);
+  if((S.depth||1) > d0) imprintDepthTax();   /* 심연의 인내: 심층 이동 시 HP -3 */
 }
 function gateDepth(d){
   if(isHardcore() && ((d===10&&!S.flags.boss10Done)||(d===20&&!S.flags.boss20Done)||(d===30&&!S.flags.boss30Done)||d>=40)) return true;
@@ -1859,7 +1998,7 @@ function applyFx(fx){
     else if(k==='mp') S.mp = clamp(S.mp+v, 0, mpMaxEff());
     else if(k==='hpPct') S.hp = clamp(S.hp + Math.round(hpMaxEff()*(fx.springHeal ? springPct(v) : v)/100*(hasSpecial('paladin_0')?1.15:1)), 0, hpMaxEff());
     else if(k==='mpPct') S.mp = clamp(S.mp + Math.round(mpMaxEff()*(fx.springHeal ? springPct(v) : v)/100), 0, mpMaxEff());
-    else if(k==='gold') S.gold = Math.max(0, S.gold+v);
+    else if(k==='gold') S.gold = Math.max(0, S.gold+(v>0 ? goldGain(v) : v));
     else if(S.base[k] !== undefined) S.perm[k] = (S.perm[k]||0) + v;
   });
   syncVitals(pre);
@@ -1968,7 +2107,7 @@ function gearDrop(minT, maxT){
 }
 function applyLoot(loot){
   if(!loot) return { gains:[], gold:0 };
-  if(loot.gold){ S.gold += loot.gold; return { gains:[], gold:loot.gold }; }
+  if(loot.gold){ const g = goldGain(loot.gold); S.gold += g; return { gains:[], gold:g }; }
   S.bag.push(loot); logRare(loot);
   const gains=[loot];
   if(isHardcore() && (S.depth||1)>=3 && Math.random()<0.055){
@@ -2144,7 +2283,7 @@ const DUNGEONS=[
 ];
 const ROOM_EVENTS={
   merchant:{title:'길 잃은 행상인',text:function(){return S.flags.robbedTraveler ? '부서진 수레 옆의 행상인이 당신을 알아본다. “전에 만난 적 있지. 이번 거래는 조금 비쌀 거야.”' : '부서진 수레 옆에 낡은 천막이 서 있다. 행상인은 당신을 보자마자 물건부터 펼친다. “오늘은 심연도 값을 깎아 주지 않아.”';},choices:function(){
-    const healPrice=S.flags.robbedTraveler?35:25, manaPrice=S.flags.robbedTraveler?30:20;
+    const healPrice=shopPrice(S.flags.robbedTraveler?35:25), manaPrice=shopPrice(S.flags.robbedTraveler?30:20);
     const a=[{label:'회복 물약을 산다 · '+healPrice+'금화',need:{gold:healPrice},gold:-healPrice,items:['potion:heal'],result:'행상인이 물약을 건네고 수레 밑으로 사라진다.'},
       {label:'마력 물약을 산다 · '+manaPrice+'금화',need:{gold:manaPrice},gold:-manaPrice,items:['potion:mana'],result:'작은 병 안에서 푸른 빛이 흘끗 흔들린다.'}];
     if(S.flags.savedTraveler) a.unshift({label:'전에 도운 사람의 소개를 말한다 · 무료 물약',items:['potion:heal'],result:'“그 사람을 도와줬다고?” 행상인이 고개를 끄덕이며 물약 하나를 내민다.'});
@@ -2256,7 +2395,49 @@ const ROOM_EVENTS={
       {label:'가방의 금화를 바쳐 길을 연다', need:{gold:gold}, gold:-gold, next:'room', clearEnc:true,
         result:'돌 틈에 금화를 밀어 넣자 굴이 잠깐 숨을 멈춘다. 길이 열렸다. 공기는 여전히 무겁다.'}
     ];
-  }}
+  }},
+
+  /* ---- 심연의 각인: 장비 슬롯과 별개인 양날의 계약. 원치 않으면 거절한다 ---- */
+  imprint_altar:{ title:'각인의 제단',
+    text:function(){
+      if((S.imprints||[]).length >= IMPRINT_MAX) return '검은 돌 제단 위에 새겨진 홈 세 개가 이미 꼭 차 있다. 더는 새길 자리가 없고, 제단도 조용하다.';
+      return '길옆에 검은 돌 제단이 서 있다. 표면에는 손가락이 들어갈 만한 홈이 파여 있고, 홈 안에서 무언가가 낮게 숨을 쉰다. 여기에 이름을 새기면 힘을 주고, 반드시 다른 하나를 가져간다.';
+    },
+    choices:function(){
+      const out = [];
+      if((S.imprints||[]).length >= IMPRINT_MAX){
+        out.push({ label:'이미 새긴 각인을 쓰다듬고 지나간다', fx:{luck:1}, result:'제단은 더 새길 홈을 내주지 않는다. 손끝에 남은 세 문장이 희미하게 온기를 남긴다.' });
+        return out;
+      }
+      imprintCandidates(2).forEach(function(id){
+        const im = IMPRINTS[id];
+        out.push({ label:'심연의 속삭임을 받는다 · '+im.n, extraTags:[['plus', im.boon], ['minus', im.bane]],
+          onPick:function(){ return { text: imprintTakeText(id) }; } });
+      });
+      out.push({ label:'제단을 등지고 지나간다', fx:{luck:1}, result:'손끝이 아깝다는 듯 홈 쪽으로 갔다가 멈춘다. 새기지 않은 것은 새기지 않은 것이다.' });
+      return out;
+    } },
+
+  imprint_whisper:{ title:'심연의 속삭임',
+    text:function(){
+      if((S.imprints||[]).length >= IMPRINT_MAX) return '벽 안쪽에서 목소리가 한 번 흐르다 멈춘다. “...더는 붙일 곳이 없구나.”';
+      return '벽 안쪽에서 누군가의 목소리가 흐른다. “하나만 새기고 가라. 값은 나중에 받는다.” 목소리는 대답을 기다리지 않는다.';
+    },
+    choices:function(){
+      const out = [];
+      if((S.imprints||[]).length >= IMPRINT_MAX){
+        out.push({ label:'속삭임을 흘려 듣고 지나간다', fx:{luck:1}, result:'목소리는 더 붙잡지 않는다. 벽이 잠깐 아쉽다는 듯 숨을 죽인다.' });
+        return out;
+      }
+      const id = imprintCandidates(1)[0];
+      if(id){
+        const im = IMPRINTS[id];
+        out.push({ label:'각인을 새긴다 · '+im.n, extraTags:[['plus', im.boon], ['minus', im.bane]],
+          onPick:function(){ return { text: imprintTakeText(id) }; } });
+      }
+      out.push({ label:'귀를 막고 지나간다', fx:{luck:1}, result:'목소리가 등 뒤에서 한 번 웃고 잦아든다. 새기지 않는 것도 값은 치른 셈이다.' });
+      return out;
+    } }
 };
 function dungeonOf(){ return DUNGEONS.filter(function(x){return x.id===S.dungeon;})[0] || DUNGEONS[0]; }
 /* ---------- 서장 루트: 두드린 자와 지나온 자 ----------
@@ -2293,10 +2474,18 @@ function rollRoomEvent(roomId){
   /* 위기 이벤트: 비전투 방에서만 방을 막고 먼저 등장 (전투방은 이미 불안정한 전장 존재) */
   if(!r.fight && S.flags.lastRoomEvent !== 'abyss_pressure' && Math.random() < crisisChance(S.depth||1)) return {id:'abyss_pressure'};
   if(Math.random()>=EVENT_RATE) return null;
-  const byType={combat:['traveler','echo'],treasure:['merchant','cache','traveler'],spring:['springwhisper','traveler'],riddle:['echo','traveler','cache']};
+  const impFull = (S.imprints||[]).length >= IMPRINT_MAX;
+  const byType={combat:['traveler','echo','imprint_whisper'],treasure:['merchant','cache','traveler','imprint_altar'],spring:['springwhisper','traveler','imprint_whisper'],riddle:['echo','traveler','cache','imprint_altar']};
   let ids=(byType[r.type]||['traveler','echo']).slice();
+  if(impFull) ids=ids.filter(function(x){return x!=='imprint_altar' && x!=='imprint_whisper';});
   if(S.flags.lastRoomEvent) ids=ids.filter(function(x){return x!==S.flags.lastRoomEvent;});
   if(!ids.length) ids=(byType[r.type]||['traveler']).slice();
+  /* 아직 각인을 하나도 새기지 않았다면 첫 각인 자리를 먼저 보여 준다.
+     각인의 제단은 보물·수수께끼 굴, 심연의 속삭임은 전투·샘물 굴에서 나온다. */
+  if((S.imprints||[]).length === 0 && Math.random() < 0.45){
+    const ip = (r.type === 'treasure' || r.type === 'riddle') ? 'imprint_altar' : 'imprint_whisper';
+    if(S.flags.lastRoomEvent !== ip) return { id: ip };
+  }
   const route=routeOf();
   const routeN=S.flags.routeEvN||0;
   if(route && routeN<ROUTE_EVENT_MAX && (S.depth||1)>=2){
@@ -2552,31 +2741,35 @@ const ROOMS = {
     text:function(){ return ['좁은 굴 안에 좌판이 하나 있다. 상인은 반투명하고, 값은 금화로 받는다.',
           '“물건은 좋아. 환불은 없어. 나도 오래 못 있거든.”',
           '💰 현재 보유 금화: '+(S.gold||0)+' 금화']; },
-    choices:[
-      { label:'회복 물약을 산다 (금화 30)', need:{ gold:30 }, gold:-30, items:['potion:heal','potion:heal'], next:'room',
+    choices:function(){
+      /* 탐욕의 낙인: 상점 가격 +25% — 모든 값을 shopPrice()로 매긴다 */
+      const P = shopPrice;
+      const g25=P(25), g30=P(30), g40=P(40), g50=P(50), g60=P(60), g70=P(70), g90=P(90), g200=P(200);
+      return [
+      { label:'회복 물약을 산다 (금화 '+g30+')', need:{ gold:g30 }, gold:-g30, items:['potion:heal','potion:heal'], next:'room',
         result:'금화가 상인의 손바닥을 통과해 바닥에 떨어진다. 물약 두 병이 좌판에 놓인다. “거래 성립.”' },
-      { label:'무기를 산다 (금화 60)', need:{ gold:60 }, gold:-60, items:['weapon:2'], next:'room',
+      { label:'무기를 산다 (금화 '+g60+')', need:{ gold:g60 }, gold:-g60, items:['weapon:2'], next:'room',
         result:'상인이 천 아래에서 무기를 꺼낸다. “이건 좀 쓸 만해. 원래 주인은 필요 없어졌지.”' },
-      { label:'갑옷을 산다 (금화 70)', need:{ gold:70 }, gold:-70, items:['armor:2'], next:'room',
+      { label:'갑옷을 산다 (금화 '+g70+')', need:{ gold:g70 }, gold:-g70, items:['armor:2'], next:'room',
         result:'상인이 천 아래에서 갑옷 한 벌을 꺼내 먼지를 털어 준다. “이 정도면 웬만한 이빨은 막아. 값은 바가지가 아니야.”' },
-      { label:'전설 갑옷을 산다 (금화 200)', hide:function(s){ return (s.depth||1) < 4; },
-        need:{ gold:200 }, gold:-200, extraTags:[['plus','전설 갑옷 · 가방으로']],
+      { label:'전설 갑옷을 산다 (금화 '+g200+')', hide:function(s){ return (s.depth||1) < 4; },
+        need:{ gold:g200 }, gold:-g200, extraTags:[['plus','전설 갑옷 · 가방으로']],
         onPick:function(){
           const A = pickLegendArmor();
           return { text:'상인이 좌판 밑에서 두꺼운 보자기를 꺼내 한 겹씩 열어 보인다. “이건 안 보여 주는 물건인데, 오늘은 봐줄게.” '+A.n+(hasBatchim(A.n)?'이':'가')+' 나온다.', items:[mkLegendArmor(A)], next:'room' };
         } },
-      { label:'유물을 산다 (금화 90)', need:{ gold:90 }, gold:-90, items:['artifact:1'], extraTags:[['req','법사용']], next:'room',
+      { label:'유물을 산다 (금화 '+g90+')', need:{ gold:g90 }, gold:-g90, items:['artifact:1'], extraTags:[['req','법사용']], next:'room',
         result:'상인이 유물 하나를 내민다. 법사가 아니면 무게만 무겁다. “법사한테 팔면 되지 뭐.”' },
-      { label:'해독제와 붕대를 산다 (금화 25)', need:{ gold:25 }, gold:-25, items:['potion:antidote','potion:bandage'], extraTags:[['plus','상태이상 해제']], next:'room',
+      { label:'해독제와 붕대를 산다 (금화 '+g25+')', need:{ gold:g25 }, gold:-g25, items:['potion:antidote','potion:bandage'], extraTags:[['plus','상태이상 해제']], next:'room',
         result:'상인이 작은 병과 말린 천 뭉치를 내민다. “이건 값이 싸. 대신 안 아픈 사람은 안 사 가더라.”' },
-      { label:'지름길을 산다 (금화 40)', need:{ gold:40 }, gold:-40, extraTags:[['plus','한 심층 건너뜀']],
+      { label:'지름길을 산다 (금화 '+g40+')', need:{ gold:g40 }, gold:-g40, extraTags:[['plus','한 심층 건너뜀']],
         drop:1, result:'상인이 손가락으로 벽의 이음새를 짚는다. “여기를 누르면 한 층은 그냥 내려갈 거야. 물건은 좋아, 환불은 없어.” 금화가 사라지고, 벽이 열린다.' },
-      { label:'스탯 초기화권을 산다 (금화 90)', need:{gold:90}, gold:-90, items:['key:statreset'], extraTags:[['plus','투자 스탯 재분배']], next:'room', result:'상인이 봉인된 문서를 내민다. “투자한 스탯을 모두 돌려받고 다시 나눌 수 있어.”' },
-      { label:'전직의 서를 산다 (금화 50)', hide:function(s){ return s.cls !== 'none'; },
-        need:{ gold:50 }, gold:-50, items:['key:jobscroll'], extraTags:[['plus','무직 전용 · 직업 선택']], next:'room',
+      { label:'스탯 초기화권을 산다 (금화 '+g90+')', need:{gold:g90}, gold:-g90, items:['key:statreset'], extraTags:[['plus','투자 스탯 재분배']], next:'room', result:'상인이 봉인된 문서를 내민다. “투자한 스탯을 모두 돌려받고 다시 나눌 수 있어.”' },
+      { label:'전직의 서를 산다 (금화 '+g50+')', hide:function(s){ return s.cls !== 'none'; },
+        need:{ gold:g50 }, gold:-g50, items:['key:jobscroll'], extraTags:[['plus','무직 전용 · 직업 선택']], next:'room',
         result:'상인이 천 아래에서 얇은 책 한 권을 꺼낸다. “이건 아직 아무것도 아닌 사람에게만 파는 거야. 스탯이 모자라도 펼치면 네 직업 중 하나를 고를 수 있어. 가방에서 펼쳐 봐. 값은 이미 받았으니까.”' },
-      { label:'전설 무기를 산다 (금화 200)', hide:function(){ return !legendsUnlocked().length; },
-        need:{ gold:200 }, gold:-200, extraTags:[['plus','엔딩 해금 · 가방으로']],
+      { label:'전설 무기를 산다 (금화 '+g200+')', hide:function(){ return !legendsUnlocked().length; },
+        need:{ gold:g200 }, gold:-g200, extraTags:[['plus','엔딩 해금 · 가방으로']],
         onPick:function(){
           const L = pickLegend();
           if(!L) return { text:'상인이 어깨를 으쓱한다. “아직 그런 물건은 없어. 결말을 하나 보고 오라고.”', next:'room' };
@@ -2590,14 +2783,16 @@ const ROOMS = {
             if(x.type==='weapon' || x.type==='armor' || x.type==='artifact'){ tot += Math.round(meltValue(x)*1.5); cnt++; return false; }
             return true;
           });
-          S.gold += tot;
-          return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+tot+'을 받았다.', next:'room' };
+          const got = goldGain(tot);
+          S.gold += got;
+          return { text:'상인이 낡은 자루를 받아 들고 값을 쳐 준다. “어디서 이런 걸 다 주워 왔어?” 남는 장비 '+cnt+'점을 팔아 금화 '+got+'을 받았다.', next:'room' };
         } },
       { label:'미뤄 둔 2차 전직을 정한다', hide:function(s){ return !(s.cls && s.cls !== 'none' && !isHiddenClass(s.cls) && !s.spec && (s.flags.specSkipped || specDue())); },
         extraTags:[['check','2차 전직']],
         onPick:function(){ S.flags.jobReturn = (S.node === 'room' && S.room && S.roomType) ? 'room' : 'branch'; return { text:'상인이 좌판 너머로 고개를 끄덕인다. “마음먹었으면 지금 정해 봐.”', next:'spec' }; } },
       { label:'거래를 마치고 지나간다', result:'상인이 아쉬운 듯 손을 흔든다. 좌판이 굴 안으로 천천히 사라진다.' }
-    ] }
+      ];
+    } }
 };
 
 /* ---------- monsters ---------- */
@@ -3170,8 +3365,9 @@ function enterTunnel(t){
   S.seenRooms[t.room] = S.depth;
   if(t.guide){ S.flags.guided = true; }
   if(t.label === '낡은 좌판 자리' && t.room !== 'merchant' && !S.enc){
-    S.gold = (S.gold || 0) + 15;
-    t.enter = '버려진 좌판 틈에서 누군가 남긴 15금화를 주웠다. 안쪽 벽에 무언가 새겨져 있다.';
+    const g15 = goldGain(15);
+    S.gold = (S.gold || 0) + g15;
+    t.enter = '버려진 좌판 틈에서 누군가 남긴 '+g15+'금화를 주웠다. 안쪽 벽에 무언가 새겨져 있다.';
   }
   logPush('rooms', { d:S.depth, type:S.roomType, id:t.room, n:(r && r.title) || TYPE[S.roomType].n });
   logPush('picks', { d:S.depth, act:'갈림길', n:t.label });
@@ -3312,7 +3508,8 @@ function skillNote(sk){
     .filter(function(x){ return x && x.indexOf('판정') < 0; }).join(' · ');
 }
 function pctChance(st, die, bonus, dc){
-  return clamp(Math.round(25 + (st + (bonus||0)) * 2.5 + die * 3 - (dc||10)), 8, 95);
+  const im = hasImprint('glass_dice') ? 10 : 0;   /* 유리 주사위: 판정 확률 +10%p */
+  return clamp(Math.round(25 + (st + (bonus||0)) * 2.5 + die * 3 - (dc||10)) + im, 8, 95);
 }
 function combatChoices(node){
   const nf = node.fight || { dc:10 };
@@ -3332,7 +3529,7 @@ function combatChoices(node){
   }];
   (S.skills||[]).forEach(function(id){
     const sk = SKILLS[id]; if(!sk || sk.combat === false) return;
-    out.push({ kind:'skill', skill:id, label: sk.n, note: skillNote(sk), mp: sk.mp,
+    out.push({ kind:'skill', skill:id, label: sk.n, note: skillNote(sk), mp: skillMpCost(sk.mp),
       check:{ stat:sk.stat, dc: Math.max(7, dcBase-1) }, bonus: sk.bonus, dmgBonus:(sk.dmg||0),
       guard: !!sk.guard, evade: !!sk.evade, el: sk.el || null, heal: sk.heal || 0,
       winText:'스킬이 정통으로 박힌다.', loseText:'스킬이 흐트러지고 빈틈이 벌어진다.' });
@@ -3374,7 +3571,7 @@ function normalAct(c, node){
   const before = snap();
   if(c.fx) applyFx(c.fx);
   warp(c);
-  if(c.gold) S.gold += c.gold;
+  if(c.gold) S.gold += (c.gold > 0 ? goldGain(c.gold) : c.gold);
   const gained = addRewards(choiceItems(c));
   if(c.flags) Object.assign(S.flags, c.flags);
   notes.push.apply(notes, sideEffects(c));
@@ -3407,7 +3604,7 @@ function normalAct(c, node){
       next = br.next || next;
       if(br.fx) applyFx(br.fx);
       warp(br);
-      if(br.gold) S.gold += br.gold;
+      if(br.gold) S.gold += (br.gold > 0 ? goldGain(br.gold) : br.gold);
       if(br.items) addRewards(br.items).forEach(function(x){ gained.push(x); });
       if(br.loot){ const lp = applyLoot(rollLoot(br.loot));
         if(lp.gold) text += ' 금화 '+lp.gold+'닢도 챙겼다.';
@@ -3424,7 +3621,7 @@ function normalAct(c, node){
       if(r.roll) roll = r.roll;
       if(r.fx) applyFx(r.fx);
       warp(r);
-      if(r.gold) S.gold += r.gold;
+      if(r.gold) S.gold += (r.gold > 0 ? goldGain(r.gold) : r.gold);
       if(r.items) addRewards(r.items).forEach(function(x){ gained.push(x); });
       if(r.loot){ const lp = applyLoot(rollLoot(r.loot));
         if(lp.gold) text += ' 금화 '+lp.gold+'닢도 챙겼다.';
@@ -3496,6 +3693,11 @@ function combatAct(c, node){
         text = dodged ? '적이 흐르듯 피한다.' : (hit ? c.winText : c.loseText);
       }
       if(crit) text = '치명타! ' + text;
+      /* 심연의 각인: 가하는 피해 배수 (피의 맹세 · 마력 과부하 · 절멸의 서약) */
+      if(dmg > 0){
+        const imul = imprintDmgMul(c.kind, f);
+        if(imul !== 1) dmg = Math.max(1, Math.round(dmg * imul));
+      }
     }
   }
   f.hp = Math.max(0, f.hp - dmg);
@@ -3565,6 +3767,11 @@ function combatAct(c, node){
       if(pierce > 0 && effDef < def) extra += ' [방어력 관통 '+Math.round(pierce*100)+'%]';
     }
     taken = Math.max((evaded || sideStep) ? 0 : 1, taken);
+    /* 심연의 각인: 받는 피해 배수 (유리 주사위 · 균열의 계약) */
+    if(taken > 0){
+      const tmul = imprintTakenMul();
+      if(tmul !== 1) taken = Math.max(1, Math.round(taken * tmul));
+    }
     S.hp = Math.max(0, S.hp - taken);
     if(phase && phase !== (f.phase || '')){
       if(phase === 'fury') text = '눈이 뒤집힌다. 광폭화. 공격이 거세지고 방어력을 일부 무시한다. ' + text;
@@ -3601,6 +3808,12 @@ function combatAct(c, node){
     if(f.hp > 0) f.intent = nextFightIntent(f, (f.turn||0) + 2);
   }
 
+  /* 심연의 인내: 전투 매 턴 MP +2 */
+  let mpRegen = 0;
+  if(hasImprint('abyss_patience') && S.hp > 0 && S.mp < mpMaxEff()){
+    const mb = S.mp; S.mp = Math.min(mpMaxEff(), S.mp + 2); mpRegen = S.mp - mb;
+  }
+
   if (roll) Snd.dice(!!roll.ok);
   if (dmg > 0) Snd.hit(crit);
   if (taken > 0) Snd.hurt();
@@ -3608,6 +3821,7 @@ function combatAct(c, node){
   if(hpCost) out = '피의 대가로 HP '+hpCost+'을 바쳤다. ' + out;
   if(dmg > 0) out += ' '+dmg+'의 피해를 입혔다.';
   if(healNote > 0) out += ' HP '+healNote+' 회복.';
+  if(mpRegen > 0) out += ' MP '+mpRegen+' 회복.';
   if(taken > 0) out += ' 반격으로 '+taken+'의 피해를 받았다.';
   out += extra;
 
@@ -3638,6 +3852,7 @@ function combatAct(c, node){
   if(victory){
     const wl = (S.log && S.log.mons) ? S.log.mons[S.log.mons.length-1] : null;
     if(wl && (wl.n === f.name || wl.n === node.fight.name)) wl.win = true;
+    fxPulse = { hit: dmg > 0 ? (crit ? 'crit' : 'hit') : (dodged ? 'dodge' : null), dmg: dmg, crit: crit, taken: taken, heal: healNote };
     finishChoice({ text:out, next:node.fight.win, roll:roll, gains:gains, before:before, pre:null, victory:true });
     return;
   }
@@ -3655,6 +3870,7 @@ function combatAct(c, node){
   else if(dmg > 0) short.push(dmg+' 피해');
   if(elHit) short.push((EL[f.vuln] ? EL[f.vuln].n : '약점')+' 약점');
   if(healNote > 0) short.push('HP +'+healNote);
+  if(mpRegen > 0) short.push('MP +'+mpRegen);
   if(taken > 0) short.push('반격 '+taken);
   else if(sideStep) short.push('흘려냄');
   if(dt) short.push('상태이상');
@@ -3663,6 +3879,7 @@ function combatAct(c, node){
   f.log = f.log || [];
   f.log.push({ roll:roll, short: short.join(' · ') || '—', text:out });
   while(f.log.length > 3) f.log.shift();
+  fxPulse = { hit: dmg > 0 ? (crit ? 'crit' : 'hit') : (dodged ? 'dodge' : null), dmg: dmg, crit: crit, taken: taken, heal: healNote };
   S.steps++;
   saveRun(); render();
 }
@@ -3853,6 +4070,7 @@ function rollPack(d){
 /* 장면 이동: 상태만 바꾸고 저장·렌더는 부르는 쪽에서 한다 */
 function goTo(id){
   if(!id) return;
+  const depthBefore = S.depth || 1;
   if(id.indexOf('ending_') === 0){ finishEnding(id.slice(7)); return; }
   if(id === '@growth'){
     if(S.room && S.roomType && S.route){ const rr0 = roomOf(S.room);
@@ -3914,6 +4132,7 @@ function goTo(id){
   }
   const node = NODES[id];
   if(node && node.fight && !S.fight) S.fight = makeFight(node, id);
+  if((S.depth||1) > depthBefore) imprintDepthTax();   /* 심연의 인내: 심층 이동 시 HP -3 */
   view = 'play';
 }
 /* 화면에서 바로 이동할 때(복원 등): 직전 결과를 내리고 저장·렌더까지 한다 */
@@ -4003,6 +4222,7 @@ function loadRun(){
     o.armor = (o.armor && o.armor.type === 'armor') ? o.armor : null;   /* 갑옷 슬롯은 나중에 생겼다 */
     o.debuffs = o.debuffs || {};
     Object.keys(o.debuffs).forEach(function(k){ if(!DEBUFFS[k] || !(o.debuffs[k] > 0)) delete o.debuffs[k]; });
+    o.imprints = Array.isArray(o.imprints) ? o.imprints.filter(function(id){ return !!IMPRINTS[id]; }).slice(0, IMPRINT_MAX) : [];
     o.seenRooms = o.seenRooms || {}; o.seenMons = o.seenMons || {};
     o.dungeon = o.dungeon || pick(DUNGEONS).id;
     o.log = o.log || emptyLog();
@@ -4079,10 +4299,13 @@ function render(){
     sc.className = 'savechip' + (saveInfo.ok ? '' : ' bad');
     sc.innerHTML = '<span class="dot"></span>' + (saveInfo.ok ? '자동 저장' : '저장 실패');
   }
+  const pulse = (view === 'play') ? fxPulse : null;
+  if(view === 'play') fxPulse = null;
   if(view === 'title') root.innerHTML = titleView();
   else if(view === 'ending') root.innerHTML = endingView();
-  else root.innerHTML = playView();
+  else root.innerHTML = playView(pulse);
   try{ const mp = document.querySelector('.map'); if(mp) mp.scrollLeft = mp.scrollWidth; }catch(e){}
+  if(view === 'play') playRollFx(pulse);
 }
 
 function titleView(){
@@ -4144,8 +4367,20 @@ function plate(){
    +'<div class="srow">'+cells+'<span class="st2 st-def" title="방어력 · 받는 피해를 이만큼 줄인다">DEF<b>'+defPower()+'</b></span><span class="gold2">◈ '+S.gold+'</span></div>'
    +'<div class="deriv-row" title="스탯 5 초과분에서 자동 적용되는 파생 효과">'+derivParts.join(' · ')+'</div>'
    +debuffRow()
+   +imprintRow()
    +'<div class="wrow" data-a="bag" role="button" tabindex="0" title="가방에서 장비 스탯 보기" style="cursor:pointer">'+wep+art+'<span class="wsep" aria-hidden="true"></span><span class="wlab">갑옷</span>'+arm+'</div>'
    +'</div>';
+}
+
+/* 상단 상태판의 심연의 각인 배지 — 장점과 대가를 함께 보여 준다 */
+function imprintRow(){
+  const ids = S.imprints || [];
+  if(!ids.length) return '';
+  return '<div class="impr-row" data-a="bag" role="button" tabindex="0" title="심연의 각인 · 누르면 가방에서 자세히 본다">'
+   + ids.map(function(id){
+       const im = IMPRINTS[id]; if(!im) return '';
+       return '<span class="impr-chip"><b>'+im.n+'</b><em class="up">'+im.bs+'</em><em class="dn">'+im.ds+'</em></span>';
+     }).join('') + '</div>';
 }
 
 /* 상단 상태판의 상태이상 배지 (예: 독 3턴) */
@@ -4157,7 +4392,7 @@ function debuffRow(){
   }).join('')+'</div>';
 }
 
-function enemyBar(){
+function enemyBar(pulse){
   const f = S.fight; if(!f) return '';
   const node = activeNode();
   const nm = (node && node.fight) ? node.fight.name : (f.name||'적');
@@ -4174,7 +4409,13 @@ function enemyBar(){
   const ramp = bossRamp(f);
   const phNote = phase === 'fury' ? ' · 광폭화: 공격이 거세지고 방어력을 일부 무시한다.' : (phase === 'rage' ? ' · 분노: 공격이 거세진다.' : '');
   const patNote = (f.boss && f.pattern) ? ('특수 패턴: 매 '+bossPatternEvery(f)+'턴마다 예고 후 발동' + (ramp > 0 ? ' · 장기전 압박 +'+ramp : '')) : (ramp > 0 ? '장기전 압박 +'+ramp : '');
-  return '<div class="enemy"><div class="en-top"><span class="en-name">'+nm+(isBoss?'<span class="bossTag">BOSS</span>':'')+'</span>'
+  const hitCls = (pulse && pulse.hit) ? (' '+pulse.hit) : '';
+  let pop = '';
+  if(pulse){
+    if(pulse.dmg > 0) pop = '<span class="dmg-pop'+(pulse.crit?' crit':'')+'">-'+pulse.dmg+'</span>';
+    else if(pulse.hit === 'dodge') pop = '<span class="dmg-pop dodge">빗나감</span>';
+  }
+  return '<div class="enemy'+hitCls+'">'+pop+'<div class="en-top"><span class="en-name">'+nm+(isBoss?'<span class="bossTag">BOSS</span>':'')+'</span>'
    +'<span class="en-tags">'+tr+vl+ec+pk+ph+pi+'</span><span class="en-hp">HP '+f.hp+' / '+f.max+'</span></div>'
    +'<div class="en-bar"><i style="width:'+pct+'%"></i></div>'
    +'<div class="enemy-intent"><b>다음 행동 · '+intent.label+'</b><span>'+intent.desc+phNote+'</span></div>'
@@ -4208,8 +4449,8 @@ function quickPotionBar(){
   const manas = S.bag.filter(function(x){ return x.type==='potion' && x.kind==='mana'; });
   if(!heals.length && !manas.length) return '';
   let h = '<div class="qpot-bar">';
-  if(heals.length) h += '<button class="qpot-btn hp" data-a="use" data-uid="'+heals[0].uid+'">🧪 회복 물약 +40 ('+heals.length+')</button>';
-  if(manas.length) h += '<button class="qpot-btn mp" data-a="use" data-uid="'+manas[0].uid+'">💧 마나 물약 +30 ('+manas.length+')</button>';
+  if(heals.length) h += '<button class="qpot-btn hp" data-a="use" data-uid="'+heals[0].uid+'">🧪 회복 물약 +'+potionHealAmt(40)+' ('+heals.length+')</button>';
+  if(manas.length) h += '<button class="qpot-btn mp" data-a="use" data-uid="'+manas[0].uid+'">💧 마나 물약 +'+potionHealAmt(30)+' ('+manas.length+')</button>';
   return h + '</div>';
 }
 
@@ -4247,12 +4488,13 @@ function stickyHud(){
   +'</div>';
 }
 
-function playView(){
+function playView(pulse){
   const node = activeNode();
   const fightOn = !!(S.fight && S.fight.log && S.fight.log.length);
   const tex = (node.text||[]).map(function(t){ return '<p>'+t+'</p>'; }).join('');
+  const hurt = !!(pulse && pulse.taken > 0);
   return '<section class="play">'
-   +'<div class="panel play-panel">'
+   +'<div class="panel play-panel'+(hurt?' hurt':'')+'">'
    +(S.fight ? stickyHud() : '')
    +plate()
    +topToolsRow()
@@ -4262,7 +4504,7 @@ function playView(){
    +'<div class="art-wrap sm">'+artHTML(node.art||'gate')+'</div>'
    +'<div class="scene-head"><span class="act">'+node.act+'</span><h2 class="node-title">'+node.title+'</h2></div>'
    +turnLog()
-   +enemyBar()
+   +enemyBar(pulse)
    +debuffPromptBar()
    +(tex && !fightOn ? '<div class="prose">'+tex+'</div>' : '')
    +choicesBox(node)
@@ -4338,21 +4580,60 @@ function dieHTML(n){
   const on = DIE_MAP[n] || [];
   let cells = '';
   for(let i=0;i<9;i++) cells += '<i class="'+(on.indexOf(i)>=0?'on':'')+'"></i>';
-  return '<span class="die">'+cells+'</span>';
+  return '<span class="die" data-n="'+n+'">'+cells+'</span>';
 }
 
 function rollLine(r, compact){
   if(!r) return '';
   if(r.kind === 'train'){
-    return '<span class="roll ok">'+dieHTML(r.die)+' 주사위 '+r.die+' → '+STAT[r.stat].n+' +'+r.die+'</span>';
+    return '<span class="roll ok">'+dieHTML(r.die)+' 주사위 '+r.die+' → '+STAT[r.stat].n+' <b class="roll-pct">+'+r.die+'</b></span>';
   }
   if(r.kind === 'dice'){
-    return '<span class="roll '+(r.total>=r.dc?'ok':'no')+'">'+dieHTML(r.die)+' 운 '+r.base+' + 주사위 '+r.die+' = '+r.total+'</span>';
+    return '<span class="roll '+(r.total>=r.dc?'ok':'no')+'">'+dieHTML(r.die)+' 운 '+r.base+' + 주사위 '+r.die+' = <b class="roll-pct">'+r.total+'</b></span>';
   }
   const shown = r.base + (r.bonus||0);
-  const pctStr = typeof r.pct === 'number' ? (' '+r.pct+'%') : (' '+r.total);
-  if(compact) return '<span class="roll '+(r.ok?'ok':'no')+'">'+STAT[r.stat].n+pctStr+(r.ok?' ✓':' ✕')+'</span>';
-  return '<span class="roll '+(r.ok?'ok':'no')+'">'+dieHTML(r.die)+' '+STAT[r.stat].n+' '+shown+(r.bonus?'('+r.base+'+'+r.bonus+')':'')+' · 주사위 '+r.die+(typeof r.pct==='number'?' → '+r.pct+'%':' = '+r.total)+' · '+(r.ok?'성공':'실패')+'</span>';
+  const pctNum = typeof r.pct === 'number' ? (r.pct+'%') : (''+r.total);
+  if(compact) return '<span class="roll '+(r.ok?'ok':'no')+'">'+STAT[r.stat].n+' <b class="roll-pct">'+pctNum+'</b>'+(r.ok?' ✓':' ✕')+'</span>';
+  const tail = typeof r.pct === 'number' ? (' → <b class="roll-pct">'+r.pct+'%</b>') : (' = <b class="roll-pct">'+r.total+'</b>');
+  return '<span class="roll '+(r.ok?'ok':'no')+'">'+dieHTML(r.die)+' '+STAT[r.stat].n+' '+shown+(r.bonus?'('+r.base+'+'+r.bonus+')':'')+' · 주사위 '+r.die+tail+' · '+(r.ok?'성공':'실패')+'</span>';
+}
+
+/* 주사위 굴림 연출 — 선택 뒤 바로 다음 장면이 뜨고, 그 장면 안에서 0.3초만 짧게 돈다.
+   ‘계속’ 클릭 같은 대기는 두지 않는다. */
+function rollDieAnim(el){
+  const finalN = parseInt(el.getAttribute('data-n'), 10) || 1;
+  const cells = el.querySelectorAll('i');
+  if(!cells || !cells.length) return;
+  const setFace = function(n){
+    const on = DIE_MAP[n] || [];
+    for(let i=0;i<cells.length;i++) cells[i].className = (on.indexOf(i) >= 0) ? 'on' : '';
+  };
+  const clock = function(){ return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); };
+  const t0 = clock();
+  let prev = 0;
+  const step = function(){
+    if(clock() - t0 >= 280){ setFace(finalN); return; }
+    let n = 1 + rnd(6);
+    if(n === prev) n = (n % 6) + 1;
+    prev = n; setFace(n);
+    if(window.requestAnimationFrame) window.requestAnimationFrame(step);
+    else setTimeout(step, 40);
+  };
+  step();
+}
+function playRollFx(pulse){
+  try{
+    if(!document.querySelectorAll) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const mark = function(sel){
+      const els = document.querySelectorAll(sel);
+      for(let i=0;i<els.length;i++){ if(els[i].classList && els[i].classList.add) els[i].classList.add('fresh'); }
+    };
+    if(last && last.roll && !last._anim){ last._anim = true; mark('.result.last .roll'); }
+    if(pulse){ mark('.tlog-row.now .roll'); }
+    const dies = document.querySelectorAll('.roll.fresh .die[data-n]');
+    for(let i=0;i<dies.length;i++) rollDieAnim(dies[i]);
+  }catch(e){}
 }
 
 function deltaChips(d){
@@ -4528,7 +4809,11 @@ function itemRow(it, equipped){
         : ((ok ? '<button class="btn sm" data-a="equip" data-uid="'+it.uid+'">장착</button> ' : '')
           + '<button class="btn sm" data-a="melt" data-uid="'+it.uid+'">녹이기 (+'+(40+it.tier*20)+'금화)</button>'))+'</div>';
   } else if(it.type === 'potion'){
-    body = '<div class="d">'+it.desc+'</div><div class="act"><button class="btn sm" data-a="use" data-uid="'+it.uid+'">사용</button></div>';
+    let pd = it.desc;
+    if(it.kind === 'heal') pd = 'HP '+potionHealAmt(40)+' 회복' + (hasImprint('mana_overload') ? ' (마력 과부하 -35%)' : '');
+    else if(it.kind === 'mana') pd = 'MP '+potionHealAmt(30)+' 회복' + (hasImprint('mana_overload') ? ' (마력 과부하 -35%)' : '');
+    else if(it.kind === 'panacea' && POTION.panacea.hp) pd = '모든 상태이상 해제 · HP '+potionHealAmt(POTION.panacea.hp)+' 회복';
+    body = '<div class="d">'+pd+'</div><div class="act"><button class="btn sm" data-a="use" data-uid="'+it.uid+'">사용</button></div>';
   } else {
     body = '<div class="d">'+(it.desc||'')+'</div>'
       + ((it.type==='key' && ['deadheart','hourglass','sigil'].includes(it.kind) && isHardcore() && !S.fight) ? '<div class="act"><button class="btn sm" data-a="usehidden" data-uid="'+it.uid+'">봉인 해제 시도</button></div>' : '')
@@ -4553,8 +4838,19 @@ function openBag(){
   }).join('');
   const cls = S.cls ? CLASSES[S.cls] : null;
   const sp = specOf();
+  const imps = (S.imprints||[]).map(function(id){
+    const im = IMPRINTS[id]; if(!im) return '';
+    return '<div class="item imprint"><div class="ic-wrap">'+icon(im.ic||'sigil')+'</div><div class="info">'
+     +'<div class="n">'+im.n+'</div>'
+     +'<div class="impr-l"><span class="up">+ '+im.boon+'</span> · <span class="dn">− '+im.bane+'</span></div>'
+     +(im.lore ? '<div class="lore">'+im.lore+'</div>' : '')
+     +'</div></div>';
+  }).join('');
   $('sheet').innerHTML = '<div class="sheet-head"><h3>가방</h3><span class="cnt">◈ '+S.gold+'</span></div>'
    +'<p class="sheet-sub">'+(cls ? classLabel()+' · '+cls.desc+(sp ? ' // '+sp.desc : '') : '')+'</p>'
+   +'<div class="sechead">심연의 각인 ('+((S.imprints||[]).length)+'/'+IMPRINT_MAX+')</div>'
+   +(imps ? '<div class="baglist">'+imps+'</div>'
+     : '<p class="empty-note">아직 새긴 각인이 없다. 각인의 제단이나 심연의 속삭임에서 장점과 대가가 함께 붙는 각인을 새길 수 있다.</p>')
    +'<div class="sechead">장착 중</div>'
    +(S.weapon ? itemRow(S.weapon, true) : '<p class="empty-note">맨손</p>')
    +(S.artifact ? itemRow(S.artifact, true)
@@ -4591,6 +4887,7 @@ function openHelp(){
    +'<div class="cx"><div class="g">8</div><div class="info"><div class="n">가방과 자동 저장</div><div class="hint">가방에서 무기와 갑옷 장착, 물약 사용, 스킬과 열쇠 확인이 가능하다. 갑옷은 직업을 가리지 않고 누구나 한 벌만 입을 수 있으며, 갑옷의 방어력(DEF)만큼 적에게 받는 피해가 줄어든다. 더 단단한 갑옷을 주우면 자동으로 갈아입고, 필요 없는 무기·갑옷·유물은 녹여 금화로 바꿀 수 있다(유령 상인에게 팔면 1.5배). 진행 상황은 자동 저장되며, 타이틀에서 이어하기를 선택할 수 있다.</div></div></div>'
    +'<div class="cx"><div class="g">9</div><div class="info"><div class="n">하드코어와 히든 직업</div><div class="hint">하드코어는 40심층까지 진행하며 10·20·30심층에 중간 보스, 40심층에 최종 보스가 등장한다. 사망하면 해당 도전은 끝나며 이어할 수 없다. 하드코어에서는 샘물 회복량이 줄고(부분 회복), 몬스터 물약 드롭과 깊은 심층의 샘물 비율이 줄어든다. 히든 직업은 하드코어에서만 해금·사용할 수 있다. 성기사는 부서진 성표를 얻은 뒤 샘물에서 신의 서약을 받아야 하며, 다른 히든 직업은 전용 유물을 찾아 가방에서 봉인을 해제한다. 전직 시 스탯은 재분배되고 전용 무기를 받는다.</div></div></div>'
    +'<div class="cx"><div class="g">10</div><div class="info"><div class="n">엔딩과 전설 무기</div><div class="hint">결말을 하나 볼 때마다 그 엔딩의 전설 무기 한 자루가 열린다. 열린 전설 무기는 다음 모험의 높은 등급 드랍(보스·상자·유령 상인)에서 아주 낮은 확률로 나오고, 엔딩 도감에서 무엇이 열렸는지 확인할 수 있다. 처음부터 열려 있는 전설은 두 자루다.</div></div></div>'
+   +'<div class="cx"><div class="g">11</div><div class="info"><div class="n">심연의 각인</div><div class="hint">장비 칸과 별개로 몸에 새기는 양날의 계약이다. 보물·수수께끼 굴의 각인의 제단이나 전투·샘물 굴의 심연의 속삭임에서 최대 3개까지 새길 수 있고, 마음에 들지 않으면 거절하면 된다. 각인은 장점과 대가가 함께 붙으며(예: 피의 맹세 — 공격 피해 +30%, 최대 HP -20%), 상태판과 가방에서 현재 새긴 각인과 효과를 볼 수 있다. 새 모험을 시작하면 모두 지워진다.</div></div></div>'
    +'</div><div class="sheet-foot"><button class="btn primary wide" data-a="close">'+((view === 'play' && S.steps > 0) ? '알겠어, 계속한다' : '알겠어, 모험 시작!')+'</button></div>';
   $('modal').hidden = false;
 }
@@ -4636,13 +4933,13 @@ function usePotion(uid){
   if(it.type !== 'potion') return;
   const p = POTION[it.kind] || {};
   if(p.stat){ const pre = vitalsNow(); S.perm[p.stat] = (S.perm[p.stat]||0)+1; syncVitals(pre); toast(STAT[p.stat].n+' +1 · 영구'); }
-  else if(it.kind === 'heal'){ const b = S.hp; S.hp = clamp(S.hp+40, 0, hpMaxEff()); toast('HP +'+(S.hp-b)); }
-  else if(it.kind === 'mana'){ const b = S.mp; S.mp = clamp(S.mp+30, 0, mpMaxEff()); toast('MP +'+(S.mp-b)); }
+  else if(it.kind === 'heal'){ const amt = potionHealAmt(40); const b = S.hp; S.hp = clamp(S.hp+amt, 0, hpMaxEff()); toast('HP +'+(S.hp-b)); }
+  else if(it.kind === 'mana'){ const amt = potionHealAmt(30); const b = S.mp; S.mp = clamp(S.mp+amt, 0, mpMaxEff()); toast('MP +'+(S.mp-b)); }
   else if(p.debuff || p.all){
     const cured = p.all ? cureAllDebuffs() : (cureDebuff(p.debuff) ? [p.debuff] : []);
     if(!cured.length){ toast('지금은 '+josa(p.n,'이','가')+' 필요 없다'); return; }   /* 효과가 없으면 쓰지 않는다 */
     let msg = cured.map(function(k){ return DEBUFFS[k].n; }).join(' · ')+' 해제';
-    if(p.hp){ const b = S.hp; S.hp = clamp(S.hp+p.hp, 0, hpMaxEff()); msg += ' · HP +'+(S.hp-b); }
+    if(p.hp){ const amt = potionHealAmt(p.hp); const b = S.hp; S.hp = clamp(S.hp+amt, 0, hpMaxEff()); msg += ' · HP +'+(S.hp-b); }
     toast(msg);
   }
   Snd.potion();
@@ -4724,19 +5021,19 @@ function meltItem(uid){
   if(i < 0) return;
   const it = S.bag[i];
   if(it.type === 'artifact'){
-    const g = 40 + it.tier*20;
+    const g = goldGain(40 + it.tier*20);
     S.bag.splice(i,1); S.gold += g;
     saveRun(); openBag(); render(); toast('유물을 녹여 금화 +'+g);
     return;
   }
   if(it.type === 'armor'){
-    const g = meltValue(it);
+    const g = goldGain(meltValue(it));
     S.bag.splice(i,1); S.gold += g;
     saveRun(); openBag(); render(); toast('갑옷을 녹여 금화 +'+g);
     return;
   }
   if(it.type !== 'weapon') return;
-  const g = 20 + it.tier*10;
+  const g = goldGain(20 + it.tier*10);
   S.bag.splice(i,1); S.gold += g;
   saveRun(); openBag(); render(); toast('녹여서 금화 +'+g);
 }
@@ -5275,7 +5572,7 @@ try{
     refreshSaved: refreshSaved, saveAndTitle: saveAndTitle, prevRunInfo: prevRunInfo,
     restorePrev: restorePrev, keepPrevRun: keepPrevRun, watchStorage: watchStorage,
     titleView: titleView, playView: playView, plate: plate, openRoute: openRoute, openHelp: openHelp,
-    lastBox: lastBox, turnLog: turnLog, rollLine: rollLine, tagHTML: tagHTML,
+    lastBox: lastBox, turnLog: turnLog, rollLine: rollLine, dieHTML: dieHTML, tagHTML: tagHTML,
     openHistory: openHistory, historyGet: historyGet, recordRun: recordRun, emptyLog: emptyLog,
     historyPush: historyPush,
     DEBUFFS: DEBUFFS, DEBUFF_TURNS: DEBUFF_TURNS, inflictDebuff: inflictDebuff, cureDebuff: cureDebuff,
@@ -5298,6 +5595,10 @@ try{
     springRoomChance: springRoomChance, guardianRoomChance: guardianRoomChance, crisisChance: crisisChance,
     springPct: springPct, springHealTag: springHealTag, choiceItems: choiceItems, enemyBar: enemyBar, combatChoices: combatChoices,
     applyFx: applyFx, logRare: logRare,
+    IMPRINTS: IMPRINTS, IMPRINT_MAX: IMPRINT_MAX, hasImprint: hasImprint, addImprint: addImprint,
+    imprintCandidates: imprintCandidates, imprintRow: imprintRow, pctChance: pctChance,
+    goldGain: goldGain, shopPrice: shopPrice, potionHealAmt: potionHealAmt, skillMpCost: skillMpCost,
+    imprintDmgMul: imprintDmgMul, imprintTakenMul: imprintTakenMul, imprintDepthTax: imprintDepthTax,
     get saveInfo(){ return saveInfo; }, chooseIdx: choose, startRun: startRun, promote: promote, applySpec: applySpec
   };
 }catch(e){}
