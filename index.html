@@ -122,6 +122,11 @@ b,strong{font-weight:700}
 .chip[hidden]{display:none}
 .chip .rev{display:inline-block;transition:transform .3s}
 .chip.arm .rev{transform:rotate(-180deg)}
+.chip.sndbtn svg{display:block}
+.chip.sndbtn .mx{display:none}
+.chip.sndbtn.off{color:var(--ink-3);opacity:.72}
+.chip.sndbtn.off .wv{display:none}
+.chip.sndbtn.off .mx{display:block}
 
 /* ============ panels ============ */
 .panel{
@@ -663,6 +668,7 @@ html[data-theme="dark"]{--gr-c:#9aa0aa;--gr-r:#79a8f2;--gr-h:#b98cf0;--gr-l:#e8c
     <div class="bar-actions">
       <span class="savechip" id="saveChip" hidden><span class="dot"></span>자동 저장</span>
       <button class="chip" data-a="codex" aria-label="엔딩 도감 열기">엔딩 도감</button>
+      <button class="chip icon sndbtn" id="sndBtn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 끄기"><svg class="sndic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3l4 3.5v-13L7 9H4z"/><g class="wv"><path d="M14.5 8.5a5 5 0 0 1 0 7"/><path d="M17 6a8.5 8.5 0 0 1 0 12"/></g><g class="mx"><path d="M15 9l5 6M20 9l-5 6"/></g></svg></button>
       <button class="chip icon" id="btnRestart" data-a="restart" aria-label="처음부터 다시 하기" title="처음부터 다시 하기"><span class="rev">↺</span></button>
     </div>
   </header>
@@ -2865,6 +2871,7 @@ function promote(k){
   classBonus(k);
   if(S.weapon && !canEquip(S.weapon)){ S.bag.push(S.weapon); S.weapon = null; }
   autoEquipBest();
+  Snd.level();
 }
 function applySpec(key){
   const base = S.cls, list = SPECS[base] || [];
@@ -2903,6 +2910,7 @@ function applySpec(key){
     if(S.weapon) S.bag.push(S.weapon);
     S.weapon = nw;
   }
+  Snd.level();
   return sp.intro || (sp.n+'의 길에 들어섰다.');
 }
 function pendingJob(){
@@ -3349,6 +3357,7 @@ function choose(i){
   const node = activeNode(); if(!node) return;
   const c = nodeChoices(node)[i]; if(!c) return;
   if(lockReason(c)) return;
+  Snd.click();
   if(c.kind === 'flee'){ normalAct(c, node); return; }
   if(c.kind === 'attack' || c.kind === 'skill' || c.kind === 'guard' || c.kind === 'evade'){ combatAct(c, node); return; }
   normalAct(c, node);
@@ -3425,6 +3434,8 @@ function normalAct(c, node){
       notes.push.apply(notes, sideEffects(r));
     }
   }
+  if(roll && (roll.kind === 'check' || roll.kind === 'dice')) Snd.dice(roll.ok !== false);
+  else if(roll && roll.kind === 'train') Snd.dice(true);
   if(notes.length) text += ' '+notes.join(' ');
   /* 남길 만한 깃발만 모험 기록에 남긴다 */
   Object.keys(S.flags).forEach(function(k){
@@ -3590,6 +3601,9 @@ function combatAct(c, node){
     if(f.hp > 0) f.intent = nextFightIntent(f, (f.turn||0) + 2);
   }
 
+  if (roll) Snd.dice(!!roll.ok);
+  if (dmg > 0) Snd.hit(crit);
+  if (taken > 0) Snd.hurt();
   let out = text;
   if(hpCost) out = '피의 대가로 HP '+hpCost+'을 바쳤다. ' + out;
   if(dmg > 0) out += ' '+dmg+'의 피해를 입혔다.';
@@ -3620,6 +3634,7 @@ function combatAct(c, node){
     }
   }
 
+  if (victory) Snd.victory();
   if(victory){
     const wl = (S.log && S.log.mons) ? S.log.mons[S.log.mons.length-1] : null;
     if(wl && (wl.n === f.name || wl.n === node.fight.name)) wl.win = true;
@@ -3850,6 +3865,7 @@ function goTo(id){
     const gs = gmap[S.roomType] || 'luck';
     S.perm[gs] = (S.perm[gs]||0) + 1;
     S.flags.growthStat = gs;
+    Snd.level();
     S.room = null; S.roomType = null; S.fight = null; S.enc = null; S.tunnels = null;
     S.node = 'growth'; view = 'play'; return;
   }
@@ -4039,6 +4055,7 @@ function codexSet(o){ try{ store.set(KEY_CODEX, JSON.stringify(o)); }catch(e){} 
 function codexCount(){ const c = codexGet(); return ENDLIST.filter(function(k){ return !!c[k]; }).length; }
 function finishEnding(key){
   if(!ENDINGS[key]) return;
+  Snd.ending(key);
   if(isHardcore() && key==='ash'){store.set(KEY_HC_DEAD,'1');const pr=store.get(KEY_PREV);if(pr){try{if(JSON.parse(pr).mode==='hardcore')store.del(KEY_PREV);}catch(e){}}}
   S.ending = key;
   recordRun(key);          /* 모험 기록에 한 장 남긴다 */
@@ -4628,6 +4645,7 @@ function usePotion(uid){
     if(p.hp){ const b = S.hp; S.hp = clamp(S.hp+p.hp, 0, hpMaxEff()); msg += ' · HP +'+(S.hp-b); }
     toast(msg);
   }
+  Snd.potion();
   S.bag.splice(i,1);
   saveRun(); if(!$('modal').hidden) openBag(); render();
 }
@@ -4882,6 +4900,362 @@ function boot(){
     [0, 90, 450, 1500].forEach(function(ms){ setTimeout(refreshSaved, ms); });
   }catch(e){}
 }
+/* ══════════════════════════════════════════════════════════════
+   심연의 문 · 사운드 엔진 (Web Audio API 합성)
+   · BGM: 어두운 다크 판타지 던전 앰비언트 (A/D 단조 · 60 BPM)
+   · SFX: 주사위 굴림·판정, 전투 타격·피격, 물약 사용, 성장·전직, 엔딩
+   · 외부 오디오 파일 없음 · 첫 사용자 조작에서 AudioContext 시작
+   · 상단 음소거 버튼 상태는 localStorage(abyss.sound.v1)에 저장
+   ══════════════════════════════════════════════════════════════ */
+const Snd = (function(){
+  'use strict';
+  const KEY = 'abyss.sound.v1';
+  let on = true;
+  try { if (typeof localStorage !== 'undefined') on = localStorage.getItem(KEY) !== '0'; } catch(e){}
+  const AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
+  let ac = null, master = null, bgmBus = null, sfxBus = null, noiseBuf = null;
+  let timer = null, stepIdx = 0, nextAt = 0, bgmBuilt = false, pageHidden = false;
+
+  function now(){ return ac ? ac.currentTime : 0; }
+
+  function makeNoise(){
+    if (!ac || noiseBuf) return noiseBuf;
+    try {
+      const len = Math.max(1, Math.floor(ac.sampleRate * 1.5));
+      noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    } catch(e){ noiseBuf = null; }
+    return noiseBuf;
+  }
+
+  function build(){
+    if (ac) return true;
+    if (!AC) return false;
+    try {
+      ac = new AC();
+      master = ac.createGain();
+      master.gain.value = on ? 1 : 0;
+      master.connect(ac.destination);
+      bgmBus = ac.createGain(); bgmBus.gain.value = 0.62; bgmBus.connect(master);
+      sfxBus = ac.createGain(); sfxBus.gain.value = 0.9; sfxBus.connect(master);
+      makeNoise();
+    } catch(e){ ac = null; return false; }
+    return true;
+  }
+
+  function resume(){
+    if (!ac) return;
+    try { if (ac.state === 'suspended' && ac.resume) ac.resume(); } catch(e){}
+  }
+
+  /* ---------- 합성 기본 도구 ---------- */
+  function tone(f, t0, dur, type, vol, glide, bus){
+    if (!ac) return;
+    try {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(1, f), t0);
+      if (glide) o.frequency.exponentialRampToValueAtTime(Math.max(1, glide), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.min(0.02, dur * 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(bus || sfxBus);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function(){ try { o.disconnect(); g.disconnect(); } catch(e){} };
+    } catch(e){}
+  }
+
+  function burst(t0, dur, vol, f0, f1, q, type, bus){
+    if (!ac || !noiseBuf) return;
+    try {
+      const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+      const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.Q.value = q || 0.9;
+      f.frequency.setValueAtTime(Math.max(20, f0), t0);
+      if (f1) f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.min(0.015, dur * 0.2));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      s.connect(f); f.connect(g); g.connect(bus || sfxBus);
+      s.start(t0); s.stop(t0 + dur + 0.05);
+      s.onended = function(){ try { s.disconnect(); f.disconnect(); g.disconnect(); } catch(e){} };
+    } catch(e){}
+  }
+
+  function lfo(rate, depth, param, base){
+    if (!ac) return;
+    try {
+      if (base !== undefined) param.value = base;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = rate; g.gain.value = depth;
+      o.connect(g); g.connect(param); o.start();
+    } catch(e){}
+  }
+
+  function drone(list){
+    if (!ac) return;
+    list.forEach(function(d){
+      try {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = d[1] || 'sine';
+        o.frequency.value = d[0];
+        if (d[4]) o.detune.value = d[4];
+        g.gain.value = d[2];
+        if (d[3]) {
+          const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = d[3];
+          o.connect(f); f.connect(g);
+        } else o.connect(g);
+        g.connect(bgmBus); o.start();
+      } catch(e){}
+    });
+  }
+
+  function noiseBed(type, freq, q, vol, rate, depth){
+    if (!ac || !noiseBuf) return;
+    try {
+      const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+      const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7;
+      const g = ac.createGain(); g.gain.value = vol;
+      s.connect(f); f.connect(g); g.connect(bgmBus);
+      s.start();
+      if (rate) lfo(rate, depth || vol * 0.4, g.gain, vol);
+    } catch(e){}
+  }
+
+  /* ---------- BGM: 심연의 문 · 던전 앰비언트 ---------- */
+  const STEP = 0.42, STEPS = 32;
+
+  function buildBed(){
+    drone([
+      [55.0, 'sine', 0.14, 0],         /* A1 저음 */
+      [82.41, 'sine', 0.055, 0],       /* E2 */
+      [110.0, 'triangle', 0.035, 240], /* A2 */
+      [146.83, 'sine', 0.03, 0]        /* D3 */
+    ]);
+    noiseBed('bandpass', 300, 0.8, 0.04, 0.07, 0.018);   /* 동굴 깊은 바람 */
+    noiseBed('highpass', 2600, 0.5, 0.018, 0.15, 0.01);  /* 횃불의 사각거림 */
+    lfo(0.055, 0.1, bgmBus.gain, 0.62);
+  }
+
+  function bgNote(f, t, dur, type, vol){ tone(f, t, dur, type, vol, 0, bgmBus); }
+  function drum(t, v){
+    tone(72, t, 0.42, 'sine', v, 44, bgmBus);
+    burst(t, 0.05, v * 0.4, 600, 200, 0.8, 'lowpass', bgmBus);
+  }
+
+  function step(i, t){
+    if (i === 0)  { drum(t, 0.15); bgNote(110.0, t, 4.0, 'sine', 0.03); bgNote(164.81, t + 0.4, 3.8, 'sine', 0.02); }
+    if (i === 2)  bgNote(293.66, t, 2.2, 'triangle', 0.04);
+    if (i === 3)  drum(t, 0.06);
+    if (i === 8)  drum(t, 0.13);
+    if (i === 10) bgNote(349.23, t, 2.0, 'sine', 0.03);
+    if (i === 11) drum(t, 0.055);
+    if (i === 13) burst(t, 0.025, 0.012, 3000, 1800, 1.4, 'bandpass', bgmBus);
+    if (i === 14) bgNote(311.13, t, 2.4, 'triangle', 0.035);
+    if (i === 16) drum(t, 0.15);
+    if (i === 18) bgNote(440.0, t, 1.8, 'sine', 0.024);
+    if (i === 19) drum(t, 0.06);
+    if (i === 24) drum(t, 0.13);
+    if (i === 26) bgNote(587.33, t, 1.8, 'sine', 0.02);
+    if (i === 27) drum(t, 0.055);
+    if (i === 30) bgNote(523.25, t, 1.8, 'sine', 0.022);
+  }
+
+  function stopScheduler(){ if (timer) { clearInterval(timer); timer = null; } }
+
+  function startBgm(){
+    if (!on) return;
+    if (!build()) return;
+    resume();
+    if (!bgmBuilt) {
+      try { buildBed(); } catch(e){}
+      bgmBuilt = true;
+    }
+    if (timer) return;
+    nextAt = now() + 0.15;
+    stepIdx = 0;
+    timer = setInterval(function(){
+      if (!on || pageHidden || !ac) return;
+      try {
+        if (nextAt < ac.currentTime - 1) nextAt = ac.currentTime + 0.08;
+        while (nextAt < ac.currentTime + 0.6) {
+          step(stepIdx, nextAt);
+          stepIdx = (stepIdx + 1) % STEPS;
+          nextAt += STEP;
+        }
+      } catch(e){}
+    }, 200);
+  }
+
+  function unlock(){
+    if (!on) return;
+    if (ac && timer) { resume(); return; }
+    if (!build()) return;
+    resume();
+    startBgm();
+  }
+
+  /* ---------- SFX ---------- */
+  function ready(){ if (!on) return false; if (!build()) return false; resume(); return !!ac; }
+
+  function click(){ if (!ready()) return; const t = now(); tone(760, t, 0.03, 'triangle', 0.025, 420); burst(t, 0.03, 0.035, 1900, 1200, 1.4); }
+
+  function dice(ok){
+    if (!ready()) return;
+    const t = now();
+    /* 나무 주사위가 굴러 떨어지는 소리 — 짧은 타격 3~4번 */
+    for (let i = 0; i < 4; i++) {
+      const tt = t + i * 0.045 + Math.random() * 0.012;
+      const f = 900 + Math.random() * 700;
+      burst(tt, 0.03, 0.06 - i * 0.01, f, f * 0.55, 1.4);
+      tone(170 + Math.random() * 60, tt, 0.045, 'triangle', 0.045, 95);
+    }
+    if (ok) { tone(659.25, t + 0.24, 0.3, 'triangle', 0.04); tone(987.77, t + 0.3, 0.35, 'sine', 0.028); }
+    else { tone(196, t + 0.24, 0.28, 'triangle', 0.05, 146.83); burst(t + 0.24, 0.08, 0.03, 320, 140, 0.8, 'lowpass'); }
+  }
+
+  function hit(crit){
+    if (!ready()) return;
+    const t = now();
+    tone(135, t, 0.14, 'triangle', 0.11, 52);
+    burst(t, 0.07, 0.075, 420, 160, 0.7, 'lowpass');
+    if (crit) { burst(t + 0.01, 0.05, 0.06, 1800, 3500, 0.9); tone(880, t + 0.02, 0.22, 'triangle', 0.05, 660); }
+  }
+
+  function hurt(){
+    if (!ready()) return;
+    const t = now();
+    tone(155, t, 0.24, 'sawtooth', 0.065, 52);
+    burst(t, 0.14, 0.08, 400, 110, 0.7, 'lowpass');
+    tone(92, t, 0.3, 'sine', 0.08, 58);
+  }
+
+  function victory(){
+    if (!ready()) return;
+    const t = now();
+    tone(220, t, 0.5, 'triangle', 0.07);
+    tone(329.63, t + 0.09, 0.5, 'triangle', 0.06);
+    tone(440, t + 0.18, 0.75, 'sine', 0.05);
+    tone(659.25, t + 0.28, 0.7, 'sine', 0.032);
+  }
+
+  function potion(){
+    if (!ready()) return;
+    const t = now();
+    [392, 523.25, 659.25, 880].forEach(function(f, i){
+      tone(f, t + i * 0.075, 0.2, 'sine', 0.055 - i * 0.007);
+      burst(t + i * 0.075, 0.025, 0.018, 900 + i * 250, 1400 + i * 250, 1.8);
+    });
+  }
+
+  function level(){
+    if (!ready()) return;
+    const t = now();
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){
+      tone(f, t + i * 0.075, 0.55 - i * 0.04, i % 2 ? 'sine' : 'triangle', 0.06);
+    });
+    tone(261.63, t, 0.9, 'sine', 0.055);
+    tone(392, t + 0.25, 0.8, 'sine', 0.035);
+  }
+
+  function ending(key){
+    if (!ready()) return;
+    const t = now();
+    if (key === 'ash') {
+      tone(146.83, t, 2.4, 'triangle', 0.085, 73.42);
+      tone(110, t + 0.2, 2.6, 'sine', 0.07, 55);
+      tone(73.42, t + 0.45, 2.8, 'sine', 0.075, 41.2);
+      return;
+    }
+    const grand = (key === 'true' || key === 'hidden' || key === 'sage' || key === 'swordlord' || key === 'nameless');
+    const root = 146.83;
+    [1, 1.5, 2, 3].forEach(function(m, i){
+      tone(root * m, t + i * 0.12, 3.2, i ? 'sine' : 'triangle', i ? 0.05 : 0.08);
+    });
+    tone(220, t + 0.25, 2.6, 'triangle', 0.05);
+    if (grand) {
+      tone(587.33, t + 0.55, 2.2, 'sine', 0.045);
+      tone(880.0, t + 0.9, 2.0, 'sine', 0.032);
+      tone(1174.66, t + 1.2, 1.8, 'sine', 0.02);
+    } else {
+      tone(440, t + 0.5, 2.0, 'sine', 0.028);
+    }
+  }
+
+  function gacha(){
+    if (!ready()) return;
+    const t = now();
+    [659.25, 880, 987.77, 1318.51].forEach(function(f, i){ tone(f, t + i * 0.06, 0.4, 'sine', 0.04); });
+  }
+
+  /* ---------- 음소거 버튼 · 상태 저장 ---------- */
+  function reflect(){
+    let b = null;
+    try { b = document.getElementById('sndBtn'); } catch(e){}
+    if (!b) return;
+    try {
+      if (b.classList) b.classList.toggle('off', !on);
+      if (b.setAttribute) {
+        b.setAttribute('aria-pressed', on ? 'false' : 'true');
+        b.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+      }
+      b.title = on ? '소리 끄기' : '소리 켜기';
+    } catch(e){}
+  }
+
+  function toggle(){
+    on = !on;
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, on ? '1' : '0'); } catch(e){}
+    reflect();
+    if (on) {
+      if (build()) {
+        resume();
+        try { master.gain.setTargetAtTime(1, now(), 0.02); } catch(e){ try { master.gain.value = 1; } catch(e2){} }
+        startBgm();
+        click();
+      }
+    } else {
+      stopScheduler();
+      if (ac && master) {
+        try { master.gain.setTargetAtTime(0, now(), 0.02); } catch(e){ try { master.gain.value = 0; } catch(e2){} }
+      }
+    }
+  }
+
+  function init(){
+    let b = null;
+    try { b = document.getElementById('sndBtn'); } catch(e){}
+    if (b && b.addEventListener) {
+      b.addEventListener('click', function(e){
+        try { if (e && e.stopPropagation) e.stopPropagation(); } catch(err){}
+        toggle();
+      });
+    }
+    try {
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('pointerdown', unlock, true);
+        document.addEventListener('touchstart', unlock, true);
+        document.addEventListener('click', unlock, true);
+        document.addEventListener('keydown', unlock, true);
+        document.addEventListener('visibilitychange', function(){
+          try {
+            pageHidden = !!document.hidden;
+            if (pageHidden) { stopScheduler(); if (ac && ac.suspend) ac.suspend(); }
+            else if (on && ac) { resume(); startBgm(); }
+          } catch(e){}
+        });
+      }
+    } catch(e){}
+    reflect();
+  }
+
+  init();
+
+  return { click: click, dice: dice, hit: hit, hurt: hurt, victory: victory, potion: potion,
+           level: level, ending: ending, gacha: gacha, toggle: toggle, isOn: function(){ return on; } };
+})();
+
 boot();
 
 /* test hook */

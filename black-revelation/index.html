@@ -35,6 +35,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   padding:calc(16px + env(safe-area-inset-top)) 2px 12px;border-bottom:1px solid var(--line)}
 .brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--amber);text-transform:uppercase}
 .top .ch{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint)}
+.top-r{display:flex;align-items:baseline;gap:10px;min-width:0}
+.sndbtn{align-self:center;position:relative;flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:9px;background:var(--panel2);color:var(--amber);line-height:1}
+.sndbtn:active{transform:scale(.96)}
+.sndbtn.off{color:var(--faint)}
+.sndbtn .mx{display:none}
+.sndbtn.off .wv{display:none}
+.sndbtn.off .mx{display:block}
 .thread{height:1px;background:linear-gradient(90deg,var(--amber2),transparent 70%);margin-bottom:18px;opacity:.6}
 
 /* ── typography ─────────────────────────── */
@@ -284,7 +291,10 @@ h1,h2,h3,.endtitle{font-family:var(--serif)!important;letter-spacing:.035em!impo
 <div id="app">
   <div class="top">
     <div class="brand">The Black Revelation</div>
-    <div class="ch" id="chLabel">— · —</div>
+    <div class="top-r">
+      <div class="ch" id="chLabel">— · —</div>
+      <button class="sndbtn" id="sndBtn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 끄기"><svg class="sndic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3l4 3.5v-13L7 9H4z"/><g class="wv"><path d="M14.5 8.5a5 5 0 0 1 0 7"/><path d="M17 6a8.5 8.5 0 0 1 0 12"/></g><g class="mx"><path d="M15 9l5 6M20 9l-5 6"/></g></svg></button>
+    </div>
   </div>
   <div class="thread"></div>
   <main id="screen"></main>
@@ -2397,6 +2407,287 @@ const STORY_C = [
 </script>
 <script>
 /* ══════════════════════════════════════════════════════════════
+   검은 계시 · 사운드 엔진 (Web Audio API 합성)
+   · BGM: 낮고 긴장감 있는 다크 누아르 앰비언트 (D 단조 · 54 BPM)
+   · SFX: 타자기/페이지 클릭, 증거 등록, 추리 성공·실패, 엔딩 도달
+   · 외부 오디오 파일 없음 · 첫 사용자 조작에서 AudioContext 시작
+   · 상단 음소거 버튼 상태는 localStorage(blackRevelation_sound_v1)에 저장
+   ══════════════════════════════════════════════════════════════ */
+var BR_SND = (function(){
+  'use strict';
+  const KEY = 'blackRevelation_sound_v1';
+  let on = true;
+  try { if (typeof localStorage !== 'undefined') on = localStorage.getItem(KEY) !== '0'; } catch(e){}
+  const AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
+  let ac = null, master = null, bgmBus = null, sfxBus = null, noiseBuf = null;
+  let timer = null, stepIdx = 0, nextAt = 0, bgmBuilt = false, pageHidden = false;
+
+  function now(){ return ac ? ac.currentTime : 0; }
+
+  function makeNoise(){
+    if (!ac || noiseBuf) return noiseBuf;
+    try {
+      const len = Math.max(1, Math.floor(ac.sampleRate * 1.5));
+      noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    } catch(e){ noiseBuf = null; }
+    return noiseBuf;
+  }
+
+  function build(){
+    if (ac) return true;
+    if (!AC) return false;
+    try {
+      ac = new AC();
+      master = ac.createGain();
+      master.gain.value = on ? 1 : 0;
+      master.connect(ac.destination);
+      bgmBus = ac.createGain(); bgmBus.gain.value = 0.62; bgmBus.connect(master);
+      sfxBus = ac.createGain(); sfxBus.gain.value = 0.9; sfxBus.connect(master);
+      makeNoise();
+    } catch(e){ ac = null; return false; }
+    return true;
+  }
+
+  function resume(){
+    if (!ac) return;
+    try { if (ac.state === 'suspended' && ac.resume) ac.resume(); } catch(e){}
+  }
+
+  /* ---------- 합성 기본 도구 ---------- */
+  function tone(f, t0, dur, type, vol, glide, bus){
+    if (!ac) return;
+    try {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(1, f), t0);
+      if (glide) o.frequency.exponentialRampToValueAtTime(Math.max(1, glide), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.min(0.02, dur * 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(bus || sfxBus);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function(){ try { o.disconnect(); g.disconnect(); } catch(e){} };
+    } catch(e){}
+  }
+
+  function burst(t0, dur, vol, f0, f1, q, type, bus){
+    if (!ac || !noiseBuf) return;
+    try {
+      const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+      const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.Q.value = q || 0.9;
+      f.frequency.setValueAtTime(Math.max(20, f0), t0);
+      if (f1) f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.min(0.015, dur * 0.2));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      s.connect(f); f.connect(g); g.connect(bus || sfxBus);
+      s.start(t0); s.stop(t0 + dur + 0.05);
+      s.onended = function(){ try { s.disconnect(); f.disconnect(); g.disconnect(); } catch(e){} };
+    } catch(e){}
+  }
+
+  function lfo(rate, depth, param, base){
+    if (!ac) return;
+    try {
+      if (base !== undefined) param.value = base;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = rate; g.gain.value = depth;
+      o.connect(g); g.connect(param); o.start();
+    } catch(e){}
+  }
+
+  function drone(list){
+    if (!ac) return;
+    list.forEach(function(d){
+      try {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = d[1] || 'sine';
+        o.frequency.value = d[0];
+        if (d[4]) o.detune.value = d[4];
+        g.gain.value = d[2];
+        if (d[3]) {
+          const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = d[3];
+          o.connect(f); f.connect(g);
+        } else o.connect(g);
+        g.connect(bgmBus); o.start();
+      } catch(e){}
+    });
+  }
+
+  function noiseBed(type, freq, q, vol, rate, depth){
+    if (!ac || !noiseBuf) return;
+    try {
+      const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+      const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7;
+      const g = ac.createGain(); g.gain.value = vol;
+      s.connect(f); f.connect(g); g.connect(bgmBus);
+      s.start();
+      if (rate) lfo(rate, depth || vol * 0.4, g.gain, vol);
+    } catch(e){}
+  }
+
+  /* ---------- BGM: 다크 누아르 앰비언트 ---------- */
+  const STEP = 0.46, STEPS = 32;
+
+  function buildBed(){
+    drone([
+      [73.42, 'sine', 0.16, 0],        /* D2 저음 드론 */
+      [110.0, 'sine', 0.05, 0],        /* A2 */
+      [146.83, 'triangle', 0.035, 260] /* D3 */
+    ]);
+    noiseBed('bandpass', 2600, 0.55, 0.045, 0.09, 0.02);  /* 창밖의 잔비 같은 공기 */
+    noiseBed('lowpass', 300, 0.7, 0.06, 0.05, 0.02);      /* 서고의 낮은 울림 */
+    lfo(0.06, 0.12, bgmBus.gain, 0.62);
+  }
+
+  function bgNote(f, t, dur, type, vol){ tone(f, t, dur, type, vol, 0, bgmBus); }
+
+  function step(i, t){
+    if (i === 0)  { bgNote(146.83, t, 3.4, 'triangle', 0.07); bgNote(73.42, t, 1.4, 'sine', 0.10); }
+    if (i === 5)  burst(t, 0.025, 0.012, 3200, 2400, 2.0, 'bandpass', bgmBus);   /* 먼지 떨어지는 소리 */
+    if (i === 8)  bgNote(220.0, t, 2.6, 'sine', 0.04);
+    if (i === 11) burst(t, 0.02, 0.010, 2800, 2200, 1.5, 'bandpass', bgmBus);
+    if (i === 14) bgNote(174.61, t, 3.0, 'triangle', 0.05);
+    if (i === 16) bgNote(73.42, t, 1.4, 'sine', 0.09);
+    if (i === 18) bgNote(261.63, t, 2.6, 'sine', 0.036);
+    if (i === 21) burst(t, 0.02, 0.011, 3000, 2300, 1.5, 'bandpass', bgmBus);
+    if (i === 24) bgNote(196.0, t, 2.8, 'triangle', 0.048);
+    if (i === 28) bgNote(440.0, t, 2.0, 'sine', 0.022);
+    if (i === 30) bgNote(293.66, t, 2.4, 'sine', 0.03);
+  }
+
+  function stopScheduler(){ if (timer) { clearInterval(timer); timer = null; } }
+
+  function startBgm(){
+    if (!on) return;
+    if (!build()) return;
+    resume();
+    if (!bgmBuilt) {
+      try { buildBed(); } catch(e){}
+      bgmBuilt = true;
+    }
+    if (timer) return;
+    nextAt = now() + 0.15;
+    stepIdx = 0;
+    timer = setInterval(function(){
+      if (!on || pageHidden || !ac) return;
+      try {
+        if (nextAt < ac.currentTime - 1) nextAt = ac.currentTime + 0.08;  /* 백그라운드 스로틀 복구 */
+        while (nextAt < ac.currentTime + 0.6) {
+          step(stepIdx, nextAt);
+          stepIdx = (stepIdx + 1) % STEPS;
+          nextAt += STEP;
+        }
+      } catch(e){}
+    }, 200);
+  }
+
+  function unlock(){
+    if (!on) return;
+    if (ac && timer) { resume(); return; }
+    if (!build()) return;
+    resume();
+    startBgm();
+  }
+
+  /* ---------- SFX ---------- */
+  function ready(){ if (!on) return false; if (!build()) return false; resume(); return !!ac; }
+
+  function click(){ if (!ready()) return; const t = now(); tone(920, t, 0.03, 'square', 0.016, 520); burst(t, 0.035, 0.045, 2200, 1400, 1.4); }
+  function page(){ if (!ready()) return; const t = now(); burst(t, 0.14, 0.05, 700, 2400, 0.8); burst(t + 0.09, 0.1, 0.028, 1800, 600, 1.0); tone(520, t + 0.02, 0.03, 'triangle', 0.018, 380); }
+  function note(){ if (!ready()) return; const t = now(); tone(659.25, t, 0.45, 'sine', 0.05); tone(987.77, t + 0.06, 0.4, 'sine', 0.026); }
+  function evidence(){ if (!ready()) return; const t = now(); tone(110, t, 0.16, 'triangle', 0.15, 55); burst(t, 0.05, 0.06, 900, 300, 0.8, 'lowpass'); tone(880, t + 0.03, 0.55, 'triangle', 0.065); tone(1174.66, t + 0.12, 0.6, 'sine', 0.045); }
+  function ok(){ if (!ready()) return; const t = now(); tone(293.66, t, 0.7, 'sine', 0.06); [587.33, 698.46, 880].forEach(function(f, i){ tone(f, t + i * 0.09, 0.55 - i * 0.06, 'triangle', 0.08); }); tone(440, t + 0.18, 0.65, 'sine', 0.04); }
+  function fail(){ if (!ready()) return; const t = now(); tone(233.08, t, 0.3, 'triangle', 0.095, 174.61); tone(207.65, t + 0.12, 0.34, 'triangle', 0.07, 155.56); burst(t, 0.08, 0.045, 300, 120, 0.8, 'lowpass'); }
+  function ending(kind){
+    if (!ready()) return;
+    const t = now();
+    const dark = (kind === 'bad' || kind === 'pressure');
+    const root = dark ? 110 : 146.83;
+    [1, 1.5, 2, 3].forEach(function(m, i){
+      tone(root * m, t + i * 0.12, 3.2, i ? 'sine' : 'triangle', i ? 0.05 : 0.08);
+    });
+    if (dark) {
+      tone(138.59, t + 0.3, 2.6, 'triangle', 0.055);
+      tone(103.83, t + 0.7, 2.6, 'sine', 0.045);
+    } else {
+      tone(587.33, t + 0.5, 2.2, 'sine', 0.045);
+      tone(880.0, t + 0.9, 2.0, 'sine', 0.03);
+    }
+  }
+
+  /* ---------- 음소거 버튼 · 상태 저장 ---------- */
+  function reflect(){
+    let b = null;
+    try { b = document.getElementById('sndBtn'); } catch(e){}
+    if (!b) return;
+    try {
+      if (b.classList) b.classList.toggle('off', !on);
+      if (b.setAttribute) {
+        b.setAttribute('aria-pressed', on ? 'false' : 'true');
+        b.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+      }
+      b.title = on ? '소리 끄기' : '소리 켜기';
+    } catch(e){}
+  }
+
+  function toggle(){
+    on = !on;
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, on ? '1' : '0'); } catch(e){}
+    reflect();
+    if (on) {
+      if (build()) {
+        resume();
+        try { master.gain.setTargetAtTime(1, now(), 0.02); } catch(e){ try { master.gain.value = 1; } catch(e2){} }
+        startBgm();
+        click();
+      }
+    } else {
+      stopScheduler();
+      if (ac && master) {
+        try { master.gain.setTargetAtTime(0, now(), 0.02); } catch(e){ try { master.gain.value = 0; } catch(e2){} }
+      }
+    }
+  }
+
+  function init(){
+    let b = null;
+    try { b = document.getElementById('sndBtn'); } catch(e){}
+    if (b && b.addEventListener) {
+      b.addEventListener('click', function(e){
+        try { if (e && e.stopPropagation) e.stopPropagation(); } catch(err){}
+        toggle();
+      });
+    }
+    try {
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('pointerdown', unlock, true);
+        document.addEventListener('touchstart', unlock, true);
+        document.addEventListener('click', unlock, true);
+        document.addEventListener('keydown', unlock, true);
+        document.addEventListener('visibilitychange', function(){
+          try {
+            pageHidden = !!document.hidden;
+            if (pageHidden) { stopScheduler(); if (ac && ac.suspend) ac.suspend(); }
+            else if (on && ac) { resume(); startBgm(); }
+          } catch(e){}
+        });
+      }
+    } catch(e){}
+    reflect();
+  }
+
+  init();
+
+  return { click: click, page: page, note: note, evidence: evidence, ok: ok, fail: fail, ending: ending,
+           toggle: toggle, isOn: function(){ return on; } };
+})();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
    검은 계시 · 엔진 (상태 · 화면 · 심문 · 추리 · 엔딩)
    ══════════════════════════════════════════════════════════════ */
 
@@ -2499,6 +2790,7 @@ function totalEarned() { return evCount() + state.notes.length; }
 function addEv(id) {
   if (!id || has(id)) return;
   state.ev.push(id);
+  BR_SND.evidence();
   ui.msg = { cls: "ok", text: "증거 " + id + " · " + (EV[id] ? EV[id].name : "") + " · 수첩에 기록했습니다." };
   save();
 }
@@ -2506,6 +2798,7 @@ function addNote(id) {
   if (!id || hasNote(id)) return;
   if (!NOTE[id]) return;
   state.notes.push(id);
+  BR_SND.note();
   save();
 }
 function setFlag(f) { if (f) state.flags[f] = true; }
@@ -2572,6 +2865,7 @@ function gate(beat) {
 
 /* ── 이동 ───────────────────────────────────────────────── */
 function go(screen) {
+  BR_SND.click();
   ui.previewEnding = null;
   state.screen = screen;
   ui.sheet = null; ui.sel = []; ui.boardOpen = null; ui.top = true;
@@ -2583,12 +2877,14 @@ function startNewGame() {
   state.endings = kept;
   state.screen = "game"; state.ch = 0; state.beat = 0;
   ui = { tab: "main", sheet: null, sel: [], log: null, boardOpen: null, msg: { cls: "", text: "새 게임을 시작했습니다." }, top: true };
+  BR_SND.page();
   save(); render();
 }
 function startChapter(n) {
   if (n === 0 && state.maxCh > 0) { startNewGame(); return; }
   state.pressureBranch = null; state.pressureBeat = 0;
   state.ch = n; state.beat = 0; state.screen = "game";
+  BR_SND.page();
   ui.sheet = null; ui.sel = []; ui.log = null; ui.msg = null; ui.top = true;
   save(); render();
 }
@@ -2603,6 +2899,7 @@ function nextBeat() {
   if (state.pressureBranch && state.pressureBranch.active) {
     if (!beat || beat.type === "endingChoice") return;
     if (state.pressureBeat < PRESSURE_STORY.length - 1) state.pressureBeat++;
+    BR_SND.page();
     ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null; ui.showHint = false; ui.showDeduceHint = {};
     save(); render(); return;
   }
@@ -2619,10 +2916,12 @@ function nextBeat() {
     state.ch++; state.beat = 0;
   }
   if (state.ch > state.maxCh) state.maxCh = state.ch;
+  BR_SND.page();
   ui.sheet = null; ui.sel = []; ui.log = null; ui.boardOpen = null; ui.top = true; ui.msg = null; ui.showHint = false; ui.showDeduceHint = {};
   save(); render();
 }
 function prevBeat() {
+  BR_SND.page();
   if (state.pressureBranch && state.pressureBranch.active) {
     if (state.pressureBeat > 0) state.pressureBeat--;
     ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true; ui.showHint = false; ui.showDeduceHint = {}; save(); render(); return;
@@ -2632,7 +2931,7 @@ function prevBeat() {
   ui.sheet = null; ui.log = null; ui.boardOpen = null; ui.top = true; ui.showHint = false; ui.showDeduceHint = {};
   save(); render();
 }
-function nav(tab) { ui.tab = tab; ui.sheet = null; ui.top = true; render(); }
+function nav(tab) { BR_SND.click(); ui.tab = tab; ui.sheet = null; ui.top = true; render(); }
 function sheet(kind, key) { ui.sheet = { kind: kind, key: key }; render(); }
 function closeSheet() { ui.sheet = null; render(); }
 
@@ -2657,6 +2956,7 @@ function askTopic(person, topicId) {
     ui.msg = null; render(); return;
   }
   state.talks[topicId] = true;
+  BR_SND.click();
   if (t.sets) setFlag(t.sets);
   if (t.ev) addEv(t.ev);
   if (t.note) addNote(t.note);
@@ -2705,6 +3005,7 @@ function presentItem(itemId) {
   if (!entry) {
     if (isGuarded(person)) {
       ui.log = { key: person, lines: [{ s:"narr", t:"그는 기록을 보지도 않은 채 고개를 저었다. 이미 심문에 응할 생각이 없다는 걸 분명히 했다." }], title: "심문 거부 · 경계 상태" };
+      BR_SND.fail();
       save(); render(); return;
     }
     // 다른 장면에서 이 인물에게 유효한 자료라면, 현재 대화의 맥락이 아닐 뿐 잘못된 증거로 세지 않는다.
@@ -2713,6 +3014,7 @@ function presentItem(itemId) {
       save(); render(); return;
     }
     const count = registerWrongPresentation(person, itemId);
+    BR_SND.fail();
     state.presented[presentedKey] = true;
     if (totalWrongPresent() >= 3) { enterPressureBranch(person, itemId); return; }
     const lines = fallback.concat([{ s:"sys", t:"근거가 맞지 않는 자료 제시 · 전체 " + totalWrongPresent() + " / 3회. 세 번째 잘못된 제시부터 심문 붕괴 분기로 이어집니다." }]);
@@ -2721,9 +3023,11 @@ function presentItem(itemId) {
   }
   if (entry.need && !flag(entry.need)) {
     ui.log = { key: person, lines: entry.early || [{ s: "narr", t: "그는 고개를 저었다. 아직 이 기록을 받아들일 준비가 되지 않은 것 같다." }], title: "증거 제시 · " + itemId };
+    BR_SND.fail();
     save(); render(); return;
   }
   ui.log = { key: person, lines: entry.a || [], title: "증거 제시 · " + itemId };
+  BR_SND.ok();
   state.flags["present_" + presentedKey] = true;
   state.presented[presentedKey] = true;
   if (entry.sets) setFlag(entry.sets);
@@ -2742,6 +3046,7 @@ function chooseOption(idx) {
     if (NOTE[beat.noteOnChoose] && o.a) NOTE[beat.noteOnChoose].body = o.a.map(l => (l.s === "yeongu" ? "나: " : "") + l.t);
   }
   ui.msg = null;
+  BR_SND.click();
   save(); render();
   const res = document.getElementById("choice-result");
   if (res) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2758,9 +3063,11 @@ function submitDeduce() {
   const a = beat.answer.slice().sort().join(","), b = ui.sel.slice().sort().join(",");
   if (a !== b) {
     ui.msg = { cls: "err", text: "선택한 증거가 이 추리에 맞지 않습니다. " + (beat.wrongHint || "다른 기록을 살펴보세요.") };
+    BR_SND.fail();
     render(); return;
   }
   ui.msg = { cls: "ok", text: "증거 연결 성공. 이제 결론을 고르세요." };
+  BR_SND.ok();
   state.flags["ded_ok_" + beat.id] = true;
   save(); render();
 }
@@ -2772,9 +3079,11 @@ function answerDeduce(idx) {
     state.solved[beat.id] = true;
     if (beat.doneFlag) setFlag(beat.doneFlag);
     ui.msg = { cls: "ok", text: "추리 성공. " + c.why };
+    BR_SND.ok();
     save(); render();
   } else {
     ui.msg = { cls: "err", text: "틀렸습니다. " + c.why };
+    BR_SND.fail();
     render();
   }
 }
@@ -2806,18 +3115,20 @@ function boardSubmit(topicId) {
   const t = STORY[6].filter(b => b.type === "board")[0].topics.filter(x => x.id === topicId)[0];
   if (ui.sel.length !== t.need) { ui.msg = { cls: "err", text: "증거 " + t.need + "개를 선택해야 합니다." }; render(); return; }
   const a = t.answer.slice().sort().join(","), b = ui.sel.slice().sort().join(",");
-  if (a !== b) { ui.msg = { cls: "err", text: "이 주제에 필요한 기록이 아닙니다. " + t.wrongHint }; render(); return; }
+  if (a !== b) { ui.msg = { cls: "err", text: "이 주제에 필요한 기록이 아닙니다. " + t.wrongHint }; BR_SND.fail(); render(); return; }
   state.flags["board_ok_" + topicId] = true;
   ui.msg = { cls: "ok", text: "증거 연결 완료. 결론을 선택하세요." };
+  BR_SND.ok();
   save(); render();
 }
 function boardAnswer(topicId, idx) {
   const t = STORY[6].filter(b => b.type === "board")[0].topics.filter(x => x.id === topicId)[0];
   const c = t.conclusions[idx]; if (!c) return;
-  if (!c.ok) { ui.msg = { cls: "err", text: "틀렸습니다. " + c.why }; render(); return; }
+  if (!c.ok) { ui.msg = { cls: "err", text: "틀렸습니다. " + c.why }; BR_SND.fail(); render(); return; }
   state.board[topicId] = true;
   state.solved[topicId] = true;
   ui.msg = { cls: "ok", text: "주제 완성. " + c.why };
+  BR_SND.ok();
   ui.sel = []; ui.boardOpen = null;
   save(); render();
 }
@@ -2832,6 +3143,7 @@ function chooseEnding(key) {
   state.endings[final] = true;
   if (final === "pressure" && state.pressureBranch) state.pressureBranch.completed = true;
   state.ending = final;
+  BR_SND.ending(final);
   state.screen = "ending";
   ui.sheet = null; ui.top = true;
   save(); render();
@@ -3519,13 +3831,16 @@ function submitFreeDeduction(id){
  state.freeAnswers[id]=answer;
  const g=evaluateFree(id,answer); state.freeGrades[id]=g;
  if(g.pass){
+  BR_SND.ok();
   state.freeApproved[id]=answer;
   if(id.startsWith('B')){state.board[id]=true;state.solved[id]=true;}
   else {state.solved[id]=true;const b=pickBeat();if(b&&b.doneFlag)setFlag(b.doneFlag);}
   ui.msg={cls:'ok',text:'필수 논리 요소를 모두 확인했습니다. 답변과 완료 상태가 저장되었습니다.'};
  }else if(hadApproval){
+  BR_SND.fail();
   ui.msg={cls:'',text:'이번 수정 답변은 아직 모든 논리 요소를 충족하지 못했습니다. 이전에 승인된 답변과 완료 상태는 유지됩니다.'};
  }else{
+  BR_SND.fail();
   ui.msg={cls:'',text:'아직 핵심 근거가 충분하지 않습니다. 표시된 항목을 확인하고 답변을 보완해 보세요. 정답 문장을 그대로 쓸 필요는 없습니다.'};
  }
  save(); render();
