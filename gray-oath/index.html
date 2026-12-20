@@ -114,7 +114,11 @@ p{margin:0}
 .title-note{margin-top:16px;color:var(--dim-2);font-size:12px;line-height:1.6}
 
 /* ---------- 지도 ---------- */
-#scr-map{padding:0}
+#scr-map{padding:0;overflow:hidden}
+.map-bg{position:absolute;left:0;right:0;top:0;height:min(48vh,400px);z-index:0;pointer-events:none;overflow:hidden}
+.map-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;opacity:.6;filter:saturate(.9)}
+.map-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,16,22,.7) 0%,rgba(18,16,22,.46) 26%,rgba(18,16,22,.68) 62%,rgba(18,16,22,.95) 88%,#121016 100%)}
+#scr-map>:not(.map-bg){position:relative;z-index:1}
 .map-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 14px 6px}
 .act-tag{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ember-2);letter-spacing:.02em}
 .map-prog{font-family:var(--mono);font-size:11.5px;color:var(--dim-2);margin-top:1px}
@@ -360,7 +364,12 @@ p{margin:0}
 .tl.t-e .warn{position:absolute;right:-4px;top:-5px;width:15px;height:15px;border-radius:50%;background:#e2533f;color:#fff;font-size:10px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 8px rgba(226,83,63,.8);animation:blink 1.1s ease-in-out infinite}
 .tl.cur .warn{right:-5px;top:-6px}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
-.stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 8px}
+.stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 8px;overflow:hidden;isolation:isolate}
+.battle-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#121016}
+.battle-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:saturate(.94) brightness(.92)}
+.battle-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,10,18,.76) 0%,rgba(12,10,18,.48) 18%,rgba(12,10,18,.45) 46%,rgba(12,10,18,.66) 76%,rgba(12,10,18,.84) 100%),radial-gradient(95% 78% at 50% 46%,rgba(12,10,18,.04) 0%,rgba(12,10,18,.28) 58%,rgba(12,10,18,.66) 100%)}
+.battle-bg-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.stage>.enemies,.stage>.log,.stage>.party{position:relative;z-index:1}
 .enemies{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:0;padding:2px 0 4px}
 .enemy{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:min(32%,124px);min-width:0;
@@ -1899,6 +1908,24 @@ function nodeArtHtml(key, wide){
   if (!n) return '';
   return '<div class="scene' + (wide ? ' wide' : '') + '"><img src="assets/scene-' + n + '.webp" alt="" draggable="false"></div>';
 }
+/* 막별 전투 배경 · 전장 변수 색감 틴트 */
+var ENV_TINT = {
+  rain:'rgba(64,132,168,.22)', oil_pool:'rgba(150,104,26,.2)', altar:'rgba(104,80,196,.2)', fog:'rgba(150,170,166,.18)',
+  blood_moon:'rgba(170,38,30,.24)', calm:'rgba(120,120,150,.06)', frost:'rgba(112,178,212,.2)', dry_wind:'rgba(190,112,44,.18)'
+};
+function battleActOf(a){ return clamp(a || 1, 1, 3); }
+function battleBgHtml(act, envs){
+  var a = battleActOf(act);
+  var t = (envs || []).map(function(e){ return e && ENV_TINT[e.id]; }).filter(Boolean);
+  var style = '';
+  if (t.length === 2) style = 'background:linear-gradient(180deg,' + t[0] + ' 0%,rgba(0,0,0,0) 48%),linear-gradient(0deg,' + t[1] + ' 0%,rgba(0,0,0,0) 48%)';
+  else if (t.length === 1) style = 'background:radial-gradient(120% 90% at 50% 0%,' + t[0] + ',rgba(0,0,0,0) 72%)';
+  return '<div class="battle-bg" data-act="' + a + '" aria-hidden="true"><img src="assets/battle-act' + a + '.webp" alt="" draggable="false"><div class="battle-bg-tint"' + (style ? ' style="' + style + '"' : '') + '></div></div>';
+}
+function mapBgHtml(act){
+  var a = battleActOf(act);
+  return '<div class="map-bg" data-act="' + a + '" aria-hidden="true"><img src="assets/battle-act' + a + '.webp" alt="" draggable="false"></div>';
+}
 function dieSvg(n, cls){
   return '<svg class="' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true">'
     + '<polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="#231b2d" stroke="#ffb35c" stroke-width="3" stroke-linejoin="round"/>'
@@ -2004,7 +2031,7 @@ function showMap(){
   });
   var en = expForNext();
   var relicDefs = ownedRelicDefs();
-  scr.innerHTML = '<div class="map-head">'
+  scr.innerHTML = mapBgHtml(cur.act) + '<div class="map-head">'
     + '<div><div class="act-tag">' + ACTS[cur.act] + '</div><div class="map-prog">Lv.' + G.level + ' · ' + (G.node + 1) + '/' + NODES.length + ' · EXP ' + G.exp + (en ? '/' + en : ' MAX') + '</div></div>'
     + '<div class="map-tools">'
     + '<button class="tool" data-a="open-equip" data-from="map">장비</button>'
@@ -4133,6 +4160,7 @@ function renderBattle(){
     + (battle.env2 ? '<div class="env-bar env2"><span class="env-k">중첩</span><b>' + battle.env2.name + '</b><span class="env-d">' + battle.env2.short + '</span></div>' : '')
     + '<div class="timeline" id="timeline">' + timelineHtml() + '</div>'
     + '<div class="stage">'
+    + battleBgHtml(battle.node.act, [battle.env, battle.env2])
     + '<div class="enemies' + (battle.enemies.filter(function(x){ return x.alive; }).length >= 4 ? ' many' : '') + '">' + battle.enemies.map(enemyCardHtml).join('') + '</div>'
     + '<div class="log">' + (old ? '<div class="l-old">' + escHtml(old) + '</div>' : '') + '<div class="l-cur">' + escHtml(cur) + '</div></div>'
     + '<div class="party">' + HEROES.map(heroCardHtml).join('') + '</div>'
