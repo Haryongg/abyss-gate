@@ -893,7 +893,7 @@ var ENEMIES = {
   drowned:{ name:'나루터 익사자', abbr:'익', sprite:'drowned', hp:88, atk:18, def:3, spd:9, shield:3,
     weak:['fire','bolt'],
     pattern:[ {name:'강물 손아귀', power:0.95, target:'one', effect:{wetHero:2}}, {name:'익사자의 포옹', power:1.35, target:'one', strong:true, effect:{wetHero:2}} ] },
-  watcher:{ name:'잿빛 파수꾼', abbr:'수', sprite:'watcher', hp:300, atk:22, def:7, spd:11, shield:5, boss:true,
+  watcher:{ name:'잿빛 파수꾼', abbr:'수', sprite:'watcher', hp:300, atk:22, def:7, spd:11, shield:5, elite:true,
     weak:['sword','spear','light'],
     pattern:[ {name:'파수검 베기', power:1.0, target:'one'}, {name:'방패 밀치기', power:1.35, target:'one', strong:true}, {name:'잿빛 파편', power:0.7, target:'all'} ] },
   wraith:{ name:'청동 갑옷의 망령', abbr:'망', sprite:'wraith', hp:700, atk:31, def:11, spd:14, shield:8, boss:true,
@@ -915,9 +915,9 @@ var ENEMIES = {
   spider:{ name:'안개 굶주린 거미', abbr:'거', sprite:'spider', hp:170, atk:26, def:4, spd:17, shield:3,
     weak:['fire','dagger'],
     pattern:[ {name:'독니', power:1.0, target:'one', effect:{poisonHero:2, poisonDmg:10}}, {name:'거미줄 올가미', power:1.15, target:'one', strong:true, effect:{poisonHero:2, poisonDmg:10}} ] },
-  captain:{ name:'침몰한 선장', abbr:'선', sprite:'captain', hp:500, atk:33, def:9, spd:12, shield:5, boss:true,
+  captain:{ name:'침몰한 선장', abbr:'선', sprite:'captain', hp:500, atk:33, def:9, spd:12, shield:5, elite:true,
     weak:['bolt','light'],
-    pattern:[ {name:'닻줄 휘두르기', power:1.0, target:'one'}, {name:'선장의 강타', power:1.9, target:'one', strong:true}, {name:'선원 소환', summon:{key:'drowned', max:2}} ] },
+    pattern:[ {name:'닻줄 휘두르기', power:1.0, target:'one'}, {name:'선원 소환', summon:{key:'drowned', max:2}}, {name:'선장의 강타', power:1.9, target:'one', strong:true} ] },
   witch:{  name:'회색 마녀, 이스라', abbr:'마', sprite:'witch', hp:2100, atk:45, def:15, spd:16, shield:10, boss:true,
     weak:['fire','light','spear'],
     pattern:[ {name:'쇠약의 손길', power:1.1, target:'one', effect:{fear:2}}, {name:'재의 폭풍', power:1.0, target:'all', strong:true}, {name:'등잔 삼키기', power:1.4, target:'one', healSelf:40} ] },
@@ -931,7 +931,7 @@ var ENEMIES = {
   gargoyle:{ name:'성채 가고일', abbr:'가', sprite:'gargoyle', hp:340, atk:40, def:20, spd:10, shield:5,
     weak:['bolt','bow'],
     pattern:[ {name:'돌갈퀴', power:1.0, target:'one'}, {name:'날개 강타', power:1.3, target:'all', strong:true} ] },
-  inquisitor:{ name:'피의 심문관', abbr:'문', sprite:'inquisitor', hp:820, atk:46, def:14, spd:15, shield:6, boss:true,
+  inquisitor:{ name:'피의 심문관', abbr:'문', sprite:'inquisitor', hp:820, atk:46, def:14, spd:15, shield:6, elite:true,
     weak:['light','dagger'],
     pattern:[ {name:'심문의 칼날', power:1.1, target:'one', effect:{fear:2}}, {name:'화형의 낙인', power:1.2, target:'one', strong:true, effect:{burnHero:2, burnDmg:12}}, {name:'피의 선고', power:0.95, target:'all', effect:{fear:2}} ] },
   kardan:{ name:'잿빛 왕, 카르단', abbr:'왕', sprite:'kardan', hp:4500, atk:52, def:20, spd:19, shield:9, boss:true,
@@ -2949,7 +2949,7 @@ function makeEnemy(key){
     maxHp:t.hp, hp:t.hp, atk:t.atk, def:t.def, spd:t.spd,
     maxShield:t.shield, shield:t.shield, weak:t.weak.slice(), revealed:{},
     status:{ wet:0, oil:0, poison:0, poisonDmg:0, burn:0, burnDmg:0, stun:0, defDown:0 },
-    broken:false, pat:0, pattern:t.pattern, pattern2:t.pattern2 || null, boss:!!t.boss, alive:true,
+    broken:false, pat:0, pattern:t.pattern, pattern2:t.pattern2 || null, boss:!!t.boss, elite:!!t.elite, alive:true,
     enraged:false, enrageAt:t.enrageAt || 0, enrageAtk:t.enrageAtk || 0
   };
 }
@@ -2970,7 +2970,7 @@ function makeRobber(act){
     maxHp:st.hp, hp:st.hp, atk:st.atk, def:st.def, spd:st.spd, maxShield:2, shield:2,
     weak:['dagger','bow','light'], revealed:{},
     status:{ wet:0, oil:0, poison:0, poisonDmg:0, burn:0, burnDmg:0, stun:0, defDown:0 },
-    broken:false, pat:0, pattern:[ { name:'단도질', power:0.9, target:'one' } ], pattern2:null, boss:false, alive:true,
+    broken:false, pat:0, pattern:[ { name:'단도질', power:0.9, target:'one' } ], pattern2:null, boss:false, elite:false, alive:true,
     enraged:false, enrageAt:0, enrageAtk:0 };
 }
 function envOn(id){
@@ -3021,7 +3021,7 @@ function startBattle(idx, overrideNode){
   if (node.hpMult && node.hpMult !== 1) es.forEach(function(e){ e.maxHp = Math.round(e.maxHp * node.hpMult); e.hp = e.maxHp; });
   if (G.challengeMode) es.forEach(function(e){
     e.maxHp = Math.round(e.maxHp * 1.35); e.hp = e.maxHp;
-    var sb = e.boss ? 2 : (node.elite ? 1 : 0);
+    var sb = e.boss ? 2 : ((e.elite || node.elite) ? 1 : 0);
     if (sb) { e.maxShield += sb; e.shield = e.maxShield; }
   });
   if (G.easyMode) es.forEach(function(e){ e.maxHp = Math.max(1, Math.round(e.maxHp * 0.8)); e.hp = e.maxHp; e.atk = Math.max(1, Math.round(e.atk * 0.85)); });
@@ -3644,6 +3644,7 @@ async function doAttack(hid, sk, targetIdx, boost){
       var pp = P[hh.id];
       if (pp.status.fear > 0) { pp.status.fear = 0; cleansed++; }
       if (pp.status.burn > 0) { pp.status.burn = 0; cleansed++; }
+      if (pp.status.poison > 0) { pp.status.poison = 0; cleansed++; }
     });
     logMsg('정화의 빛 — 아군 약화 효과 ' + (cleansed ? cleansed + '개 해제' : '없음'));
     renderBattle();
@@ -3791,7 +3792,8 @@ function miracleEffect(){
   HEROES.forEach(function(hh){
     var pp = P[hh.id]; if (pp.hp <= 0) return;
     if (pp.status.fear > 0) { pp.status.fear = 0; cl++; }
-    else if (pp.status.burn > 0) { pp.status.burn = 0; cl++; }
+    if (pp.status.burn > 0) { pp.status.burn = 0; cl++; }
+    if (pp.status.poison > 0) { pp.status.poison = 0; cl++; }
     if (pp.bp < 5) { pp.bp = Math.min(5, pp.bp + 1); bpG++; }
   });
   logMsg('기적의 기도 — 디버프 ' + cl + '개 해제 · 아군 전원 BP +1');
@@ -4265,7 +4267,7 @@ function enemyCardHtml(e, i){
   var sel = battle.sel;
   var canPick = battle.phase === 'input' && sel && sel.target === null && sel.need === 'enemy' && e.alive;
   var isTarget = sel && sel.need === 'enemy' && sel.target === i;
-  var cls = 'enemy' + (e.boss ? ' boss' : '') + (e.robber ? ' robber' : '') + (e.alive ? '' : ' dead') + (e.broken ? ' broken' : '') + (canPick ? ' targetable' : '') + (isTarget ? ' target' : '');
+  var cls = 'enemy' + ((e.boss || e.elite) ? ' boss' : '') + (e.robber ? ' robber' : '') + (e.alive ? '' : ' dead') + (e.broken ? ' broken' : '') + (canPick ? ' targetable' : '') + (isTarget ? ' target' : '');
   var h = '<div class="' + cls + '" data-a="pick-enemy" data-idx="' + i + '">';
   h += '<div class="e-art">' + (e.alive ? '<img src="' + enemyArtSrc(e) + '" alt="" draggable="false">' : '') + '</div>';
   h += '<div class="e-name">' + (e.mutName ? '<span class="mutp">' + e.mutName + '</span> ' + (e.baseName || e.name) : e.name) + '</div>';
@@ -4493,7 +4495,7 @@ function previewFor(hid){
     if (attr === 'fire' && e.status.oil > 0) out.lines.push('<span class="ok">기름 상태 — 화염 폭발: 광역 ' + Math.round(hi * 0.5) + ' 피해 + 화상 2턴</span>');
     if (attr === 'fire' && e.status.poison > 0) out.lines.push('<span class="ok">독 상태 — 맹독 폭발: 추가 피해 +' + Math.round((lo + hi) / 2 * 0.6) + ' (피해의 60%)</span>');
     if (attr === 'bolt' && e.status.wet > 0) out.lines.push('<span class="ok">젖음 상태 — 감전: 피해 ×2 · 실드 -1 추가 · 마비</span>');
-    if (sk.cleanse) out.lines.push('아군 전체의 약화 효과(공포·화상) 해제');
+    if (sk.cleanse) out.lines.push('아군 전체의 약화 효과(공포·화상·중독) 해제');
   } else if (sk.kind === 'heal') {
     var tids = healTargets(sel.target, b);
     var amt = Math.round(sk.power * st.mag * (1 + sk.perBoostPotency * b));
