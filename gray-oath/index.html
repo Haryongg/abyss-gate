@@ -275,6 +275,14 @@ p{margin:0}
 .shop-item .si-l .st{font-family:var(--mono);color:var(--dim);font-size:11px}
 .shop-item .buy{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid #7a5c26;background:rgba(60,44,16,.6);color:var(--gold);font-family:var(--mono);font-size:12.5px;font-weight:600}
 .shop-item.owned{opacity:.45}
+.shop-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.shop-tab{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(30,25,37,.7);font-weight:700;font-size:13.5px;color:var(--dim);letter-spacing:.02em}
+.shop-tab.on{border-color:var(--ember);color:var(--ink);background:rgba(255,138,60,.12)}
+.shop-tab small{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--dim-2);margin-left:4px}
+.shop-item .buy.sell{border-color:#3c5a3c;background:rgba(24,60,24,.45);color:#a5d99e}
+.shop-item .eq-badge{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:9px;border:1px solid #3c5a3c;background:rgba(24,60,24,.28);color:#a5d99e;font-size:11.5px;font-weight:600;white-space:nowrap}
+.shop-item.eq-on{opacity:.72}
+.shop-empty{padding:6px 2px;color:var(--dim-2);font-size:12.5px}
 
 /* 노드(이벤트/상점/야영지) */
 #scr-node{padding:0}
@@ -1629,7 +1637,7 @@ var G = {
 var battle = null;
 var P = null;
 var nodeState = null;
-var ui = { equipHero:'garen', equipSlot:null, equipFrom:'map', shopMode:null, shopFrom:null, overlay:null, newMode:'normal', codexTab:'relic', trait:null };
+var ui = { equipHero:'garen', equipSlot:null, equipFrom:'map', shopMode:null, shopFrom:null, shopTab:'buy', overlay:null, newMode:'normal', codexTab:'relic', trait:null };
 
 /* v1 세이브(노드 14개) → v3(갈림길 3개 추가, 노드 17개) 노드 대응표 */
 var OLD_NODE_MAP = [0,1,2,4,5,6,7,9,10,11,12,13,15,16];
@@ -2129,7 +2137,7 @@ function closeOverlay(){
   var ov = document.getElementById('overlay');
   ov.classList.remove('on'); ov.innerHTML = '';
   var was = ui.overlay;
-  ui.overlay = null; ui.equipSlot = null; ui.shopMode = null;
+  ui.overlay = null; ui.equipSlot = null; ui.shopMode = null; ui.shopTab = 'buy';
   if (was === 'equip' || was === 'shop' || was === 'relics' || was === 'codex') {
     if (G.screen === 'map') showMap();
     else if (G.screen === 'node' && nodeState) renderNode();
@@ -2414,14 +2422,19 @@ function equipOverlayHtml(){
 
 /* ---------- 상점 ---------- */
 function openShop(actKey, from){
-  ui.overlay = 'shop'; ui.shopMode = actKey; ui.shopFrom = from || G.screen;
+  ui.overlay = 'shop'; ui.shopMode = actKey; ui.shopFrom = from || G.screen; ui.shopTab = 'buy';
   ui.shopRelics = rollRelicChoices(2);
   renderOverlay();
 }
 function shopOverlayHtml(){
   var stock = SHOP_STOCK[ui.shopMode] || SHOP_STOCK.act1;
   var title = (nodeState && nodeState.kind === 'shop') ? '행상 로웬' : '행상과 거래';
-  var body = '';
+  var tab = ui.shopTab === 'sell' ? 'sell' : 'buy';
+  var body = '<div class="shop-tabs">'
+    + '<button class="shop-tab' + (tab === 'buy' ? ' on' : '') + '" data-a="shop-tab" data-tab="buy">사기</button>'
+    + '<button class="shop-tab' + (tab === 'sell' ? ' on' : '') + '" data-a="shop-tab" data-tab="sell">팔기<small>' + sellableCount() + '</small></button>'
+    + '</div>';
+  if (tab === 'sell') return '<div class="sheet">' + sheetHead(title, G.gold + ' G', '나가기') + '<div class="sheet-body">' + body + shopSellHtml() + '</div></div>';
   body += '<div class="shop-sec">물약</div>';
   stock.cons.forEach(function(k){
     var c = CONS[k];
@@ -2449,6 +2462,44 @@ function shopOverlayHtml(){
     });
   }
   return '<div class="sheet">' + sheetHead(title, G.gold + ' G', '나가기') + '<div class="sheet-body">' + body + '</div></div>';
+}
+function ownedUniqueIds(){
+  var seen = {}, out = [];
+  (G.owned || []).forEach(function(id){ if (ITEMS[id] && !seen[id]) { seen[id] = 1; out.push(id); } });
+  return out;
+}
+function sellPriceOfCons(k){ var c = CONS[k]; return c ? Math.floor(c.price * 0.5) : 0; }
+function sellPriceOfItem(it){ return (it && it.price > 0) ? Math.floor(it.price * 0.5) : 3; }
+function sellableCount(){
+  var n = 0;
+  Object.keys(CONS).forEach(function(k){ if ((G.consumables[k] | 0) > 0) n++; });
+  ownedUniqueIds().forEach(function(id){ if (!equippedBy(id)) n++; });
+  return n;
+}
+function shopSellHtml(){
+  var body = '';
+  var consKeys = Object.keys(CONS).filter(function(k){ return (G.consumables[k] | 0) > 0; });
+  body += '<div class="shop-sec">물약 · 소모품 — 정가의 절반</div>';
+  if (!consKeys.length) body += '<p class="shop-empty">팔 수 있는 물약이 없다.</p>';
+  else consKeys.forEach(function(k){
+    var c = CONS[k]; var p = sellPriceOfCons(k);
+    body += '<div class="shop-item"><div class="si-l"><b>' + c.name + '</b><small>' + c.brief + ' · 가진 것 ' + G.consumables[k] + '개</small></div>'
+      + '<button class="buy sell" data-a="sell-cons" data-id="' + k + '">+' + p + ' G</button></div>';
+  });
+  var ids = ownedUniqueIds();
+  var open = ids.filter(function(id){ return !equippedBy(id); });
+  var worn = ids.filter(function(id){ return !!equippedBy(id); });
+  body += '<div class="shop-sec" style="margin-top:14px">장비 — 정가의 절반, 기본 장비는 3 G</div>';
+  if (!ids.length) body += '<p class="shop-empty">가진 장비가 없다.</p>';
+  ids = open.concat(worn);
+  ids.forEach(function(id){
+    var it = ITEMS[id]; var eh = equippedBy(id);
+    var head = '<div class="si-l"><b>' + it.name + '</b><span class="st">' + statsLine(it.stats) + '</span><small>' + it.desc + '</small></div>';
+    if (eh) body += '<div class="shop-item eq-on">' + head + '<span class="eq-badge">' + HERO[eh].name + ' 장착 중</span></div>';
+    else body += '<div class="shop-item">' + head + '<button class="buy sell" data-a="sell-item" data-id="' + id + '">+' + sellPriceOfItem(it) + ' G</button></div>';
+  });
+  body += '<p class="node-text p" style="margin-top:12px;font-size:12px;color:var(--dim-2)">파는 값은 정가의 절반이다. 기본 장비는 3 G. 파티원이 끼고 있는 장비는 팔 수 없다.</p>';
+  return body;
 }
 
 /* ---------- 결과 · 확인 오버레이 ---------- */
@@ -4703,6 +4754,19 @@ function buyRelic(id){
   G.gold -= rl.price; G.relics.push(id); metaRelic(id);
   saveGame(); Sound.sfx('confirm'); renderOverlay();
 }
+function sellCons(k){
+  var c = CONS[k];
+  if (!c || (G.consumables[k] | 0) <= 0) return;
+  G.gold += sellPriceOfCons(k); G.consumables[k] -= 1;
+  saveGame(); Sound.sfx('coin'); renderOverlay();
+}
+function sellItem(id){
+  var it = ITEMS[id];
+  if (!it || G.owned.indexOf(id) < 0 || equippedBy(id)) return;
+  G.gold += sellPriceOfItem(it);
+  G.owned = G.owned.filter(function(x){ return x !== id; });
+  saveGame(); Sound.sfx('coin'); renderOverlay();
+}
 function handleResultContinue(){
   var r = ui.result;
   ui.overlay = null; ui.result = null;
@@ -4748,6 +4812,9 @@ function handleAction(a, el){
     case 'open-relics': Sound.sfx('select'); ui.overlay = 'relics'; renderOverlay(); break;
     case 'relic-pick': pickRelic(el.dataset.id); break;
     case 'branch-pick': branchChoose(el.dataset.r); break;
+    case 'shop-tab': ui.shopTab = el.dataset.tab === 'sell' ? 'sell' : 'buy'; Sound.sfx('select'); renderOverlay(); break;
+    case 'sell-cons': sellCons(el.dataset.id); break;
+    case 'sell-item': sellItem(el.dataset.id); break;
     case 'buy-relic': buyRelic(el.dataset.id); break;
     case 'buy-cons': buyCons(el.dataset.id); break;
     case 'buy-item': buyItem(el.dataset.id); break;
