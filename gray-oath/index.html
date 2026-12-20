@@ -321,6 +321,11 @@ p{margin:0}
 .verdict.perfect{color:var(--gold)}
 .verdict.fumble{color:var(--blood)}
 .res-text{margin-top:8px;font-family:var(--serif);font-size:15px;line-height:1.7;color:#e4dacb;text-align:left}
+.ev-react{margin-top:10px;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(30,25,37,.62);text-align:left}
+.ev-react .er-av{flex:0 0 auto;width:28px;height:28px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line-2);background:#17131f}
+.ev-react .er-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-react .er-t{flex:1;min-width:0;font-size:12.5px;line-height:1.55;color:#e4dacb}
+.ev-react .er-t b{display:inline-block;margin-right:5px;font-size:12px;color:var(--ember-2)}
 .rew-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .rew{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;background:rgba(60,44,16,.45);border:1px solid #6b5326;color:var(--gold);font-family:var(--mono);font-size:12px}
 .rew.hp{border-color:#5d2a22;background:rgba(90,30,20,.35);color:#ffab9c}
@@ -652,6 +657,10 @@ p{margin:0}
 .rew.exp{border-color:#5a4a7a;background:rgba(60,40,100,.35);color:#d3c4ff}
 .banner.env .b-big{color:#cfe8f5;text-shadow:0 0 20px rgba(120,210,238,.55),0 4px 0 #16303c}
 .ending-epi{font-family:var(--serif);font-size:15.5px;line-height:1.75;color:#f0e0c8;margin-top:4px;margin-bottom:12px;padding:10px 12px;border-left:2px solid var(--ember-dim);background:rgba(255,138,60,.06);border-radius:0 10px 10px 0}
+.ending-comp{margin-top:2px;margin-bottom:12px}
+.ending-comp .ec-h{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ember-2);margin-bottom:6px}
+.ending-comp .ending-epi{margin-top:6px;margin-bottom:6px;font-size:14.5px;padding:8px 11px;border-left-color:#6a4a8c;background:rgba(120,90,180,.08)}
+.ending-comp .ending-epi b{color:var(--holy);font-weight:700;margin-right:4px}
 .hero .h-lv{font-family:var(--mono);font-size:8px;color:var(--dim-2);line-height:1}
 .lv-tag{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:6px;border:1px solid #4a5c80;background:rgba(30,50,80,.35);color:#a9cdf5;font-family:var(--mono);font-size:11px;font-weight:700}
 
@@ -693,7 +702,9 @@ p{margin:0}
 .talk-card .tc-i b{display:block;font-size:15px}
 .talk-card .tc-i b small{display:inline;font-size:11.5px;font-weight:500;color:var(--dim-2)}
 .talk-card .tc-i > small{display:block;font-size:11.5px;color:var(--dim);line-height:1.4}
-.talk-card .tc-bond{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:#ffd9a8;white-space:nowrap}
+.talk-card .tc-bond{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:#ffd9a8;white-space:nowrap;text-align:right}
+.talk-card .tc-bond small{display:block;margin-top:2px;font-size:9.5px;font-weight:500;line-height:1.3;color:var(--dim-2)}
+.talk-card:disabled{opacity:.5}
 .talk-box{margin-top:10px;padding:12px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(20,16,25,.75)}
 .talk-who{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .talk-who .tw-av{width:36px;height:36px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line-2);background:#17131f}
@@ -719,8 +730,8 @@ p{margin:0}
 .mode-btn.on{border-color:var(--ember);color:var(--ink);background:rgba(255,138,60,.14);box-shadow:0 0 0 1px rgba(255,138,60,.35)}
 .mode-btn.ch.on{border-color:#a13b2e;background:rgba(120,30,20,.3);color:#ffd2c8}
 .mode-lock{width:100%;padding:8px 10px;border-radius:10px;border:1px dashed var(--line);color:var(--dim-2);font-size:12px;line-height:1.5;text-align:center}
-.codex-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.codex-tab{min-height:48px;border-radius:10px;border:1px solid var(--line);background:rgba(30,25,37,.7);font-weight:700;font-size:13px;color:var(--dim)}
+.codex-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.codex-tab{min-height:48px;padding:0 2px;border-radius:10px;border:1px solid var(--line);background:rgba(30,25,37,.7);font-weight:700;font-size:12.5px;color:var(--dim)}
 .codex-tab.on{border-color:var(--ember);color:var(--ink);background:rgba(255,138,60,.12)}
 .codex-tab small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--dim-2)}
 .codex-prog{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px;color:var(--dim)}
@@ -903,7 +914,12 @@ var ITEMS = {
   /* 정예 전투 전리품 — 상점에서는 팔지 않는다 */
   watcher_plate:{ name:'파수꾼의 흉갑', slot:'armor', stats:{def:6, hp:16}, price:0, desc:'잿빛 파수꾼이 두르고 있던 흉갑. 아직 무겁고 차갑다.' },
   captain_anchor:{ name:'선장의 닻칼', slot:'weapon', stats:{atk:8, hp:12}, price:0, desc:'닻줄이 감긴 칼. 물 냄새가 가시지 않는다.' },
-  inquisitor_brand:{ name:'심문관의 낙인', slot:'acc', stats:{atk:5, mag:5, crit:6, hp:10}, price:0, desc:'붉게 달궈진 채 식지 않는 낙인 쇠.' }
+  inquisitor_brand:{ name:'심문관의 낙인', slot:'acc', stats:{atk:5, mag:5, crit:6, hp:10}, price:0, desc:'붉게 달궈진 채 식지 않는 낙인 쇠.' },
+  /* 동료 서사 3단계 완결 보상 — 가방에 들어오고 도감 '동료' 탭에 남는다 */
+  garen_crest:{ name:'새로 새긴 문장', slot:'acc', stats:{def:3, hp:15}, price:0, desc:'가렌이 이름을 적어 두던 천에 방패 문장을 다시 새겼다. 놓치지 않겠다는 약속이 한 줄 더해졌다.' },
+  lina_lamp:{ name:'작은 잔불 등잔', slot:'acc', stats:{mag:4, mp:10}, price:0, desc:'리나가 손끝에서 새어 나오는 불씨를 담아 두는 작은 등잔. 뚜껑이 꼭 닫혀 있다.' },
+  kyle_tag:{ name:'사슬의 이름패', slot:'acc', stats:{atk:3, crit:5, spd:1}, price:0, desc:'카일이 옛 동료의 사슬에서 떼어 낸 작은 이름패. 반쪽이 녹슬어 있다.' },
+  sera_psalm:{ name:'이어 꿴 성구', slot:'acc', stats:{mag:3, def:1, mp:12}, price:0, desc:'세라가 끊어진 끈을 다시 이어 꿴 성구. 마디마다 짧은 기도가 하나씩 묶여 있다.' }
 };
 
 var SHOP_STOCK = {
@@ -1049,7 +1065,7 @@ var BOSS_INTROS = {
     '등잔 속 잔불이 마른 손끝을 타고 길게 늘어난다.'
   ] },
   kardan:{ name:'잿빛 왕, 카르단', tag:'최종보스', tagCls:'boss', lines:[
-    '“재가 된 땅에 또 씨를 뿌리러 왔느냐.”',
+    '“나를 심판하러 왔느냐. 네놈들 발밑의 재는 전부 이 몸이 제물로 바친 것이다.”',
     '왕관에서 불씨가 떨어져 발밑 갑옷에 스며든다.'
   ] }
 };
@@ -1063,7 +1079,7 @@ var BOSS_PHASE2 = {
     '“재가 되어도 좋겠니?”'
   ] },
   kardan:{ name:'잿빛 왕, 카르단', banner:'2페이즈', sub:'왕관이 깨진다 · 공격이 거세진다', tag:'2페이즈', lines:[
-    '금이 간 왕관이 깨져 나가고, 갑옷 틈으로 잿불이 솟구친다.',
+    '금이 간 왕관이 깨져 나가고, 안쪽에 음각된 옛 동료들의 이름이 드러난다.',
     '“이 정도로 무너질 왕관은 아니었다.”'
   ] }
 };
@@ -1102,7 +1118,11 @@ var RELICS = {
   wound_fang:{ name:'상처 입은 송곳니', price:75, desc:'치명타 피해 ×1.5 → ×1.8' },
   hunter_mark:{ name:'사냥꾼의 표식', price:75, desc:'약점 속성으로 때릴 때 피해 +15%' },
   wick_ember:{ name:'등대지기의 심지', price:65, desc:'라운드 시작 시 아군 전원 MP +3' },
-  lucky_coin:{ name:'행운의 동전', price:60, desc:'전투·이벤트·도굴꾼에게서 얻는 골드 +25%' }
+  lucky_coin:{ name:'행운의 동전', price:60, desc:'전투·이벤트·도굴꾼에게서 얻는 골드 +25%' },
+  /* 배신과 심판의 이야기에 얽힌 서사 유물 */
+  crown_shard:{ name:'깨진 왕관의 조각', price:85, desc:'보스·정예 전투 시작 시 적 전원의 실드를 1 깎는다' },
+  old_oath:{ name:'옛 동료의 서약', price:85, desc:'보스·정예에게 주는 피해 +12%' },
+  judgment_mark:{ name:'심판의 표식', price:80, desc:'브레이크된 적에게 주는 피해 +20%' }
 };
 var RELIC_IDS = Object.keys(RELICS);
 
@@ -1196,41 +1216,131 @@ var COMBOS = {
 };
 var COMBO_IDS = ['dawn','storm'];
 
-/* 야영지 동료 대화 — 담백한 1:1 */
+/* 야영지 동료 대화 — 그 동료와 나눈 n번째 이야기 (1→2→3단계, 야영지당 1회) */
 var TALKS = {
+  garen: {
+    1: {
+      intro:'가렌은 불가 곁에 앉아 검자루에 이름 하나를 손톱으로 긁고 있다. 작은 글씨다. “나루 건너편에서 놓친 사람들 이름이다. 시간이 나면 하나씩 적어 둔다. 안 그러면 잊어버리니까.”',
+      choices:[
+        { label:'왜 이름까지 적어 둬?', reply:'“숫자로 세면 금방 잊힌다. 이름은 다르지.” 가렌은 새긴 글자를 손가락으로 훑는다. “내가 놓친 이들이니, 적어도 이름은 내가 기억해야지.”' },
+        { label:'잊으면 편할 텐데.', reply:'“편해지려고 검을 쓴 게 아니다.” 가렌이 잠깐 칼을 멈추고 불을 본다. “잊는 순간 또 놓친다. 그래서 안 잊는다.” 다시 검을 닦는다. 손이 오늘따라 느리다.' }
+      ]
+    },
+    2: {
+      intro:'가렌은 낡은 천 조각을 불빛에 비춰 본다. 성벽에서 찢겨 나온 문장의 끝자락이다. “살아남은 놈이 하나 있다. 그 애가 이걸 쥐여 주고 간 게 마지막이었다. 이름도 안 물어봤다.”',
+      choices:[
+        { label:'지금이라도 찾아보면 되잖아.', reply:'“살아 있으면 좋겠지.” 가렌은 천을 접어 품에 넣는다. “성채를 부순 다음에, 그 문장 끝자락을 가진 사람부터 찾는다. 그때는 놓치지 않으려고.”' },
+        { label:'그 애가 살아 있다는 증거야?', reply:'“손바닥에 굳은살이 있어서, 이걸 오래 쥐고 있었더라. 죽은 사람은 그렇게 못 쥔다.” 가렌이 천을 접으며 말한다. “살아 있다는 뜻이지. 어디선가.”' }
+      ]
+    },
+    3: {
+      intro:'불은 거의 꺼져 간다. 가렌이 방패를 무릎에 올려놓고 손끝으로 금 간 자리를 누른다. “다시는 놓치지 않으려면 힘이 필요해. 놈처럼. 아니면... 남은 사람들 곁에 끝까지 서 있는 것. 둘 다는 욕심일까.” 그가 불가에 눈을 맞춘다. “너는 어느 쪽 같아?”',
+      choices:[
+        { label:'다시는 놓치지 않을 만큼 강해져야 해.', align:{ambition:2}, reply:'가렌은 한참 잠자코 있다가 고개를 끄덕인다. “강해져서, 놈이 뺏어 간 걸 전부 돌려받는다.” 그는 방패를 다시 팔에 끼운다. 금 간 자리가 불빛에 한 번 번쩍인다.' },
+        { label:'남은 사람들 곁에 끝까지 서 있어.', align:{mercy:2}, reply:'“...그래.” 가렌은 방패에서 손을 뗀다. “이번에는 뒤에 있는 사람을 먼저 본다.” 그는 처음 보는 얼굴로 조금 웃는다. “그거면 돼. 그거면.”' }
+      ]
+    }
+  },
+  lina: {
+    1: {
+      intro:'리나는 불가에서 조금 떨어진 돌에 앉아 손끝으로 작은 불씨를 굴리고 있다. “어릴 땐 이거, 그냥 냅두면 커져서 동네를 태우게 생겼었다. 그래서 배운 게 감으로 세는 거야. 하나, 둘, 셋... 이러면 안 새거든.”',
+      choices:[
+        { label:'지금도 샌다고 했잖아.', reply:'“응. 잠은 안 자는데 손은 노는 시간이 없어.” 불씨가 손가락 사이를 빠져나오려 하자 그녀가 손가락을 죄어 쥔다. “이 정도면 괜찮아. 아직은.”' },
+        { label:'힘을 숨기는 건 힘들겠다.', reply:'“안 숨기면 주위가 다 타 버리니까.” 리나가 어깨를 으쓱한다. “이 정도면 싸게 먹은 거지. 어릴 때는 손 모양까지 배웠어. 웃을 때도 조심하고.”' }
+      ]
+    },
+    2: {
+      intro:'리나는 등대 쪽을 올려다본다. 꼭대기 등잔에서 옅은 기운이 새어 나와 그녀 손끝의 불씨가 같은 박자로 흔들린다. “저 안에 든 마녀... 나랑 같은 종류의 힘을 쥐고 있어. 저렇게 크게 불리고 있으면서 아무렇지도 않은 게. 부럽다고 해야 하나.”',
+      choices:[
+        { label:'그 사람은 마을 불씨를 삼켰대.', reply:'“그래서 꺼뜨린 게 아니라 삼킨 거구나.” 리나는 손을 쥐어 불씨를 감춘다. “불을 그렇게 크게 불리면 안에 든 게 먼저 타는 건데. 저 사람은 이미 타 버린 걸지도 몰라.”' },
+        { label:'부럽지 않게 반만 써 봐.', reply:'“반만? 반만 쓰면 나머지는 어디로 가야 되는데.” 리나는 웃다가 불씨를 손안에 꾹 눌러 끈다. “...생각해 볼게. 일단 저 등잔부터 꺼 놓고.”' }
+      ]
+    },
+    3: {
+      intro:'리나는 손바닥을 펴 보인다. 손금 사이로 가느다란 불꽃이 새어 나온다. “성채에 들어가면 마녀랑 다시 부딪히겠지. 그때 내 안에 있는 걸 다 풀면... 놈의 불도 같이 삼킬 수 있을지도 몰라. 대신 나도 같이 탈 수 있고.” 그녀가 고개를 기울인다. “어느 쪽이 맞을까.”',
+      choices:[
+        { label:'다 풀어. 네 힘을 끝까지 써.', align:{ambition:2}, reply:'“...그래, 끝까지 써 보자.” 리나가 손을 쥐었다 폈다. 손금 사이 불꽃이 한 번에 피어올랐다가 다시 잦아든다. “눌러 두느라 생채기 난 몸은 이제 끝. 탈 데까지 태워 버리자고.”' },
+        { label:'눌러 써. 네가 살아 있어야 해.', align:{mercy:2}, reply:'리나는 잠깐 못마땅한 얼굴을 하더니, 불꽃을 주먹 안으로 도로 밀어 넣는다. “...응. 살아서 돌아가면 그걸로 된 거지.” 목소리가 조금 누그러졌다.' }
+      ]
+    }
+  },
+  kyle: {
+    1: {
+      intro:'카일은 나무 그늘에 등을 기대고 화살촉을 갈고 있다. “나루 건너에 왕이 옛 동료를 제물로 바쳤다는 소문이 돌았다. 소문이 진짜인지 확인하러 왔고, 맞더라. ...근데 왜 아직 여기 앉아 있는지는 나도 잘 모르겠어.”',
+      choices:[
+        { label:'소문이 맞아서?', reply:'“처음엔 그랬지.” 카일이 화살대를 돌린다. “근데 재를 밟으며 오다 보니, 바치는 쪽도 끔찍하지만 지켜보던 쪽도 끔찍하더라고. 나도 그런 쪽이고 싶지 않아서.”' },
+        { label:'돈 받고 왔네.', reply:'“받긴 받았지. 절반은 받고 절반은 걸었어. 왕 제물 이야기에 상금이 붙다니, 다들 가만있지 않으니까.” 카일이 어깨를 으쓱한다. “그 상금도 이제 상관없지만.”' }
+      ]
+    },
+    2: {
+      intro:'카일의 손이 화살촉 위에서 멈춘다. “나루터에서 옛 동료 하나가 사슬에 묶여 끌려가는 걸 봤다. 활을 당겼는데... 쏘지 못했어. 옆에서 누가 다쳤다고 소리 질러서 고개를 돌렸고, 다시 봤을 땐 이미 재가 되어 있었지.”',
+      choices:[
+        { label:'네 잘못은 아니잖아.', reply:'“알아. 잘못은 왕한테 있지.” 카일이 화살촉을 다시 갈기 시작한다. “그래도 빗나간 뒤에 멈춰 선 건 내 몫이었어. 그걸 기억해 두려고 활을 아직 쥐고 있는 거야.”' },
+        { label:'그 사람 이름 알아?', reply:'카일이 고개를 저은 뒤 잠깐 생각한다. “...사슬에 새겨진 이름이었다. 한 글자만 기억나. 린, 아니면 린이 들어간 이름.” 그는 화살대를 꽉 쥔다. “성채 가서 확인하면 되겠지.”' }
+      ]
+    },
+    3: {
+      intro:'카일이 활시위를 한 번 당겨 보였다가 놓는다. 끝이 가늘게 떨린다. “카르단 앞에서, 이번엔 고개를 돌리지 않을 거야. 그런데... 쏠 게 아니라 그냥 풀어 내려야 하는 건 아닐까 싶은 날도 있어. 활을 두고 가야 하나, 놈의 숨통을 끊어야 하나.”',
+      choices:[
+        { label:'쏴. 놈이 받을 몫이야.', align:{ambition:2}, reply:'카일은 잠깐 활시위를 흔들다가 고개를 끄덕인다. “응. 이번엔 안 멈춰.” 그의 손이 아까보다 부드럽다. 무섭다고가 아니라, 정해 버려서.' },
+        { label:'풀어. 그 다음은 네가 살아야 해.', align:{mercy:2}, reply:'“...풀어.” 카일이 활시위를 천천히 느슨하게 내린다. “쏘지 않고 끝낼 수 있으면 그게 제일 좋지.” 그는 처음으로 불가 쪽으로 고개를 돌려 앉는다.' }
+      ]
+    }
+  },
+  sera: {
+    1: {
+      intro:'세라는 모닥불 옆에 무릎을 꿇고 성구를 고쳐 매고 있다. 무릎 위에 손바닥만 한 석판 조각이 놓여 있다. “나루에서 주운 거야. 서약석의 가장자리인데, 글자가 반만 남았어. 늦지... 아마 늦지 않게 지켜라였을 거야. 아마도.”',
+      choices:[
+        { label:'그 한 조각으로 뭘 알겠어?', reply:'“글자는 반쪽인데 온기가 아직 돌아.” 세라가 조각을 불빛에 비춘다. “서약은 다 부서져도 안에 담긴 약속은 남는다고 생각해. 그래서 들고 다녀. 내가 잊지 않으려고.”' },
+        { label:'원래 글자는 뭐였을까?', reply:'“...늦지 않게 서라였을지도 몰라.” 세라가 작게 웃는다. “우리 같은 사람이 가장 많이 어기는 서약일 테지만.”' }
+      ]
+    },
+    2: {
+      intro:'세라가 끊어진 성구의 끈을 잇는다. 손이 익숙하다. “아까 등대에 들어가다가 생각했어. 옛 동료들은 왕에게 서약했는데, 왕이 그 서약을 먼저 깼잖아. 그럼 남은 사람은... 누구에게 서약을 지켜야 하는 걸까. 왕관이 아니라, 땅에 남은 사람들에게? 신에게?”',
+      choices:[
+        { label:'네가 처음 서약한 상대에게.', reply:'“처음 서약한 상대...” 세라가 끈을 한 번 당긴다. “어릴 때 성소에서 했던 기도는 다 외웠는데, 누구에게 건네는 말인지는 그때 잘 몰랐어. 지금은 조금 알 것 같아.”' },
+        { label:'서약은 지키는 사람 쪽이 자기 정하는 거 아닐까.', reply:'“그런 걸까.” 세라는 잠깐 생각하더니 고개를 끄덕인다. “그럼 나는 지켜야 할 사람을 내가 고르는 거네. 이제 성구 끈 말고 다른 것도 고쳐야겠다.”' }
+      ]
+    },
+    3: {
+      intro:'세라가 무릎 위에 석판 조각을 얹고, 돌끝을 손에 쥔다. “성채에 들어가면 새 석판이 있겠지. 카르단이 깨뜨린 자리니까. 거기에 뭐라고 새겨야 할까.” 그녀가 조각의 반쪽 글자를 훑는다. “자비의 글자면 한 사람도 빠뜨리지 않는다는 뜻이고, 야망의 글자면 다시는 무너지지 않게 세운다는 뜻일 거야. 둘 다 서약이긴 하니까.”',
+      choices:[
+        { label:'자비의 글자를 새겨.', align:{mercy:2}, reply:'“한 사람도 빠뜨리지 않는다.” 세라가 손끝으로 허공에 글자를 그린다. “그게 제일 어려운 서약이야. 대신 잊지 않을 수 있어.” 그녀가 석판 조각을 품에 넣는다.' },
+        { label:'야망의 글자를 새겨.', align:{ambition:2}, reply:'“다시는 무너지지 않게 서는 것.” 세라는 고개를 천천히 끄덕인다. “무너진 자리 위에 다시 세우는 사람이 없으면, 잿더미는 그냥 잿더미니까.” 그녀가 돌끝을 단단히 쥔다.' }
+      ]
+    }
+  }
+};
+var TALK_MAX = 3;
+var STORY_REWARD = { garen:'garen_crest', lina:'lina_lamp', kyle:'kyle_tag', sera:'sera_psalm' };
+var STORY_CODEX = {
+  garen:{ title:'놓친 사람들', desc:'이름을 외며 놓친 이들을 세던 가렌이, 마지막에 무엇을 지키기로 했는지.' },
+  lina:{ title:'넘치는 마나', desc:'넘치는 불을 끝까지 풀어 버릴지, 눌러 담을지 고른 리나의 이야기.' },
+  kyle:{ title:'빗나간 뒤 멈춘 순간', desc:'쏘지 못한 한 발을 기억하는 카일이, 카르단 앞에서 활시위를 정한 이야기.' },
+  sera:{ title:'늦지 않으려는 기도', desc:'석판에 새길 글자를 정한 세라의 서약.' }
+};
+var STORY_EPILOGUE = {
   garen:{
-    intro:'가렌은 불가에 앉아 천으로 검을 닦고 있다. 칼날에 잿불이 길게 비친다. “...방패에 금이 하나 갔다. 오늘 싸움에서. 괜찮다. 아직 막을 수 있다.”',
-    choices:[
-      { label:'무슨 생각을 해?', reply:'가렌은 잠깐 검을 멈춘다. “나루를 건너기 전에 사람들을 몇 놓쳤다. 그 뒤로 계속 이 생각이다. ...놓친 걸 세는 건 내 몫이고, 다음은 놓치지 않는 게 내 몫이지.” 그는 다시 검을 닦는다. 손이 조금 느려졌다가, 다시 빨라진다.' },
-      { label:'방패 좀 보여 줘.', reply:'“금 간 데는 여기다.” 가렌이 방패를 내밀고 손끝으로 흠집을 짚어 준다. “이 정도면 며칠은 더 버틴다. 네가 걱정할 일은 아니다.” 말은 그렇게 해도, 방패를 도로 가방 안쪽에 잘 넣어 둔다.' }
-    ]
+    mercy:'가렌은 검 대신 방패를 들어 남은 사람들 앞에 섰다. 이번에는 아무도 놓치지 않았다.',
+    ambition:'가렌은 검을 어깨에 얹고 왕좌 앞에 섰다. 다시는 놓치지 않으려면, 이 자리를 지키면 됐다.'
   },
   lina:{
-    intro:'리나는 불가에서 떨어진 돌에 앉아 손끝에 작은 불씨를 굴리고 있다. 불씨가 손가락 사이를 오간다. “쉬라고 했잖아. 잠이 안 와서 그래. 손이 가만히 있으면 마나가 자꾸 샌다.”',
-    choices:[
-      { label:'불씨, 예쁘다.', reply:'리나는 잠깐 멈칫하더니 불씨를 살짝 키워 보인다. “...어릴 때는 이걸로 동네 애들 놀라게 하는 게 낙이었다. 지금은 적 실드나 깨고 있지만.” 불씨가 톡 튀고, 그녀는 입꼬리를 아주 조금 올린다.' },
-      { label:'마나는 괜찮아?', reply:'“넘쳐서 문제지, 부족해서가.” 리나는 불씨를 손안에 꾹 움켜쥐어 끈다. “괜찮아. 내가 감당할 수 있어. ...정말이야.” 마지막 말은 조금 작게 들린다.' }
-    ]
+    mercy:'리나는 넘치는 불을 손안에 눌러 담고, 꺼진 등잔에 불씨를 하나 옮겨 놓았다.',
+    ambition:'리나는 불의 한계를 풀어 버렸다. 등대 위에서 타오른 불은 잿빛 하늘까지 닿았다.'
   },
   kyle:{
-    intro:'카일은 나무 그늘에 등을 기대고 화살촉을 갈고 있다. 끝이 가늘게 반짝인다. “소리 안 나게 걸어왔는데. 발소리, 좀 줄여. 재를 밟으면 멀리서도 들린다고.”',
-    choices:[
-      { label:'그 화살, 몇 번째야?', reply:'“셋째. 원래 하나로 충분한데, 오늘은 두 번 빗나갔다.” 카일이 화살대를 들어 불빛에 비춰 본다. “빗나간 화살도 아깝지만, 빗나간 뒤에 멈춰 선 게 더 아깝지. 다음엔 안 멈춘다.”' },
-      { label:'조심하라는 거지?', reply:'카일이 어깨를 한 번 올리곤 화살촉을 천에 싼다. “그렇게 들리면 됐어.” 그는 다시 갈기 시작한다. 손이 빠르고 정확하다. 그게 대답인 셈이다.' }
-    ]
+    mercy:'카일은 카르단 앞에서 활시위를 풀었다. 쏘지 않아도 될 한 발이 있었다.',
+    ambition:'카일은 망설이지 않고 활시위를 놓았다. 빗나간 화살은 이번에는 없었다.'
   },
   sera:{
-    intro:'세라는 모닥불 옆에 무릎을 꿇고 성구를 고쳐 매고 있다. 끊어진 끈을 손톱으로 눌러 잇는다. “기도는 끝났어. 지금은 그냥... 손이 놀아서.”',
-    choices:[
-      { label:'뭐라고 기도했어?', reply:'“다들 무사히 돌아가게 해 달라고.” 세라는 끈을 한 번 당겨 매듭을 확인한다. “그리고... 오늘도 내가 늦지 않게 해 달라고. 그게 요즘 제일 자주 하는 기도야.”' },
-      { label:'대신 내가 해 줄 수 있는 건?', reply:'세라가 고개를 들어 잠깐 웃는다. “잘 쉬어 주면 돼. 그러면 내가 기도할 일이 줄어.” 그녀는 고친 성구를 가방에 넣고 불가에 가깝게 앉는다.' }
-    ]
+    mercy:'세라는 석판에 남는다는 글자를 새겼다. 잿더미 위에 남은 이들의 이름과 함께.',
+    ambition:'세라는 석판에 다시 세운다는 글자를 새겼다. 무너진 자리 위에 서는 것도 서약이었다.'
   }
 };
 
 /* ---------- v4: 도감 메타 세이브 (회차와 무관하게 유지) ---------- */
 var META_KEY = 'gray-oath-meta-v1';
-function defaultMeta(){ return { v:1, relics:{}, enemies:{}, muts:{}, endings:{ mercy:false, ambition:false, balance:false }, clears:0, challengeClears:0, challengeBadge:false }; }
+function defaultMeta(){ return { v:1, relics:{}, enemies:{}, muts:{}, endings:{ mercy:false, ambition:false, balance:false }, story:{ garen:false, lina:false, kyle:false, sera:false }, clears:0, challengeClears:0, challengeBadge:false }; }
 var META = defaultMeta();
 function loadMeta(){
   try {
@@ -1242,6 +1352,7 @@ function loadMeta(){
     if (d.relics && typeof d.relics === 'object') META.relics = d.relics;
     if (d.enemies && typeof d.enemies === 'object') META.enemies = d.enemies;
     if (d.muts && typeof d.muts === 'object') META.muts = d.muts;
+    if (d.story && typeof d.story === 'object') { HERO_IDS.forEach(function(id){ META.story[id] = !!d.story[id]; }); }
     if (d.endings && typeof d.endings === 'object') META.endings = { mercy:!!d.endings.mercy, ambition:!!d.endings.ambition, balance:!!d.endings.balance };
     META.clears = Math.max(0, d.clears | 0);
     META.challengeClears = Math.max(0, d.challengeClears | 0);
@@ -1252,25 +1363,26 @@ function saveMeta(){ try { localStorage.setItem(META_KEY, JSON.stringify(META));
 function metaRelic(id){ if (RELICS[id] && !META.relics[id]) { META.relics[id] = true; saveMeta(); } }
 function metaEnemy(key){ if (ENEMY_CODEX[key] && !META.enemies[key]) { META.enemies[key] = true; saveMeta(); } }
 function metaMut(key){ if (MUTATIONS[key] && !META.muts[key]) { META.muts[key] = true; saveMeta(); } }
+function metaStory(hid){ if (!STORY_CODEX[hid]) return; if (!META.story) META.story = {}; if (!META.story[hid]) { META.story[hid] = true; saveMeta(); } }
 var ENEMY_CODEX = {
   slime:{ tag:'1막', desc:'재가 엉긴 진흙 덩어리. 불과 검에 약하다.' },
   hound:{ tag:'1막', desc:'나루 근처를 도는 잿빛 들개. 창과 활에 약하다.' },
   crow:{ tag:'1막', desc:'어스름에 눈을 노린다. 활과 단검에 약하다.' },
   drowned:{ tag:'1막', desc:'나루터 강물에서 건져진 익사자. 불과 번개에 약하며, 손에 닿은 자를 젖게 만든다.' },
   watcher:{ tag:'1막 정예', desc:'나루 언덕 폐허를 지키는 잿빛 파수꾼. 물리 공격과 빛에 약하고, 실드가 두껍다.' },
-  wraith:{ tag:'1막 보스', desc:'나루 건너편의 녹슨 갑옷. 빛과 번개에 약하다.' },
+  wraith:{ tag:'1막 보스', desc:'카르단의 옛 동료가 입던 청동 갑옷. 제물로 바쳐진 뒤에도 나루를 지키며 떠돈다. 빛과 번개에 약하다.' },
   flower:{ tag:'2막', desc:'가는 길목의 시체꽃. 불에 잘 탄다.' },
   mist:{ tag:'2막', desc:'숨을 조이는 안개. 번개와 빛에 약하다.' },
   lantern:{ tag:'2막', desc:'꺼진 등잔에서 나온 망령. 번개에 약하다.' },
   keeper:{ tag:'2막', desc:'꺼진 등대를 지키던 자. 번개와 창에 약하다.' },
   spider:{ tag:'2막', desc:'안개 속을 기어 다니는 굶주린 거미. 불과 단검에 약하며, 독니로 중독을 노린다.' },
   captain:{ tag:'2막 정예', desc:'침몰한 배의 선장. 번개와 빛에 약하며, 익사자를 불러내고 닻으로 강타한다.' },
-  witch:{ tag:'2막 보스', desc:'등잔을 쥔 회색 마녀. 불과 빛에 약하다.' },
+  witch:{ tag:'2막 보스', desc:'등잔을 쥔 회색 마녀. 등대 마을이 불을 잃은 뒤 등잔에 눌러앉았다. 불과 빛에 약하다.' },
   guard:{ tag:'3막', desc:'성채 회랑의 경비병. 번개와 단검에 약하다.' },
   priest:{ tag:'3막', desc:'어둠을 다루는 사제. 단검과 빛에 약하다.' },
   gargoyle:{ tag:'3막', desc:'성채의 돌을 깨고 일어난 가고일. 번개와 활에 약하고 방어가 두껍다.' },
   inquisitor:{ tag:'3막 정예', desc:'성채 외성의 심문관. 빛과 단검에 약하며, 공포와 화상으로 몰아붙인다.' },
-  kardan:{ tag:'3막 최종보스', desc:'잿빛 왕. HP 절반에서 왕관이 깨지며 거세진다.' },
+  kardan:{ tag:'3막 최종보스', desc:'불멸을 탐해 옛 동료를 제물로 바치고 스스로 서약을 깬 잿빛 왕. HP 절반에서 왕관이 깨지며 거세진다.' },
   robber:{ tag:'난입', desc:'전투 중 끼어들어 3턴 뒤 도주한다. 잡으면 자루를 턴다.' }
 };
 
@@ -1320,6 +1432,8 @@ var NODES = [
     ] },
   { type:'battle', act:1, title:'나루터의 무리', sub:'들개 1 · 익사자 1 · 까마귀 1', enemies:['hound','drowned','crow'], hpMult:1.9, gold:38, exp:30, drops:{supplies:1},
     intro:'들개가 짐을 노리고 에워싼다. 그 등 뒤로 물에서 막 건져 올린 듯 젖은 시체가 비틀거리며 따라온다. 까마귀가 머리 위를 돈다.' },
+  { type:'camp', act:1, title:'첫 모닥불', sub:'나루 건너 목책 앞', shop:'act1',
+    intro:'나루를 건너 목책에 등을 대고 불을 지핀다. 건너편에서 청동 갑옷이 서서히 일어서는 게 보인다. 불이 꺼지기 전에 쉬어 가야 한다.' },
   { type:'boss', act:1, title:'청동 갑옷의 망령', sub:'중간보스', enemies:['wraith'], gold:90, exp:50, drops:{items:['oath_shard'], supplies:1},
     intro:'나루 건너편, 녹슨 갑옷이 스스로 일어선다. 투구 안에 불빛이 하나 들어온다.' },
   { type:'event', act:2, title:'꺼진 등대', sub:'d20 판정', event:'lighthouse' },
@@ -1359,6 +1473,8 @@ var NODES = [
   { type:'boss', act:3, title:'잿빛 왕, 카르단', sub:'최종보스', enemies:['kardan'], gold:0, exp:140, drops:{},
     intro:'옥좌 앞. 재가 쌓인 갑옷이 검을 짚고 서 있다. 왕관에서 불씨가 떨어진다.' }
 ];
+/* 1막 모닥불이 5번 자리에 들어오면서 2막·3막 시작 노드가 하나씩 밀렸다 (v3 이전 세이브는 migrateNodeFromV3로 옮긴다) */
+var ACT2_START = 7, ACT3_START = 13;
 
 var EVENTS = {
   cart:{
@@ -1368,15 +1484,20 @@ var EVENTS = {
     choices:[
       { label:'주머니를 슬쩍 빼낸다', roll:'손재주', who:'카일', bonus:4, dc:12, align:{ambition:1},
         desc:'들키면 곤란하지만 값어치가 있어 보인다.',
-        ok:{ text:'쇠걸쇠가 툭 빠지고 주머니가 손에 들어온다. 동전이 묵직하다. 물약 한 병도 같이 나온다.', gold:28, cons:{potion:1} },
-        no:{ text:'주머니를 잡아당기자 쇠걸쇠가 튀어 오른다. 파편이 얼굴을 스친다.', hp:-8 } },
+        ok:{ text:'쇠걸쇠가 툭 빠지고 주머니가 손에 들어온다. 동전이 묵직하다. 물약 한 병도 같이 나온다.', gold:28, cons:{potion:1},
+          react:{ who:'lina', line:'주인 없는 주머니라... 뭐, 왕이 전부 훔쳐 간 판인데 우리만 손 놓고 갈 순 없지.' } },
+        no:{ text:'주머니를 잡아당기자 쇠걸쇠가 튀어 오른다. 파편이 얼굴을 스친다.', hp:-8,
+          react:{ who:'kyle', line:'소리부터 났어. 다음엔 내가 했어야지.' } } },
       { label:'수레를 살핀다', roll:'조사', who:'리나', bonus:3, dc:13,
         desc:'누가 왜 버렸는지부터 본다.',
-        ok:{ text:'바퀴 자국이 언덕 쪽으로 이어진다. 자국 끝 풀숲에 버려진 보급 꾸러미가 있다.', supplies:2, gold:12 },
-        no:{ text:'바퀴 자국은 금방 흙에 묻힌다. 쓸 만한 건 없다.' } },
+        ok:{ text:'바퀴 자국이 언덕 쪽으로 이어진다. 자국 끝 풀숲에 버려진 보급 꾸러미가 있다.', supplies:2, gold:12,
+          react:{ who:'lina', line:'사람이 버린 게 아니야. 쫓기다 떨어뜨린 거야.' } },
+        no:{ text:'바퀴 자국은 금방 흙에 묻힌다. 쓸 만한 건 없다.',
+          react:{ who:'garen', line:'버려진 수레에 오래 붙잡힐 이유는 없다.' } } },
       { label:'그냥 지나친다', roll:'', dc:0,
         desc:'수레는 뒤에 둔다.',
-        ok:{ text:'수레는 뒤에 둔 채 길을 재촉한다.' } }
+        ok:{ text:'수레는 뒤에 둔 채 길을 재촉한다.',
+          react:{ who:'sera', line:'주인에게 돌아갈 수 있기를.' } } }
     ]
   },
   lighthouse:{
@@ -1386,16 +1507,22 @@ var EVENTS = {
     choices:[
       { label:'문을 두드린다', roll:'설득', who:'세라', bonus:3, dc:13, align:{mercy:1},
         desc:'등대지기를 불러 사정을 말한다.',
-        ok:{ text:'문이 조금 열린다. 늙은 등대지기가 바깥을 훑고는 꾸러미를 챙겨 준다. 안에 있는 것들의 약점을 일러준다.', supplies:2, flag:'intel', flagText:'다음 전투 약점 전부 공개' },
-        no:{ text:'대답이 없다. 촛불이 꺼진다.' } },
+        ok:{ text:'문이 조금 열린다. 늙은 등대지기가 바깥을 훑고는 꾸러미를 챙겨 준다. 안에 있는 것들의 약점을 일러준다.', supplies:2, flag:'intel', flagText:'다음 전투 약점 전부 공개',
+          react:{ who:'sera', line:'불을 잃은 마을에 아직 사람이 남아 있었네요.' } },
+        no:{ text:'대답이 없다. 촛불이 꺼진다.',
+          react:{ who:'sera', line:'문을 두드리다 지치진 않았어요. 다시 해 봐도 돼요.' } } },
       { label:'자물쇠를 딴다', roll:'손재주', who:'카일', bonus:4, dc:15, align:{ambition:1},
         desc:'문짝 옆, 낡은 자물쇠가 헐겁다.',
-        ok:{ text:'자물쇠가 툭 풀린다. 문간 상자에서 낡은 나침반을 꺼낸다. 안쪽에서는 아무도 나오지 않는다.', items:['old_compass'] },
-        no:{ text:'자물쇠 속 쐐기가 튀어 나와 손가락을 찌른다. 문은 꿈쩍도 안 한다.', hp:-10 } },
+        ok:{ text:'자물쇠가 툭 풀린다. 문간 상자에서 낡은 나침반을 꺼낸다. 안쪽에서는 아무도 나오지 않는다.', items:['old_compass'],
+          react:{ who:'kyle', line:'주인 없이 굴러다닌 물건이지. 쓸 사람이 가져야지.' } },
+        no:{ text:'자물쇠 속 쐐기가 튀어 나와 손가락을 찌른다. 문은 꿈쩍도 안 한다.', hp:-10,
+          react:{ who:'kyle', line:'쐐기가 녹슬어서 걸렸어. 손부터 보자.' } } },
       { label:'창문으로 안을 엿본다', roll:'조사', who:'리나', bonus:3, dc:12,
         desc:'안에서 무슨 일이 벌어지는지 본다.',
-        ok:{ text:'등대 안쪽, 검게 탄 것들이 서성인다. 움직임을 눈에 담는다. 문간에 놓인 꾸러미도 보인다.', supplies:1, flag:'intel', flagText:'다음 전투 약점 전부 공개' },
-        no:{ text:'유리창에 김이 서려 아무것도 안 보인다.' } }
+        ok:{ text:'등대 안쪽, 검게 탄 것들이 서성인다. 움직임을 눈에 담는다. 문간에 놓인 꾸러미도 보인다.', supplies:1, flag:'intel', flagText:'다음 전투 약점 전부 공개',
+          react:{ who:'lina', line:'저 안에 등잔이 있어. 불씨가 아직 살아 있는 게 보여.' } },
+        no:{ text:'유리창에 김이 서려 아무것도 안 보인다.',
+          react:{ who:'lina', line:'김 서린 창 너머로 뭔가 보이려다 만 기분이네.' } } }
     ]
   },
   gate:{
@@ -1405,16 +1532,22 @@ var EVENTS = {
     choices:[
       { label:'길을 비키라고 윽박지른다', roll:'협박', who:'가렌', bonus:3, dc:14, align:{ambition:1},
         desc:'목소리를 낮추고 한 걸음 다가선다.',
-        ok:{ text:'경비병들이 한 발 물러선다. 틈이 생긴다. 다음 싸움은 우리가 먼저 움직인다.', flag:'firstStrike', flagText:'다음 전투 아군 선공' },
-        no:{ text:'대답 대신 창끝이 먼저 온다. 옷자락이 찢어진다.', hp:-10 } },
+        ok:{ text:'경비병들이 한 발 물러선다. 틈이 생긴다. 다음 싸움은 우리가 먼저 움직인다.', flag:'firstStrike', flagText:'다음 전투 아군 선공',
+          react:{ who:'garen', line:'문 앞에서는 소리가 검보다 빠르지.' } },
+        no:{ text:'대답 대신 창끝이 먼저 온다. 옷자락이 찢어진다.', hp:-10,
+          react:{ who:'garen', line:'말이 안 통하는 놈들이군. 창이 대신 대답했다.' } } },
       { label:'옆문 자물쇠를 딴다', roll:'손재주', who:'카일', bonus:4, dc:15, align:{ambition:1},
         desc:'동쪽 쪽문에 자물쇠가 하나 걸려 있다.',
-        ok:{ text:'쪽문이 열린다. 회랑 안쪽, 경비병 하나가 벽에 기대어 졸고 있다. 뒤에서 다가간다.', flag:'weakStart', flagText:'다음 전투 적 1명 HP 40%로 시작' },
-        no:{ text:'쇠가 크게 울린다. 손목이 저릿하다.', hp:-10 } },
+        ok:{ text:'쪽문이 열린다. 회랑 안쪽, 경비병 하나가 벽에 기대어 졸고 있다. 뒤에서 다가간다.', flag:'weakStart', flagText:'다음 전투 적 1명 HP 40%로 시작',
+          react:{ who:'kyle', line:'왕의 경비병도 재가 되면 졸지. 들어가자.' } },
+        no:{ text:'쇠가 크게 울린다. 손목이 저릿하다.', hp:-10,
+          react:{ who:'kyle', line:'울었다. ...다들 들었겠지. 빨리 움직여.' } } },
       { label:'경비병의 시선을 읽는다', roll:'조사', who:'리나', bonus:3, dc:13,
         desc:'어디를 보고 있는지 살핀다.',
-        ok:{ text:'둘 다 오른쪽 계단만 본다. 왼쪽 틈으로 들어갈 수 있겠다. 틈에 놓인 꾸러미도 챈다.', supplies:2, flag:'firstStrike', flagText:'다음 전투 아군 선공' },
-        no:{ text:'볼 것이 없다.' } }
+        ok:{ text:'둘 다 오른쪽 계단만 본다. 왼쪽 틈으로 들어갈 수 있겠다. 틈에 놓인 꾸러미도 챈다.', supplies:2, flag:'firstStrike', flagText:'다음 전투 아군 선공',
+          react:{ who:'lina', line:'눈은 비었는데 습관은 남았어. 계단만 보고 있어.' } },
+        no:{ text:'볼 것이 없다.',
+          react:{ who:'lina', line:'아무것도 안 보여. 그냥 정면으로 가야겠네.' } } }
     ]
   },
   /* ---------- 랜덤 이벤트 풀 (갈림길 우회 산길에서 무작위 출현) ---------- */
@@ -1425,15 +1558,20 @@ var EVENTS = {
     choices:[
       { label:'10 G를 걸고 판에 오른다', roll:'운', bonus:0, dc:11, align:{ambition:1}, reqGold:10, stake:10,
         desc:'판돈 10 G. d20 11 이상이면 20 G를 돌려받는다. 실패하면 판돈만 잃는다.',
-        ok:{ text:'주사위가 돌다 멈춘다. 눈이 잘 나왔다. 사내가 아까운 듯 동전을 밀어 준다.', gold:20, exp:12 },
-        no:{ text:'주사위가 낮게 멈춘다. 사내가 판돈을 슬쩍 챙긴다. “다음엔 잘 나올 거요.”', exp:4 } },
+        ok:{ text:'주사위가 돌다 멈춘다. 눈이 잘 나왔다. 사내가 아까운 듯 동전을 밀어 준다.', gold:20, exp:12,
+          react:{ who:'kyle', line:'운이 좋네. 길운이 붙는다더니 거짓말은 아니었어.' } },
+        no:{ text:'주사위가 낮게 멈춘다. 사내가 판돈을 슬쩍 챙긴다. “다음엔 잘 나올 거요.”', exp:4,
+          react:{ who:'lina', line:'10골드가 저 주사위 속으로 들어간 거야? 아깝다.' } } },
       { label:'도박꾼의 주머니를 노린다', roll:'손재주', who:'카일', bonus:4, dc:15, align:{ambition:1},
         desc:'손이 빠르면 판돈보다 많이 챙길 수 있다.',
-        ok:{ text:'담요를 걷는 순간 주머니가 조용히 넘어온다. 사내는 한참 뒤에야 알아챈다.', gold:24, exp:12 },
-        no:{ text:'사내의 단검이 소매를 스친다. 빈손으로 물러난다.', hp:-10, exp:4 } },
+        ok:{ text:'담요를 걷는 순간 주머니가 조용히 넘어온다. 사내는 한참 뒤에야 알아챈다.', gold:24, exp:12,
+          react:{ who:'kyle', line:'판돈보다 많이 나왔네. 이게 맞는 수법이지.' } },
+        no:{ text:'사내의 단검이 소매를 스친다. 빈손으로 물러난다.', hp:-10, exp:4,
+          react:{ who:'kyle', line:'사내가 보통 도박꾼이 아니야. ...손목 살렸다.' } } },
       { label:'지나간다', align:{mercy:1},
         desc:'판에 끼지 않는다.',
-        ok:{ text:'사내가 뒤에서 뭐라고 부르지만 돌아보지 않는다.', exp:6 } }
+        ok:{ text:'사내가 뒤에서 뭐라고 부르지만 돌아보지 않는다.', exp:6,
+          react:{ who:'sera', line:'길운은 길에서 얻는 거죠.' } } }
     ]
   },
   cursed_shrine:{
@@ -1443,15 +1581,20 @@ var EVENTS = {
     choices:[
       { label:'제단에 피를 뿌린다', align:{ambition:1},
         desc:'파티 전원 HP -12. 그 값으로 유물 하나를 고른다.',
-        ok:{ text:'손등을 그어 제단에 떨어뜨린다. 검은 피가 스며들자 제단 아래에서 유물 하나가 굴러 나온다.', hp:-12, relicPick:true, exp:12 } },
+        ok:{ text:'손등을 그어 제단에 떨어뜨린다. 검은 피가 스며들자 제단 아래에서 유물 하나가 굴러 나온다.', hp:-12, relicPick:true, exp:12,
+          react:{ who:'garen', line:'피로 값을 치르는 제단이군. 각오는 되어 있나.' } } },
       { label:'무릎 꿇고 기도한다', roll:'신앙', who:'세라', bonus:3, dc:12, align:{mercy:1},
         desc:'성공하면 파티 전원 HP 30% 회복.',
-        ok:{ text:'세라가 조용히 기도를 올린다. 제단의 한기가 풀리며 상처가 아문다.', healPct:0.3, exp:12 },
-        no:{ text:'대답은 없다. 무릎이 시리다.', exp:4 } },
+        ok:{ text:'세라가 조용히 기도를 올린다. 제단의 한기가 풀리며 상처가 아문다.', healPct:0.3, exp:12,
+          react:{ who:'sera', line:'제단에 남은 건 저주가 아니었어요. 잊혀진 기도였네요.' } },
+        no:{ text:'대답은 없다. 무릎이 시리다.', exp:4,
+          react:{ who:'sera', line:'대답이 없어도 괜찮아요. 기도는 남겨 두었으니까.' } } },
       { label:'제단을 부순다', roll:'협박', who:'가렌', bonus:3, dc:14, align:{ambition:1},
         desc:'성공하면 제단에 박힌 골드를 챙긴다. 실패하면 저주가 스친다.',
-        ok:{ text:'가렌이 도끼 자루로 제단을 내려친다. 돌이 갈라지며 안에 박힌 동전이 쏟아진다.', gold:20, exp:10 },
-        no:{ text:'제단이 울린다. 귓속에서 피가 묻어난다.', hp:-12, exp:4 } }
+        ok:{ text:'가렌이 도끼 자루로 제단을 내려친다. 돌이 갈라지며 안에 박힌 동전이 쏟아진다.', gold:20, exp:10,
+          react:{ who:'garen', line:'저주도 제단도 부수면 끝이다.' } },
+        no:{ text:'제단이 울린다. 귓속에서 피가 묻어난다.', hp:-12, exp:4,
+          react:{ who:'garen', line:'...울렸군. 손이 미끄러졌다.' } } }
     ]
   },
   armory:{
@@ -1461,14 +1604,18 @@ var EVENTS = {
     choices:[
       { label:'무기고를 뒤진다', roll:'손재주', who:'카일', bonus:4, dc:14, align:{ambition:1},
         desc:'성공하면 숨겨 둔 고급 장비 하나를 꺼낸다.',
-        ok:{ text:'궤짝 뚜껑이 열린다. 천에 싸인 물건이 나온다.', itemRandom:true, exp:14 },
-        no:{ text:'선반이 무너져 내린다. 돌조각이 어깨를 때린다.', hp:-8, exp:4 } },
+        ok:{ text:'궤짝 뚜껑이 열린다. 천에 싸인 물건이 나온다.', itemRandom:true, exp:14,
+          react:{ who:'kyle', line:'선반 밑에 숨겨 둔 걸 보니, 지키던 사람이 있었나 봐.' } },
+        no:{ text:'선반이 무너져 내린다. 돌조각이 어깨를 때린다.', hp:-8, exp:4,
+          react:{ who:'lina', line:'조심해! 선반이 오래돼서 못 버텼나 봐.' } } },
       { label:'쇠붙이를 챙기고 판다',
         desc:'물자 +1, 골드 +14.',
-        ok:{ text:'쓸 만한 폐철을 챙긴다. 행상에게 넘길 수 있겠다.', supplies:1, gold:14, exp:7 } },
+        ok:{ text:'쓸 만한 폐철을 챙긴다. 행상에게 넘길 수 있겠다.', supplies:1, gold:14, exp:7,
+          react:{ who:'garen', line:'쓸 만한 건 챙겨야지. 버린 것만 남았어도.' } } },
       { label:'그냥 지나친다',
         desc:'부서진 집은 뒤에 둔다.',
-        ok:{ text:'무너진 벽을 지나친다.', exp:5 } }
+        ok:{ text:'무너진 벽을 지나친다.', exp:5,
+          react:{ who:'sera', line:'빈 거치대가 많네요. 한때 여기 있던 사람들도 생각나요.' } } }
     ]
   },
   trapped_patrol:{
@@ -1478,15 +1625,20 @@ var EVENTS = {
     choices:[
       { label:'창살을 비틀어 연다', roll:'손재주', who:'카일', bonus:4, dc:13, align:{mercy:1},
         desc:'성공하면 그가 꾸러미를 주고, 다음 보스전에 와서 지원 사격을 쏜다.',
-        ok:{ text:'창살이 비틀리며 틈이 벌어진다. 순찰대원이 나와 고개를 숙인다. “은혜는 잊지 않겠습니다.”', flag:'patrolHelp', flagText:'다음 보스전 순찰대원 지원 사격 (보스 HP -15%)', supplies:1, exp:16 },
-        no:{ text:'창살이 꿈쩍도 안 한다. 손바닥이 베인다.', hp:-8, exp:4 } },
+        ok:{ text:'창살이 비틀리며 틈이 벌어진다. 순찰대원이 나와 고개를 숙인다. “은혜는 잊지 않겠습니다.”', flag:'patrolHelp', flagText:'다음 보스전 순찰대원 지원 사격 (보스 HP -15%)', supplies:1, exp:16,
+          react:{ who:'kyle', line:'사슬갑옷에 창살까지. 왕 밑에서 일한 사람은 다 여기 갇히는 건가.' } },
+        no:{ text:'창살이 꿈쩍도 안 한다. 손바닥이 베인다.', hp:-8, exp:4,
+          react:{ who:'kyle', line:'녹이 먹어서 안 휘어. 손 먼저 보자.' } } },
       { label:'무슨 일인지 묻는다', roll:'설득', who:'세라', bonus:3, dc:12, align:{mercy:1},
         desc:'성공하면 가진 물자를 나눠 받는다.',
-        ok:{ text:'그는 성채 경비를 서다가 갇혔다고 말한다. 품에서 말린 고기와 물약 한 병을 내민다.', supplies:2, gold:10, exp:10 },
-        no:{ text:'경계하며 아무 말도 하지 않는다.', exp:4 } },
+        ok:{ text:'그는 성채 경비를 서다가 갇혔다고 말한다. 품에서 말린 고기와 물약 한 병을 내민다.', supplies:2, gold:10, exp:10,
+          react:{ who:'sera', line:'왕이 제물을 바치면, 그걸 지키던 사람들은 이렇게 남는군요.' } },
+        no:{ text:'경계하며 아무 말도 하지 않는다.', exp:4,
+          react:{ who:'sera', line:'무서운 거예요. 한참 기다려야겠어요.' } } },
       { label:'지나친다', align:{ambition:1},
         desc:'시간이 없다.',
-        ok:{ text:'부름을 뒤로하고 길을 재촉한다.', exp:5 } }
+        ok:{ text:'부름을 뒤로하고 길을 재촉한다.', exp:5,
+          react:{ who:'garen', line:'...성채에 먼저 가는 게 그 사람을 구하는 길일 수도 있다.' } } }
     ]
   },
   oath_spring:{
@@ -1496,13 +1648,16 @@ var EVENTS = {
     choices:[
       { label:'자비의 맹세를 새긴다', align:{mercy:2},
         desc:'자비 +2. 파티 전원 HP 20% 회복.',
-        ok:{ text:'물에 손을 담그자 한기가 빠지고 상처가 아문다.', healPct:0.2, exp:10 } },
+        ok:{ text:'물에 손을 담그자 한기가 빠지고 상처가 아문다.', healPct:0.2, exp:10,
+          react:{ who:'sera', line:'무게를 갚으라는 말이, 이제는 무섭지 않네요.' } } },
       { label:'야망의 맹세를 새긴다', align:{ambition:2},
         desc:'야망 +2. 샘 아래에서 동전 묶음이 나온다.',
-        ok:{ text:'샘이 잠시 어두워지더니 바닥에서 동전 묶음이 떠오른다.', gold:24, exp:10 } },
+        ok:{ text:'샘이 잠시 어두워지더니 바닥에서 동전 묶음이 떠오른다.', gold:24, exp:10,
+          react:{ who:'garen', line:'서약은 지키는 자의 것이지. 원래 그런 거다.' } } },
       { label:'물만 마시고 간다',
         desc:'파티 전원 HP 10% 회복.',
-        ok:{ text:'물맛이 차갑고 기분이 좀 가뿐해진다.', healPct:0.1, exp:6 } }
+        ok:{ text:'물맛이 차갑고 기분이 좀 가뿐해진다.', healPct:0.1, exp:6,
+          react:{ who:'lina', line:'맛있네. 서약은 다른 사람들 몫으로 남겨 두고.' } } }
     ]
   },
   lost_priest:{
@@ -1512,15 +1667,20 @@ var EVENTS = {
     choices:[
       { label:'마을까지 데려다준다', roll:'설득', who:'세라', bonus:3, dc:12, align:{mercy:1},
         desc:'성공하면 감사의 표시로 물약을 나눠 준다.',
-        ok:{ text:'사제가 가던 길을 기억해낸다. 동행하는 동안 약을 나눠 준다.', cons:{potion:1, mana:1}, exp:14 },
-        no:{ text:'얼마 가지 않아 길이 또 갈린다. 사제는 제 발로 가겠다고 한다.', exp:5 } },
+        ok:{ text:'사제가 가던 길을 기억해낸다. 동행하는 동안 약을 나눠 준다.', cons:{potion:1, mana:1}, exp:14,
+          react:{ who:'sera', line:'성채 쪽에서 오셨다고요? 거기서 뭘 보셨는지... 나중에 꼭 여쭤볼게요.' } },
+        no:{ text:'얼마 가지 않아 길이 또 갈린다. 사제는 제 발로 가겠다고 한다.', exp:5,
+          react:{ who:'sera', line:'조금 아쉽지만, 갈 길을 찾으셨다니 다행이에요.' } } },
       { label:'가진 것을 내놓으라고 한다', roll:'협박', who:'가렌', bonus:3, dc:13, align:{ambition:1},
         desc:'성공하면 골드를 챙긴다.',
-        ok:{ text:'사제가 떨리는 손으로 동전 주머니를 넘긴다.', gold:26, exp:10 },
-        no:{ text:'사제는 눈을 감고 기도를 올린다. 챙길 게 없다.', exp:4 } },
+        ok:{ text:'사제가 떨리는 손으로 동전 주머니를 넘긴다.', gold:26, exp:10,
+          react:{ who:'garen', line:'성채로 가는 길에 쓸 돈이 필요하다. 기도보다 빠르지.' } },
+        no:{ text:'사제는 눈을 감고 기도를 올린다. 챙길 게 없다.', exp:4,
+          react:{ who:'garen', line:'빈손이군. 그럼 됐다.' } } },
       { label:'그냥 보낸다', align:{mercy:1},
         desc:'각자 길을 간다.',
-        ok:{ text:'“무사하소서.” 사제의 인사를 뒤로 두고 간다.', exp:6 } }
+        ok:{ text:'“무사하소서.” 사제의 인사를 뒤로 두고 간다.', exp:6,
+          react:{ who:'sera', line:'무사하소서. 저도 같이 빌어 드릴게요.' } } }
     ]
   },
   beast:{
@@ -1530,14 +1690,18 @@ var EVENTS = {
     choices:[
       { label:'덫을 풀어 준다', roll:'손재주', who:'카일', bonus:4, dc:13, align:{mercy:1},
         desc:'성공하면 짐승이 무엇인가 물어 온다.',
-        ok:{ text:'덫이 열린다. 짐승은 한참 뒤돌아보더니 풀숲에 다녀와 물건 하나를 발치에 놓는다.', itemRandom:true, exp:14 },
-        no:{ text:'덫이 튀어 오른다. 손등이 찢어진다.', hp:-10, exp:4 } },
+        ok:{ text:'덫이 열린다. 짐승은 한참 뒤돌아보더니 풀숲에 다녀와 물건 하나를 발치에 놓는다.', itemRandom:true, exp:14,
+          react:{ who:'kyle', line:'짐승도 은혜는 갚네. 사람보다 낫지.' } },
+        no:{ text:'덫이 튀어 오른다. 손등이 찢어진다.', hp:-10, exp:4,
+          react:{ who:'kyle', line:'덫이 튀었어. 손등부터 감아.' } } },
       { label:'가죽과 고기를 챙긴다', align:{ambition:1},
         desc:'물자 +2.',
-        ok:{ text:'짐승은 금방 숨이 멎는다. 가죽과 고기를 챙긴다.', supplies:2, exp:8 } },
+        ok:{ text:'짐승은 금방 숨이 멎는다. 가죽과 고기를 챙긴다.', supplies:2, exp:8,
+          react:{ who:'garen', line:'성채까지 가려면 먹을 것이 필요하다. 어쩔 수 없지.' } } },
       { label:'지나친다',
         desc:'발길을 돌린다.',
-        ok:{ text:'낑낑거리는 소리가 뒤로 멀어진다.', exp:5 } }
+        ok:{ text:'낑낑거리는 소리가 뒤로 멀어진다.', exp:5,
+          react:{ who:'sera', line:'...소리가 자꾸 뒤에서 들리네요.' } } }
     ]
   },
   nameless_grave:{
@@ -1547,14 +1711,134 @@ var EVENTS = {
     choices:[
       { label:'흙을 덮어 묻어 준다', align:{mercy:1},
         desc:'파티 전원 HP 10% 회복, 물자 +1.',
-        ok:{ text:'흙을 덮어 주고 옆의 돌을 올려 둔다. 마음이 조금 내려앉는다. 옆 풀숲에 버려진 꾸러미도 챈다.', healPct:0.1, supplies:1, exp:10 } },
+        ok:{ text:'흙을 덮어 주고 옆의 돌을 올려 둔다. 마음이 조금 내려앉는다. 옆 풀숲에 버려진 꾸러미도 챈다.', healPct:0.1, supplies:1, exp:10,
+          react:{ who:'sera', line:'이름이 없어도, 누군가는 묻어 드린 거네요.' } } },
       { label:'무덤을 파헤친다', roll:'손재주', who:'카일', bonus:4, dc:13, align:{ambition:1},
         desc:'성공하면 골드 28, 실패하면 저주가 스친다.',
-        ok:{ text:'얇은 흙 아래에 동전과 물건이 같이 묻혀 있었다. 챙길 만한 것을 챈다.', gold:28, exp:10 },
-        no:{ text:'파기 시작하자 차가운 한기가 손목을 타고 올라온다. 서둘러 뚜껑을 덮는다.', hp:-10, exp:4 } },
+        ok:{ text:'얇은 흙 아래에 동전과 물건이 같이 묻혀 있었다. 챙길 만한 것을 챈다.', gold:28, exp:10,
+          react:{ who:'kyle', line:'묻은 사람이 급했어. 겉만 덮었더라고.' } },
+        no:{ text:'파기 시작하자 차가운 한기가 손목을 타고 올라온다. 서둘러 뚜껑을 덮는다.', hp:-10, exp:4,
+          react:{ who:'kyle', line:'차가워... 덮어. 더는 안 건드릴게.' } } },
       { label:'지나친다',
         desc:'남의 무덤은 건드리지 않는다.',
-        ok:{ text:'나무판 앞에 잠깐 고개를 숙이고 지나간다.', exp:6 } }
+        ok:{ text:'나무판 앞에 잠깐 고개를 숙이고 지나간다.', exp:6,
+          react:{ who:'sera', line:'편히 쉬소서.' } } }
+    ]
+  },
+  /* ---------- 배신과 심판 — 옛 동료들의 흔적을 따라가는 신규 이벤트 ---------- */
+  broken_oath_stone:{
+    pool:true, art:'gate',
+    title:'금 간 서약석',
+    text:'길가에 반쯤 쓰러진 돌판이 박혀 있다. 오래전 서약을 새기던 석판이다. 금 간 틈에 잔글씨가 빼곡하다 — 카르단을 따르던 옛 동료들의 이름이다. 하나같이 검게 그어져 있다.',
+    choices:[
+      { label:'그을린 이름을 하나씩 읽는다', roll:'조사', who:'리나', bonus:3, dc:12, align:{mercy:1},
+        desc:'석판에 남은 이름을 더듬어 읽는다. 성공하면 보급과 경험치.',
+        ok:{ text:'이름을 하나씩 짚어 읽는다. 맨 끝에 “카르단의 손으로 바친 이들”이라는 글자가 남아 있다. 석판 옆 풀숲에 누군가 두고 간 꾸러미가 보인다.', supplies:1, exp:16,
+          react:{ who:'sera', line:'바친 이름까지 적어 두었네요. 지우지 말고 읽어 둬요. 그게 우리가 할 일이에요.' } },
+        no:{ text:'재가 글자를 덮어 몇 이름만 겨우 읽는다. 눈이 시리다.', hp:-4, exp:4,
+          react:{ who:'sera', line:'읽히지 않아도 괜찮아요. 여기까지 왔다는 건 기억될 거예요.' } } },
+      { label:'석판 틈의 조각을 떼어 낸다', roll:'손재주', who:'카일', bonus:4, dc:14, align:{ambition:1},
+        desc:'틈에 끼어 있던 작은 파편을 챙긴다. 성공하면 서사 유물.',
+        ok:{ text:'석판 틈에 끼어 있던 작은 파편이 손에 들어온다. 옛 동료들의 서약이 아직 온기를 품고 있다.', relic:'old_oath', exp:14,
+          react:{ who:'kyle', line:'남겨 두기엔 아깝지. 놈에게 돌려줄 때까지 내가 들고 있지.' } },
+        no:{ text:'석판이 부스러지며 손끝이 베인다.', hp:-8, exp:4,
+          react:{ who:'kyle', line:'서약석도 다 부서졌어. 손부터 챙겨.' } } },
+      { label:'그냥 지나친다',
+        desc:'돌판은 뒤에 둔다.',
+        ok:{ text:'돌판을 지나친다. 바람에 재가 글자 위로 쌓인다.', exp:6,
+          react:{ who:'garen', line:'이름은 적어 두지. 지나가도 잊지는 않는다.' } } }
+    ]
+  },
+  crown_fragment:{
+    pool:true, art:'lighthouse',
+    title:'깨진 왕관의 조각',
+    text:'재 사이에 금붙이가 반짝인다. 카르단이 쓰던 왕관의 조각이다. 안쪽 면에 옛 동료들의 이름이 음각되어 있고, 한쪽이 뭉툭하게 꺾여 있다.',
+    choices:[
+      { label:'조각을 챙긴다', roll:'손재주', who:'카일', bonus:4, dc:13, align:{ambition:1},
+        desc:'성공하면 서사 유물을 챙긴다.',
+        ok:{ text:'조각을 챙긴다. 손바닥에 닿자 물려 있던 재가 슬며시 물러난다.', relic:'crown_shard', exp:14,
+          react:{ who:'garen', line:'왕관에 동료 이름을 새겨 두다니. 이 조각, 쓸 만한 곳이 있겠군.' } },
+        no:{ text:'조각을 잡아당기자 재가 피어오른다. 손을 뺀다.', hp:-8, exp:4,
+          react:{ who:'lina', line:'뜨거워. 아직 불이 살아 있는 모양이야.' } } },
+      { label:'세라가 조각을 모셔 둔다', roll:'신앙', who:'세라', bonus:3, dc:13, align:{mercy:1},
+        desc:'성공하면 파티 HP 회복과 경험치.',
+        ok:{ text:'세라가 조각을 천으로 감싸 재에 묻어 준다. 짧은 기도가 바람에 실려 흩어진다.', healPct:0.2, exp:14,
+          react:{ who:'sera', line:'왕관도 주인을 잃으면 그저 쇠붙이네요. 묻어 두고 갈게요.' } },
+        no:{ text:'기도가 재에 묻히지 않는다. 세라는 한참 뒤에야 일어선다.', exp:5,
+          react:{ who:'sera', line:'...아직은 마음이 놓이지 않네요.' } } },
+      { label:'발로 밟아 부순다',
+        desc:'왕관 조각을 가루로 만든다.',
+        ok:{ text:'조각이 가루가 된다. 재가 된 땅에 왕관의 한 귀퉁이가 사라진다.', exp:10,
+          react:{ who:'kyle', line:'그래. 왕관은 왕관대로 돌아가야지.' } } }
+    ]
+  },
+  old_vanguard:{
+    pool:true, art:'fire',
+    title:'옛 선봉의 갑옷',
+    text:'모닥불 자리에 누운 갑옷 한 벌이 있다. 안에 든 사람은 오래전에 재가 되었다. 가슴팍에 카르단의 옛 문장이 새겨져 있다 — 왕을 지키던 선봉의 갑옷이다. 등에는 뒤에서 맞은 칼자국이 나 있다.',
+    choices:[
+      { label:'갑옷을 묻어 준다', roll:'신앙', who:'세라', bonus:3, dc:12, align:{mercy:1},
+        desc:'성공하면 금화와 경험치, HP 회복.',
+        ok:{ text:'흙을 덮고 문장 위에 돌을 올린다. 갑옷 속에서 동전 주머니가 굴러나온다.', gold:18, healPct:0.1, exp:16,
+          react:{ who:'sera', line:'뒤에서 맞으셨네요. 적이 아니라, 지키던 쪽에게.' } },
+        no:{ text:'흙이 얕게 덮인다. 바람이 금방 걷어 간다.', exp:5,
+          react:{ who:'garen', line:'묻는 게 중요하지, 흙 두께가 중요한 건 아니다.' } } },
+      { label:'갑옷 속을 뒤진다', roll:'조사', who:'리나', bonus:3, dc:13, align:{ambition:1},
+        desc:'성공하면 금화와 경험치를 챙긴다.',
+        ok:{ text:'가슴 안쪽에서 봉인된 양피지가 나온다. 카르단의 친필이다 — “선봉을 제물로 바친다.” 그 한 줄뿐이다.', gold:20, supplies:1, exp:16,
+          react:{ who:'lina', line:'제물로 바친다, 한 줄이면 끝이야? 사람 하나가 이렇게 적히는 거구나.' } },
+        no:{ text:'재만 손에 묻는다.', exp:4,
+          react:{ who:'kyle', line:'아무것도 없어. 손 털어.' } } },
+      { label:'불가에 태워 보낸다', align:{mercy:1},
+        desc:'갑옷을 불에 올려 보낸다.',
+        ok:{ text:'갑옷을 불가에 올린다. 재가 된 뼈와 문장이 함께 타 오른다.', exp:10,
+          react:{ who:'sera', line:'...편히 쉬소서.' } } }
+    ]
+  },
+  royal_edict:{
+    pool:true, art:'pouch',
+    title:'봉인된 왕의 칙서',
+    text:'무너진 책궤 안에서 밀랍 인장이 붙은 양피지가 나온다. 카르단의 인장이다. 봉인이 닳은 걸 보니 오래전에 부쳐진 글이다.',
+    choices:[
+      { label:'봉인을 뜯어 읽는다', roll:'조사', who:'리나', bonus:3, dc:14,
+        desc:'성공하면 칙서의 내용을 알아내고 경험치를 얻는다.',
+        ok:{ text:'칙서에는 옛 동료 넷의 이름과 “불멸을 위해 바친다”는 구절이 적혀 있다. 맨 아래에 카르단의 친필 서명이 있다. 책궤 틈에서 꾸러미도 나온다.', supplies:1, exp:18,
+          react:{ who:'lina', line:'불멸. 그거 하나 때문에 사람 넷을 바친 거야?' } },
+        no:{ text:'밀랍이 손에 달라붙어 글자가 번진다. “바친다”는 한 단어만 겨우 읽힌다.', exp:5,
+          react:{ who:'lina', line:'읽히는 게 그것뿐이라니. 기분 나쁘네.' } } },
+      { label:'세라에게 넘긴다', roll:'설득', who:'세라', bonus:3, dc:12, align:{mercy:1},
+        desc:'성공하면 파티 HP 회복과 경험치.',
+        ok:{ text:'세라가 칙서를 조용히 읽고, 불가에 던져 넣는다. “이런 건 남겨 둘 글이 아니에요.” 그녀의 손이 조금 떨린다.', healPct:0.1, exp:16,
+          react:{ who:'sera', line:'읽었으니 됐어요. 이제 다시는 못 읽게 태워 버려요.' } },
+        no:{ text:'세라는 고개를 저으며 칙서를 받지 않는다. “지금 읽을 글이 아니에요.”', exp:5,
+          react:{ who:'sera', line:'미안해요. 손이 떨려서 글자가 안 잡히네요.' } } },
+      { label:'칙서를 찢어 버린다',
+        desc:'내용은 묻는다. 종이만 남기지 않는다.',
+        ok:{ text:'양피지를 찢어 재 위에 흩뿌린다. 바람이 조각을 데려간다.', exp:8,
+          react:{ who:'kyle', line:'내용은 안 봤어도 상관없어. 어차피 놈 입에서 들을 거야.' } } }
+    ]
+  },
+  traitor_judgment:{
+    pool:true, art:'gate',
+    title:'배신자의 자리',
+    text:'돌벽에 사슬 네 개가 걸려 있다. 끊어진 자리는 오래되어 이끼가 앉았다. 벽 아래, 누군가 돌로 긁어 새긴 글자가 있다. “카르단을 심판하러 간다.” 옛 동료들 가운데 누군가 남긴 글이다.',
+    choices:[
+      { label:'사슬을 풀어 낸다', roll:'손재주', who:'카일', bonus:4, dc:14, align:{mercy:1},
+        desc:'성공하면 서사 유물과 경험치.',
+        ok:{ text:'굳은 사슬이 하나씩 떨어진다. 벽 틈에서 작은 표식이 굴러나온다. 심판을 새긴 낡은 인장이다.', relic:'judgment_mark', exp:14,
+          react:{ who:'kyle', line:'사슬 네 개. ...하나는 비어 있네. 누가 먼저 풀려 나갔나 봐.' } },
+        no:{ text:'사슬 고리가 녹슬어 부러지지 않는다. 손바닥이 베인다.', hp:-8, exp:4,
+          react:{ who:'kyle', line:'손부터 감아. 사슬은 나중에.' } } },
+      { label:'벽의 글자에 한 줄 더 새긴다', roll:'신앙', who:'세라', bonus:3, dc:12, align:{ambition:1},
+        desc:'성공하면 결의를 다지고 경험치를 얻는다.',
+        ok:{ text:'돌끝으로 글자를 마저 새긴다. “반드시.” 손끝이 얼얼하다. 마음이 한결 단단해진다.', exp:14,
+          react:{ who:'sera', line:'반드시. ...이 말은 지워지지 않게 새겨야죠.' } },
+        no:{ text:'돌에 긁히기만 한다. 글자는 그대로다.', hp:-6, exp:4,
+          react:{ who:'sera', line:'글자는 이미 충분히 단단하네요.' } } },
+      { label:'그냥 지나친다',
+        desc:'사슬과 글자는 뒤에 둔다.',
+        ok:{ text:'사슬을 한 번 올려다보고 지나친다.', exp:6,
+          react:{ who:'garen', line:'심판하러 간다고 적어 둔 이가 있다니. 가서 만나야지.' } } }
     ]
   }
 };
@@ -1574,9 +1858,9 @@ var STORY_CUTS = {
     act: 1, kicker: '1막 · 잿빛 나루', title: '잿더미의 시작', sub: '깨진 서약과 꺼진 잔불',
     bg: 'assets/scene-title.webp', btn: '나루로 나선다',
     pages: [
-      { h: '깨진 서약', p: '오래전 이 땅은 서약으로 버텼다. 왕과 백성이 석판에 무거운 맹세를 새기고, 그 무게만큼 잔불이 타올랐다. 사람들은 그 불로 밥을 짓고 긴 밤을 지새웠다. 카르단이 왕관을 쓴 해에 마지막 서약이 깨졌다. 석판에 금이 가고 잔불이 꺼지자, 산도 강도 하나같이 재로 덮였다.' },
-      { h: '네 사람', p: '가렌은 끝까지 서약을 지키려던 성기사다. 무너지는 성벽에서 사람을 빼내다 마지막 한 명을 놓쳤고, 그날 뒤로 방패만 들고 길에 나섰다. 리나는 잿더미 속에서도 불을 지펴 본 원소 술사고, 카일은 나루 건너편의 소문을 좇아온 사냥꾼이다. 세라는 끊어진 성구를 다시 꿰매며 남은 잔불을 찾아 나서기로 했다. 길은 따로 났지만 방향은 같았다.' },
-      { h: '잿빛 나루', p: '나루는 성채로 가는 유일한 길목이다. 예전엔 뱃삯을 받고 손님을 실어 나르던 곳인데, 지금은 물 위에 재만 떠다닌다. 물에서 건져 올린 것들이 아직 나루를 떠나지 못한 채 서성인다. 나루를 건너 등대 마을을 지나 재의 성채까지. 꺼진 잔불을 다시 붙이려면, 깨진 서약의 첫 조각부터 찾아야 한다.' }
+      { h: '깨진 서약', p: '오래전 이 땅은 서약으로 버텼다. 왕과 백성이 석판에 무거운 맹세를 새기고, 그 무게만큼 잔불이 타올랐다. 사람들은 그 불로 밥을 짓고 긴 밤을 지새웠다. 카르단이 왕관을 쓴 뒤 불멸과 권력을 탐한 그는 옛 동료들을 제물로 바치고 스스로 서약을 깼다. 석판에 금이 가고 잔불이 꺼지자, 산도 강도 하나같이 재로 덮였다.' },
+      { h: '네 사람', p: '가렌은 끝까지 서약을 지키려던 성기사다. 무너지는 성벽에서 사람을 빼내다 마지막 한 명을 놓쳤고, 그날 뒤로 방패만 들고 길에 나섰다. 리나는 넘치는 마나를 눌러 가며 불을 다루는 원소 술사고, 카일은 왕이 옛 동료를 바쳤다는 소문을 좇아온 사냥꾼이다. 세라는 끊어진 성구를 다시 꿰매며 남은 잔불을 찾아 나섰다. 길은 따로 났지만 향하는 곳은 같았다 — 배신한 왕을 심판하는 자리, 재의 성채다.' },
+      { h: '잿빛 나루', p: '나루는 성채로 가는 유일한 길목이다. 예전엔 뱃삯을 받고 손님을 실어 나르던 곳인데, 지금은 물 위에 재만 떠다닌다. 물에서 건져 올린 것들이 아직 나루를 떠나지 못한 채 서성인다. 나루를 건너 등대 마을을 지나 재의 성채까지. 배신의 흔적을 따라가면, 그 끝에 왕관이 있다.' }
     ]
   },
   act2: {
@@ -1593,8 +1877,8 @@ var STORY_CUTS = {
     bg: 'assets/battle-act3.webp', btn: '성채 문을 민다',
     pages: [
       { h: '되살아난 불', p: '등대 꼭대기에서 불이 되살아나자 잿빛 하늘이 한 번 갈라진다. 등명이 닿는 곳마다 재가 걷히고, 멀리 성채의 윤곽이 드러난다. 마녀가 쥐고 있던 등잔에는 온기가 돌아왔다. 세라는 그 불을 등대에 올려 두고, 네 사람은 다시 성채로 향한다.' },
-      { h: '재의 성채', p: '재의 성채는 카르단이 서약을 깬 자리다. 왕관을 쓴 그는 나라를 지키는 대신 불을 한곳에 모아 자기 것으로 삼으려 했다. 석판이 쪼개져 맹세가 흩어졌고, 그가 받았어야 할 무게는 온 땅이 나눠 지게 됐다. 성채 안에서는 아직도 심문관이 죄를 묻고, 사제가 어둠을 향해 기도를 올린다. 왕의 명령이 뒤틀린 채 남아 있는 곳이다.' },
-      { h: '문 앞에서', p: '가렌은 이번에는 놓치지 않겠다고 말하지 않았다. 그냥 방패를 앞으로 들었다. 리나는 손끝에 불씨를 감췄고, 카일은 빈 활시위를 한 번 당겨 보았다. 세라는 성구의 끊어진 끈을 다시 묶었다. 성채 문 앞에서 재가 바람에 흩날린다. 깨진 서약을 다시 새기려면 왕관을 깨야 한다. 네 사람은 나란히 문을 밀었다.' }
+      { h: '재의 성채', p: '재의 성채는 카르단이 서약을 깬 자리다. 왕관을 쓴 그는 불멸과 권력을 탐해 옛 동료들을 제물로 바치고, 나라를 지키는 대신 잔불을 한곳에 모아 자기 것으로 삼았다. 석판이 쪼개져 맹세가 흩어졌고, 그가 받았어야 할 무게는 온 땅이 나눠 지게 됐다. 성채 안에서는 아직도 심문관이 죄를 묻고, 사제가 어둠을 향해 기도를 올린다. 왕의 명령이 뒤틀린 채 남아 있는 곳이다.' },
+      { h: '문 앞에서', p: '가렌은 이번에는 놓치지 않겠다고 말하지 않았다. 그냥 방패를 앞으로 들었다. 리나는 손끝에 불씨를 감췄고, 카일은 빈 활시위를 한 번 당겨 보았다. 세라는 성구의 끊어진 끈을 다시 묶었다. 성채 문 앞에서 재가 바람에 흩날린다. 배신을 심판하려면 왕관을 깨야 한다. 네 사람은 나란히 문을 밀었다.' }
     ]
   }
 };
@@ -1790,6 +2074,7 @@ var G = {
   owned:[], equip:{}, party:{}, flags:{},
   level:1, exp:0, relics:[], alignment:{ mercy:0, ambition:0 }, eventsSeen:[],
   traits:{ garen:{}, lina:{}, kyle:{}, sera:{} }, bonds:{ garen:0, lina:0, kyle:0, sera:0 },
+  story:{ garen:0, lina:0, kyle:0, sera:0 }, storyChoice:{ garen:null, lina:null, kyle:null, sera:null },
   mastery:{ garen:{}, lina:{}, kyle:{}, sera:{} },
   comboUsed:false, challengeMode:false, easyMode:false, cleared:false,
   stats:{ battles:0, breaks:0, turns:0, gold:0, exp:0 }
@@ -1801,6 +2086,14 @@ var ui = { equipHero:'garen', equipSlot:null, equipFrom:'map', shopMode:null, sh
 
 /* v1 세이브(노드 14개) → v3(갈림길 3개 추가, 노드 17개) 노드 대응표 */
 var OLD_NODE_MAP = [0,1,2,4,5,6,7,9,10,11,12,13,15,16];
+var V3_NODE_COUNT = 17;
+/* v3 → v4(1막 모닥불이 5번 자리에 추가, 노드 18개).
+   옛 5번(1막 보스 직전)은 새 5번(첫 모닥불)으로 보내 새 야영지를 건너뛰지 않게 하고, 그 뒤 노드는 하나씩 민다. */
+function migrateNodeFromV3(n){
+  n = clamp(n | 0, 0, V3_NODE_COUNT);
+  if (n <= 5) return n;
+  return Math.min(NODES.length, n + 1);
+}
 
 function $(s){ return document.querySelector(s); }
 function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -1886,10 +2179,10 @@ function gainExp(n){
 /* ---------- 저장 ---------- */
 function saveGame(){
   try {
-    var d = { v:3, node:G.node, gold:G.gold, supplies:G.supplies, consumables:G.consumables,
+    var d = { v:4, node:G.node, gold:G.gold, supplies:G.supplies, consumables:G.consumables,
       owned:G.owned, equip:G.equip, party:G.party, flags:G.flags, stats:G.stats,
       level:G.level, exp:G.exp, relics:G.relics, alignment:G.alignment, eventsSeen:G.eventsSeen,
-      traits:G.traits, bonds:G.bonds, mastery:G.mastery, comboUsed:G.comboUsed, challengeMode:G.challengeMode, easyMode:G.easyMode, cleared:G.cleared };
+      traits:G.traits, bonds:G.bonds, mastery:G.mastery, story:G.story, storyChoice:G.storyChoice, comboUsed:G.comboUsed, challengeMode:G.challengeMode, easyMode:G.easyMode, cleared:G.cleared };
     localStorage.setItem(SAVE_KEY, JSON.stringify(d));
   } catch (e) {}
 }
@@ -1902,10 +2195,13 @@ function loadGame(){
     var raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return false;
     var d = JSON.parse(raw);
-    if (!d || (d.v !== 1 && d.v !== 2 && d.v !== 3)) return false;
+    if (!d || (d.v !== 1 && d.v !== 2 && d.v !== 3 && d.v !== 4)) return false;
     var oldNode = clamp(d.node | 0, 0, 999);
     if (d.v === 1) {
-      G.node = oldNode >= OLD_NODE_MAP.length ? NODES.length : OLD_NODE_MAP[oldNode];
+      var v3node = oldNode >= OLD_NODE_MAP.length ? V3_NODE_COUNT : OLD_NODE_MAP[clamp(oldNode, 0, OLD_NODE_MAP.length - 1)];
+      G.node = migrateNodeFromV3(v3node);
+    } else if (d.v === 2 || d.v === 3) {
+      G.node = migrateNodeFromV3(oldNode);
     } else {
       G.node = clamp(oldNode, 0, NODES.length);
     }
@@ -1926,6 +2222,13 @@ function loadGame(){
     });
     G.bonds = {};
     HERO_IDS.forEach(function(id){ G.bonds[id] = clamp((d.bonds && d.bonds[id]) | 0, 0, 9); });
+    G.story = {};
+    G.storyChoice = {};
+    HERO_IDS.forEach(function(id){
+      G.story[id] = clamp((d.story && d.story[id]) | 0, 0, TALK_MAX);
+      var sc = d.storyChoice && d.storyChoice[id];
+      G.storyChoice[id] = (G.story[id] >= TALK_MAX && (sc === 'mercy' || sc === 'ambition')) ? sc : null;
+    });
     G.mastery = {};
     HERO_IDS.forEach(function(id){
       G.mastery[id] = {};
@@ -1957,10 +2260,10 @@ function loadGame(){
     G.flags = (d.flags && typeof d.flags === 'object') ? d.flags : {};
     /* 컷신 플래그가 없던 옛 세이브: 이미 지나온 막의 컷신은 다시 띄우지 않는다 */
     if (G.flags.cut_act1 === undefined) G.flags.cut_act1 = G.node > 0;
-    if (G.flags.cut_act2 === undefined) G.flags.cut_act2 = G.node > 6;
-    if (G.flags.cut_act3 === undefined) G.flags.cut_act3 = G.node > 12;
+    if (G.flags.cut_act2 === undefined) G.flags.cut_act2 = G.node > ACT2_START;
+    if (G.flags.cut_act3 === undefined) G.flags.cut_act3 = G.node > ACT3_START;
     G.stats = { battles:(d.stats && d.stats.battles) | 0, breaks:(d.stats && d.stats.breaks) | 0, turns:(d.stats && d.stats.turns) | 0, gold:(d.stats && d.stats.gold) | 0, exp:(d.stats && d.stats.exp) | 0 };
-    if (d.v === 1) saveGame();
+    if (d.v !== 4) saveGame();
     return true;
   } catch (e) { return false; }
 }
@@ -1977,6 +2280,8 @@ function newGame(){
   G.level = 1; G.exp = 0; G.relics = []; G.alignment = { mercy:0, ambition:0 }; G.eventsSeen = [];
   G.traits = { garen:{}, lina:{}, kyle:{}, sera:{} };
   G.bonds = { garen:0, lina:0, kyle:0, sera:0 };
+  G.story = { garen:0, lina:0, kyle:0, sera:0 };
+  G.storyChoice = { garen:null, lina:null, kyle:null, sera:null };
   G.mastery = { garen:{}, lina:{}, kyle:{}, sera:{} };
   applyMastery();
   G.comboUsed = false; G.challengeMode = false; G.easyMode = false; G.cleared = false;
@@ -2367,24 +2672,29 @@ function showScreen(name){
 var TYPE_KO = { battle:'전투', boss:'보스', event:'이벤트', shop:'상점', camp:'야영지', branch:'갈림길' };
 var TYPE_VERB = { battle:'싸운다', boss:'맞선다', event:'살핀다', shop:'거래한다', camp:'쉬어 간다', branch:'길을 고른다' };
 function savedNodeIndex(d){
-  var n = d.node | 0;
-  if (d.v === 1) return n >= OLD_NODE_MAP.length ? NODES.length : OLD_NODE_MAP[clamp(n, 0, OLD_NODE_MAP.length - 1)];
+  var n = d.node | 0; var v = d.v | 0;
+  if (v === 1) {
+    var v3node = n >= OLD_NODE_MAP.length ? V3_NODE_COUNT : OLD_NODE_MAP[clamp(n, 0, OLD_NODE_MAP.length - 1)];
+    return migrateNodeFromV3(v3node);
+  }
+  if (v === 2 || v === 3) return migrateNodeFromV3(n);
   return clamp(n, 0, NODES.length);
 }
 
 /* ---------- 타이틀 ---------- */
 function codexSummary(){
-  var r = 0, e = 0, en = 0;
+  var r = 0, e = 0, en = 0, st = 0;
   RELIC_IDS.forEach(function(id){ if (META.relics[id]) r++; });
   var ekeys = Object.keys(ENEMY_CODEX);
   ekeys.forEach(function(k){ if (META.enemies[k]) e++; });
   ['mercy','ambition','balance'].forEach(function(k){ if (META.endings[k]) en++; });
-  return '유물 ' + r + '/' + RELIC_IDS.length + ' · 적 ' + e + '/' + ekeys.length + ' · 엔딩 ' + en + '/3';
+  HERO_IDS.forEach(function(id){ if (META.story && META.story[id]) st++; });
+  return '유물 ' + r + '/' + RELIC_IDS.length + ' · 적 ' + e + '/' + ekeys.length + ' · 동료 ' + st + '/4 · 엔딩 ' + en + '/3';
 }
 function renderTitle(){
   var scr = document.getElementById('scr-title');
   var has = false, d = null;
-  try { var raw = localStorage.getItem(SAVE_KEY); if (raw) { d = JSON.parse(raw); has = !!d && (d.v === 1 || d.v === 2 || d.v === 3); } } catch (e) {}
+  try { var raw = localStorage.getItem(SAVE_KEY); if (raw) { d = JSON.parse(raw); has = !!d && (d.v === 1 || d.v === 2 || d.v === 3 || d.v === 4); } } catch (e) {}
   var cont = '';
   if (has) {
     var sn = savedNodeIndex(d);
@@ -2493,8 +2803,8 @@ function showMap(){
 function pendingStoryCut(){
   if (!G.flags) return null;
   if (G.node === 0 && !G.flags.cut_act1) return 'act1';
-  if (G.node === 6 && !G.flags.cut_act2) return 'act2';
-  if (G.node === 12 && !G.flags.cut_act3) return 'act3';
+  if (G.node === ACT2_START && !G.flags.cut_act2) return 'act2';
+  if (G.node === ACT3_START && !G.flags.cut_act3) return 'act3';
   return null;
 }
 function openStoryCut(key){
@@ -2620,12 +2930,14 @@ function codexOverlayHtml(){
   ekeys.forEach(function(k){ if (META.enemies[k]) eD++; });
   var endKeys = ['mercy','ambition','balance'];
   var enD = endKeys.filter(function(k){ return META.endings[k]; }).length;
+  var stD = HERO_IDS.filter(function(id){ return META.story && META.story[id]; }).length;
   var mutN = MUT_KEYS.filter(function(k){ return META.muts[k]; }).length;
-  var pctv = Math.round(((rD + eD + enD) / (RELIC_IDS.length + ekeys.length + 3)) * 100);
+  var pctv = Math.round(((rD + eD + enD + stD) / (RELIC_IDS.length + ekeys.length + 3 + HERO_IDS.length)) * 100);
   var hh = '<div class="sheet">' + sheetHead('도감', '수집 기록', '닫기') + '<div class="sheet-body">';
   hh += '<div class="codex-tabs">'
     + '<button class="codex-tab' + (tab === 'relic' ? ' on' : '') + '" data-a="codex-tab" data-tab="relic">유물<small>' + rD + '/' + RELIC_IDS.length + '</small></button>'
     + '<button class="codex-tab' + (tab === 'enemy' ? ' on' : '') + '" data-a="codex-tab" data-tab="enemy">적·보스<small>' + eD + '/' + ekeys.length + '</small></button>'
+    + '<button class="codex-tab' + (tab === 'story' ? ' on' : '') + '" data-a="codex-tab" data-tab="story">동료<small>' + stD + '/' + HERO_IDS.length + '</small></button>'
     + '<button class="codex-tab' + (tab === 'ending' ? ' on' : '') + '" data-a="codex-tab" data-tab="ending">엔딩<small>' + enD + '/3</small></button>'
     + '</div>';
   hh += '<div class="codex-prog"><span>수집률 ' + pctv + '%</span><div class="bar"><i style="width:' + pctv + '%"></i></div></div>';
@@ -2654,6 +2966,16 @@ function codexOverlayHtml(){
       hh += '<span class="cdx-chip' + (on ? ' on' : ' lock') + '">' + (on ? MUTATIONS[k].name + ' · ' + MUTATIONS[k].short : '???') + '</span>';
     });
     hh += '</div>';
+  } else if (tab === 'story') {
+    hh += '<div class="cdx-list">';
+    HERO_IDS.forEach(function(id){
+      var sc = STORY_CODEX[id]; var got = !!(META.story && META.story[id]);
+      var item = ITEMS[STORY_REWARD[id]];
+      hh += got
+        ? '<div class="cdx-item"><span class="cdx-ic"><img src="' + avatarSrc(id) + '" alt="" draggable="false"></span><span class="cdx-b"><b>' + HERO[id].name + ' — ' + sc.title + '</b><small>' + sc.desc + (item ? '<br>완결 보상 · ' + item.name + ' (' + statsLine(item.stats) + ')' : '') + '</small></span><span class="cdx-tag">완결</span></div>'
+        : '<div class="cdx-item lock"><span class="cdx-ic">?</span><span class="cdx-b"><b>??? — ' + HERO[id].name + '</b><small>야영지에서 세 번의 이야기를 다 나누면 기록된다</small></span><span class="cdx-tag">미발견</span></div>';
+    });
+    hh += '</div><p class="node-text p" style="margin-top:10px;font-size:12px;color:var(--dim-2)">야영지 모닥불에서 동료와 세 번(1→2→3단계) 이야기를 나누면 완결된다. 세 번째 선택(자비/야망)은 엔딩에 한 줄로 남는다.</p>';
   } else {
     var ends = [
       { id:'mercy', name:'자비의 서약', desc:'자비가 야망보다 클 때 남는 서약.' },
@@ -2990,6 +3312,10 @@ function applyEventOutcome(c, success){
   }
   if (br.itemRandom) { var it = grantRandomItem(NODES[nodeState.idx] ? NODES[nodeState.idx].act : 1); lines.push({ t:it.t, s:it.s }); }
   if (br.relicPick) { nodeState.relicPending = true; lines.push({ t:'flag', s:'유물 선택권 — 3개 중 1개' }); }
+  if (br.relic && RELICS[br.relic]) {
+    if (G.relics.indexOf(br.relic) < 0) { G.relics.push(br.relic); metaRelic(br.relic); lines.push({ t:'item', s:'유물 획득: ' + RELICS[br.relic].name }); }
+    else lines.push({ t:'item', s:'유물 ' + RELICS[br.relic].name + ' — 이미 지니고 있다' });
+  }
   if (br.flag) { G.flags[br.flag] = true; lines.push({ t:'flag', s:br.flagText || br.flag }); }
   var expGain = (typeof br.exp === 'number') ? br.exp : (success ? 8 : 3);
   if (G.challengeMode && expGain > 0) expGain = Math.round(expGain * 1.15);
@@ -3054,6 +3380,14 @@ function rewHtml(list){
   if (!list || !list.length) return '';
   return '<div class="rew-list">' + list.map(function(r){ return '<span class="rew ' + r.t + '">' + r.s + '</span>'; }).join('') + '</div>';
 }
+/* 이벤트 결과에 딸린 동료의 짧은 한마디 */
+function evReactHtml(br){
+  if (!br || !br.react) return '';
+  var r = br.react; var hid = r.who;
+  if (!HERO[hid]) return '';
+  return '<div class="ev-react" data-react="' + hid + '"><span class="er-av"><img src="' + avatarSrc(hid) + '" alt="" draggable="false"></span>'
+    + '<span class="er-t"><b>' + HERO[hid].name + '</b>' + r.line + '</span></div>';
+}
 function eventBodyHtml(st){
   var ev = st.ev; var c = ev.choices[st.choice];
   var h = '';
@@ -3102,7 +3436,7 @@ function eventBodyHtml(st){
       h += '<div class="roll-calc">' + ch.label + '</div>';
     }
     if (vTxt) h += '<div class="verdict ' + vCls + '">' + vTxt + '</div>';
-    h += '<p class="res-text">' + br.text + '</p>' + rewHtml(st.rew) + '</div>'
+    h += '<p class="res-text">' + br.text + '</p>' + rewHtml(st.rew) + evReactHtml(br) + '</div>'
       + '<button class="btn primary big" style="margin-top:12px" data-a="ev-done">계속</button>';
   }
   return h;
@@ -3164,34 +3498,47 @@ function eventDone(){
 
 /* ---------- 야영지 노드 ---------- */
 function startCampNode(idx){
-  nodeState = { idx:idx, kind:'camp', rested:false, chestOpen:false, msg:'', talkView:null, talkedHid:null, talkHid:null, talkStep:null, talkChoice:-1, talkReward:null };
+  nodeState = { idx:idx, kind:'camp', rested:false, chestOpen:false, msg:'', talkView:null, talkedHid:null, talkHid:null, talkStage:1, talkStep:null, talkChoice:-1, talkReward:null };
   Sound.startTrack('camp');
   renderNode();
 }
+/* 동료 서사 대화 단계 — 그 동료와 나눈 대화 수(0~3) */
+function storyDone(hid){ return clamp((G.story && G.story[hid]) | 0, 0, TALK_MAX); }
+function nextTalkStage(hid){ return Math.min(TALK_MAX, storyDone(hid) + 1); }
+function talkTierText(hid){
+  var d = storyDone(hid);
+  return d >= TALK_MAX ? '이야기 완결' : ('이야기 ' + (d + 1) + '/' + TALK_MAX);
+}
 function campTalkPickerHtml(st){
   var h = '<div class="node-art">' + nodeArtHtml('fire') + '</div>';
-  h += '<p class="node-text">불가에 누구를 부를지 고른다. 한 사람과만 이야기를 나눌 수 있다.</p>';
+  h += '<p class="node-text">불가에 누구를 부를지 고른다. 한 사람과만 이야기를 나눌 수 있다. 동료마다 세 번에 걸쳐 사연이 이어진다.</p>';
   h += '<div class="talk-list">';
   HERO_IDS.forEach(function(id){
     var b = bondLv(id); var cb = (id === 'garen' || id === 'sera') ? COMBOS.dawn : COMBOS.storm;
-    h += '<button class="talk-card hc-' + id + '" data-a="camp-talk-pick" data-hid="' + id + '">'
+    var done = storyDone(id) >= TALK_MAX;
+    h += '<button class="talk-card hc-' + id + '" data-a="camp-talk-pick" data-hid="' + id + '"' + (done ? ' disabled' : '') + '>'
       + '<span class="tc-av"><img src="' + avatarSrc(id) + '" alt="" draggable="false"></span>'
       + '<span class="tc-i"><b>' + HERO[id].name + ' <small>' + HERO[id].role + '</small></b>'
-      + '<small>' + BOND_BONUS[id].text + ' · 합동기 ' + cb.name + (comboUnlocked(cb.id) ? ' (해금됨)' : '') + '</small></span>'
-      + '<span class="tc-bond">유대 Lv.' + b + '</span></button>';
+      + '<small>' + (done ? '이어 갈 이야기를 다 나눴다' : BOND_BONUS[id].text + ' · 합동기 ' + cb.name + (comboUnlocked(cb.id) ? ' (해금됨)' : '')) + '</small></span>'
+      + '<span class="tc-bond">유대 Lv.' + b + '<small>' + talkTierText(id) + '</small></span></button>';
   });
   h += '</div><button class="btn ghost big" style="margin-top:12px" data-a="camp-talk-back">모닥불로 돌아간다</button>';
   return h;
 }
 function korWa(hid){ return (hid === 'garen' || hid === 'kyle') ? '과' : '와'; }
 function campTalkDialogHtml(st){
-  var hid = st.talkHid; var tk = TALKS[hid]; var h = HERO[hid];
+  var hid = st.talkHid; var stage = clamp(st.talkStage || 1, 1, TALK_MAX);
+  var tk = TALKS[hid] && TALKS[hid][stage]; var h = HERO[hid];
+  if (!tk) return '';
   var hh = '<div class="node-art">' + nodeArtHtml('fire') + '</div>';
-  hh += '<div class="talk-box"><div class="talk-who"><span class="tw-av"><img src="' + avatarSrc(hid) + '" alt="" draggable="false"></span><b>' + h.name + '</b><small>유대 Lv.' + bondLv(hid) + '</small></div>'
+  hh += '<div class="talk-box"><div class="talk-who"><span class="tw-av"><img src="' + avatarSrc(hid) + '" alt="" draggable="false"></span><b>' + h.name + '</b><small>' + stage + '번째 이야기 · 유대 Lv.' + bondLv(hid) + '</small></div>'
     + '<p class="node-text" style="font-size:14.5px">' + tk.intro + '</p></div>';
   if (st.talkStep === 'line') {
     tk.choices.forEach(function(c, i){
-      hh += '<button class="choice" data-a="camp-talk-choice" data-i="' + i + '"><b>' + c.label + '</b></button>';
+      var tone = '';
+      if (c.align && c.align.mercy) tone = '<span class="tone mercy">자비 +' + c.align.mercy + '</span>';
+      else if (c.align && c.align.ambition) tone = '<span class="tone amb">야망 +' + c.align.ambition + '</span>';
+      hh += '<button class="choice" data-a="camp-talk-choice" data-i="' + i + '"><b>' + c.label + '</b>' + tone + '</button>';
     });
   } else if (st.talkStep === 'reply') {
     var c = tk.choices[st.talkChoice];
@@ -3230,9 +3577,9 @@ function campBodyHtml(st){
     h += '<button class="camp-opt" data-a="camp-chest"><span class="co-l"><b>버려진 보물 상자</b><small>문짝 뒤에 상자가 하나 놓여 있다</small></span><span class="cost">열어 본다</span></button>';
   }
   if (st.talkedHid) {
-    h += '<div class="camp-opt done"><span class="co-l"><b>동료와 대화</b><small>' + HERO[st.talkedHid].name + korWa(st.talkedHid) + ' 이야기를 나눴다 — 유대 Lv.' + bondLv(st.talkedHid) + '</small></span><span class="cost">완료</span></div>';
+    h += '<div class="camp-opt done"><span class="co-l"><b>동료와 대화</b><small>' + HERO[st.talkedHid].name + korWa(st.talkedHid) + ' 이야기를 나눴다 — ' + storyDone(st.talkedHid) + '/' + TALK_MAX + '단계 · 유대 Lv.' + bondLv(st.talkedHid) + '</small></span><span class="cost">완료</span></div>';
   } else {
-    h += '<button class="camp-opt" data-a="camp-talk-open"><span class="co-l"><b>동료와 대화</b><small>한 명과 이야기 — 유대 상승 · 합동기 해금</small></span><span class="cost">대화</span></button>';
+    h += '<button class="camp-opt" data-a="camp-talk-open"><span class="co-l"><b>동료와 대화</b><small>한 명과 이야기 — 1→3단계 사연 · 유대 상승 · 합동기 해금</small></span><span class="cost">대화</span></button>';
   }
   h += '<button class="camp-opt" data-a="camp-shop"><span class="co-l"><b>행상과 거래</b><small>장비와 물약을 사고판다</small></span><span class="cost">상점</span></button>';
   h += '<button class="camp-opt" data-a="open-equip" data-from="node"><span class="co-l"><b>장비를 손본다</b><small>무기·방어구·장신구, 가방</small></span><span class="cost">장비</span></button>';
@@ -3251,24 +3598,44 @@ function campTalkBack(){
 function campTalkPick(hid){
   if (!nodeState || nodeState.kind !== 'camp' || nodeState.talkedHid) return;
   if (!TALKS[hid]) return;
-  nodeState.talkView = null; nodeState.talkHid = hid; nodeState.talkStep = 'line'; nodeState.talkChoice = -1; nodeState.talkReward = null;
+  if (storyDone(hid) >= TALK_MAX) return;
+  nodeState.talkView = null; nodeState.talkHid = hid; nodeState.talkStage = nextTalkStage(hid); nodeState.talkStep = 'line'; nodeState.talkChoice = -1; nodeState.talkReward = null;
   Sound.sfx('select'); renderNode();
 }
 function campTalkChoice(i){
   if (!nodeState || !nodeState.talkHid || nodeState.talkStep !== 'line') return;
-  var hid = nodeState.talkHid; var tk = TALKS[hid]; var c = tk.choices[i];
-  if (!c) return;
+  var hid = nodeState.talkHid; var stage = clamp(nodeState.talkStage || 1, 1, TALK_MAX);
+  var tk = TALKS[hid] && TALKS[hid][stage]; if (!tk) return;
+  var c = tk.choices[i]; if (!c) return;
   nodeState.talkChoice = i; nodeState.talkStep = 'reply';
   var cb = (hid === 'garen' || hid === 'sera') ? COMBOS.dawn : COMBOS.storm;
   var wasCombo = comboUnlocked(cb.id);
-  G.bonds[hid] = bondLv(hid) + 1;
+  G.bonds[hid] = Math.min(9, bondLv(hid) + 1);
+  G.story[hid] = Math.max(storyDone(hid), stage);
   var st2 = statsOf(hid);
   if (hid === 'garen') G.party[hid].hp = Math.min(st2.hp, G.party[hid].hp + 15);
   if (hid === 'sera') G.party[hid].mp = Math.min(st2.mp, G.party[hid].mp + 8);
-  nodeState.talkedHid = hid; nodeState.msg = HERO[hid].name + korWa(hid) + ' 이야기를 나눴다 — 유대 Lv.' + G.bonds[hid];
   var msg = '<b>' + HERO[hid].name + '</b>' + korWa(hid) + '의 유대가 <b>Lv.' + G.bonds[hid] + '</b>이 되었다.<br>영구 효과 — ' + BOND_BONUS[hid].text;
   if (!wasCombo) msg += '<span class="combo">합동기 「' + cb.name + '」 해금 — 전투 중 BP 3을 써서 전투당 한 번 발동할 수 있다.</span>';
   else msg += '<span class="combo">합동기 「' + cb.name + '」은 이미 쓸 수 있다. 유대가 깊어질수록 효과가 쌓인다.</span>';
+  if (stage >= TALK_MAX && c.align) {
+    ['mercy','ambition'].forEach(function(k){
+      if (c.align[k]) G.alignment[k] = (G.alignment[k] || 0) + c.align[k];
+    });
+    var choiceKey = c.align.ambition ? 'ambition' : (c.align.mercy ? 'mercy' : null);
+    if (choiceKey) {
+      G.storyChoice[hid] = choiceKey;
+      msg += '<span class="combo">' + (choiceKey === 'mercy' ? '자비' : '야망') + ' +' + (c.align[choiceKey] | 0) + ' — ' + HERO[hid].name + '의 마지막 선택이 서약의 무게에 더해진다.</span>';
+    }
+    var rid = STORY_REWARD[hid]; var rItem = ITEMS[rid];
+    if (rItem) {
+      if (G.owned.indexOf(rid) < 0) G.owned.push(rid);
+      msg += '<span class="combo">이야기 완결 보상 — 「' + rItem.name + '」 획득 (' + statsLine(rItem.stats) + ')</span>';
+    }
+    metaStory(hid);
+  }
+  nodeState.talkedHid = hid;
+  nodeState.msg = HERO[hid].name + korWa(hid) + ' 이야기를 나눴다 — ' + storyDone(hid) + '/' + TALK_MAX + '단계 · 유대 Lv.' + G.bonds[hid];
   nodeState.talkReward = msg;
   saveGame(); Sound.sfx('levelup'); renderNode();
 }
@@ -3330,10 +3697,18 @@ function showEnding(){
   } else {
     epi = '<p class="ending-epi">서약의 무게 — 자비도 야망도 한쪽으로 기울지 않았다. 네 사람이 나눠 진 무게만큼, 석판의 글자는 오래 남았다.</p>';
   }
+  /* 3단계까지 완결한 동료만, 그 동료가 고른 자비/야망에 따라 에필로그 한 줄이 더해진다 */
+  var compLines = [];
+  HERO_IDS.forEach(function(hid){
+    if (storyDone(hid) >= TALK_MAX && G.storyChoice[hid] && STORY_EPILOGUE[hid] && STORY_EPILOGUE[hid][G.storyChoice[hid]]) {
+      compLines.push('<p class="ending-epi ec-line" data-comp="' + hid + '" data-choice="' + G.storyChoice[hid] + '"><b>' + HERO[hid].name + '</b>' + STORY_EPILOGUE[hid][G.storyChoice[hid]] + '</p>');
+    }
+  });
+  var compHtml = compLines.length ? '<div class="ending-comp"><div class="ec-h">끝까지 들은 동료의 이야기</div>' + compLines.join('') + '</div>' : '';
   scr.innerHTML = '<div class="node-head"><div class="nh-t"><div class="nh-k">끝 · ' + ENDING_TITLE + '</div><h2>' + head + '</h2></div><div>' + sndBtnHtml() + '</div></div>'
     + '<div class="node-body">'
     + '<div class="node-art">' + nodeArtHtml('ending', true) + '</div>'
-    + ps + epi
+    + ps + epi + compHtml
     + (G.challengeMode ? '<div class="talk-bond-msg"><b>도전 모드 — 잿빛 맹세 클리어</b><br>칭호 「잿빛 맹세를 이긴 자」를 도감에 기록했다.<span class="combo">전장 변수 2중첩 · 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p를 뚫고 세 번째 서약을 얻었다.</span></div>' : '')
     + '<div class="eq-hero" style="margin-top:14px"><div class="stat-grid" style="margin-top:0">'
     + statBox('전투', s.battles + '회') + statBox('브레이크', s.breaks + '회') + statBox('행동', s.turns + '번') + statBox('번 돈', s.gold + ' G')
@@ -3488,6 +3863,8 @@ function startBattle(idx, overrideNode){
     if (sb) { e.maxShield += sb; e.shield = e.maxShield; }
   });
   if (G.easyMode) es.forEach(function(e){ e.maxHp = Math.max(1, Math.round(e.maxHp * 0.8)); e.hp = e.maxHp; e.atk = Math.max(1, Math.round(e.atk * 0.85)); });
+  var crownShardOn = hasRelic('crown_shard') && (isBoss || node.elite || es.some(function(e){ return e.elite; }));
+  if (crownShardOn) es.forEach(function(e){ e.maxShield = Math.max(1, e.maxShield - 1); e.shield = Math.max(0, e.shield - 1); });
   if (weakStart && es.length) es[0].hp = Math.max(1, Math.round(es[0].maxHp * 0.4));
   if (intel) es.forEach(function(e){ e.weak.forEach(function(w){ e.revealed[w] = true; }); });
   if (!isBoss) {
@@ -3517,6 +3894,7 @@ function startBattle(idx, overrideNode){
   if (G.challengeMode) logMsg('도전 모드 — 잿빛 맹세: 전장 변수 두 겹 · 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p');
   if (G.easyMode) logMsg('쉬운 모드 — 적 HP -20% · 공격 -15%');
   if (intel) logMsg('적의 약점이 눈에 들어온다.');
+  if (crownShardOn) logMsg('깨진 왕관의 조각 — 적 전원의 실드를 1 깎는다');
   if (weakStart) logMsg('기습 성공 — 적 하나가 상한 몸으로 시작한다.');
   if (firstStrike) logMsg('선공이다. 아군이 먼저 움직인다.');
   logMsg('전장 변수 — ' + env.name + ': ' + env.short);
@@ -3785,7 +4163,9 @@ function hitEnemyCore(e, o){
     mult *= breakMult();
     if (hid === 'garen' && hasTrait('garen', 'g3_shatter')) mult *= 1.15;
     if (hid === 'kyle' && hasTrait('kyle', 'k5_weak')) mult *= 1.4;
+    if (hasRelic('judgment_mark')) mult *= 1.2;
   }
+  if (hasRelic('old_oath') && (e.boss || e.elite || (battle.node && battle.node.elite))) mult *= 1.12;
   if (hid === 'kyle' && hasTrait('kyle', 'k7_executioner') && e.hp <= e.maxHp * 0.4) { mult *= 1.45; res.tags.push('executioner'); }
   if (hid === 'kyle' && hasTrait('kyle', 'k5_nerve') && e.status.poison > 0) { mult *= 1.2; res.tags.push('nerve'); }
   if (hid === 'garen' && hasTrait('garen', 'g5_judgment') && (weak || boost > 0)) { mult *= 1.3; res.tags.push('judgment'); }
@@ -4993,6 +5373,8 @@ function previewFor(hid){
     if (attr !== 'none' && e.weak.indexOf(attr) >= 0 && hasRelic('hunter_mark')) rawEst *= 1.15;
     if (e.status.burn > 0 && hasRelic('ember_heart')) rawEst *= 1.2;
     var multEst = (e.broken ? breakMult() : 1) * ((attr === 'bolt' && e.status.wet > 0) ? 2 : 1);
+    if (e.broken && hasRelic('judgment_mark')) multEst *= 1.2;
+    if (hasRelic('old_oath') && (e.boss || e.elite || (battle.node && battle.node.elite))) multEst *= 1.12;
     var bmDone = envOn('blood_moon') ? 1.15 : 1;
     var lo = Math.max(1, Math.round(Math.max(1, Math.round(rawEst * multEst * 0.94) - e.def) * bmDone));
     var hi = Math.max(1, Math.round(Math.max(1, Math.round(rawEst * multEst * 1.06) - e.def) * bmDone));
@@ -5024,6 +5406,8 @@ function previewFor(hid){
     });
     if (hasRelic('hunter_mark') && attr !== 'none' && e.weak.indexOf(attr) >= 0) en.push('사냥꾼의 표식 — 약점 +15%');
     if (hasRelic('ember_heart') && e.status.burn > 0) en.push('잿불의 심장 — 화상 대상 +20%');
+    if (hasRelic('judgment_mark') && e.broken) en.push('심판의 표식 — 브레이크 +20%');
+    if (hasRelic('old_oath') && (e.boss || e.elite || (battle.node && battle.node.elite))) en.push('옛 동료의 서약 — 보스·정예 +12%');
     if (en.length) out.lines.push(en.join(' · '));
     if (sk.apply) {
       var ex = [];
