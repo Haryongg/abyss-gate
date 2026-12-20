@@ -815,6 +815,31 @@ p{margin:0}
 .cmp-hero.on{border-color:var(--ember);color:var(--ink);background:rgba(255,138,60,.13)}
 .cmp-note{font-size:11.5px;color:var(--dim-2);margin:0 0 8px;line-height:1.4}
 .shop-item .si-l .dlt{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;max-width:none;white-space:normal;font-family:var(--mono);font-size:11px}
+
+/* ---------- 스킬 숙련 표시 ---------- */
+.cmd .mst{color:var(--ember-2);font-size:11px;letter-spacing:.5px}
+
+/* ---------- 막 시작·전환 스토리 컷신 ---------- */
+.story-card{position:absolute;inset:0;display:flex;flex-direction:column;background:#0b0a10;overflow:hidden}
+.story-bg{position:absolute;inset:0;z-index:0}
+.story-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;filter:saturate(.92) contrast(1.02);animation:storyDrift 26s ease-in-out infinite alternate}
+@keyframes storyDrift{from{transform:scale(1.03)}to{transform:scale(1.1) translateY(-1.2%)}}
+.story-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,9,14,.8) 0%,rgba(10,9,14,.24) 22%,rgba(10,9,14,.46) 46%,rgba(10,9,14,.92) 82%,#0b0a10 100%)}
+.story-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;z-index:1;pointer-events:none;background:radial-gradient(90% 80% at 50% 100%,rgba(255,138,60,.2),rgba(255,138,60,0) 70%)}
+.story-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+.story-kicker{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--ember-2);text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.story-skip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(236,228,216,.24);background:rgba(12,10,16,.55);color:var(--dim);font-size:12px;font-weight:600;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.story-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px 10px;-webkit-overflow-scrolling:touch}
+.story-act{font-family:var(--serif);font-weight:900;font-size:clamp(28px,9vw,36px);line-height:1.15;letter-spacing:.04em;color:#fff3dc;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 22px rgba(255,138,60,.3);margin:0 0 4px}
+.story-sub{font-size:12.5px;letter-spacing:.06em;color:var(--dim);margin:0 0 14px}
+.story-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ember-2);letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.story-h::before{content:"";flex:0 0 auto;width:16px;height:1px;background:var(--ember)}
+.story-text{margin:0;font-size:15.5px;line-height:1.9;color:#efe7da;text-shadow:0 1px 8px rgba(0,0,0,.85);letter-spacing:-.005em;word-break:keep-all}
+.story-foot{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;padding:10px 20px calc(18px + env(safe-area-inset-bottom))}
+.story-dots{display:flex;justify-content:center;gap:6px}
+.story-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:background .2s,transform .2s}
+.story-dots i.on{background:var(--ember);transform:scale(1.25)}
+.story-foot .btn{width:100%}
 </style>
 </head>
 <body>
@@ -874,7 +899,11 @@ var ITEMS = {
   oath_shard:{ name:'서약의 파편', slot:'acc', stats:{atk:3, mag:3, hp:10, mp:8}, price:0, desc:'깨진 석판 조각. 아직 온기가 돈다.' },
   old_compass:{ name:'낡은 나침반', slot:'acc', stats:{spd:2, crit:4}, price:0, desc:'바늘이 북쪽이 아닌 곳을 가리킨다.' },
   witch_lamp:{ name:'마녀의 등잔', slot:'acc', stats:{mag:6, mp:15, crit:5}, price:0, desc:'꺼지지 않는 잔불이 들었다.' },
-  citadel_seal:{ name:'성채의 인장', slot:'acc', stats:{atk:4, mag:4, def:2, mp:10}, price:0, desc:'주인을 잃은 인장.' }
+  citadel_seal:{ name:'성채의 인장', slot:'acc', stats:{atk:4, mag:4, def:2, mp:10}, price:0, desc:'주인을 잃은 인장.' },
+  /* 정예 전투 전리품 — 상점에서는 팔지 않는다 */
+  watcher_plate:{ name:'파수꾼의 흉갑', slot:'armor', stats:{def:6, hp:16}, price:0, desc:'잿빛 파수꾼이 두르고 있던 흉갑. 아직 무겁고 차갑다.' },
+  captain_anchor:{ name:'선장의 닻칼', slot:'weapon', stats:{atk:8, hp:12}, price:0, desc:'닻줄이 감긴 칼. 물 냄새가 가시지 않는다.' },
+  inquisitor_brand:{ name:'심문관의 낙인', slot:'acc', stats:{atk:5, mag:5, crit:6, hp:10}, price:0, desc:'붉게 달궈진 채 식지 않는 낙인 쇠.' }
 };
 
 var SHOP_STOCK = {
@@ -951,7 +980,9 @@ var ENEMIES = {
     pattern:[ {name:'파수검 베기', power:1.0, target:'one'}, {name:'방패 밀치기', power:1.35, target:'one', strong:true}, {name:'잿빛 파편', power:0.7, target:'all'} ] },
   wraith:{ name:'청동 갑옷의 망령', abbr:'망', sprite:'wraith', hp:700, atk:31, def:11, spd:14, shield:8, boss:true,
     weak:['light','bolt','spear'],
-    pattern:[ {name:'녹슨 검격', power:1.0, target:'one'}, {name:'방패 강타', power:2.0, target:'one', strong:true}, {name:'녹슨 파편', power:0.65, target:'all'} ] },
+    enrageAt:0.5, enrageAtk:36, enrageText:'투구 속 불빛이 붉게 타오른다.',
+    pattern:[ {name:'녹슨 검격', power:1.0, target:'one'}, {name:'방패 강타', power:2.0, target:'one', strong:true}, {name:'녹슨 파편', power:0.65, target:'all'} ],
+    pattern2:[ {name:'청동 난타', power:1.0, target:'one'}, {name:'망령의 일격', power:2.1, target:'one', strong:true}, {name:'녹슨 비명', power:0.7, target:'all', effect:{fear:2}} ] },
   /* 2막 — Lv.3~5 파티 기준 */
   flower:{ name:'시체꽃', abbr:'꽃', sprite:'flower', hp:230, atk:27, def:7, spd:8, shield:4,
     weak:['fire','sword','bow'],
@@ -970,10 +1001,12 @@ var ENEMIES = {
     pattern:[ {name:'독니', power:1.0, target:'one', effect:{poisonHero:2, poisonDmg:10}}, {name:'거미줄 올가미', power:1.15, target:'one', strong:true, effect:{poisonHero:2, poisonDmg:10}} ] },
   captain:{ name:'침몰한 선장', abbr:'선', sprite:'captain', hp:500, atk:33, def:9, spd:12, shield:5, elite:true,
     weak:['bolt','light'],
-    pattern:[ {name:'닻줄 휘두르기', power:1.0, target:'one'}, {name:'선원 소환', summon:{key:'drowned', max:2}}, {name:'선장의 강타', power:1.9, target:'one', strong:true} ] },
+    pattern:[ {name:'닻줄 휘두르기', power:1.0, target:'one'}, {name:'선원 소환', summon:{key:'drowned', max:2}}, {name:'선장의 강타', power:1.7, target:'one', strong:true} ] },
   witch:{  name:'회색 마녀, 이스라', abbr:'마', sprite:'witch', hp:2100, atk:45, def:15, spd:16, shield:10, boss:true,
     weak:['fire','light','spear'],
-    pattern:[ {name:'쇠약의 손길', power:1.1, target:'one', effect:{fear:2}}, {name:'재의 폭풍', power:1.0, target:'all', strong:true}, {name:'등잔 삼키기', power:1.4, target:'one', healSelf:40} ] },
+    enrageAt:0.5, enrageAtk:52, enrageText:'등잔이 한꺼번에 타오른다.',
+    pattern:[ {name:'쇠약의 손길', power:1.1, target:'one', effect:{fear:2}}, {name:'재의 폭풍', power:1.0, target:'all', strong:true}, {name:'등잔 삼키기', power:1.4, target:'one', healSelf:40} ],
+    pattern2:[ {name:'등잔 불꽃', power:1.2, target:'one', effect:{burnHero:2, burnDmg:10}}, {name:'재의 폭풍', power:1.15, target:'all', strong:true}, {name:'등잔 삼키기', power:1.5, target:'one', healSelf:40} ] },
   /* 3막 — Lv.5~8 파티 기준 */
   guard:{ name:'성채 경비병', abbr:'병', sprite:'guard', hp:390, atk:44, def:13, spd:12, shield:5,
     weak:['bolt','dagger','spear'],
@@ -988,7 +1021,7 @@ var ENEMIES = {
     weak:['light','dagger'],
     pattern:[ {name:'심문의 칼날', power:1.1, target:'one', effect:{fear:2}}, {name:'화형의 낙인', power:1.2, target:'one', strong:true, effect:{burnHero:2, burnDmg:12}}, {name:'피의 선고', power:0.95, target:'all', effect:{fear:2}} ] },
   kardan:{ name:'잿빛 왕, 카르단', abbr:'왕', sprite:'kardan', hp:4500, atk:52, def:20, spd:19, shield:9, boss:true,
-    weak:['light','dagger','fire'], enrageAt:0.5, enrageAtk:60,
+    weak:['light','dagger','fire'], enrageAt:0.5, enrageAtk:60, enrageText:'왕관이 깨진다. 재가 타오른다.',
     pattern:[ {name:'왕검 베기', power:1.0, target:'one'}, {name:'재의 일격', power:2.2, target:'one', strong:true}, {name:'잿가루 물결', power:0.8, target:'all'} ],
     pattern2:[ {name:'멸왕의 검', power:2.3, target:'one', strong:true}, {name:'잿불 소용돌이', power:0.95, target:'all', effect:{burnHero:2, burnDmg:9}}, {name:'왕의 위엄', power:1.0, target:'all', effect:{fear:2}} ] }
 };
@@ -1270,7 +1303,7 @@ var ACTS = {
 };
 
 var NODES = [
-  { type:'battle', act:1, title:'나루 입구', sub:'재 슬라임 2', enemies:['slime','slime'], gold:24, exp:22,
+  { type:'battle', act:1, title:'나루 입구', sub:'재 슬라임 2', enemies:['slime','slime'], hpMult:3.0, gold:24, exp:22,
     intro:'나루터 목책에 재가 수북하다. 발밑의 진흙이 꿈틀거린다.' },
   { type:'event', act:1, title:'뒤집힌 짐수레', sub:'d20 판정', event:'cart' },
   { type:'shop', act:1, title:'행상 로웬', sub:'장비 · 물약 · 유물', shop:'act1',
@@ -1279,44 +1312,44 @@ var NODES = [
     intro:'언덕 위에서 길이 둘로 갈린다. 오른쪽은 무너진 폐허다. 왼쪽 산길은 돌아가지만 한적하다. 어느 쪽이든 나루 건너 목책 앞에서 다시 만난다.',
     routes:[
       { id:'ruins', kind:'elite', title:'위험한 폐허', tag:'정예 전투 · 유물 보상', art:'gate',
-        desc:'변이한 적 셋이 기다린다. 이기면 유물 1개(3개 중 1개 선택)와 물자, 경험치를 챙긴다.',
-        enemies:['watcher','drowned','hound'], hpMult:1.12, gold:58, exp:36, drops:{supplies:1},
+        desc:'변이한 적 셋이 기다린다. 이기면 유물 1개(3개 중 1개 선택)와 물자, 경험치, 정예 전용 장비를 챙긴다.',
+        enemies:['watcher','drowned','hound'], hpMult:1.12, gold:58, exp:36, drops:{supplies:1, items:['watcher_plate']},
         intro:'무너진 돌담 사이로 잿빛 기운이 돈다. 돌처럼 굳은 파수꾼이 창을 짚고 서 있고, 물에서 건져진 익사자가 그 곁을 지킨다.' },
       { id:'path', kind:'event', title:'우회 산길', tag:'랜덤 이벤트 · 보급', art:'cart',
         desc:'적은 없다. 가는 길에 낯선 일이 하나 생기고, 길가에서 물자 1을 챙긴다.' }
     ] },
-  { type:'battle', act:1, title:'나루터의 무리', sub:'들개 1 · 익사자 1 · 까마귀 1', enemies:['hound','drowned','crow'], gold:38, exp:30, drops:{supplies:1},
+  { type:'battle', act:1, title:'나루터의 무리', sub:'들개 1 · 익사자 1 · 까마귀 1', enemies:['hound','drowned','crow'], hpMult:1.9, gold:38, exp:30, drops:{supplies:1},
     intro:'들개가 짐을 노리고 에워싼다. 그 등 뒤로 물에서 막 건져 올린 듯 젖은 시체가 비틀거리며 따라온다. 까마귀가 머리 위를 돈다.' },
   { type:'boss', act:1, title:'청동 갑옷의 망령', sub:'중간보스', enemies:['wraith'], gold:90, exp:50, drops:{items:['oath_shard'], supplies:1},
     intro:'나루 건너편, 녹슨 갑옷이 스스로 일어선다. 투구 안에 불빛이 하나 들어온다.' },
   { type:'event', act:2, title:'꺼진 등대', sub:'d20 판정', event:'lighthouse' },
-  { type:'battle', act:2, title:'시체꽃 밭', sub:'시체꽃 1 · 거미 1 · 독안개 1', enemies:['flower','spider','mist'], gold:48, exp:44, drops:{supplies:1},
+  { type:'battle', act:2, title:'시체꽃 밭', sub:'시체꽃 1 · 거미 1 · 독안개 1', enemies:['flower','spider','mist'], hpMult:1.0, gold:48, exp:44, drops:{supplies:1},
     intro:'등대 가는 길목, 꺼진 등불처럼 시체꽃이 고개를 숙이고 있다. 그 사이로 안개를 가르며 긴 다리 그림자가 기어 나온다.' },
   { type:'branch', act:2, title:'갈림길 · 등대 산길', sub:'폐허 · 산길',
     intro:'등대 아래에서 길이 갈린다. 쪽문으로 통하는 폐허, 아니면 등대 뒤로 돌아가는 산길. 모닥불은 어느 쪽 끝에나 있다.',
     routes:[
       { id:'ruins', kind:'elite', title:'위험한 폐허', tag:'정예 전투 · 유물 보상', art:'gate',
-        desc:'변이한 적이 기다린다. 이기면 유물 1개와 물자, 경험치를 챙긴다.',
-        enemies:['captain','spider'], hpMult:1.2, gold:85, exp:52, drops:{supplies:1},
+        desc:'변이한 적이 기다린다. 이기면 유물 1개와 물자, 경험치, 정예 전용 장비를 챙긴다.',
+        enemies:['captain','spider'], hpMult:1.2, gold:85, exp:52, drops:{supplies:1, items:['captain_anchor']},
         intro:'등대 뒤편 폐허. 안개와 거미줄이 뒤엉켜 기다리고, 물에 젖은 선장이 닻을 끌며 걸어온다.' },
       { id:'path', kind:'event', title:'우회 산길', tag:'랜덤 이벤트 · 보급', art:'cart',
         desc:'등대 뒤 산길은 멀지만 적이 없다. 낯선 일이 하나 생기고, 물자 1을 챙긴다.' }
     ] },
   { type:'camp', act:2, title:'모닥불', sub:'꺼진 등대 아래', shop:'act2',
     intro:'등대 아래 빈 창고. 문을 걸고 불을 지핀다. 밖에서 무언가 문을 긁다 멈춘다.' },
-  { type:'battle', act:2, title:'등대지기 망령들', sub:'등잔 망령 2 · 등대지기', enemies:['lantern','lantern','keeper'], gold:58, exp:50, drops:{items:['frost_dagger']},
+  { type:'battle', act:2, title:'등대지기 망령들', sub:'등잔 망령 2 · 등대지기', enemies:['lantern','lantern','keeper'], hpMult:1.3, gold:58, exp:50, drops:{items:['frost_dagger']},
     intro:'등대 계단을 반쯤 올랐을 때, 꺼져 있던 등잔이 하나둘 켜진다.' },
   { type:'boss', act:2, title:'회색 마녀, 이스라', sub:'중간보스', enemies:['witch'], gold:130, exp:85, drops:{items:['witch_lamp'], supplies:1},
     intro:'등대 꼭대기. 등잔을 쥔 마른 손이 천천히 돌아온다.' },
   { type:'event', act:3, title:'성채의 문', sub:'d20 판정', event:'gate' },
-  { type:'battle', act:3, title:'성채 회랑', sub:'경비병 1 · 가고일 1 · 사제 1', enemies:['guard','gargoyle','priest'], gold:74, exp:68, drops:{supplies:1},
+  { type:'battle', act:3, title:'성채 회랑', sub:'경비병 1 · 가고일 1 · 사제 1', enemies:['guard','gargoyle','priest'], hpMult:1.0, gold:74, exp:68, drops:{supplies:1},
     intro:'회랑의 기둥마다 창이 서 있다. 기둥 틈에서 돌가고일이 날개를 펴고, 녹슨 갑옷과 사제가 천천히 고개를 돌린다.' },
   { type:'branch', act:3, title:'갈림길 · 성채 외성', sub:'폐허 · 산길',
     intro:'성채 안뜰로 들어서는 길이 둘이다. 부서진 외성 벽을 뚫고 가는 폐허, 아니면 성벽 밖으로 돌아가는 산길.',
     routes:[
       { id:'ruins', kind:'elite', title:'위험한 폐허', tag:'정예 전투 · 유물 보상', art:'gate',
-        desc:'변이한 가고일과 심문관이 기다린다. 이기면 유물 1개와 물자, 경험치를 챙긴다.',
-        enemies:['inquisitor','gargoyle'], hpMult:1.18, gold:120, exp:86, drops:{supplies:1},
+        desc:'변이한 가고일과 심문관이 기다린다. 이기면 유물 1개와 물자, 경험치, 정예 전용 장비를 챙긴다.',
+        enemies:['inquisitor','gargoyle'], hpMult:1.18, gold:120, exp:86, drops:{supplies:1, items:['inquisitor_brand']},
         intro:'성채 바깥 폐허. 붉은 낙인을 든 심문관이 서 있고, 그 옆에서 가고일이 돌을 깨며 일어선다.' },
       { id:'path', kind:'event', title:'우회 산길', tag:'랜덤 이벤트 · 보급', art:'cart',
         desc:'성벽 밖으로 도는 길은 멀다. 대신 낯선 일이 하나 생기고, 물자 1을 챙긴다.' }
@@ -1534,6 +1567,37 @@ var ENDING_TEXT = [
   '가렌은 검을 땅에 꽂는다. 리나는 떨어진 등잔을 주워 든다. 카일은 아무 말 없이 활시위를 풀고, 세라는 서약의 글자를 다시 새긴다.',
   '재가 된 땅에도 아침은 온다. 적어도 이 네 사람이 있는 동안은.'
 ];
+
+/* ---------- 막 시작·전환 스토리 컷신 ---------- */
+var STORY_CUTS = {
+  act1: {
+    act: 1, kicker: '1막 · 잿빛 나루', title: '잿더미의 시작', sub: '깨진 서약과 꺼진 잔불',
+    bg: 'assets/scene-title.webp', btn: '나루로 나선다',
+    pages: [
+      { h: '깨진 서약', p: '오래전 이 땅은 서약으로 버텼다. 왕과 백성이 석판에 무거운 맹세를 새기고, 그 무게만큼 잔불이 타올랐다. 사람들은 그 불로 밥을 짓고 긴 밤을 지새웠다. 카르단이 왕관을 쓴 해에 마지막 서약이 깨졌다. 석판에 금이 가고 잔불이 꺼지자, 산도 강도 하나같이 재로 덮였다.' },
+      { h: '네 사람', p: '가렌은 끝까지 서약을 지키려던 성기사다. 무너지는 성벽에서 사람을 빼내다 마지막 한 명을 놓쳤고, 그날 뒤로 방패만 들고 길에 나섰다. 리나는 잿더미 속에서도 불을 지펴 본 원소 술사고, 카일은 나루 건너편의 소문을 좇아온 사냥꾼이다. 세라는 끊어진 성구를 다시 꿰매며 남은 잔불을 찾아 나서기로 했다. 길은 따로 났지만 방향은 같았다.' },
+      { h: '잿빛 나루', p: '나루는 성채로 가는 유일한 길목이다. 예전엔 뱃삯을 받고 손님을 실어 나르던 곳인데, 지금은 물 위에 재만 떠다닌다. 물에서 건져 올린 것들이 아직 나루를 떠나지 못한 채 서성인다. 나루를 건너 등대 마을을 지나 재의 성채까지. 꺼진 잔불을 다시 붙이려면, 깨진 서약의 첫 조각부터 찾아야 한다.' }
+    ]
+  },
+  act2: {
+    act: 2, kicker: '2막 · 꺼진 등대 마을', title: '꺼진 불', sub: '등잔에 남은 기름 한 방울',
+    bg: 'assets/battle-act2.webp', btn: '마을로 들어간다',
+    pages: [
+      { h: '나루 건너', p: '나루를 건너자 길이 등대 쪽으로 꺾인다. 물 가장자리에 재가 하얗게 앉았다. 뒤돌아보면 나루는 검은 연무에 반쯤 묻혀 있다. 청동 갑옷은 나루 위에 그대로 남았다. 가렌은 방패에 새로 난 금을 손끝으로 훑었고, 세라는 지나온 길을 향해 짧게 기도를 올렸다.' },
+      { h: '꺼진 등대', p: '등대 마을은 밤마다 등대에 불을 올렸다. 그 불빛이 나루로 오는 배를 인도했고, 마을 사람들은 그 불 덕에 겨울을 넘겼다. 서약이 깨진 날, 꼭대기 등잔에는 마지막 기름 한 방울이 남았는데도 불은 켜지지 않았다. 누군가 그 불을 삼켰다. 마을 사람들은 등을 돌린 채 하나둘 사라졌다.' },
+      { h: '등잔을 지키는 것들', p: '등대지기들은 불이 꺼진 뒤로도 등잔 곁을 떠나지 못했다. 마녀 이스라는 그 등잔을 쥐고 마을의 불씨를 삼켜 왔다. 잔불이 꺼지면 사람은 재가 되고, 재는 다시 불려 일어난다. 마을 어귀에서 세라는 꺼진 등잔 하나를 주워 든다. 바닥에 아직 기름이 한 방울 남아 있다. 등대 꼭대기에 오르면 이 불이 다시 붙을 수도 있을 것이다.' }
+    ]
+  },
+  act3: {
+    act: 3, kicker: '3막 · 재의 성채', title: '깨진 왕관', sub: '서약을 새기던 자리',
+    bg: 'assets/battle-act3.webp', btn: '성채 문을 민다',
+    pages: [
+      { h: '되살아난 불', p: '등대 꼭대기에서 불이 되살아나자 잿빛 하늘이 한 번 갈라진다. 등명이 닿는 곳마다 재가 걷히고, 멀리 성채의 윤곽이 드러난다. 마녀가 쥐고 있던 등잔에는 온기가 돌아왔다. 세라는 그 불을 등대에 올려 두고, 네 사람은 다시 성채로 향한다.' },
+      { h: '재의 성채', p: '재의 성채는 카르단이 서약을 깬 자리다. 왕관을 쓴 그는 나라를 지키는 대신 불을 한곳에 모아 자기 것으로 삼으려 했다. 석판이 쪼개져 맹세가 흩어졌고, 그가 받았어야 할 무게는 온 땅이 나눠 지게 됐다. 성채 안에서는 아직도 심문관이 죄를 묻고, 사제가 어둠을 향해 기도를 올린다. 왕의 명령이 뒤틀린 채 남아 있는 곳이다.' },
+      { h: '문 앞에서', p: '가렌은 이번에는 놓치지 않겠다고 말하지 않았다. 그냥 방패를 앞으로 들었다. 리나는 손끝에 불씨를 감췄고, 카일은 빈 활시위를 한 번 당겨 보았다. 세라는 성구의 끊어진 끈을 다시 묶었다. 성채 문 앞에서 재가 바람에 흩날린다. 깨진 서약을 다시 새기려면 왕관을 깨야 한다. 네 사람은 나란히 문을 밀었다.' }
+    ]
+  }
+};
 /* =========================================================================
    소리 — Web Audio 합성. AudioContext가 없으면(아이폰 등) 조용히 넘어간다.
    ========================================================================= */
@@ -1726,13 +1790,14 @@ var G = {
   owned:[], equip:{}, party:{}, flags:{},
   level:1, exp:0, relics:[], alignment:{ mercy:0, ambition:0 }, eventsSeen:[],
   traits:{ garen:{}, lina:{}, kyle:{}, sera:{} }, bonds:{ garen:0, lina:0, kyle:0, sera:0 },
+  mastery:{ garen:{}, lina:{}, kyle:{}, sera:{} },
   comboUsed:false, challengeMode:false, easyMode:false, cleared:false,
   stats:{ battles:0, breaks:0, turns:0, gold:0, exp:0 }
 };
 var battle = null;
 var P = null;
 var nodeState = null;
-var ui = { equipHero:'garen', equipSlot:null, equipFrom:'map', shopMode:null, shopFrom:null, shopTab:'buy', shopHero:'garen', overlay:null, newMode:'normal', codexTab:'relic', trait:null };
+var ui = { equipHero:'garen', equipSlot:null, equipFrom:'map', shopMode:null, shopFrom:null, shopTab:'buy', shopHero:'garen', overlay:null, newMode:'normal', codexTab:'relic', trait:null, story:null };
 
 /* v1 세이브(노드 14개) → v3(갈림길 3개 추가, 노드 17개) 노드 대응표 */
 var OLD_NODE_MAP = [0,1,2,4,5,6,7,9,10,11,12,13,15,16];
@@ -1824,7 +1889,7 @@ function saveGame(){
     var d = { v:3, node:G.node, gold:G.gold, supplies:G.supplies, consumables:G.consumables,
       owned:G.owned, equip:G.equip, party:G.party, flags:G.flags, stats:G.stats,
       level:G.level, exp:G.exp, relics:G.relics, alignment:G.alignment, eventsSeen:G.eventsSeen,
-      traits:G.traits, bonds:G.bonds, comboUsed:G.comboUsed, challengeMode:G.challengeMode, easyMode:G.easyMode, cleared:G.cleared };
+      traits:G.traits, bonds:G.bonds, mastery:G.mastery, comboUsed:G.comboUsed, challengeMode:G.challengeMode, easyMode:G.easyMode, cleared:G.cleared };
     localStorage.setItem(SAVE_KEY, JSON.stringify(d));
   } catch (e) {}
 }
@@ -1861,6 +1926,13 @@ function loadGame(){
     });
     G.bonds = {};
     HERO_IDS.forEach(function(id){ G.bonds[id] = clamp((d.bonds && d.bonds[id]) | 0, 0, 9); });
+    G.mastery = {};
+    HERO_IDS.forEach(function(id){
+      G.mastery[id] = {};
+      var m = (d.mastery && d.mastery[id]) || {};
+      HERO[id].skills.forEach(function(sk){ var u = m[sk.id] | 0; if (u > 0) G.mastery[id][sk.id] = Math.min(u, 999); });
+    });
+    applyMastery();
     G.comboUsed = !!d.comboUsed;
     G.challengeMode = !!d.challengeMode;
     G.easyMode = !!d.easyMode;
@@ -1883,6 +1955,10 @@ function loadGame(){
       G.party[id] = { hp:clamp(Math.round(hp), 1, s.hp), mp:clamp(Math.round(mp), 0, s.mp) };
     });
     G.flags = (d.flags && typeof d.flags === 'object') ? d.flags : {};
+    /* 컷신 플래그가 없던 옛 세이브: 이미 지나온 막의 컷신은 다시 띄우지 않는다 */
+    if (G.flags.cut_act1 === undefined) G.flags.cut_act1 = G.node > 0;
+    if (G.flags.cut_act2 === undefined) G.flags.cut_act2 = G.node > 6;
+    if (G.flags.cut_act3 === undefined) G.flags.cut_act3 = G.node > 12;
     G.stats = { battles:(d.stats && d.stats.battles) | 0, breaks:(d.stats && d.stats.breaks) | 0, turns:(d.stats && d.stats.turns) | 0, gold:(d.stats && d.stats.gold) | 0, exp:(d.stats && d.stats.exp) | 0 };
     if (d.v === 1) saveGame();
     return true;
@@ -1901,6 +1977,8 @@ function newGame(){
   G.level = 1; G.exp = 0; G.relics = []; G.alignment = { mercy:0, ambition:0 }; G.eventsSeen = [];
   G.traits = { garen:{}, lina:{}, kyle:{}, sera:{} };
   G.bonds = { garen:0, lina:0, kyle:0, sera:0 };
+  G.mastery = { garen:{}, lina:{}, kyle:{}, sera:{} };
+  applyMastery();
   G.comboUsed = false; G.challengeMode = false; G.easyMode = false; G.cleared = false;
   G.party = {};
   HERO_IDS.forEach(function(id){ var s = statsOf(id); G.party[id] = { hp:s.hp, mp:s.mp }; });
@@ -2407,7 +2485,58 @@ function showMap(){
       try { row.scrollIntoView({ block:'center' }); } catch (e) { row.scrollIntoView(false); }
     }
   }, 40);
+  if (pendingStoryCut()) openStoryCut(pendingStoryCut());
+  else if (pendingTraitList().length) openNextTraitPick();
+}
+
+/* ---------- 스토리 컷신 ---------- */
+function pendingStoryCut(){
+  if (!G.flags) return null;
+  if (G.node === 0 && !G.flags.cut_act1) return 'act1';
+  if (G.node === 6 && !G.flags.cut_act2) return 'act2';
+  if (G.node === 12 && !G.flags.cut_act3) return 'act3';
+  return null;
+}
+function openStoryCut(key){
+  var cut = STORY_CUTS[key]; if (!cut) return false;
+  ui.overlay = 'story'; ui.story = { key:key, page:0 };
+  if (!G.flags) G.flags = {};
+  G.flags['cut_' + key] = true;
+  saveGame();
+  Sound.sfx('select');
+  renderOverlay();
+  return true;
+}
+function storyNext(){
+  var s = ui.story; if (!s) return;
+  var cut = STORY_CUTS[s.key]; if (!cut) return;
+  if (s.page < cut.pages.length - 1) { s.page++; Sound.sfx('select'); renderOverlay(); }
+  else closeStoryCut();
+}
+function storySkip(){ Sound.sfx('cancel'); closeStoryCut(); }
+function closeStoryCut(){
+  ui.overlay = null; ui.story = null;
+  var ov = document.getElementById('overlay');
+  if (ov) { ov.classList.remove('on'); ov.innerHTML = ''; }
   if (pendingTraitList().length) openNextTraitPick();
+}
+function storyOverlayHtml(){
+  var s = ui.story; if (!s) return '';
+  var cut = STORY_CUTS[s.key]; if (!cut) return '';
+  var pg = cut.pages[s.page]; var last = s.page === cut.pages.length - 1;
+  var dots = cut.pages.map(function(_, i){ return '<i' + (i === s.page ? ' class="on"' : '') + '></i>'; }).join('');
+  return '<div class="story-card" role="dialog" aria-label="' + escHtml(cut.kicker) + '">'
+    + '<div class="story-bg"><img src="' + cut.bg + '" alt="" draggable="false"></div>'
+    + '<div class="story-top"><span class="story-kicker">' + escHtml(cut.kicker) + '</span>'
+    + '<button class="story-skip" data-a="story-skip">건너뛰기</button></div>'
+    + '<div class="story-body">'
+    + (s.page === 0 ? '<h2 class="story-act">' + escHtml(cut.title) + '</h2><p class="story-sub">' + escHtml(cut.sub || '') + '</p>' : '')
+    + '<div class="story-h">' + escHtml(pg.h) + '</div>'
+    + '<p class="story-text">' + escHtml(pg.p) + '</p>'
+    + '</div>'
+    + '<div class="story-foot"><div class="story-dots">' + dots + '</div>'
+    + '<button class="btn primary big" data-a="story-next">' + (last ? escHtml(cut.btn || '계속') : '계속') + '</button></div>'
+    + '</div>';
 }
 
 /* ---------- 오버레이 공통 ---------- */
@@ -2434,6 +2563,7 @@ function renderOverlay(){
   else if (ui.overlay === 'relics') html = relicOverlayHtml();
   else if (ui.overlay === 'trait') html = traitPickOverlayHtml();
   else if (ui.overlay === 'codex') html = codexOverlayHtml();
+  else if (ui.overlay === 'story') html = storyOverlayHtml();
   ov.innerHTML = '<div class="ovl-bg" data-a="ovl-bg"></div>' + html;
   ov.classList.add('on');
 }
@@ -2539,7 +2669,7 @@ function codexOverlayHtml(){
     });
     hh += '</div><div class="cdx-sec">도전 모드 — 잿빛 맹세</div>';
     var unlocked = (META.clears | 0) >= 1;
-    hh += '<div class="cdx-item' + (unlocked ? '' : ' lock') + '"><span class="cdx-ic">' + (unlocked ? '⚔' : '?') + '</span><span class="cdx-b"><b>' + (unlocked ? '해금됨' : '잠김 — 일반 모드 1회 클리어 시 해금') + '</b><small>전장 변수 2중첩 · 적 HP +35% · 적 공격 +30% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 보스·정예 실드 +1~2 · 변이 확률 +25%p · 시작 유물 없음 · 경험치 +15%</small>'
+    hh += '<div class="cdx-item' + (unlocked ? '' : ' lock') + '"><span class="cdx-ic">' + (unlocked ? '⚔' : '?') + '</span><span class="cdx-b"><b>' + (unlocked ? '해금됨' : '잠김 — 일반 모드 1회 클리어 시 해금') + '</b><small>전장 변수 2중첩 · 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 보스·정예 실드 +1~2 · 변이 확률 +25%p · 시작 유물 없음 · 경험치 +15%</small>'
       + (META.challengeBadge ? '<span class="cdx-badge">칭호 · 잿빛 맹세를 이긴 자 · 클리어 ' + (META.challengeClears | 0) + '회</span>' : '') + '</span></div>';
   }
   hh += '<p class="node-text p" style="margin-top:12px;font-size:12px;color:var(--dim-2)">도감은 회차가 바뀌고 진행을 건너뛰어도 이 기기에 남는다.</p>';
@@ -3204,7 +3334,7 @@ function showEnding(){
     + '<div class="node-body">'
     + '<div class="node-art">' + nodeArtHtml('ending', true) + '</div>'
     + ps + epi
-    + (G.challengeMode ? '<div class="talk-bond-msg"><b>도전 모드 — 잿빛 맹세 클리어</b><br>칭호 「잿빛 맹세를 이긴 자」를 도감에 기록했다.<span class="combo">전장 변수 2중첩 · 적 HP +35% · 적 공격 +30% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p를 뚫고 세 번째 서약을 얻었다.</span></div>' : '')
+    + (G.challengeMode ? '<div class="talk-bond-msg"><b>도전 모드 — 잿빛 맹세 클리어</b><br>칭호 「잿빛 맹세를 이긴 자」를 도감에 기록했다.<span class="combo">전장 변수 2중첩 · 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p를 뚫고 세 번째 서약을 얻었다.</span></div>' : '')
     + '<div class="eq-hero" style="margin-top:14px"><div class="stat-grid" style="margin-top:0">'
     + statBox('전투', s.battles + '회') + statBox('브레이크', s.breaks + '회') + statBox('행동', s.turns + '번') + statBox('번 돈', s.gold + ' G')
     + '</div><div class="stat-grid" style="margin-top:6px">'
@@ -3239,9 +3369,45 @@ function makeEnemy(key){
     maxShield:t.shield, shield:t.shield, weak:t.weak.slice(), revealed:{},
     status:{ wet:0, oil:0, poison:0, poisonDmg:0, burn:0, burnDmg:0, stun:0, defDown:0 },
     broken:false, pat:0, pattern:t.pattern, pattern2:t.pattern2 || null, boss:!!t.boss, elite:!!t.elite, alive:true,
-    enraged:false, enrageAt:t.enrageAt || 0, enrageAtk:t.enrageAtk || 0
+    enraged:false, enrageAt:t.enrageAt || 0, enrageAtk:t.enrageAtk || 0, enrageText:t.enrageText || ''
   };
 }
+
+/* ---------- 스킬 숙련 ---------- */
+var MASTERY_STEPS = [5, 12, 22];
+function masteryRank(hid, sid){
+  var u = (G.mastery && G.mastery[hid] && G.mastery[hid][sid]) | 0; var r = 0;
+  MASTERY_STEPS.forEach(function(t){ if (u >= t) r++; });
+  return r;
+}
+function masteryEligible(sk){ return sk.kind === 'attack' && /\d+%/.test(sk._b0 || sk.brief || ''); }
+function applyMastery(){
+  HERO_IDS.forEach(function(hid){
+    HERO[hid].skills.forEach(function(sk){
+      if (sk._p0 === undefined) { sk._p0 = sk.power; sk._b0 = sk.brief; }
+      if (!masteryEligible(sk)) return;
+      var r = masteryRank(hid, sk.id);
+      sk.power = Math.round(sk._p0 * (1 + 0.08 * r) * 1000) / 1000;
+      sk.brief = sk._b0.replace(/(\d+)%/, Math.round(sk.power * 100) + '%');
+    });
+  });
+}
+function masteryGain(hid, sk){
+  if (!masteryEligible(sk)) return;
+  if (!G.mastery) G.mastery = {};
+  if (!G.mastery[hid]) G.mastery[hid] = {};
+  var before = masteryRank(hid, sk.id);
+  G.mastery[hid][sk.id] = (G.mastery[hid][sk.id] | 0) + 1;
+  var after = masteryRank(hid, sk.id);
+  if (after > before) {
+    applyMastery();
+    logMsg(HERO[hid].name + ' — ' + sk.name + ' 숙련 ' + new Array(after + 1).join('★') + ' (위력 +' + (after * 8) + '%)');
+    popFx(hSel(hid), '숙련 ' + new Array(after + 1).join('★'), 'pop buff');
+  }
+}
+
+var HP_SCALE = { normal:3.8, elite:1.45, boss:1.35 };
+var CHALLENGE = { hpMult:1.0, atkMult:1.1 };
 function breakMult(){ return G.challengeMode ? 1.5 : 1.75; }
 function applyModeConsts(){
   var ch = !!(G && G.challengeMode);
@@ -3313,9 +3479,10 @@ function startBattle(idx, overrideNode){
   saveGame();
   var isBoss = node.type === 'boss';
   var es = node.enemies.map(function(k){ return makeEnemy(k); });
+  es.forEach(function(e){ e.maxHp = Math.round(e.maxHp * (e.boss ? HP_SCALE.boss : (e.elite ? HP_SCALE.elite : HP_SCALE.normal))); e.hp = e.maxHp; });
   if (node.hpMult && node.hpMult !== 1) es.forEach(function(e){ e.maxHp = Math.round(e.maxHp * node.hpMult); e.hp = e.maxHp; });
   if (G.challengeMode) es.forEach(function(e){
-    e.maxHp = Math.round(e.maxHp * 1.35); e.hp = e.maxHp;
+    e.maxHp = Math.round(e.maxHp * CHALLENGE.hpMult); e.hp = e.maxHp;
     var sb = e.boss ? 2 : ((node.elite || e.elite) ? 1 : 0);
     if (e.pattern2) { e.enrageAt = Math.min(0.75, (e.enrageAt || 0.5) + 0.15); e.enrageAtk = Math.round((e.enrageAtk || e.atk) * 1.1); }
     if (sb) { e.maxShield += sb; e.shield = e.maxShield; }
@@ -3347,7 +3514,7 @@ function startBattle(idx, overrideNode){
   });
   es.forEach(function(e){ metaEnemy(e.key); });
   logMsg(node.intro || '');
-  if (G.challengeMode) logMsg('도전 모드 — 잿빛 맹세: 전장 변수 두 겹 · 적 HP +35% · 적 공격 +30% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p');
+  if (G.challengeMode) logMsg('도전 모드 — 잿빛 맹세: 전장 변수 두 겹 · 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p');
   if (G.easyMode) logMsg('쉬운 모드 — 적 HP -20% · 공격 -15%');
   if (intel) logMsg('적의 약점이 눈에 들어온다.');
   if (weakStart) logMsg('기습 성공 — 적 하나가 상한 몸으로 시작한다.');
@@ -3580,6 +3747,7 @@ async function executeHeroAction(hid, act){
   if (act.kind === 'combo') { battle.curActor = hid; await doCombo(hid, act.combo, act.target); return; }
   var sk = act.kind === 'basic' ? basicOf(hid) : h.skills.filter(function(s){ return s.id === act.skillId; })[0];
   if (!sk) return;
+  if (act.kind === 'skill') masteryGain(hid, sk);
   var mpc = mpCostOf(sk);
   if (mpc > 0) p.mp = Math.max(0, p.mp - mpc);
   if (act.boost > 0) {
@@ -3828,7 +3996,7 @@ function maybeEnrage(e){
     if (e.enrageAtk) e.atk = e.enrageAtk;
     e.maxShield += 1;
     if (!e.broken) e.shield = e.maxShield;
-    logMsg(e.name + ' — 왕관이 깨진다. 재가 타오른다. 공격 거세짐, 실드 ' + e.maxShield + ' (2페이즈)');
+    logMsg(e.name + ' — ' + (e.enrageText || '기세가 바뀐다.') + ' 공격 거세짐, 실드 ' + e.maxShield + ' (2페이즈)');
     phase2Cue(e);
     return;
   }
@@ -4382,8 +4550,9 @@ async function enemyTurn(e){
     var living = battle.enemies.filter(function(x){ return x.alive; }).length;
     if (have < (sm.max || 2) && living < 4) {
       var add = makeEnemy(sm.key);
+      add.maxHp = Math.round(add.maxHp * (battle.node && battle.node.elite ? HP_SCALE.elite : HP_SCALE.normal));
       if (battle.node && battle.node.hpMult && battle.node.hpMult !== 1) add.maxHp = Math.round(add.maxHp * battle.node.hpMult);
-      if (G.challengeMode) add.maxHp = Math.round(add.maxHp * 1.35);
+      if (G.challengeMode) add.maxHp = Math.round(add.maxHp * CHALLENGE.hpMult);
       if (G.easyMode) { add.maxHp = Math.max(1, Math.round(add.maxHp * 0.8)); add.atk = Math.max(1, Math.round(add.atk * 0.85)); }
       add.hp = add.maxHp;
       battle.enemies.push(add);
@@ -4427,7 +4596,7 @@ async function enemyTurn(e){
     if (P[hid].hp <= 0) continue;
     var p = P[hid];
     var raw = act.power * e.atk * rnd(0.94, 1.06);
-    if (G.challengeMode) raw *= 1.3;
+    if (G.challengeMode) raw *= CHALLENGE.atkMult;
     if (envOn('blood_moon')) raw *= 1.2;
     if (e.status.poison > 0 && hasTrait('kyle', 'k5_nerve')) raw *= 0.85;
     var mult = 1;
@@ -4742,7 +4911,7 @@ function actPanelHtml(){
       var mc = mpCostOf(sk);
       var no = p.mp < mc;
       var brief = (sk.mp > 0 && mc !== sk.mp) ? sk.brief.replace('MP ' + sk.mp, 'MP ' + mc + ' · 제단') : sk.brief;
-      h2 += '<button class="cmd' + (no ? ' no' : '') + '" data-a="cmd-skill" data-sk="' + sk.id + '"' + (no ? ' disabled' : '') + '><b>' + sk.name + '</b><small>' + brief + '</small></button>';
+      h2 += '<button class="cmd' + (no ? ' no' : '') + '" data-a="cmd-skill" data-sk="' + sk.id + '"' + (no ? ' disabled' : '') + '><b>' + sk.name + (masteryRank(hid, sk.id) && masteryEligible(sk) ? ' <span class="mst">' + new Array(masteryRank(hid, sk.id) + 1).join('★') + '</span>' : '') + '</b><small>' + brief + '</small></button>';
     });
     h2 += '<button class="cmd def" data-a="cmd-defend"><b>방어</b><small>피해 -50% · MP +5</small></button>';
     var itTotal = G.consumables.potion + G.consumables.mana + G.consumables.feather;
@@ -5033,7 +5202,7 @@ function continueGame(){
 function startNewGamePrompt(){
   Sound.unlock();
   var mode = (ui.newMode === 'challenge' && (META.clears | 0) >= 1) ? 'challenge' : (ui.newMode === 'easy' ? 'easy' : 'normal');
-  var txt = '지금 진행을 지우고 처음부터 시작한다.' + (mode === 'challenge' ? ' 도전 모드 — 잿빛 맹세: 전장 변수 2중첩, 적 HP +35%, 적 공격 +30% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름, 보스·정예 실드 +1~2, 변이 확률 +25%p. 대신 경험치 +15%, 시작 유물은 없다.' : '') + (mode === 'easy' ? ' 쉬운 모드 — 적 HP -20%, 적 공격력 -15%, 변이 확률 절반. 시작 시 물약 +3, 마나 물약 +1, 골드 +30. 클리어해도 도전 모드 해금 횟수에는 포함되지 않는다.' : '');
+  var txt = '지금 진행을 지우고 처음부터 시작한다.' + (mode === 'challenge' ? ' 도전 모드 — 잿빛 맹세: 전장 변수 2중첩, 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름, 보스·정예 실드 +1~2, 변이 확률 +25%p. 대신 경험치 +15%, 시작 유물은 없다.' : '') + (mode === 'easy' ? ' 쉬운 모드 — 적 HP -20%, 적 공격력 -15%, 변이 확률 절반. 시작 시 물약 +3, 마나 물약 +1, 골드 +30. 클리어해도 도전 모드 해금 횟수에는 포함되지 않는다.' : '');
   if (hasSave()) showConfirm('새 게임' + (mode === 'challenge' ? ' · 잿빛 맹세' : (mode === 'easy' ? ' · 쉬운 모드' : '')), txt, '새로 시작한다', 'new-game', mode);
   else doNewGame(mode);
 }
@@ -5200,6 +5369,8 @@ function handleAction(a, el){
     case 'camp-shop': if (nodeState) openShop(el.dataset.act || NODES[nodeState.idx].shop, 'node'); break;
     case 'camp-leave': Sound.sfx('confirm'); finishNode(); break;
     case 'result-continue': Sound.sfx('confirm'); handleResultContinue(); break;
+    case 'story-next': storyNext(); break;
+    case 'story-skip': storySkip(); break;
     case 'confirm-ok': onConfirmOk(); break;
     case 'confirm-no': ui.overlay = null; ui.confirm = null; renderOverlay(); break;
     case 'cmd-basic': pickCommand('basic'); break;
@@ -5243,6 +5414,7 @@ var TUT_PAGES = [
       '<b>속성 연계</b> — 젖음+번개, 기름+불, 독+불처럼 상태이상과 속성을 이으면 추가 효과가 난다.',
       '<b>전장 변수</b> — 전투마다 바뀌는 환경(폭우, 기름 웅덩이 등)이 화면 위에 표시되고 유리한 속성이 달라진다.',
       '<b>야영지·상점</b>에서 회복과 장비 정비를 하고, 레벨이 오르면 <b>특성</b>을 골라 각자의 빌드를 만든다.',
+      '<b>숙련</b> — 공격 스킬은 쓸수록 ★이 올라 위력이 커진다(최대 ★3). <b>정예 전투</b>를 이기면 그곳에서만 얻는 장비도 나온다.',
       '전투 화면 위쪽의 <b>?</b> 버튼으로 이 설명을 다시 볼 수 있고, <b>×1</b> 버튼으로 전투 속도를 바꿀 수 있다.' ],
     tip:'' }
 ];
