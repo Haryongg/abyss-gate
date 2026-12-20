@@ -344,7 +344,7 @@ p{margin:0}
 .b-top{display:flex;align-items:center;gap:8px;padding:9px 12px 4px;min-height:44px}
 .b-loc{flex:1;min-width:0;font-size:12px;color:var(--dim-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-round{font-family:var(--mono);font-size:12px;color:var(--ember-2);white-space:nowrap}
-.timeline{display:flex;align-items:center;gap:3px;padding:2px 12px 6px;overflow-x:auto;min-height:50px;scrollbar-width:none}
+.timeline{display:flex;align-items:center;gap:3px;padding:2px 12px 6px;overflow-x:auto;overflow-y:hidden;min-height:50px;flex:0 0 auto;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
 .timeline::-webkit-scrollbar{display:none}
 .tl-div{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 4px;color:var(--dim-2);font-size:9px;white-space:nowrap}
 .tl-div i{display:block;width:1px;height:16px;background:var(--line-2)}
@@ -4261,6 +4261,8 @@ function escHtml(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({ 
 function renderBattle(){
   if (!battle) return;
   var scr = document.getElementById('scr-battle');
+  var prevTl = scr.querySelector('#timeline');
+  var prevSL = prevTl ? prevTl.scrollLeft : 0;
   var lg = battle.log; var cur = lg[lg.length - 1] || ''; var old = lg[lg.length - 2] || '';
   scr.innerHTML = '<div class="b-top">'
     + '<span class="b-loc">' + ACTS[battle.node.act] + ' · ' + battle.node.title + '</span>'
@@ -4280,9 +4282,16 @@ function renderBattle(){
     + '</div>'
     + '<div class="actpanel" id="actpanel">' + actPanelHtml() + '</div>';
   var tl = document.getElementById('timeline');
-  if (tl && tl.scrollWidth > tl.clientWidth + 4) {
-    var ce = tl.querySelector('.cur');
-    if (ce) { try { ce.scrollIntoView({ inline:'center', block:'nearest' }); } catch (e) {} }
+  if (tl) {
+    var tk = battle.round + '|' + battle.qi + '|' + (battle.actor || '-');
+    if (battle._tlKey === tk) {
+      /* 같은 차례 안의 다시 그리기(스킬 선택·애니메이션 등) — 사용자가 밀어 둔 위치를 유지한다 */
+      tl.scrollLeft = prevSL;
+    } else {
+      /* 새 차례·라운드 — 현재 턴 토큰이 보이도록 왼쪽 끝으로 되돌린다 */
+      battle._tlKey = tk;
+      tl.scrollLeft = 0;
+    }
   }
 }
 
