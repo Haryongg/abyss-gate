@@ -828,8 +828,8 @@ var HEROES = [
     hp:160, mp:30, atk:24, mag:8, def:9, spd:8, crit:5,
     growth:{ hp:24, mp:4, atk:3, mag:1, def:2, spd:0.5 },
     skills:[
-      { id:'taunt', name:'도발', kind:'self', mp:5, brief:'2턴 유도 · 피해 -20%' },
-      { id:'holy_shield', name:'신성 방패', kind:'self', mp:8, brief:'피해 -40% · 빛 반격' },
+      { id:'taunt', name:'도발', kind:'self', mp:5, brief:'2턴 유도 · 피해 -20% · MP 5' },
+      { id:'holy_shield', name:'신성 방패', kind:'self', mp:8, brief:'피해 -40% · 빛 반격 · MP 8' },
       { id:'holy_strike', name:'성스러운 일격', kind:'attack', attr:'light', stat:'atk', power:1.6, mp:6, boostMult:0.6, brief:'빛 160% · MP 6' }
     ]
   },
@@ -850,7 +850,7 @@ var HEROES = [
     growth:{ hp:14, mp:5, atk:4, mag:1, def:0.8, spd:1.5 },
     skills:[
       { id:'twin_shot', name:'2연사', kind:'attack', attr:'bow', stat:'atk', power:0.75, hits:2, hitsPerBoost:1, mp:4, brief:'활 75% ×2타 · MP 4' },
-      { id:'ambush', name:'기습', kind:'attack', attr:'dagger', stat:'atk', power:1.7, mp:6, boostMult:0.55, critBonus:35, brief:'단검 170% · 치명 +35%p' },
+      { id:'ambush', name:'기습', kind:'attack', attr:'dagger', stat:'atk', power:1.7, mp:6, boostMult:0.55, critBonus:35, brief:'단검 170% · 치명 +35%p · MP 6' },
       { id:'venom_arrow', name:'맹독 화살', kind:'attack', attr:'bow', stat:'atk', power:0.9, mp:5, boostMult:0.3, apply:{poison:3}, brief:'활 90% + 독 3턴 · MP 5' }
     ]
   },
