@@ -61,7 +61,7 @@ p{margin:0}
   background:linear-gradient(180deg,rgba(255,138,60,0) 0%,rgba(255,138,60,.5) 22%,rgba(255,138,60,.08) 30%,rgba(255,138,60,.45) 55%,rgba(255,138,60,.05) 62%,rgba(255,138,60,.35) 84%,rgba(255,138,60,0) 100%);
   opacity:.7;
 }
-#fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+#fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;transform:translateZ(0)}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;min-height:0}
 .screen.on{display:flex}
 
@@ -444,6 +444,19 @@ p{margin:0}
 .enemy .e-next .w{color:#ff8f7c;font-weight:700}
 .enemy .e-next .nm{color:var(--dim);font-family:var(--mono)}
 .enemy.broken .e-next .w{color:#ffb35c}
+/* v11 — 보스 차징 · 브레이크 면역 */
+.enemy.charging{border-color:rgba(255,96,52,.75);background:radial-gradient(90% 70% at 50% 60%,rgba(255,90,40,.15),rgba(255,90,40,.03) 62%,rgba(255,90,40,0) 100%);box-shadow:0 0 0 1px rgba(255,96,52,.45),0 0 20px rgba(255,90,40,.28)}
+.enemy.charging .e-art img{filter:drop-shadow(0 0 10px rgba(255,110,60,.72)) drop-shadow(0 6px 7px rgba(0,0,0,.55));animation-duration:1.5s}
+.enemy.charging.targetable{border-color:rgba(255,150,90,.9)}
+.enemy .e-shield .sh.immune{color:#9fc9e8}
+.enemy .e-shield .sh.immune i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.04em;margin-left:1px}
+.st.charge{background:#3a1408;color:#ffb07a;border:1px solid #a33c1e;font-weight:800;animation:blink 1.1s ease-in-out infinite}
+.st.immune{background:#12202e;color:#9fc9e8;border:1px solid #2f5a7a;font-weight:700}
+.enemy .e-next .chg{color:#ffb07a;font-weight:700}
+.tagpop.immune{background:#12202e;color:#9fc9e8;border:1px solid #2f5a7a}
+.banner.charge .b-big{color:#ffb37a;text-shadow:0 0 24px rgba(255,120,60,.9),0 4px 0 #4a1e08}
+.banner.charge .b-sub{color:#ffd2b8}
+.tl.t-e.charge{border-color:#ff7a3c;box-shadow:0 0 0 1.5px rgba(255,110,60,.55),0 0 12px rgba(255,110,60,.55)}
 
 .log{min-height:34px;display:flex;flex-direction:column;justify-content:center;padding:2px 4px 4px;text-align:center}
 .log .l-old{font-size:11px;color:var(--dim-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -997,8 +1010,10 @@ var ENEMIES = {
   wraith:{ name:'청동 갑옷의 망령', abbr:'망', sprite:'wraith', hp:700, atk:31, def:11, spd:14, shield:8, boss:true,
     weak:['light','bolt','spear'],
     enrageAt:0.5, enrageAtk:36, enrageText:'투구 속 불빛이 붉게 타오른다.',
-    pattern:[ {name:'녹슨 검격', power:1.0, target:'one'}, {name:'방패 강타', power:2.0, target:'one', strong:true}, {name:'녹슨 파편', power:0.65, target:'all'} ],
-    pattern2:[ {name:'청동 난타', power:1.0, target:'one'}, {name:'망령의 일격', power:2.1, target:'one', strong:true}, {name:'녹슨 비명', power:0.7, target:'all', effect:{fear:2}} ] },
+    pattern:[ {name:'녹슨 검격', power:1.0, target:'one'},
+      {name:'녹슨 검을 높이 든다', charge:true, big:{ name:'망령의 일섬', power:1.5, target:'all', strong:true }}, {name:'방패 강타', power:2.0, target:'one', strong:true}, {name:'녹슨 파편', power:0.65, target:'all'} ],
+    pattern2:[ {name:'청동 난타', power:1.0, target:'one'},
+      {name:'청동 검에 재를 두른다', charge:true, big:{ name:'청동의 심판', power:1.55, target:'all', strong:true, effect:{fear:2} }}, {name:'망령의 일격', power:2.1, target:'one', strong:true}, {name:'녹슨 비명', power:0.7, target:'all', effect:{fear:2}} ] },
   /* 2막 — Lv.3~5 파티 기준 */
   flower:{ name:'시체꽃', abbr:'꽃', sprite:'flower', hp:230, atk:27, def:7, spd:8, shield:4,
     weak:['fire','sword','bow'],
@@ -1021,8 +1036,10 @@ var ENEMIES = {
   witch:{  name:'회색 마녀, 이스라', abbr:'마', sprite:'witch', hp:2100, atk:45, def:15, spd:16, shield:10, boss:true,
     weak:['fire','light','spear'],
     enrageAt:0.5, enrageAtk:52, enrageText:'등잔이 한꺼번에 타오른다.',
-    pattern:[ {name:'쇠약의 손길', power:1.1, target:'one', effect:{fear:2}}, {name:'재의 폭풍', power:1.0, target:'all', strong:true}, {name:'등잔 삼키기', power:1.4, target:'one', healSelf:40} ],
-    pattern2:[ {name:'등잔 불꽃', power:1.2, target:'one', effect:{burnHero:2, burnDmg:10}}, {name:'재의 폭풍', power:1.15, target:'all', strong:true}, {name:'등잔 삼키기', power:1.5, target:'one', healSelf:40} ] },
+    pattern:[ {name:'쇠약의 손길', power:1.1, target:'one', effect:{fear:2}},
+      {name:'등잔을 높이 든다', charge:true, big:{ name:'잿빛 심판', power:1.3, target:'all', strong:true, effect:{burnHero:2, burnDmg:10} }}, {name:'재의 폭풍', power:1.0, target:'all', strong:true}, {name:'등잔 삼키기', power:1.4, target:'one', healSelf:40} ],
+    pattern2:[ {name:'등잔 불꽃', power:1.2, target:'one', effect:{burnHero:2, burnDmg:10}},
+      {name:'검은 등잔을 높이 든다', charge:true, big:{ name:'재의 노을', power:1.35, target:'all', strong:true, effect:{burnHero:2, burnDmg:12} }}, {name:'재의 폭풍', power:1.15, target:'all', strong:true}, {name:'등잔 삼키기', power:1.5, target:'one', healSelf:40} ] },
   /* 3막 — Lv.5~8 파티 기준 */
   guard:{ name:'성채 경비병', abbr:'병', sprite:'guard', hp:390, atk:44, def:13, spd:12, shield:5,
     weak:['bolt','dagger','spear'],
@@ -1038,8 +1055,10 @@ var ENEMIES = {
     pattern:[ {name:'심문의 칼날', power:1.1, target:'one', effect:{fear:2}}, {name:'화형의 낙인', power:1.2, target:'one', strong:true, effect:{burnHero:2, burnDmg:12}}, {name:'피의 선고', power:0.95, target:'all', effect:{fear:2}} ] },
   kardan:{ name:'잿빛 왕, 카르단', abbr:'왕', sprite:'kardan', hp:4500, atk:52, def:20, spd:19, shield:9, boss:true,
     weak:['light','dagger','fire'], enrageAt:0.5, enrageAtk:60, enrageText:'왕관이 깨진다. 재가 타오른다.',
-    pattern:[ {name:'왕검 베기', power:1.0, target:'one'}, {name:'재의 일격', power:2.2, target:'one', strong:true}, {name:'잿가루 물결', power:0.8, target:'all'} ],
-    pattern2:[ {name:'멸왕의 검', power:2.3, target:'one', strong:true}, {name:'잿불 소용돌이', power:0.95, target:'all', effect:{burnHero:2, burnDmg:9}}, {name:'왕의 위엄', power:1.0, target:'all', effect:{fear:2}} ] }
+    pattern:[ {name:'왕검 베기', power:1.0, target:'one'},
+      {name:'대검에 재를 모은다', charge:true, big:{ name:'멸왕의 재', power:1.4, target:'all', strong:true, effect:{burnHero:2, burnDmg:11} }}, {name:'재의 일격', power:2.2, target:'one', strong:true}, {name:'잿가루 물결', power:0.8, target:'all'} ],
+    pattern2:[ {name:'멸왕의 검', power:2.3, target:'one', strong:true},
+      {name:'대검에 검은 재를 모은다', charge:true, big:{ name:'잿빛 종말', power:1.45, target:'all', strong:true, effect:{burnHero:2, burnDmg:13} }}, {name:'잿불 소용돌이', power:0.95, target:'all', effect:{burnHero:2, burnDmg:9}}, {name:'왕의 위엄', power:1.0, target:'all', effect:{fear:2}} ] }
 };
 
 /* ---------- v8: 보스·정예 인트로 대사 · 2페이즈 전환 대사 ---------- */
@@ -2268,8 +2287,8 @@ function loadGame(){
   } catch (e) { return false; }
 }
 function newGame(){
-  G.node = 0; G.gold = 20; G.supplies = 2;
-  G.consumables = { potion:2, mana:1, feather:0 };
+  G.node = 0; G.gold = 20; G.supplies = 1;
+  G.consumables = { potion:1, mana:1, feather:0 };
   G.owned = ['rusty_sword','old_plate','apprentice_tome','hemp_robe','hunter_dagger','leather_vest','pilgrim_spear','travel_cloak'];
   G.equip = {
     garen:{ weapon:'rusty_sword', armor:'old_plate', acc:null },
@@ -3548,6 +3567,11 @@ function campTalkDialogHtml(st){
   }
   return hh;
 }
+function campRestRate(){ return G.easyMode ? 1 : 0.55; }
+function campRestMpRate(){ return G.easyMode ? 1 : 0.4; }
+function campRestDesc(){
+  return G.easyMode ? '파티 전원 HP·MP 완전 회복' : ('파티 전원 HP ' + Math.round(campRestRate() * 100) + '% · MP ' + Math.round(campRestMpRate() * 100) + '% 회복');
+}
 function campBodyHtml(st){
   if (st.talkView === 'pick') return campTalkPickerHtml(st);
   if (st.talkHid) return campTalkDialogHtml(st);
@@ -3567,9 +3591,9 @@ function campBodyHtml(st){
   if (st.msg) h += '<div class="camp-msg">' + st.msg + '</div>';
   h += '<div class="camp-opts">';
   if (st.rested) {
-    h += '<div class="camp-opt done"><span class="co-l"><b>불을 지폈다</b><small>파티 전원 HP·MP 완전 회복</small></span><span class="cost">완료</span></div>';
+    h += '<div class="camp-opt done"><span class="co-l"><b>불을 지폈다</b><small>' + campRestDesc() + '</small></span><span class="cost">완료</span></div>';
   } else if (canSupply || canGold) {
-    h += '<button class="camp-opt" data-a="camp-rest"><span class="co-l"><b>모닥불을 피운다</b><small>파티 전원 HP·MP 완전 회복</small></span><span class="cost">' + (canSupply ? '물자 1' : '25 G') + '</span></button>';
+    h += '<button class="camp-opt" data-a="camp-rest"><span class="co-l"><b>모닥불을 피운다</b><small>' + campRestDesc() + '</small></span><span class="cost">' + (canSupply ? '물자 1' : '25 G') + '</span></button>';
   } else {
     h += '<div class="camp-opt" style="opacity:.5"><span class="co-l"><b>모닥불을 피운다</b><small>물자도 돈도 없다</small></span><span class="cost">물자 1</span></div>';
   }
@@ -3743,7 +3767,7 @@ function makeEnemy(key){
     maxHp:t.hp, hp:t.hp, atk:t.atk, def:t.def, spd:t.spd,
     maxShield:t.shield, shield:t.shield, weak:t.weak.slice(), revealed:{},
     status:{ wet:0, oil:0, poison:0, poisonDmg:0, burn:0, burnDmg:0, stun:0, defDown:0 },
-    broken:false, pat:0, pattern:t.pattern, pattern2:t.pattern2 || null, boss:!!t.boss, elite:!!t.elite, alive:true,
+    broken:false, charging:null, breakImmune:0, pat:0, pattern:t.pattern, pattern2:t.pattern2 || null, boss:!!t.boss, elite:!!t.elite, alive:true,
     enraged:false, enrageAt:t.enrageAt || 0, enrageAtk:t.enrageAtk || 0, enrageText:t.enrageText || ''
   };
 }
@@ -3784,6 +3808,18 @@ function masteryGain(hid, sk){
 var HP_SCALE = { normal:3.8, elite:1.45, boss:1.35 };
 var CHALLENGE = { hpMult:1.0, atkMult:1.1 };
 function breakMult(){ return G.challengeMode ? 1.5 : 1.75; }
+/* v11 — 보스 브레이크 면역(일반·도전 2턴, 쉬움 1턴) · 실드 감소 공용 처리 */
+function bossBreakImmuneTurns(){ return G.easyMode ? 1 : 2; }
+function shieldHit(e, n){
+  if (!e || !e.alive || e.broken || n <= 0) return 0;
+  if (e.breakImmune > 0) return 0;
+  var before = e.shield;
+  e.shield = Math.max(0, e.shield - n);
+  return before - e.shield;
+}
+function noteImmune(res, e){
+  if (e && e.breakImmune > 0 && res.tags.indexOf('immune') < 0) res.tags.push('immune');
+}
 function applyModeConsts(){
   var ch = !!(G && G.challengeMode);
   CONS.potion.heal = ch ? 35 : 50;
@@ -3806,7 +3842,7 @@ function makeRobber(act){
     maxHp:st.hp, hp:st.hp, atk:st.atk, def:st.def, spd:st.spd, maxShield:2, shield:2,
     weak:['dagger','bow','light'], revealed:{},
     status:{ wet:0, oil:0, poison:0, poisonDmg:0, burn:0, burnDmg:0, stun:0, defDown:0 },
-    broken:false, pat:0, pattern:[ { name:'단도질', power:0.9, target:'one' } ], pattern2:null, boss:false, elite:false, alive:true,
+    broken:false, charging:null, breakImmune:0, pat:0, pattern:[ { name:'단도질', power:0.9, target:'one' } ], pattern2:null, boss:false, elite:false, alive:true,
     enraged:false, enrageAt:0, enrageAtk:0 };
 }
 function envOn(id){
@@ -3881,7 +3917,7 @@ function startBattle(idx, overrideNode){
   battle = { nodeIdx: idx, node: node, enemies: es, queue: [], qi: 0, round: 0, phase: 'anim', actor: null,
     sel: null, boost: 0, log: [], over: false, firstStrike: firstStrike, waiting: null,
     env: env, env2: env2, robberPlan: robberPlan, robberSpawned: false, bonusLines: [], expBonus: 0, relicReward: false, relicSource: '',
-    assistLock: false, curActor: null, comboUsed: false, garenSaved: false, seraSalvUsed: false, seraUpliftCd: 0 };
+    assistLock: false, curActor: null, comboUsed: false, garenSaved: false, seraSalvUsed: false, seraUpliftCd: 0, chargeLog: { started:0, cancelled:0, released:0 } };
   P = {};
   hitFxState = { e:{}, h:{} };
   HEROES.forEach(function(h){
@@ -3892,7 +3928,7 @@ function startBattle(idx, overrideNode){
   es.forEach(function(e){ metaEnemy(e.key); });
   logMsg(node.intro || '');
   if (G.challengeMode) logMsg('도전 모드 — 잿빛 맹세: 전장 변수 두 겹 · 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름 · 변이 확률 +25%p');
-  if (G.easyMode) logMsg('쉬운 모드 — 적 HP -20% · 공격 -15%');
+  if (G.easyMode) logMsg('쉬운 모드 — 적 HP -20% · 공격 -15% · 차징 큰 피해 -25% · 브레이크 면역 1턴 · 모닥불 완전 회복');
   if (intel) logMsg('적의 약점이 눈에 들어온다.');
   if (crownShardOn) logMsg('깨진 왕관의 조각 — 적 전원의 실드를 1 깎는다');
   if (weakStart) logMsg('기습 성공 — 적 하나가 상한 몸으로 시작한다.');
@@ -4010,6 +4046,13 @@ function startNextRound(){
     if (e.alive && e.mut === 'regen' && battle.round > 1) {
       var hl = Math.round(e.maxHp * 0.05);
       if (e.hp < e.maxHp) { e.hp = Math.min(e.maxHp, e.hp + hl); logMsg(e.name + ' 재생 — HP +' + hl); }
+    }
+  });
+  /* v11 — 보스는 라운드마다 실드를 조금씩 재생한다 (쉬움 1, 일반·도전 2) */
+  battle.enemies.forEach(function(e){
+    if (e.alive && e.boss && !e.broken && e.shield < e.maxShield && battle.round > 1) {
+      var rg = Math.min(G.easyMode ? 1 : 2, e.maxShield - e.shield);
+      if (rg > 0) { e.shield += rg; logMsg(e.name + ' — 실드 재생 +' + rg + ' (' + e.shield + '/' + e.maxShield + ')'); }
     }
   });
   battle.queue = orderForRound(battle.round === 1 && battle.firstStrike, battle.round);
@@ -4196,11 +4239,11 @@ function hitEnemyCore(e, o){
   res.dmg = dmg; res.crit = crit; res.weak = weak;
   if (weak) {
     e.revealed[attr] = true; res.tags.push('weak');
-    if (!e.broken) e.shield = Math.max(0, e.shield - 1);
+    if (!e.broken) { if (shieldHit(e, 1) <= 0) noteImmune(res, e); }
   }
   if (shocked) {
     res.tags.push('shock');
-    if (!e.broken) e.shield = Math.max(0, e.shield - 1);
+    if (!e.broken) { if (shieldHit(e, 1) <= 0) noteImmune(res, e); }
     e.status.wet = 0; e.status.stun = 1;
     if (hid === 'lina' && hasTrait('lina', 'l3_chain')) res.tags.push('chain');
   }
@@ -4211,7 +4254,7 @@ function hitEnemyCore(e, o){
     if (hid === 'kyle' && hasTrait('kyle', 'k5_weak') && attr === 'bow') extraSh += 1;
     if (hid === 'lina' && hasTrait('lina', 'l5_stormeye') && attr === 'bolt' && wasWet) extraSh += 1;
     if (hid === 'sera' && hasTrait('sera', 's5_radiant') && attr === 'light') extraSh += 1;
-    if (extraSh > 0) { e.shield = Math.max(0, e.shield - extraSh); res.tags.push('shatter'); }
+    if (extraSh > 0) { if (shieldHit(e, extraSh) > 0) res.tags.push('shatter'); else noteImmune(res, e); }
   }
   /* v4 특성 — 심판의 철퇴: 강타·약점 타격에 기절 확률 +20%p */
   if (hid === 'garen' && hasTrait('garen', 'g5_judgment') && (weak || boost > 0) && e.hp > 0) {
@@ -4297,15 +4340,17 @@ async function groupAssist(e, excludeHid){
 }
 
 async function breakEnemy(e, byHid){
-  e.broken = true; e.shield = 0;
+  var cancelled = e.charging;
+  e.broken = true; e.shield = 0; e.charging = null;
   G.stats.breaks++;
   var idx = battle.enemies.indexOf(e);
   for (var k = battle.queue.length - 1; k > battle.qi; k--) {
     if (battle.queue[k].side === 'e' && battle.queue[k].idx === idx) battle.queue.splice(k, 1);
   }
   logMsg(e.name + ' BREAK! — 행동 취소, 받는 피해 ' + breakMult() + '배');
+  if (cancelled) { if (battle.chargeLog) battle.chargeLog.cancelled++; logMsg(e.name + ' — 차징 취소! ' + cancelled.big.name + '이(가) 끊겼다'); }
   renderBattle();
-  banner('BREAK!', e.name + ' · 실드 붕괴');
+  banner('BREAK!', e.name + ' · 실드 붕괴' + (cancelled ? ' · 차징 취소' : ''));
   Sound.sfx('break'); shake(340); hitflash();
   await sleep(680);
   if (e.alive && !battle.over) await groupAssist(e, byHid);
@@ -4395,7 +4440,7 @@ async function doSplash(srcIdx, dmg){
     var d = Math.max(1, dmg - Math.round(t.def / 2));
     var weak = t.weak.indexOf('fire') >= 0;
     t.hp = Math.max(0, t.hp - d);
-    if (weak) { t.revealed.fire = true; if (!t.broken) t.shield = Math.max(0, t.shield - 1); }
+    if (weak) { t.revealed.fire = true; if (!t.broken) shieldHit(t, 1); }
     renderBattle(); strikeFx('e', i, 'fire', t.hp <= 0 || (t.shield <= 0 && !t.broken)); popFx(eSel(i), '-' + d, 'pop burstdmg');
     await sleep(220);
     if (t.hp <= 0) { await killEnemy(t, battle.curActor); if (battle.over) return; }
@@ -4413,7 +4458,7 @@ async function doChainBolt(srcIdx, baseDmg){
     var d = Math.max(1, dmg0 - Math.round(t.def / 2));
     var weak = t.weak.indexOf('bolt') >= 0;
     t.hp = Math.max(0, t.hp - d);
-    if (weak) { t.revealed.bolt = true; if (!t.broken) t.shield = Math.max(0, t.shield - 1); }
+    if (weak) { t.revealed.bolt = true; if (!t.broken) shieldHit(t, 1); }
     renderBattle(); strikeFx('e', i, 'bolt', t.hp <= 0); popFx(eSel(i), '-' + d, 'pop burstdmg'); popTag(eSel(i), '연쇄', 'shock', -8);
     Sound.sfx('zap');
     await sleep(210);
@@ -4462,6 +4507,7 @@ async function doAttack(hid, sk, targetIdx, boost){
     strikeFx('e', targetIdx, heroFxKey(attr, sk), res.crit || res.broke);
     popFx(eSel(targetIdx), (res.crit ? '치명 ' : '') + res.dmg, res.crit ? 'pop dmg crit' : 'pop dmg');
     if (res.tags.indexOf('weak') >= 0) popTag(eSel(targetIdx), '약점', 'weak', -8);
+    if (res.tags.indexOf('immune') >= 0) opop('immune', function(){ popTag(eSel(targetIdx), '브레이크 면역', 'immune', -26); });
     if (res.tags.indexOf('shatter') >= 0) {
       popTag(eSel(targetIdx), '실드 파쇄', 'weak', -44);
       if (hid === 'garen' && hasTrait('garen', 'g3_shatter')) opop('shatter', function(){ procPop(eSel(targetIdx), '파쇄의 일격'); });
@@ -4716,7 +4762,7 @@ async function thornCounter(e){
   if (!res) { battle.curActor = prev; return; }
   renderBattle(); strikeFx('e', idx, 'slash', res.crit); popFx(eSel(idx), res.dmg, res.crit ? 'pop dmg crit' : 'pop dmg');
   if (res.tags.indexOf('weak') >= 0) popTag(eSel(idx), '약점', 'weak', -8);
-  if (e.hp > 0 && !e.broken && e.shield > 0) { e.shield = Math.max(0, e.shield - 1); res.broke = (e.shield <= 0); }
+  if (e.hp > 0 && !e.broken && e.shield > 0) { if (shieldHit(e, 1) > 0) res.broke = (e.shield <= 0); }
   Sound.sfx('slash'); await sleep(220);
   if (res.broke) await breakEnemy(e, 'garen');
   if (res.dead) await killEnemy(e, 'garen');
@@ -4877,6 +4923,120 @@ function decayEnemy(e){
   if (e.status.oil > 0) e.status.oil--;
   if (e.status.defDown > 0) e.status.defDown--;
 }
+/* v11 — 적 턴 종료: 상태 감소 + 보스 브레이크 면역 턴 감소 */
+function enemyEndTurn(e){
+  decayEnemy(e);
+  if (e.breakImmune > 0) {
+    e.breakImmune--;
+    if (e.breakImmune === 0) logMsg(e.name + ' — 브레이크 면역이 풀린다');
+  }
+}
+/* v11 — 적 공격 처리 (일반 행동 · 차징 해방 공용). 전투가 끝났으면 true */
+async function enemyStrike(e, act, isCharge){
+  var idx = battle.enemies.indexOf(e);
+  var power = act.power;
+  if (isCharge && G.easyMode) power *= 0.75; /* 쉬움 모드 — 차징 큰 공격 부담 완화 */
+  var strongHit = !!act.strong || !!isCharge;
+  var targetAll = (act.target || 'one') === 'all';
+  logMsg(e.name + ' — ' + act.name + (targetAll ? ' (전체)' : ''));
+  renderBattle();
+  await sleep(isCharge ? 260 : (act.strong ? 560 : 340));
+  if (act.strong && !isCharge) { Sound.sfx('strong'); shake(240); banner('! ' + act.name, e.name + ' · 강공격', 'burst'); }
+  var targets;
+  if (targetAll) targets = HEROES.filter(function(h){ return P[h.id].hp > 0; }).map(function(h){ return h.id; });
+  else targets = [pickHeroTarget()];
+  for (var ti = 0; ti < targets.length; ti++) {
+    var hid = targets[ti];
+    if (P[hid].hp <= 0) continue;
+    var p = P[hid];
+    var raw = power * e.atk * rnd(0.94, 1.06);
+    if (G.challengeMode) raw *= CHALLENGE.atkMult;
+    if (envOn('blood_moon')) raw *= 1.2;
+    if (e.status.poison > 0 && hasTrait('kyle', 'k5_nerve')) raw *= 0.85;
+    var mult = 1;
+    if (p.status.defend) mult *= 0.5;
+    if (p.status.wall > 0) mult *= 0.8;
+    if (p.status.ward > 0) mult *= 0.8;
+    if (hid === 'garen') {
+      if (p.status.taunt > 0) mult *= 0.8;
+      if (p.status.holyShield > 0) mult *= (1 - p.status.shieldRed);
+    }
+    var st = curStats(hid);
+    var dmg = Math.max(1, Math.round(raw * mult) - st.def);
+    if (envOn('blood_moon')) dmg = Math.max(1, Math.round(dmg * 1.15));
+    /* v4 — 수호의 맹세: HP 50% 이하 아군 대신 피해 절반 흡수 (단일 공격) */
+    var absorbGaren = 0;
+    if (!targetAll && hid !== 'garen' && hasTrait('garen', 'g5_guardian') && P.garen.hp > 0 && p.hp <= maxHpOf(hid) * 0.5 && dmg > 0) {
+      absorbGaren = Math.round(dmg * 0.5);
+      dmg -= absorbGaren;
+    }
+    var barrierAbs = 0;
+    if (p.barrier > 0 && dmg > 0) { barrierAbs = Math.min(p.barrier, dmg); p.barrier -= barrierAbs; dmg -= barrierAbs; }
+    var took = dmg;
+    p.hp = Math.max(0, p.hp - dmg);
+    var vampHeal = 0;
+    if (e.mut === 'vamp' && e.alive && took > 0) {
+      var vh = Math.min(e.maxHp - e.hp, Math.round(took * 0.3));
+      if (vh > 0) { e.hp += vh; vampHeal = vh; logMsg(e.name + ' 흡혈 — HP +' + vh); }
+    }
+    renderBattle();
+    strikeFx('h', hid, enemyFxKey(e), strongHit);
+    if (took > 0) popFx(hSel(hid), '-' + dmg, strongHit ? 'pop hit big' : 'pop enemyhit');
+    if (barrierAbs > 0) popTag(hSel(hid), '보호막 -' + barrierAbs, 'weak', -10);
+    if (absorbGaren > 0 && P.garen.hp > 0) {
+      var gp = P.garen; var gAbs = absorbGaren;
+      if (gp.barrier > 0) { var ba = Math.min(gp.barrier, gAbs); gp.barrier -= ba; gAbs -= ba; }
+      gp.hp = Math.max(0, gp.hp - gAbs);
+      logMsg('수호의 맹세 — 가렌이 ' + HERO[hid].name + '의 피해 절반(' + absorbGaren + ')을 대신 받는다');
+      renderBattle(); popFx(hSel('garen'), '-' + absorbGaren, 'pop enemyhit'); procPop(hSel('garen'), '수호의 맹세');
+      await sleep(220);
+      if (gp.hp <= 0) unyieldingCheck('garen');
+      if (gp.hp <= 0) { logMsg('가렌 쓰러졌다'); Sound.sfx('down'); renderBattle(); await sleep(300); }
+      if (!HEROES.some(function(h){ return P[h.id].hp > 0; })) { await battleDefeat(); return true; }
+    }
+    if (vampHeal) popFx(eSel(idx), '+' + vampHeal, 'pop heal');
+    if (took > 0) Sound.sfx('hurt');
+    if (!strongHit) shake(80); else hitflash();
+    await sleep(strongHit ? 460 : 270);
+    if (hid === 'garen' && p.hp <= 0) unyieldingCheck('garen');
+    if (p.hp > 0 && act.effect) applyEffectToHero(hid, act.effect, e);
+    if (hasRelic('shield_smith_seal') && e.alive && took > 0 && p.hp > 0 && (p.status.defend || (hid === 'garen' && p.status.holyShield > 0))) {
+      var rf = Math.max(1, Math.round(took * 0.35));
+      logMsg('방패 장인의 인장 — ' + HERO[hid].name + ' 반격 ' + rf);
+      e.hp = Math.max(0, e.hp - rf);
+      renderBattle();
+      procPop(hSel(hid), '방패 장인의 인장');
+      strikeFx('e', idx, 'heavy', false);
+      popFx(eSel(idx), '-' + rf, 'pop burstdmg');
+      Sound.sfx('slash');
+      await sleep(240);
+      if (e.hp <= 0) { await killEnemy(e); if (battle.over) return true; }
+    }
+    /* v4 — 가시 방패: 방어·신성 방패 중 피격 시 50% 반격 + 실드 -1 */
+    if (hid === 'garen' && p.hp > 0 && e.alive && took > 0 && hasTrait('garen', 'g3_thorn') && (p.status.defend || p.status.holyShield > 0)) {
+      logMsg('가시 방패 — 반격 · 실드 -1');
+      procPop(hSel('garen'), '가시 방패');
+      await thornCounter(e);
+      renderBattle();
+      if (battle.over) return true;
+    }
+    if (hid === 'garen' && p.hp > 0 && p.status.holyShield > 0 && !targetAll && e.alive) {
+      logMsg('신성 방패 — 반격');
+      await counterAttack(e);
+      renderBattle();
+      if (battle.over) return true;
+    }
+    if (p.hp > 0) await salvationCheck();
+    if (p.hp <= 0) {
+      logMsg(HERO[hid].name + ' 쓰러졌다');
+      Sound.sfx('down'); renderBattle(); await sleep(420);
+      if (!HEROES.some(function(h){ return P[h.id].hp > 0; })) { await battleDefeat(); return true; }
+    }
+    if (battle.over) return true;
+    await sleep(targetAll ? 140 : 110);
+  }
+  return false;
+}
 async function enemyTurn(e){
   var idx = battle.enemies.indexOf(e);
   battle.phase = 'anim'; battle.actor = null; battle.sel = null;
@@ -4902,8 +5062,16 @@ async function enemyTurn(e){
     renderBattle();
     await sleep(560);
     e.broken = false; e.shield = e.maxShield;
-    logMsg(e.name + ' 브레이크 회복 · 실드 ' + e.maxShield);
-    Sound.sfx('shieldUp');
+    if (e.boss) {
+      /* v11 — 보스는 브레이크에서 회복한 직후 1~2턴 브레이크 면역 */
+      e.breakImmune = bossBreakImmuneTurns();
+      logMsg(e.name + ' 브레이크 회복 · 실드 ' + e.maxShield + ' · 브레이크 면역 ' + e.breakImmune + '턴');
+      banner('브레이크 면역', e.name + ' · ' + e.breakImmune + '턴 동안 실드가 깎이지 않는다', 'buff');
+      popTag(eSel(idx), '면역 ' + e.breakImmune + '턴', 'immune');
+    } else {
+      logMsg(e.name + ' 브레이크 회복 · 실드 ' + e.maxShield);
+      Sound.sfx('shieldUp');
+    }
     decayEnemy(e);
     renderBattle();
     await sleep(440);
@@ -4913,7 +5081,7 @@ async function enemyTurn(e){
     e.status.stun--;
     logMsg(e.name + ' 마비 — 움직이지 못한다');
     renderBattle(); popFx(eSel(idx), '마비', 'pop stun'); Sound.sfx('stun');
-    decayEnemy(e);
+    enemyEndTurn(e);
     await sleep(560);
     return;
   }
@@ -4921,8 +5089,36 @@ async function enemyTurn(e){
     if (e.turns <= 0) { await robberFlee(e); return; }
     e.turns--;
   }
+  /* v11 — 차징 해방: 예고한 큰 공격(전체)을 쏟는다 */
+  if (e.charging) {
+    var cgBig = e.charging.big; e.charging = null; if (battle.chargeLog) battle.chargeLog.released++;
+    logMsg(e.name + ' — ' + cgBig.name + ' (차징 해방' + ((cgBig.target || 'one') === 'all' ? ' · 전체' : '') + ')');
+    renderBattle();
+    banner('! ' + cgBig.name, e.name + ' · 차징 해방' + ((cgBig.target || 'one') === 'all' ? ' · 전체' : ''), 'burst');
+    Sound.sfx('strong'); shake(300); hitflash();
+    await sleep(600);
+    var overByCharge = await enemyStrike(e, cgBig, true);
+    if (overByCharge) return;
+    enemyEndTurn(e);
+    renderBattle();
+    return;
+  }
   var act = e.pattern[e.pat];
   if (!act) return;
+  /* v11 — 차징: 이번 턴은 예고만 하고, 다음 턴에 big 공격이 온다 */
+  if (act.charge) {
+    e.pat = (e.pat + 1) % e.pattern.length;
+    e.charging = act; if (battle.chargeLog) battle.chargeLog.started++;
+    logMsg(e.name + ' — ' + act.name + ' · 차징! 다음 턴 ' + act.big.name + ' (전체 ' + Math.round(act.big.power * 100) + '%)');
+    renderBattle();
+    banner('차징!', e.name + ' · 다음 턴 ' + act.big.name + ' · 브레이크로 끊는다', 'charge');
+    Sound.sfx('strong');
+    popTag(eSel(idx), '차징!', 'burst', -8);
+    await sleep(640);
+    enemyEndTurn(e);
+    renderBattle();
+    return;
+  }
   e.pat = (e.pat + 1) % e.pattern.length;
   if (act.summon) {
     var sm = act.summon;
@@ -4940,11 +5136,11 @@ async function enemyTurn(e){
       logMsg(e.name + ' — ' + act.name + ' · ' + add.name + ', 하나 더 일어선다');
       renderBattle(); Sound.sfx('shieldUp');
       await sleep(600);
-      decayEnemy(e);
+      enemyEndTurn(e);
       return;
     }
-    var alts = e.pattern.filter(function(a){ return !a.summon && !a.healAlly; });
-    if (!alts.length) { decayEnemy(e); logMsg(e.name + ' — ' + act.name + ' · 불러낼 여지가 없다'); renderBattle(); await sleep(420); return; }
+    var alts = e.pattern.filter(function(a){ return !a.summon && !a.healAlly && !a.charge; });
+    if (!alts.length) { enemyEndTurn(e); logMsg(e.name + ' — ' + act.name + ' · 불러낼 여지가 없다'); renderBattle(); await sleep(420); return; }
     act = alts[ri(0, alts.length - 1)];
   }
   if (act.healAlly) {
@@ -4960,109 +5156,14 @@ async function enemyTurn(e){
       logMsg(e.name + ' — ' + act.name + ' · 회복할 대상이 없다');
       renderBattle();
     }
-    decayEnemy(e);
+    enemyEndTurn(e);
     await sleep(600);
     return;
   }
-  logMsg(e.name + ' — ' + act.name + (act.target === 'all' ? ' (전체)' : ''));
-  renderBattle();
-  await sleep(act.strong ? 560 : 340);
-  if (act.strong) { Sound.sfx('strong'); shake(240); banner('! ' + act.name, e.name + ' · 강공격', 'burst'); }
-  var targets;
-  if (act.target === 'all') targets = HEROES.filter(function(h){ return P[h.id].hp > 0; }).map(function(h){ return h.id; });
-  else targets = [pickHeroTarget()];
-  for (var ti = 0; ti < targets.length; ti++) {
-    var hid = targets[ti];
-    if (P[hid].hp <= 0) continue;
-    var p = P[hid];
-    var raw = act.power * e.atk * rnd(0.94, 1.06);
-    if (G.challengeMode) raw *= CHALLENGE.atkMult;
-    if (envOn('blood_moon')) raw *= 1.2;
-    if (e.status.poison > 0 && hasTrait('kyle', 'k5_nerve')) raw *= 0.85;
-    var mult = 1;
-    if (p.status.defend) mult *= 0.5;
-    if (p.status.wall > 0) mult *= 0.8;
-    if (p.status.ward > 0) mult *= 0.8;
-    if (hid === 'garen') {
-      if (p.status.taunt > 0) mult *= 0.8;
-      if (p.status.holyShield > 0) mult *= (1 - p.status.shieldRed);
-    }
-    var st = curStats(hid);
-    var dmg = Math.max(1, Math.round(raw * mult) - st.def);
-    if (envOn('blood_moon')) dmg = Math.max(1, Math.round(dmg * 1.15));
-    /* v4 — 수호의 맹세: HP 50% 이하 아군 대신 피해 절반 흡수 (단일 공격) */
-    var absorbGaren = 0;
-    if (act.target !== 'all' && hid !== 'garen' && hasTrait('garen', 'g5_guardian') && P.garen.hp > 0 && p.hp <= maxHpOf(hid) * 0.5 && dmg > 0) {
-      absorbGaren = Math.round(dmg * 0.5);
-      dmg -= absorbGaren;
-    }
-    var barrierAbs = 0;
-    if (p.barrier > 0 && dmg > 0) { barrierAbs = Math.min(p.barrier, dmg); p.barrier -= barrierAbs; dmg -= barrierAbs; }
-    var took = dmg;
-    p.hp = Math.max(0, p.hp - dmg);
-    var vampHeal = 0;
-    if (e.mut === 'vamp' && e.alive && took > 0) {
-      var vh = Math.min(e.maxHp - e.hp, Math.round(took * 0.3));
-      if (vh > 0) { e.hp += vh; vampHeal = vh; logMsg(e.name + ' 흡혈 — HP +' + vh); }
-    }
-    renderBattle();
-    strikeFx('h', hid, enemyFxKey(e), !!act.strong);
-    if (took > 0) popFx(hSel(hid), '-' + dmg, act.strong ? 'pop hit big' : 'pop enemyhit');
-    if (barrierAbs > 0) popTag(hSel(hid), '보호막 -' + barrierAbs, 'weak', -10);
-    if (absorbGaren > 0 && P.garen.hp > 0) {
-      var gp = P.garen; var gAbs = absorbGaren;
-      if (gp.barrier > 0) { var ba = Math.min(gp.barrier, gAbs); gp.barrier -= ba; gAbs -= ba; }
-      gp.hp = Math.max(0, gp.hp - gAbs);
-      logMsg('수호의 맹세 — 가렌이 ' + HERO[hid].name + '의 피해 절반(' + absorbGaren + ')을 대신 받는다');
-      renderBattle(); popFx(hSel('garen'), '-' + absorbGaren, 'pop enemyhit'); procPop(hSel('garen'), '수호의 맹세');
-      await sleep(220);
-      if (gp.hp <= 0) unyieldingCheck('garen');
-      if (gp.hp <= 0) { logMsg('가렌 쓰러졌다'); Sound.sfx('down'); renderBattle(); await sleep(300); }
-      if (!HEROES.some(function(h){ return P[h.id].hp > 0; })) { await battleDefeat(); return; }
-    }
-    if (vampHeal) popFx(eSel(idx), '+' + vampHeal, 'pop heal');
-    if (took > 0) Sound.sfx('hurt');
-    if (!act.strong) shake(80); else hitflash();
-    await sleep(act.strong ? 460 : 270);
-    if (hid === 'garen' && p.hp <= 0) unyieldingCheck('garen');
-    if (p.hp > 0 && act.effect) applyEffectToHero(hid, act.effect, e);
-    if (hasRelic('shield_smith_seal') && e.alive && took > 0 && p.hp > 0 && (p.status.defend || (hid === 'garen' && p.status.holyShield > 0))) {
-      var rf = Math.max(1, Math.round(took * 0.35));
-      logMsg('방패 장인의 인장 — ' + HERO[hid].name + ' 반격 ' + rf);
-      e.hp = Math.max(0, e.hp - rf);
-      renderBattle();
-      procPop(hSel(hid), '방패 장인의 인장');
-      strikeFx('e', idx, 'heavy', false);
-      popFx(eSel(idx), '-' + rf, 'pop burstdmg');
-      Sound.sfx('slash');
-      await sleep(240);
-      if (e.hp <= 0) { await killEnemy(e); if (battle.over) return; }
-    }
-    /* v4 — 가시 방패: 방어·신성 방패 중 피격 시 50% 반격 + 실드 -1 */
-    if (hid === 'garen' && p.hp > 0 && e.alive && took > 0 && hasTrait('garen', 'g3_thorn') && (p.status.defend || p.status.holyShield > 0)) {
-      logMsg('가시 방패 — 반격 · 실드 -1');
-      procPop(hSel('garen'), '가시 방패');
-      await thornCounter(e);
-      renderBattle();
-      if (battle.over) return;
-    }
-    if (hid === 'garen' && p.hp > 0 && p.status.holyShield > 0 && act.target !== 'all' && e.alive) {
-      logMsg('신성 방패 — 반격');
-      await counterAttack(e);
-      renderBattle();
-      if (battle.over) return;
-    }
-    if (p.hp > 0) await salvationCheck();
-    if (p.hp <= 0) {
-      logMsg(HERO[hid].name + ' 쓰러졌다');
-      Sound.sfx('down'); renderBattle(); await sleep(420);
-      if (!HEROES.some(function(h){ return P[h.id].hp > 0; })) { await battleDefeat(); return; }
-    }
-    if (battle.over) return;
-    await sleep(act.target === 'all' ? 140 : 110);
-  }
+  var overNow = await enemyStrike(e, act, false);
+  if (overNow) return;
   if (e.robber && e.alive && e.turns <= 0) logMsg(e.name + ' — 자루를 챙겨 달아날 채비를 한다');
-  decayEnemy(e);
+  enemyEndTurn(e);
   renderBattle();
 }
 
@@ -5151,8 +5252,8 @@ function tokenHtml(st, isCur){
   }
   var e = battle.enemies[st.idx];
   var nxt = e.pattern[e.pat];
-  var strong = !e.broken && nxt && nxt.strong;
-  return '<div class="tl t-e' + (isCur ? ' cur' : '') + (e.broken ? ' broken' : '') + (strong ? ' strong' : '') + '">' + e.abbr + (strong ? '<i class="warn">!</i>' : '') + '</div>';
+  var strong = !e.broken && (!!e.charging || (nxt && (nxt.strong || nxt.charge)));
+  return '<div class="tl t-e' + (isCur ? ' cur' : '') + (e.broken ? ' broken' : '') + ((e.charging || (nxt && nxt.charge)) ? ' charge' : '') + (strong ? ' strong' : '') + '">' + e.abbr + (strong ? '<i class="warn">!</i>' : '') + '</div>';
 }
 function weakChipsHtml(e){
   return e.weak.map(function(w){
@@ -5162,6 +5263,8 @@ function weakChipsHtml(e){
 }
 function enemyStatusHtml(e){
   var s = e.status; var out = [];
+  if (e.charging) out.push('<span class="st charge">차징!</span>');
+  if (e.breakImmune > 0) out.push('<span class="st immune">브레이크 면역 ' + e.breakImmune + '</span>');
   if (e.mut && MUTATIONS[e.mut]) out.push('<span class="st mut">' + MUTATIONS[e.mut].name + ' ' + MUTATIONS[e.mut].short + '</span>');
   if (s.wet > 0) out.push('<span class="st wet">젖음 ' + s.wet + '</span>');
   if (s.oil > 0) out.push('<span class="st oil">기름 ' + s.oil + '</span>');
@@ -5175,9 +5278,14 @@ function enemyNextHtml(e){
   if (!e.alive) return '';
   if (e.robber) return e.turns > 0 ? '<span class="w">도주까지 ' + e.turns + '턴</span>' : '<span class="w">다음 턴 도주</span>';
   if (e.broken) return '<span class="w">브레이크 — 행동 불가</span>';
+  if (e.charging) {
+    var bg = e.charging.big;
+    return '다음: <span class="w">! ' + bg.name + ' ' + ((bg.target || 'one') === 'all' ? '전체 ' : '') + Math.round(bg.power * 100) + '%</span><br><span class="chg">차징 — 브레이크로 취소</span>';
+  }
   if (e.status.stun > 0) return '<span class="w">마비 — 행동 불가</span>';
   var a = e.pattern[e.pat];
   if (!a) return '';
+  if (a.charge) return '다음: <span class="chg">차징</span> <span class="nm">' + a.name + '</span><br><span class="chg">다음 턴 전체 큰 피해</span>';
   if (a.healAlly) return '다음: <span class="nm">' + a.name + '</span>';
   var pre = a.target === 'all' ? '전체 ' : '';
   return '다음: ' + (a.strong ? '<span class="w">! ' + a.name + '</span>' : '<span class="nm">' + a.name + '</span>') + ' ' + pre + Math.round(a.power * 100) + '%';
@@ -5187,12 +5295,12 @@ function enemyCardHtml(e, i){
   var sel = battle.sel;
   var canPick = battle.phase === 'input' && sel && sel.target === null && sel.need === 'enemy' && e.alive;
   var isTarget = sel && sel.need === 'enemy' && sel.target === i;
-  var cls = 'enemy' + ((e.boss || e.elite) ? ' boss' : '') + (e.robber ? ' robber' : '') + (e.alive ? '' : ' dead') + (e.broken ? ' broken' : '') + (canPick ? ' targetable' : '') + (isTarget ? ' target' : '') + (e.alive ? ' ' + hitCls('e', i) : '');
+  var cls = 'enemy' + ((e.boss || e.elite) ? ' boss' : '') + (e.robber ? ' robber' : '') + (e.alive ? '' : ' dead') + (e.broken ? ' broken' : '') + (e.charging ? ' charging' : '') + (e.breakImmune > 0 ? ' immune' : '') + (canPick ? ' targetable' : '') + (isTarget ? ' target' : '') + (e.alive ? ' ' + hitCls('e', i) : '');
   var h = '<div class="' + cls + '" data-a="pick-enemy" data-idx="' + i + '">';
   h += '<div class="e-art">' + (e.alive ? '<img src="' + enemyArtSrc(e) + '" alt="" draggable="false">' : '') + '</div>';
   h += '<div class="e-name">' + (e.mutName ? '<span class="mutp">' + e.mutName + '</span> ' + (e.baseName || e.name) : e.name) + '</div>';
   h += '<div class="e-hp">' + hpBarHtml(e.hp, e.maxHp, 'en-hp') + '</div>';
-  var sh = e.broken ? '<span class="sh">BREAK</span>' : '<span class="sh">' + SHIELD_ICON + e.shield + '</span>';
+  var sh = e.broken ? '<span class="sh">BREAK</span>' : '<span class="sh' + (e.breakImmune > 0 ? ' immune' : '') + '">' + SHIELD_ICON + e.shield + (e.breakImmune > 0 ? '<i>면역</i>' : '') + '</span>';
   h += '<div class="e-shield">' + sh + weakChipsHtml(e) + '</div>';
   h += '<div class="e-status">' + enemyStatusHtml(e) + '</div>';
   h += '<div class="e-next">' + enemyNextHtml(e) + '</div>';
@@ -5385,9 +5493,10 @@ function previewFor(hid){
     out.lines.push(l1);
     var l2 = '대상 <b>' + e.name + '</b> · 한 타 <span class="est">' + lo + '~' + hi + '</span>' + (e.broken ? ' (브레이크 ×' + breakMult() + ')' : '') + ((attr === 'bolt' && e.status.wet > 0) ? ' (젖음 ×2)' : '') + (hits > 1 ? ' · 합계 약 ' + (lo * hits) + '~' + (hi * hits) : '');
     out.lines.push(l2);
+    if (e.breakImmune > 0) out.lines.push('<span class="bad">브레이크 면역 ' + e.breakImmune + '턴 — 지금은 실드를 깎을 수 없다</span>');
     var l3 = [];
     if (attr !== 'none') {
-      if (e.revealed[attr]) l3.push('<span class="ok">약점 확인 — 타격마다 실드 -1</span>');
+      if (e.revealed[attr]) l3.push('<span class="ok">약점 확인 — ' + (e.breakImmune > 0 ? '브레이크 면역 중에는 실드가 깎이지 않는다' : '타격마다 실드 -1') + '</span>');
       else l3.push('약점 여부 <b>미확인</b> — 때려 봐야 드러난다');
     }
     var critTotal = st.crit + (sk.critBonus || 0) + (envOn('fog') ? 15 : 0);
@@ -5586,7 +5695,7 @@ function continueGame(){
 function startNewGamePrompt(){
   Sound.unlock();
   var mode = (ui.newMode === 'challenge' && (META.clears | 0) >= 1) ? 'challenge' : (ui.newMode === 'easy' ? 'easy' : 'normal');
-  var txt = '지금 진행을 지우고 처음부터 시작한다.' + (mode === 'challenge' ? ' 도전 모드 — 잿빛 맹세: 전장 변수 2중첩, 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름, 보스·정예 실드 +1~2, 변이 확률 +25%p. 대신 경험치 +15%, 시작 유물은 없다.' : '') + (mode === 'easy' ? ' 쉬운 모드 — 적 HP -20%, 적 공격력 -15%, 변이 확률 절반. 시작 시 물약 +3, 마나 물약 +1, 골드 +30. 클리어해도 도전 모드 해금 횟수에는 포함되지 않는다.' : '');
+  var txt = '지금 진행을 지우고 처음부터 시작한다.' + (mode === 'challenge' ? ' 도전 모드 — 잿빛 맹세: 전장 변수 2중첩, 적 공격 +10% · 브레이크 배율 1.5 · 물약 회복 35 · 카르단 격노 빠름, 보스·정예 실드 +1~2, 변이 확률 +25%p. 대신 경험치 +15%, 시작 유물은 없다.' : '') + (mode === 'easy' ? ' 쉬운 모드 — 적 HP -20%, 적 공격력 -15%, 변이 확률 절반. 시작 시 물약 +3, 마나 물약 +1, 물자 +1, 골드 +30. 모닥불 완전 회복, 보스 브레이크 면역 1턴, 차징 큰 피해 -25%. 클리어해도 도전 모드 해금 횟수에는 포함되지 않는다.' : '');
   if (hasSave()) showConfirm('새 게임' + (mode === 'challenge' ? ' · 잿빛 맹세' : (mode === 'easy' ? ' · 쉬운 모드' : '')), txt, '새로 시작한다', 'new-game', mode);
   else doNewGame(mode);
 }
@@ -5594,7 +5703,7 @@ function doNewGame(mode){
   newGame();
   if (mode === 'easy') {
     G.easyMode = true;
-    G.consumables.potion += 3; G.consumables.mana += 1; G.gold += 30;
+    G.consumables.potion += 3; G.consumables.mana += 1; G.gold += 30; G.supplies += 1;
     saveGame();
   }
   if (mode === 'challenge') {
@@ -5637,10 +5746,16 @@ function finishNode(){
 }
 function campRest(){
   if (!nodeState || nodeState.kind !== 'camp' || nodeState.rested) return;
-  if (G.supplies >= 1) { G.supplies -= 1; nodeState.msg = '물자 1을 불에 넣었다. 잿불이 밤을 넘긴다. 상처가 아문다.'; }
-  else if (G.gold >= 25) { G.gold -= 25; nodeState.msg = '땔감을 25G에 샀다. 불이 옮겨 붙는다. 상처가 아문다.'; }
+  if (G.supplies >= 1) { G.supplies -= 1; nodeState.msg = '물자 1을 불에 넣었다. 잿불이 밤을 넘긴다. '; }
+  else if (G.gold >= 25) { G.gold -= 25; nodeState.msg = '땔감을 25G에 샀다. 불이 옮겨 붙는다. '; }
   else return;
-  HERO_IDS.forEach(function(hid){ var s = statsOf(hid); G.party[hid].hp = s.hp; G.party[hid].mp = s.mp; });
+  var hr = campRestRate(), mr = campRestMpRate();
+  HERO_IDS.forEach(function(hid){
+    var s = statsOf(hid); var p = G.party[hid];
+    p.hp = Math.min(s.hp, p.hp + Math.round(s.hp * hr));
+    p.mp = Math.min(s.mp, p.mp + Math.round(s.mp * mr));
+  });
+  nodeState.msg += G.easyMode ? '상처가 다 아문다. HP·MP 완전 회복.' : ('상처가 절반쯤 아문다. HP ' + Math.round(hr * 100) + '% · MP ' + Math.round(mr * 100) + '% 회복.');
   nodeState.rested = true;
   saveGame();
   Sound.sfx('heal');
@@ -5787,8 +5902,9 @@ var TUT_PAGES = [
     tip:'적 카드에 약점이 공개되면, 그 속성을 가진 동료의 차례를 활용한다.' },
   { h:'브레이크', b:[
       '실드가 0이 되면 <b>BREAK</b>. 그 적은 <b>이번 행동이 취소</b>되고, 브레이크 중에는 <b>받는 피해가 1.75배</b>가 된다(도전 모드는 1.5배).',
-      '브레이크는 그 적의 다음 차례가 지나면 풀리고 실드도 원래대로 돌아온다. 즉 <b>풀리기 전에 가장 센 공격을 몰아넣는 것</b>이 이 게임의 기본 흐름이다.' ],
-    tip:'강한 스킬은 브레이크 직후에 쓰는 편이 훨씬 효율적이다.' },
+      '브레이크는 그 적의 다음 차례가 지나면 풀리고 실드도 원래대로 돌아온다. 즉 <b>풀리기 전에 가장 센 공격을 몰아넣는 것</b>이 이 게임의 기본 흐름이다.',
+      '<b>보스가 차징</b>(차징!)하면 다음 턴 전체 큰 공격이 온다. 그 전에 실드를 깨 <b>브레이크</b>시키면 차징과 큰 공격이 취소된다. 대신 브레이크에서 회복한 보스는 1~2턴 <b>브레이크 면역</b>이 되고, 라운드마다 실드도 조금씩 재생한다.' ],
+    tip:'보스가 차징하면 약점 속성으로 실드를 깎아 끊고, 못 끊겠으면 방어·신성 방패로 버틴다.' },
   { h:'BP로 스킬 강화', b:[
       '영웅마다 <b>BP</b>를 갖는다. 전투 시작 시 1이고, <b>라운드가 지날 때마다 +1</b>(최대 5) 쌓인다.',
       '스킬을 고른 뒤 나오는 <b>BP 부스트</b>에서 최대 3까지 BP를 써서 위력을 키울 수 있다. 쓴 만큼 BP가 줄어든다.',
@@ -5797,7 +5913,7 @@ var TUT_PAGES = [
   { h:'알아 두면 좋은 것', b:[
       '<b>속성 연계</b> — 젖음+번개, 기름+불, 독+불처럼 상태이상과 속성을 이으면 추가 효과가 난다.',
       '<b>전장 변수</b> — 전투마다 바뀌는 환경(폭우, 기름 웅덩이 등)이 화면 위에 표시되고 유리한 속성이 달라진다.',
-      '<b>야영지·상점</b>에서 회복과 장비 정비를 하고, 레벨이 오르면 <b>특성</b>을 골라 각자의 빌드를 만든다.',
+      '<b>야영지·상점</b>에서 회복과 장비 정비를 하고, 레벨이 오르면 <b>특성</b>을 골라 각자의 빌드를 만든다. 모닥불은 물자 1로 파티 전원 <b>HP 55% · MP 40%</b>만 회복한다(쉬움 모드는 완전 회복).',
       '<b>숙련</b> — 공격 스킬은 쓸수록 ★이 올라 위력이 커진다(최대 ★3). <b>정예 전투</b>를 이기면 그곳에서만 얻는 장비도 나온다.',
       '전투 화면 위쪽의 <b>?</b> 버튼으로 이 설명을 다시 볼 수 있고, <b>×1</b> 버튼으로 전투 속도를 바꿀 수 있다.' ],
     tip:'' }
