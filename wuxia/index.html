@@ -1215,7 +1215,7 @@ function saveGame(){
   saveMeta();
 }
 function readSlot(i){
-  try{ var raw = localStorage.getItem(SLOT_KEYS[i]); if(!raw) return null; var p = JSON.parse(raw); if(p && p.v===1) return p; }catch(e){}
+  try{ var raw = localStorage.getItem(SLOT_KEYS[i-1]); if(!raw) return null; var p = JSON.parse(raw); if(p && p.v===1) return p; }catch(e){}
   return null;
 }
 function slotInfo(i){
@@ -1223,7 +1223,7 @@ function slotInfo(i){
   var O = ORIGINS[p.origin] || ORIGINS['new'];
   return {slot:i, name: (p.playerName||'문주'), sect: p.sectName || O.name, realm: (typeof realmFull==='function'? realmFull(p) : REALMS[p.realm]), age: p.age, season: seasonLabel(p.seasons), savedAt: p.savedAt||0};
 }
-function deleteSlot(i){ try{ localStorage.removeItem(SLOT_KEYS[i]); }catch(e){} }
+function deleteSlot(i){ try{ localStorage.removeItem(SLOT_KEYS[i-1]); }catch(e){} }
 
 /* ── 날짜 ── */
 function seasonLabel(s){ var y = Math.floor(s/4)+1; return y + '년 ' + SEASONS[s%4]; }
