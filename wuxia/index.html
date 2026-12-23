@@ -5925,7 +5925,7 @@ function openShop(){
   });
   h += '<div class="sec-h">영약 <small>즉시 삼켜 능력치 영구 증가</small></div>';
   ELIXIRS.forEach(function(el){
-    h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">' + el.name + '</b><br><small class="dim">' + el.desc + '</small></div><button class="btn xs' + (P.res.silver>=el.price?' gold':' dis') + '" data-act="shop-buy-elixir" data-id="' + el.id + '">' + el.price + '냥</button></div>';
+    h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">' + el.name + '</b><br><small class="dim">' + esc(el.desc || (STAT_NAMES[el.stat] + ' +' + el.amt + ' 영구')) + '</small></div><button class="btn xs' + (P.res.silver>=el.price?' gold':' dis') + '" data-act="shop-buy-elixir" data-id="' + el.id + '">' + el.price + '냥</button></div>';
   });
   var tier = REGIONS[S.region].tier;
   h += '<div class="sec-h">장비 <small>' + REGIONS[S.region].name + ' 상회 — 티어 ' + tier + '</small></div>';
