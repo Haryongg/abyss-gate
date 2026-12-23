@@ -284,6 +284,24 @@ p{margin:0}
   #main{padding-left:16px;padding-right:16px}
   .title-logo{font-size:46px}
 }
+/* ── V2 병합: 개인 신분 · 공헌 임무 · 문파 정책 ── */
+.jobline{display:flex;gap:3px;margin:4px 0 6px}
+.jobline .js{flex:1;min-width:0;text-align:center;font-size:10px;padding:4px 2px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jobline .js.done{background:rgba(106,165,140,.16);border-color:rgba(106,165,140,.45);color:var(--jade)}
+.jobline .js.cur{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);color:#1a140a;font-weight:700}
+.mrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .mi{width:30px;height:30px;border-radius:7px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--serif);color:var(--gold2);font-size:14px;flex:0 0 auto}
+.mrow .mt{flex:1;min-width:0}
+.mrow .mt b{font-size:13px}
+.mrow .mt small{display:block;color:var(--dim2);font-size:11px;line-height:1.45}
+.mrow .btn{flex:0 0 auto}
+.polrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.polrow:last-child{border-bottom:0}
+.polrow .pn{width:52px;flex:0 0 auto;font-size:11.5px;color:var(--dim);font-family:var(--serif)}
+.polrow .pv{flex:1;min-width:0;font-size:12.5px}
+.polrow .pv small{display:block;font-size:10.5px;color:var(--jade)}
+.polrow .pv small.cost{color:var(--dim2)}
 </style>
 </head>
 <body>
@@ -291,11 +309,11 @@ p{margin:0}
   <header id="topbar" hidden></header>
   <main id="main"></main>
   <nav id="navbar" hidden>
-    <button class="nav-btn" data-tab="sect"><b>⛩</b>문파·제자</button>
-    <button class="nav-btn" data-tab="train"><b>🥋</b>수련·무공</button>
-    <button class="nav-btn" data-tab="explore"><b>🏔</b>탐험·비경</button>
-    <button class="nav-btn" data-tab="power"><b>⚔</b>강호·정치</button>
-    <button class="nav-btn" data-tab="craft"><b>⚗</b>연단·제작</button>
+    <button class="nav-btn" data-tab="sect" data-act="nav"><b>⛩</b>문파·제자</button>
+    <button class="nav-btn" data-tab="train" data-act="nav"><b>🥋</b>수련·무공</button>
+    <button class="nav-btn" data-tab="explore" data-act="nav"><b>🏔</b>탐험·비경</button>
+    <button class="nav-btn" data-tab="power" data-act="nav"><b>⚔</b>강호·정치</button>
+    <button class="nav-btn" data-tab="craft" data-act="nav"><b>⚗</b>연단·제작</button>
   </nav>
 </div>
 <div id="overlay" class="ov" hidden></div>
@@ -1169,7 +1187,8 @@ var TUTORIAL = [
   {t:'문파와 제자', b:'[문파·제자] 탭에서 전각을 짓고 제자를 모은다.\n\n· 제자는 재능·근골·오성·충성도·성격을 갖고 태어난다.\n· 충성도가 30 아래로 내려가면 매 계절 이탈 위험이 있고, 떠난 제자는 세월이 지나 원한을 품고 돌아올 수 있다.\n· 제자를 건물에 배치하면 수련·연구·단약·약초·은자·진법에 보탬이 된다.\n· 후계자를 정해 두면 죽거나 은퇴할 때 문파와 무공을 이어받는다.'},
   {t:'수련과 무공', b:'[수련·무공] 탭에서 내공 수련, 정관(깨달음), 기초 단련을 한다.\n\n· 경지 돌파는 내공과 깨달음이 충족될 때 도전한다. 성공률과 주화입마 확률이 모두 표시된다. 무리한 돌파는 위험이 크다.\n· 초식 4칸, 경공 1칸, 내공심법 1칸, 비급 2칸을 세팅해 상성과 상생을 맞춘다.\n· 내공심법+초식+경공을 조합해 독자 무공을 창시하고, 제자에게 전수한다.\n· 장경각에서 비급 잔편을 연구하다 3조각이 모이면 새 무공이 깨어난다.'},
   {t:'전투의 규칙', b:'적의 다음 수는 늘 미리 보인다.\n\n· 강공>유공>속공>독공>음공>강공 (무공 상성: 유리 +20%, 불리 -15%)\n· 오행 상극: 금→목→토→수→화→금 (유리 +25%, 불리 -20%)\n· [충전]을 모으는 적은 한 번에 최대 기혈 20% 이상을 깎거나 기절시키면 파괴(파훼)된다.\n· [방어] 중인 적은 피해 -60%. 기절은 그대로 통한다.\n· 기절한 적은 한 턴 쉬고, 2턴간 기절 면역이 붙는다.\n· 경공은 내력을 채우면서 받는 피해를 크게 줄인다.'},
-  {t:'강호와 세월', b:'[탐험·비경]에서 기연·영약·비급 잔편을 찾고, 지역 보스를 꺾어 다음 고장을 연다.\n[강호·정치]에서는 다른 문파가 세월에 따라 스스로 힘을 키운다.\n\n· 교류·음모·동맹·배신·문파전·첩자 파견으로 세력을 넓힌다.\n· 무림대회, 정사대전, 무림맹주 선거, 마교 본산 원정이 이어진다.\n· 지금 남긴 선택은 연대기에 적히고, 세월이 지나 은인이나 원한으로 돌아온다.'}
+  {t:'강호와 세월', b:'[탐험·비경]에서 기연·영약·비급 잔편을 찾고, 지역 보스를 꺾어 다음 고장을 연다.\n[강호·정치]에서는 다른 문파가 세월에 따라 스스로 힘을 키운다.\n\n· 교류·음모·동맹·배신·문파전·첩자 파견으로 세력을 넓힌다.\n· 무림대회, 정사대전, 무림맹주 선거, 마교 본산 원정이 이어진다.\n· 지금 남긴 선택은 연대기에 적히고, 세월이 지나 은인이나 원한으로 돌아온다.'},
+  {t:'개인 신분과 문파 운영', b:'[문파·제자] 탭 맨 위에 개인 신분이 있다.\n\n· 신분은 외문제자 → 내문제자 → 진전제자 → 호법 → 장로 → 장문인 순서다. 경지 단계 · 공헌도 · 실전 승리를 채우면 승급 시험(승급관과 비무)에 도전한다. 신분은 경지와 따로 자란다.\n· 공헌도는 수련 · 전투 · 탐험 · 문파 운영으로 쌓인다. 전공당 공헌 임무(연무장 정진 · 산문을 지켜라 · 약초원 심부름)는 몇 번이고 반복해 보상을 받는다.\n· 문파 운영은 4계절(1년)을 보내며 은자를 벌고 제자 충성도를 올린다. 장문인이 되면 운영 수입이 20% 는다.\n· 문파 운영 정책은 8분야에서 하나씩 고른다. 「적용 중」 표시가 붙은 정책만 실제 효과가 있다.\n· 천하의 목표 — 무극경(40단계) · 문파 전력 200 · 동맹 4곳을 채우면 천하의 칭호에 도전한다.'}
 ];
 
 var HELP_STYLE = '상성: 강공>유공>속공>독공>음공>강공 (유리 +20%, 불리 -15%) · 오행: 금>목>토>수>화>금 (유리 +25%, 불리 -20%) · 충전 파훼: 한 번에 최대 기혈 20% 이상 피해 또는 기절 · 방어: 피해 -60% (기절은 통함) · 기절: 1턴 정지, 이후 2턴 면역';
@@ -1557,21 +1576,24 @@ function doTrainNaegong(P, n){
     P.res.ng += ng; P.res.mast += ms; totalNg += ng; totalMast += ms;
     advanceTurn(P, '수련');
   }
-  var txt = '내공 수련 ' + n + '회 — 내공 +' + totalNg + ', 숙련도 +' + totalMast + (bonus? ' (오성의 기운 ' + bonus + '회 ×1.5)' : '');
+  var cg = v2ContribGain(P, 2*n); P.run.trains = (P.run.trains||0) + n;
+  var txt = '내공 수련 ' + n + '회 — 내공 +' + totalNg + ', 숙련도 +' + totalMast + (bonus? ' (오성의 기운 ' + bonus + '회 ×1.5)' : '') + ' · 공헌 +' + cg;
   return txt;
 }
 function meditateGain(P){ return {enl: 3 + Math.floor(P.stats.sim/20), mast: 5}; }
 function doMeditate(P, n){
   n = n || 1; var te=0, tm=0;
   for(var i=0;i<n;i++){ var g = meditateGain(P); P.res.enl += g.enl; P.res.mast += g.mast; te+=g.enl; tm+=g.mast; advanceTurn(P, '정관'); }
-  return '정관 ' + n + '회 — 깨달음 +' + te + ', 숙련도 +' + tm;
+  var cg = v2ContribGain(P, n); P.run.trains = (P.run.trains||0) + n;
+  return '정관 ' + n + '회 — 깨달음 +' + te + ', 숙련도 +' + tm + ' · 공헌 +' + cg;
 }
 var STAT_COST = 25;
 function doBasicTrain(P, key){
   if(P.res.mast < STAT_COST) return '숙련도가 부족하다 (' + STAT_COST + ' 필요).';
   if(P.stats[key] >= 100) return STAT_NAMES[key] + '은(는) 이미 한계다.';
   P.res.mast -= STAT_COST; P.stats[key] += 1;
-  return STAT_NAMES[key] + ' +1 (→ ' + P.stats[key] + ')';
+  var cg = v2ContribGain(P, 1); P.run.trains = (P.run.trains||0) + 1;
+  return STAT_NAMES[key] + ' +1 (→ ' + P.stats[key] + ') · 공헌 +' + cg;
 }
 function breakInfo(P, mode){
   var r = P.realm;
@@ -1658,7 +1680,8 @@ function trainArt(P, id){
   if(cur >= 100) return '이미 대성의 경지다.';
   P.res.mast -= 25; P.prof[id] = Math.min(100, cur + 12);
   var nr = profRank(P.prof[id]);
-  return '「' + getTech(P,id).name + '」 연마 — 숙련 ' + P.prof[id] + ' (' + nr.n + (nr.bonus? ' · 피해 +' + nr.bonus + '%' : '') + ')';
+  var cg = v2ContribGain(P, 2); P.run.trains = (P.run.trains||0) + 1;
+  return '「' + getTech(P,id).name + '」 연마 — 숙련 ' + P.prof[id] + ' (' + nr.n + (nr.bonus? ' · 피해 +' + nr.bonus + '%' : '') + ') · 공헌 +' + cg;
 }
 function skillNumberText(P, t){
   var prof = artProf(P, t.id), rk = profRank(prof);
@@ -2055,8 +2078,8 @@ function facExchange(P, key){
   if(f.status === '멸망') return '이미 무너진 문파다.';
   if(f.relation >= 100) return '이미 최대한 가까운 사이다.';
   if(P.res.silver < 60) return '은자가 부족하다 (60냥).';
-  P.res.silver -= 60; f.relation = clamp(f.relation + 12, 0, 100);
-  return f.name + '에 사절을 보내 교류했다. 관계 +12 (→ ' + f.relation + ').';
+  P.res.silver -= 60; var vg = 12 + v2DiploBonus(P); f.relation = clamp(f.relation + vg, 0, 100);
+  return f.name + '에 사절을 보내 교류했다. 관계 +' + vg + ' (→ ' + f.relation + ').';
 }
 function facAlly(P, key){
   var f = P.factions[key]; if(!f) return '세력을 찾을 수 없다.';
@@ -2103,6 +2126,10 @@ function facBetray(P, key){
 }
 function makeWarEnemies(P, f){
   var p = f.power;
+  var v2wm = 1 - 0.03*bLv(P,'gateform');
+  if(v2Policy(P,'전쟁') === '정예 출정') v2wm *= 0.92;
+  if(v2Policy(P,'전쟁') === '방어 우선') v2wm *= 0.94;
+  p = p * Math.max(0.5, v2wm);
   var D = DIFFS[P.diff] || DIFFS.normal;
   var style = f.style || 'gang', elem = f.elem || 'earth';
   var F = FACTIONS[f.key] || {};
@@ -2144,7 +2171,7 @@ function facWarWin(P, key){
 function facWarLose(P, key){
   var f = P.factions[key]; if(!f) return '';
   if(f.align !== '마' && f.status !== '복속') f.status = '적대';
-  f.relation = clamp(f.relation - 25, 0, 100);
+  f.relation = clamp(f.relation - 25 + 2*bLv(P,'gateform'), 0, 100);
   chron(P, '문파전 패배 — ' + f.name + '에 밀렸다.', false);
   return f.name + '에 밀려 물러났다. 그들이 원한을 품었다.';
 }
@@ -3141,6 +3168,7 @@ async function doBasic(){
   blog('일반 공격 — 피해 ' + fin + (isCrit ? ' (치명타!)' : '') + ' · 내력 +' + mpG, isCrit ? 'lg-crit' : '');
   await dealToEnemy([[fin, isCrit]], 'basic');
   if(!B || B.over) return;
+  if(B.e.hp <= 0){ return victory(); }
   checkChargeBreak(fin * ((B.e.guard)?1:1), false);
   B.gong = null;
   await enemyTurn();
@@ -3531,7 +3559,9 @@ async function victory(){
   var rw = buildRewards();
   P.res.silver += rw.silver; P.res.ng += rw.ng; P.res.mast += rw.mast; P.res.fame += rw.fame; P.res.enl += rw.enl;
   P.run.battles++; P.run.wins++;
+  var v2c = v2ContribGain(P, B.e.boss ? 20 : 5);
   var drops = [];
+  if(v2c > 0) drops.push('공헌도 +' + v2c);
   if(chance(18)){ P.inv.heal_1 = (P.inv.heal_1||0)+1; drops.push('회복약(하품) 1개'); }
   if(chance(6)){ P.inv.heal_2 = (P.inv.heal_2||0)+1; drops.push('회복약(중품) 1개'); }
   if(chance(8)){ P.res.herbs += 1; drops.push('약초 1개'); }
@@ -3562,7 +3592,7 @@ async function defeat(){
   endBattleScreen('lose', {stat:B.stat, turn:B.turn}, cb);
 }
 function endBattleScreen(result, data, cb){
-  B.result = result; B.resultData = data; B.resultCb = cb || null; B.phase = 'over';
+  B.over = true; B.result = result; B.resultData = data; B.resultCb = cb || null; B.phase = 'over';
   renderBattle();
 }
 
@@ -3638,7 +3668,7 @@ function renderBattle(){
   h += '</div></div>';
   /* 플레이어 */
   h += '<div class="bt-player">';
-  h += '<div class="bt-pname"><b>' + esc(sectName(P)) + ' 장문인</b><span class="tb-realm" style="font-size:11px;padding:0 6px">' + realmFull(P) + '</span><span class="dim">공 ' + Math.round(pAtkValue()) + ' · 방 ' + Math.round(pDefValue()) + ' · 치명 ' + Math.round(pCrit()) + '%</span></div>';
+  h += '<div class="bt-pname"><b>' + esc(sectName(P)) + ' ' + V2_JOBS[P.job||0] + '</b><span class="tb-realm" style="font-size:11px;padding:0 6px">' + realmFull(P) + '</span><span class="dim">공 ' + Math.round(pAtkValue()) + ' · 방 ' + Math.round(pDefValue()) + ' · 치명 ' + Math.round(pCrit()) + '%</span></div>';
   h += '<div class="bar hp"><i style="width:' + pHpPct + '%"></i><span>기혈 ' + Math.max(0,Math.round(P.hp)) + ' / ' + st.maxHp + '</span></div>';
   h += '<div class="bar mp" style="margin-top:3px"><i style="width:' + pMpPct + '%"></i><span>내력 ' + Math.round(P.mp) + ' / ' + st.maxMp + '</span></div>';
   var pe = pEffectList();
@@ -3907,7 +3937,7 @@ var Snd = (function(){
 var $ = function(id){ return document.getElementById(id); };
 var toastTimer = null;
 function toast(msg){
-  var el = $('toast'); el.textContent = msg; el.hidden = false;
+  var el = $('toast'); el.textContent = (typeof fixJosa === 'function' ? fixJosa(String(msg)) : String(msg)); el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.hidden = true; }, 2600);
 }
@@ -4031,6 +4061,8 @@ function renderTop(){
   html += '<div class="tb-r3">';
   html += '<span class="chip gold">은자 <b>' + fmtN(P.res.silver) + '</b></span>';
   html += '<span class="chip">명성 <b>' + fmtN(Math.round(P.res.fame)) + '</b></span>';
+  html += '<span class="chip gold">신분 <b>' + V2_JOBS[P.job||0] + '</b></span>';
+  html += '<span class="chip">공헌 <b>' + fmtN(P.res.contrib||0) + '</b></span>';
   html += '<span class="chip blue">협의 <b>' + P.res.right + '</b></span>';
   html += '<span class="chip red">악명 <b>' + P.res.evil + '</b></span>';
   if(P.cond.injury > 0) html += '<span class="chip red">내상 <b>' + P.cond.injury + '계절</b></span>';
@@ -4070,13 +4102,16 @@ function renderSect(){
   var P = S.P, st = getStats(P);
   var h = '<div class="screen">';
   var sg = sectGrade(P);
-  h += '<div class="hero"><img src="assets/scene-train.webp" alt=""><small>' + esc(ORIGINS[P.origin].kind) + ' · ' + realmFull(P) + ' · ' + esc(sg.name) + '</small><h3>' + esc(sectName(P)) + ' <span style="font-size:11px;font-family:Pretendard;color:var(--dim)">장문인</span></h3><div class="row" style="margin-top:4px;flex-wrap:wrap">';
+  h += '<div class="hero"><img src="assets/scene-train.webp" alt=""><small>' + esc(ORIGINS[P.origin].kind) + ' · ' + realmFull(P) + ' · ' + esc(sg.name) + '</small><h3>' + esc(sectName(P)) + ' <span style="font-size:11px;font-family:Pretendard;color:var(--dim)">' + V2_JOBS[P.job||0] + '</span></h3><div class="row" style="margin-top:4px;flex-wrap:wrap">';
   h += '<span class="chip">문파 등급 <b>' + sg.name + '</b></span><span class="chip">평가 <b>' + sg.score + (sg.next? ' / ' + sg.next : '') + '</b></span>';
   h += '<span class="chip">제자 <b>' + P.disciples.length + ' / ' + discipleCap(P) + '</b></span>';
   h += '<span class="chip">장로 <b>' + (P.elders||[]).length + ' / ' + elderSlots(P) + '</b></span>';
   h += '<span class="chip">복속 <b>' + Object.keys(P.factions).filter(function(k){return P.factions[k].status==='복속';}).length + '</b></span>';
   h += '<span class="chip gold">공물 <b>' + tributeTotal(P) + '냥/전투</b></span>';
   h += '</div></div>';
+
+  /* V2 병합: 개인 신분 · 공헌 임무 */
+  h += v2SectBlock(P);
 
   /* 전각 */
   h += '<div class="sec-h">전각 <small>은자로 짓고 올린다</small></div>';
@@ -4138,6 +4173,9 @@ function renderSect(){
     }
     h += '</div>';
   });
+
+  /* V2 병합: 문파 운영 · 정책 · 천하의 목표 */
+  h += v2SectLateBlock(P);
 
   /* 은퇴·계승 */
   h += '<div class="sec-h">대를 잇는다</div>';
@@ -4540,10 +4578,14 @@ BUILDINGS = [
   {id:'smith', name:'제련방', base:150, max:5, slots:[1,1,2,2,3], desc:'제련 해금(티어 ≤ 등급) · 제련 비용 -8%/등급 · 배치 1명당 매 계절 철광 +1'},
   {id:'clinic', name:'의약당', base:140, max:5, slots:[1,1,2,2,3], desc:'Lv1 내상·경맥·심마 치료 해금 · 매 계절 약초 +등급 · 약값 -8%/등급 · 배치 1명당 매 계절 약초 +1'},
   {id:'law', name:'집법당', base:160, max:5, slots:[1,2,3,4,5], desc:'진법 인원 = 등급 · 장로 슬롯 1+⌊등급/2⌋ · 제자 이탈 위험 -5%p×등급 · 배치 제자가 진법에 참여'},
-  {id:'merit', name:'전공당', base:120, max:5, slots:[1,1,2,2,3], desc:'전투 은자 +8%/등급 · 명성 +8%/등급 · 상단 교역 해금 · 배치 1명당 전투 은자 +8%'}
+  {id:'merit', name:'전공당', base:120, max:5, slots:[1,1,2,2,3], desc:'전투 은자 +8%/등급 · 명성 +8%/등급 · 상단 교역 해금 · 배치 1명당 전투 은자 +8%'},
+  {id:'herbgarden', name:'약초원', base:130, max:5, slots:[1,1,2,2,3], desc:'매 계절 약초 +등급 · 배치 1명당 매 계절 약초 +1 · 「약초 재배」 정책과 어울린다'},
+  {id:'depot', name:'보급고', base:120, max:5, slots:[1,1,2,2,3], desc:'매 계절 철광 +⌈등급/2⌉ · 전투 은자 +3%/등급 · 배치 1명당 매 계절 철광 +1'},
+  {id:'gateform', name:'호문진', base:150, max:5, slots:[1,2,2,3,3], desc:'문파전 상대 전력 -3%/등급 · 문파전 패배 시 관계 손실 -2/등급'},
+  {id:'guest', name:'객경당', base:140, max:5, slots:[1,1,2,2,3], desc:'외교 관계 상승 +2/등급 · 배치 1명당 외교 관계 상승 +1'}
 ];
 var BLD_IDS = BUILDINGS.map(function(b){ return b.id; });
-BLD_SPEC = {train:'무치', library:'수재', alchemy:'단공', clinic:'의수', law:'투사', merit:'경영', smith:'단공', seclusion:'수재'};
+BLD_SPEC = {train:'무치', library:'수재', alchemy:'단공', clinic:'의수', law:'투사', merit:'경영', smith:'단공', seclusion:'수재', herbgarden:'의수', depot:'경영', gateform:'투사', guest:'수재'};
 var SECT_GRADES = ['삼류 문파','이류 문파','일류 문파','명문대파','천하대파'];
 var DISC_RANKS = ['입문제자','외문제자','내문제자','진전제자','수석제자','호법','장로','부장문인','장문인','태상장로'];
 function sectGradeScore(P){
@@ -4574,10 +4616,10 @@ function newGame(slot, originKey, diff, bgKey, bodyKey, sectNameInput){
     playerName:'', title:'', alias:'',
     age:18, seasons:0, realm:1, phase:0,
     stats:{gg:O.stats.gg, os:O.stats.os, sim:O.stats.sim, gam:O.stats.gam, sin:O.stats.sin, bok:O.stats.bok, tong:O.stats.tong},
-    res:{ng:0, enl:0, mast:0, silver:120, herbs:2, ore:0, fame:0, right:0, evil:0},
+    res:{ng:0, enl:0, mast:0, silver:120, herbs:2, ore:0, fame:0, right:0, evil:0, contrib:0},
     hp:1, mp:1, prof:{}, frags:{}, equip:{s1:O.arts[0], s2:O.arts[1], s3:'', s4:'', gong:O.gong, xin:O.xin},
     customArts:{}, created:[], fused:[], taught:[],
-    bld:{train:1, library:0, seclusion:0, alchemy:0, smith:0, clinic:0, law:0, merit:0},
+    bld:{train:1, library:0, seclusion:0, alchemy:0, smith:0, clinic:0, law:0, merit:0, herbgarden:0, depot:0, gateform:0, guest:0},
     kungfu:{medical:0, alchemy:0, smith:0, formation:0, calligraphy:0, music:0},
     disciples:[], heirId:null, child:null, spouse:null, nextDiscId:1, elders:[], recruited:[],
     inv:{heal_1:2, cure_1:1}, gear:[], equips:{weapon:'', armor:'', acc:''},
@@ -4585,7 +4627,8 @@ function newGame(slot, originKey, diff, bgKey, bodyKey, sectNameInput){
     factions:{}, news:[], chronicle:[], karma:[], pendingKarma:null,
     cal:{lastAuctionYear:0, lots:null, tourYears:{}}, missions:null, bonds:{}, breakBuff:0, calmBuff:0,
     tour:null, war:null, prog:{pill:0},
-    run:{battles:0, wins:0, created:0, fused:0, taught:0, karma:0, inherited:0, missions:0, auction:0},
+    run:{battles:0, wins:0, created:0, fused:0, taught:0, karma:0, inherited:0, missions:0, auction:0, trains:0, explores:0},
+    job:0, policies:{}, missionClaims:{},
     ach:[], tab:'sect'
   };
   /* 출신 보정 */
@@ -4685,6 +4728,7 @@ function getStats(P){
   var tradeN = 0; Object.keys(P.factions).forEach(function(k){ if(P.factions[k].trade) tradeN++; });
   s.silverPct = (pas.silverPct||0) + (af.silverPct||0) + (xm.silverPct||0) + (bm.silverPct||0) + 8*bLv(P,'merit') + 8*tradeN;
   s.famePct = 8*bLv(P,'merit');
+  s.silverPct += 3*bLv(P,'depot');
   P.disciples.forEach(function(d){ if(d.assign==='merit'){ var c=discContrib(d); s.silverPct += 8*c.mult; } });
   s.mastPct = ef.mastPct + (xm.mastPct||0) + (af.mastPct||0) + (bm.mastPct||0);
   s.healPct = ef.healPct + 8*P.kungfu.medical + (pas.healPct||0) + (af.healPct||0) + (bm.healPct||0);
@@ -4697,7 +4741,7 @@ function getStats(P){
   s.bodyElemDown = bm.elemDown || {};
   s.gong = gm; s.syn = syn;
   s.aging = aging;
-  s.trainNg = 0; s.trainMast = 0; s.libDisc = 0; s.alchRate = 0; s.clinicDisc = 0; s.smithOre = 0;
+  s.trainNg = 0; s.trainMast = 0; s.libDisc = 0; s.alchRate = 0; s.clinicDisc = 0; s.smithOre = 0; s.herbDisc = 0; s.depotDisc = 0;
   P.disciples.forEach(function(d){
     if(!d.assign) return;
     var c = discContrib(d);
@@ -4706,6 +4750,8 @@ function getStats(P){
     if(d.assign==='alchemy'){ s.alchRate += 1*c.mult; }
     if(d.assign==='clinic'){ s.clinicDisc += Math.round(1*c.mult); }
     if(d.assign==='smith'){ s.smithOre += Math.round(1*c.mult); }
+    if(d.assign==='herbgarden'){ s.herbDisc += Math.round(1*c.mult); }
+    if(d.assign==='depot'){ s.depotDisc += Math.round(1*c.mult); }
   });
   var f = {members:[], atkPct:0, reduce:0, healPct:0, power:0};
   if(bLv(P,'law') > 0){
@@ -4752,7 +4798,7 @@ function genDisciple(P, opts){
   var sp = pick(SPECIALTIES);
   if(opts.sp) sp = SPECIALTIES.filter(function(s){return s.k===opts.sp;})[0] || sp;
   var tong = P.stats ? P.stats.tong : 20;
-  var loy = 50 + Math.round(tong/5) + rr(-8,8) + (opts.loyaltyBonus||0) + (pers.k==='의리'?5:0) + (pers.k==='야심'?-5:0);
+  var loy = 50 + Math.round(tong/5) + rr(-8,8) + (opts.loyaltyBonus||0) + (pers.k==='의리'?5:0) + (pers.k==='야심'?-5:0) + (v2Policy(P,'제자 선발') === '인품 우선' ? 5 : 0);
   if(opts.loyalty) loy = opts.loyalty;
   loy = clamp(Math.round(loy), 15, 95);
   var id = P.nextDiscId++;
@@ -4789,6 +4835,7 @@ function trainGain(P){
   var ng = Math.round(base * (1 + st.os*0.005)) + g.trainNg;
   var mast = 4 + Math.round(st.os*0.12) + g.trainMast;
   mast = Math.round(mast * (1 + g.mastPct/100));
+  if(v2Policy(P,'수련') === '극한 수련'){ ng = Math.round(ng*1.15); mast = Math.round(mast*1.15); }
   return {ng:ng, mast:mast};
 }
 function doSeclude(P, n){
@@ -4805,7 +4852,8 @@ function doSeclude(P, n){
     advanceTurn(P, '폐관');
   }
   /* 문파 위임 리스크 */
-  var msg = '폐관 수련 ' + n + '계절 — 내공 +' + totalNg + ', 깨달음 +' + totalEnl + ', 숙련도 +' + totalMast + ' (효율 ×' + bonus.toFixed(2) + ')';
+  var v2cg = v2ContribGain(P, 2*n); P.run.trains = (P.run.trains||0) + n;
+  var msg = '폐관 수련 ' + n + '계절 — 내공 +' + totalNg + ', 깨달음 +' + totalEnl + ', 숙련도 +' + totalMast + ' (효율 ×' + bonus.toFixed(2) + ') · 공헌 +' + v2cg;
   var hasLeader = (P.elders||[]).length > 0;
   var avgLoy = P.disciples.length ? P.disciples.reduce(function(a,d){return a+d.loyalty;},0)/P.disciples.length : 80;
   if(!hasLeader && P.disciples.length >= 3 && chance(45)){
@@ -4843,7 +4891,7 @@ function breakInfo(P, mode){
     success = clamp(60 + mind*0.4 + extra, 5, 95);
     dev = clamp(55 - mind*0.35, 10, 70);
   }
-  success = clamp(success + (P.breakBuff||0), 5, 98);
+  success = clamp(success + (P.breakBuff||0) + v2BreakBonus(P), 5, 98);
   dev = clamp(dev - (P.calmBuff||0), 5, 85);
   return {max:false, req:{ng:req.ng, enl:enlNeed}, ready:ready, success:Math.round(success), dev:Math.round(dev), canForce: P.res.ng >= Math.round(req.ng*0.5) && specialOk,
     extra:extra, special: sp ? {name:sp.name, ok:specialOk, txt:specialTxt} : null, toRealm: REALMS11[Math.floor((r+1)/4)], toPhase: PHASES[(r+1)%4]};
@@ -4906,6 +4954,11 @@ function advanceTurn(P, why){
   var herbs = bLv(P,'clinic') + g.clinicDisc;
   if(herbs > 0) P.res.herbs += herbs;
   if(g.smithOre > 0) P.res.ore += g.smithOre;
+  /* V2 신설 전각 */
+  var v2h = bLv(P,'herbgarden') + (g.herbDisc||0);
+  if(v2h > 0){ if(v2Policy(P,'영지') === '약초 재배') v2h = Math.round(v2h*1.1); P.res.herbs += v2h; }
+  var v2o = Math.ceil(bLv(P,'depot')/2) + (g.depotDisc||0);
+  if(v2o > 0) P.res.ore += v2o;
   P.disciples.forEach(function(d){
     var drift = d.assign ? 1 : -1;
     if(drift < 0 && d.pers === '의리') drift = 0;
@@ -5028,6 +5081,7 @@ ACH = ACH.concat([
 ]);
 function computeAlias(P){
   var list = [];
+  if(P.flags && P.flags.v2Chingho) return P.flags.v2Chingho;
   if(P.flags.champion && P.realm >= 7) list.push('천하제일검');
   if(P.flags.maengju) list.push('무림맹주');
   if(P.flags.warSide === 'demon' && P.flags.finalWin) list.push('천마');
@@ -5179,7 +5233,7 @@ function facAlly(P, key){
   if(f.status === '멸망') return '이미 무너진 문파다.';
   if(f.relation < 60) return '관계가 60 이상이어야 동맹을 맺는다 (현재 ' + f.relation + ').';
   if(P.res.fame < 80) return '명성이 80 이상이어야 동맹을 맺는다 (현재 ' + P.res.fame + ').';
-  f.status = '동맹'; f.relation = clamp(f.relation + 15, 0, 100);
+  f.status = '동맹'; f.relation = clamp(f.relation + 15 + v2DiploBonus(P), 0, 100);
   bond(P, f.leader, 'trust', 20); bond(P, f.leader, 'aff', 10);
   chron(P, f.name + '과(와) 동맹을 맺었다.', true);
   checkAch(P);
@@ -5193,24 +5247,24 @@ function facPact(P, key, kind){
     if(f.pact) return '이미 불가침협정이 있다.';
     if(f.relation < 30) return '관계 30 이상 필요 (현재 ' + f.relation + ').';
     if(P.res.silver < 40) return '은자 40냥 필요.';
-    P.res.silver -= 40; f.pact = true; f.relation = clamp(f.relation + 8, 0, 100);
+    P.res.silver -= 40; f.pact = true; var vg1 = 8 + v2DiploBonus(P); f.relation = clamp(f.relation + vg1, 0, 100);
     if(f.status === '중립' || f.status === '적대') f.status = '불가침';
-    return f.name + '과(와) 불가침협정을 맺었다. (관계 +8)';
+    return f.name + '과(와) 불가침협정을 맺었다. (관계 +' + vg1 + ')';
   }
   if(kind === 'trade'){
     if(f.trade) return '이미 교역 협정이 있다.';
     if(f.relation < 40) return '관계 40 이상 필요 (현재 ' + f.relation + ').';
     if(P.res.silver < 60) return '은자 60냥 필요.';
     if(bLv(P,'merit') <= 0) return '전공당(상단 교역)을 먼저 지어야 한다.';
-    P.res.silver -= 60; f.trade = true; f.relation = clamp(f.relation + 10, 0, 100);
-    return f.name + '과(와) 교역 협정을 맺었다. 모든 전투 은자 +8% · 관계 +10.';
+    P.res.silver -= 60; f.trade = true; var vg2 = 10 + v2DiploBonus(P); f.relation = clamp(f.relation + vg2, 0, 100);
+    return f.name + '과(와) 교역 협정을 맺었다. 모든 전투 은자 +8% · 관계 +' + vg2 + '.';
   }
   if(kind === 'spar'){
     if(f.relation >= 95) return '더는 교류할 것이 없다.';
     if(P.res.silver < 20) return '은자 20냥 필요.';
-    P.res.silver -= 20; f.relation = clamp(f.relation + 8, 0, 100); P.res.mast += 12;
+    P.res.silver -= 20; var vg3 = 8 + v2DiploBonus(P); f.relation = clamp(f.relation + vg3, 0, 100); P.res.mast += 12;
     bond(P, f.leader, 'aff', 8); bond(P, f.leader, 'trust', 5);
-    return f.name + '과(와) 비무 교류를 가졌다. 관계 +8 · 숙련도 +12.';
+    return f.name + '과(와) 비무 교류를 가졌다. 관계 +' + vg3 + ' · 숙련도 +12 · 공헌 +' + v2ContribGain(P, 4) + '.';
   }
   if(kind === 'marriage'){
     if(f.align === '마') return '묵천신교와는 혼인 동맹을 맺을 수 없다.';
@@ -5574,7 +5628,7 @@ function showKarmaEvent(k){
 function launchBattle(def, o){
   o = o || {};
   Snd.mood(def.boss || def.ph2 ? 'boss' : 'battle');
-  startBattle(def, {kind:o.kind||'battle', canFlee:!!o.canFlee, scene:o.scene || (def.boss ? 'demon' : 'duel'), hpMul:o.hpMul, atkMul:o.atkMul, onWin:o.win, onLose:o.lose});
+  startBattle(def, {kind:o.kind||'battle', canFlee:!!o.canFlee, scene:o.scene || (def.boss ? 'demon' : 'duel'), hpMul:o.hpMul, atkMul:o.atkMul, onWin:o.win, onLose:o.lose, onFlee:o.flee || function(){ afterAction('발을 돌려 물러났다.'); }});
 }
 function btClose(){
   var cb = B ? B.resultCb : null;
@@ -5622,7 +5676,7 @@ function succeed(P, d, reason){
   P.age = 18; P.spouse = null; P.heirId = null; P.child = null;
   P.cond = {injury:0, meridian:0, simma:0};
   Object.keys(P.prof).forEach(function(id){ P.prof[id] = Math.round((P.prof[id]||0)*0.8); });
-  P.flags.heirDone = true; P.flags.ended = false;
+  P.flags.heirDone = true; P.flags.ended = false; P.job = 5;
   P.run.inherited = (P.run.inherited||0) + 1;
   P.breakBuff = 0; P.calmBuff = 0;
   P.disciples.forEach(function(x){ x.loyalty = clamp(x.loyalty + 5, 0, 100); });
@@ -5713,6 +5767,7 @@ function pickExploreEvent(P){
 function doExplore(){
   var P = S.P, rIdx = S.region, R0 = REGIONS[rIdx];
   advanceTurn(P, '탐험');
+  P.run.explores = (P.run.explores||0) + 1; v2ContribGain(P, 2);
   var st = getStats(P); var luck = clamp(st.luck, 0, 70);
   var r = Math.random()*100;
   var battleP = 32 - luck*0.15, eventP = 22 + luck*0.2, fragP = 11, elixP = 8, treasP = 12;
@@ -5844,6 +5899,7 @@ function onBossWin(rIdx){
 function doPatrol(){
   var P = S.P, rIdx = S.region, R0 = REGIONS[rIdx];
   advanceTurn(P, '토벌');
+  P.run.explores = (P.run.explores||0) + 1; v2ContribGain(P, 3);
   var base = ENEMIES[pick(R0.enemies)]; var def = JSON.parse(JSON.stringify(base));
   launchBattle(def, {kind:'patrol', canFlee:false, scene:R0.scene, win: function(){ P.res.fame += 3; P.res.mast += 4; afterAction(); }, lose: function(){ afterBattleDefeat(); }});
 }
@@ -6286,6 +6342,286 @@ function openTutorial(i){
   openSheet(h);
 }
 
+
+/* ═══════════════ V2 병합: 개인 신분 · 공헌도 · 공헌 임무 · 문파 정책 · 문파 운영 · 천하의 목표 ═══════════════ */
+var V2_JOBS = ['외문제자','내문제자','진전제자','호법','장로','장문인'];
+var V2_JOB_DESC = [
+  '외문에서 기초를 닦는 단계. 수련·전투·탐험으로 공헌을 쌓아 승급 시험에 도전한다.',
+  '내문에 들어섰다. 초식과 전략이 한 층 깊어진다.',
+  '진전제자 — 문파의 기둥. 제자들을 이끌 자리다.',
+  '호법 — 문파의 법도를 지키는 자리.',
+  '장로 — 문파의 대소사를 논하는 자리.',
+  '장문인 — 강호가 공인한 한 문파의 주인. 문파 운영 수입 +20%.'
+];
+var V2_JOB_REQ = [
+  null,
+  {rank:4, contrib:25, wins:1},
+  {rank:8, contrib:90, wins:4},
+  {rank:13, contrib:180, wins:9},
+  {rank:19, contrib:340, wins:16},
+  {rank:24, contrib:600, wins:24}
+];
+var V2_JOB_REWARD = [null, {silver:60, fame:10}, {silver:100, fame:20}, {silver:160, fame:35}, {silver:240, fame:50}, {silver:400, fame:90}];
+var V2_MISSIONS = [
+  {id:'train', n:'연무장 정진', desc:'수련 3회', goal:3, field:'trains', contrib:15, silver:30},
+  {id:'patrol', n:'산문을 지켜라', desc:'전투 승리 2회', goal:2, field:'wins', contrib:25, silver:45},
+  {id:'herb', n:'약초원 심부름', desc:'탐험·토벌 2회', goal:2, field:'explores', contrib:18, silver:35}
+];
+/* V2의 문파 운영 정책 40종 (8분야 × 5안) */
+var V2_POLICIES = [
+  ['제자 선발','자질 우선','우수 자질 등장 +10%','모집 수 -15%'],
+  ['제자 선발','인품 우선','충성도 +5','고자질 등장 -5%'],
+  ['제자 선발','개방 입문','모집 수 +20%','기초 교육비 +10%'],
+  ['제자 선발','추천 입문','초기 신뢰 +5','외부 인맥 필요'],
+  ['제자 선발','혈연 선발','초기 결속 +8','모집 수 -20%'],
+  ['수련','균형 수련','부상률 유지','없음'],
+  ['수련','극한 수련','수련 효율 +15%','피로 +20%'],
+  ['수련','자율 수련','무공 연구 +10%','통제력 -5%'],
+  ['수련','폐관 존중','돌파 보정 +3%p','파견 가능 인원 감소'],
+  ['수련','실전 중심','전투 경험 +15%','부상 대응비 +10%'],
+  ['외교','중립 유지','분쟁 발생 -10%','동맹 지원 없음'],
+  ['외교','동맹 우선','외교 관계 +5','공동 방위 의무'],
+  ['외교','패권 확장','점령 보상 +15%','적대도 증가'],
+  ['외교','자원 교역','교역 이익 +10%','자유로운 전쟁 제한'],
+  ['외교','비밀 협력','첩보 성공 보정 +5%p','발각 위험 +10%'],
+  ['비급','직계 전수','비급 유출 -15%','일반 제자 성장 -5%'],
+  ['비급','공헌 전수','공헌 획득 +10%','평가 비용 증가'],
+  ['비급','개방 전수','숙련 속도 +10%','유출 위험 +10%'],
+  ['비급','장로 우선','장로 충성도 +5','제자 불만 +5'],
+  ['비급','교류 허용','연구 속도 +10%','전수 협정 필요'],
+  ['재정','절약 우선','유지비 -10%','사기 -5'],
+  ['재정','복지 우선','충성도 +5','유지비 +10%'],
+  ['재정','상단 투자','교역 수익 +15%','초기 투자 필요'],
+  ['재정','생산 투자','제작 수익 +10%','시설 유지비 +10%'],
+  ['재정','비상 적립','비상금 확보 +10%','당기 지출 한도 감소'],
+  ['영지','수성 중심','방어력 +10%','확장 속도 -10%'],
+  ['영지','요새 건설','공성 저항 +15%','건설비 +15%'],
+  ['영지','농업 확대','식량 생산 +15%','광산 수익 -5%'],
+  ['영지','광업 확대','광석 생산 +15%','식량 생산 -5%'],
+  ['영지','약초 재배','영약 생산 +10%','채집 인력 필요'],
+  ['규율','엄정 징계','분쟁 후 재발 -10%','호감도 -5'],
+  ['규율','관용 중재','화해 확률 +10%','징계 효과 -5%'],
+  ['규율','공헌 보상','임무 참여 +10%','보상 비용 +10%'],
+  ['규율','비무 합의','분쟁 해소 속도 +10%','부상 위험 증가'],
+  ['규율','사제 책임','제자 충성 +5','스승 부담 증가'],
+  ['전쟁','정예 출정','출정 전력 효율 +10%','동시 출정 인원 감소'],
+  ['전쟁','대규모 동원','출정 인원 +20%','보급비 +20%'],
+  ['전쟁','방어 우선','거점 피해 -10%','공격 보상 -5%'],
+  ['전쟁','보급 차단','상대 보급 소모 +10%','장기전 필요'],
+  ['전쟁','협상 우선','휴전 성사 보정 +10%p','정복 보상 감소']
+];
+var V2_POLICY_GROUPS = ['제자 선발','수련','외교','비급','재정','영지','규율','전쟁'];
+/* 이번 병합에서 실제 효과가 붙은 정책만 적어 둔다 (나머지는 V2 기획 데이터 그대로 — 선택은 저장된다) */
+var V2_POLICY_ON = {
+  '인품 우선':'신규 제자 충성도 +5',
+  '극한 수련':'수련 효율 +15%',
+  '폐관 존중':'돌파 성공률 +3%p',
+  '공헌 전수':'공헌 획득 +10%',
+  '동맹 우선':'외교 관계 상승 +5 (객경당 보정 위에)',
+  '상단 투자':'문파 운영 수입 +15%',
+  '약초 재배':'약초원 생산 +10%',
+  '공헌 보상':'공헌 임무 보상 +10%',
+  '정예 출정':'문파전 상대 전력 -8%',
+  '방어 우선':'문파전 상대 전력 -6%'
+};
+function v2Policy(P, group){ return (P && P.policies && P.policies[group]) || ''; }
+function v2BreakBonus(P){ return v2Policy(P,'수련') === '폐관 존중' ? 3 : 0; }
+function v2DiploBonus(P){
+  var n = 0;
+  if(v2Policy(P,'외교') === '동맹 우선') n += 5;
+  P.disciples.forEach(function(d){ if(d.assign === 'guest') n += 1; });
+  return n + 2*bLv(P, 'guest');
+}
+function v2ContribGain(P, base){
+  if(!P.res.contrib) P.res.contrib = 0;
+  var mul = 1 + (v2Policy(P,'비급') === '공헌 전수' ? 0.10 : 0);
+  var add = Math.round(base * mul);
+  P.res.contrib += add;
+  return add;
+}
+function v2JobReq(P){
+  var i = P.job || 0;
+  if(i >= V2_JOBS.length - 1) return {max:true};
+  var r = V2_JOB_REQ[i+1];
+  var rk = rankOf(P), ct = P.res.contrib || 0, wins = (P.run && P.run.wins) || 0;
+  return {max:false, next:i+1, rankReq:r.rank, contribReq:r.contrib, winsReq:r.wins, rk:rk, contrib:ct, wins:wins,
+    rankOk: rk >= r.rank, contribOk: ct >= r.contrib, winsOk: wins >= r.wins,
+    ok: rk >= r.rank && ct >= r.contrib && wins >= r.wins};
+}
+function v2Alliances(P){
+  var n = 0; Object.keys(P.factions).forEach(function(k){ var s = P.factions[k].status; if(s === '동맹' || s === '복속') n++; });
+  return n;
+}
+function v2SectPower(P){
+  var bsum = 0; BLD_IDS.forEach(function(b){ bsum += (P.bld[b] || 0); });
+  return Math.round(rankOf(P)*2 + bsum*8 + P.disciples.length*10 + (P.elders||[]).length*10 + v2Alliances(P)*15);
+}
+function v2Claim(id){
+  var P = S.P; var m = V2_MISSIONS.filter(function(x){ return x.id === id; })[0]; if(!m) return;
+  P.missionClaims = P.missionClaims || {};
+  var done = P.missionClaims[id] || 0;
+  var cur = (P.run && P.run[m.field]) || 0;
+  if(cur < (done+1)*m.goal){ toast('아직 임무를 마치지 못했다.'); return; }
+  P.missionClaims[id] = done + 1;
+  var mul = 1 + (v2Policy(P,'규율') === '공헌 보상' ? 0.10 : 0);
+  var cg = v2ContribGain(P, Math.round(m.contrib * mul));
+  P.res.silver += m.silver; P.res.fame += 3;
+  Snd.sfx('coin');
+  afterAction('공헌 임무 완수 — 공헌 +' + cg + ' · 은자 +' + m.silver + ' · 명성 +3');
+}
+function v2PromoteOpen(){
+  var P = S.P; var jr = v2JobReq(P);
+  if(jr.max){ toast('이미 장문인이다.'); return; }
+  if(!jr.ok){ toast('승급 조건이 아직 차지 않았다.'); return; }
+  var idx = jr.next, rk = rankOf(P);
+  var hp = Math.round(170 + rk*36), atk = Math.round(17 + rk*3.1), def = Math.round(6 + rk*1.35);
+  var pat = [
+    {n:'정면 베기', k:'normal', mult:1.1},
+    {n:'승급관의 일격', k:'heavy', mult:1.55},
+    {n:'수비 태세', k:'defend'},
+    {n:'파문장', k:'normal', mult:1.15},
+    {n:'기를 모은다', k:'charge', burst:{n:'승급 비무의 절기', mult:2.3, hits:1}}
+  ];
+  var def2 = {key:'v2trial_' + idx, name:V2_JOBS[idx] + ' 승급관', elem:'none', style:'gang', hp:hp, atk:atk, def:def,
+    rw:{s:30 + idx*15, ng:20 + idx*10, m:8, f:6 + idx*3}, pat:pat};
+  Snd.mood('battle');
+  launchBattle(def2, {kind:'trial', canFlee:false, scene:'duel',
+    win: function(){ v2PromoteWin(idx); },
+    lose: function(){ afterBattleDefeat(); }});
+}
+function v2PromoteWin(idx){
+  var P = S.P; if(!P) return;
+  if((P.job||0) + 1 !== idx) return;
+  var jr = v2JobReq(P); if(jr.max || jr.next !== idx) return;
+  P.job = idx;
+  var rw = V2_JOB_REWARD[idx] || {silver:0, fame:0};
+  P.res.silver += rw.silver; P.res.fame += rw.fame;
+  var cg = v2ContribGain(P, 20);
+  chron(P, '신분 승급 — ' + V2_JOBS[idx] + '에 올랐다.', true);
+  checkAch(P); saveGame();
+  Snd.sfx('seal');
+  var txt = '승급관과의 비무에서 이겼다.\n' + V2_JOBS[idx] + ' — ' + V2_JOB_DESC[idx] + '\n\n보상: 은자 +' + rw.silver + ' · 명성 +' + rw.fame + ' · 공헌 +' + cg;
+  showTextOverlay('신분 승급', V2_JOBS[idx], txt, 'duel', '계속', function(){ afterAction(); });
+}
+function v2Operate(){
+  var P = S.P;
+  var bsum = 0; BLD_IDS.forEach(function(b){ bsum += (P.bld[b] || 0); });
+  var inc = 20 + P.disciples.length*10 + bsum*10;
+  if(v2Policy(P,'재정') === '상단 투자') inc = Math.round(inc*1.15);
+  if((P.job||0) === 5) inc = Math.round(inc*1.2);
+  P.res.silver += inc;
+  P.disciples.forEach(function(d){ d.loyalty = clamp(d.loyalty + 5, 0, 100); });
+  var cg = v2ContribGain(P, 10);
+  for(var i=0;i<4;i++) advanceTurn(P, '문파 운영');
+  Snd.sfx('coin');
+  afterAction('문파 운영 — 4계절(1년). 은자 +' + inc + ' · 공헌 +' + cg + ' · 제자 충성도 +5');
+}
+function v2PolicyOpen(group){
+  var P = S.P; var cur = v2Policy(P, group);
+  var rows = V2_POLICIES.filter(function(x){ return x[0] === group; });
+  var h = '<div class="sheet-h"><b>문파 정책 — ' + esc(group) + '</b><button data-act="close-sheet">✕</button></div><div class="sheet-b">';
+  h += '<p class="dim" style="font-size:12px">분야마다 하나를 고른다. 바꾸면 바로 적용된다. 「적용 중」 표시가 붙은 정책만 이번 병합에서 실제 효과가 있다.</p>';
+  rows.forEach(function(r){
+    var on = V2_POLICY_ON[r[1]];
+    h += '<button class="ev-ch' + (cur === r[1] ? ' sel' : '') + '" data-act="v2-policy-set" data-g="' + esc(group) + '" data-v="' + esc(r[1]) + '">';
+    h += '<b>' + esc(r[1]) + (cur === r[1] ? ' ✓' : '') + '</b>';
+    h += '<small>' + esc(r[2]) + ' / 대가: ' + esc(r[3]) + '</small>';
+    h += '<small style="color:' + (on ? 'var(--jade)' : 'var(--dim2)') + '">' + (on ? '적용 중 — ' + esc(on) : '기획 항목 — 이번 병합에서는 효과 없음') + '</small>';
+    h += '</button>';
+  });
+  h += '<button class="btn sm ghost blk" data-act="v2-policy-set" data-g="' + esc(group) + '" data-v="">정하지 않음</button>';
+  h += '<div style="height:8px"></div></div>';
+  openSheet(h);
+}
+function v2PolicySet(el){
+  var P = S.P, g = el.getAttribute('data-g'), v = el.getAttribute('data-v') || '';
+  if(!g) return;
+  P.policies = P.policies || {};
+  if(v) P.policies[g] = v; else delete P.policies[g];
+  closeSheet();
+  afterAction(v ? '문파 정책 — ' + g + ' · 「' + v + '」' : '문파 정책 — ' + g + '을(를) 비웠다.');
+}
+function v2Chingho(){
+  var P = S.P; var rk = rankOf(P), sp = v2SectPower(P), al = v2Alliances(P);
+  if(rk < 40 || sp < 200 || al < 4){ toast('천하의 목표를 아직 이루지 못했다.'); return; }
+  if(P.flags.v2Chingho){ toast('이미 천하의 칭호를 얻었다.'); return; }
+  var kind = P.origin === 'nangin' ? '무소속' : ORIGINS[P.origin].kind;
+  var name = kind === '마교' ? '묵천교주' : kind === '사파' ? '사도연맹주' : kind === '정파' ? '무림맹주' : '천하제일인';
+  P.flags.v2Chingho = name; P.alias = name;
+  P.res.fame += 200; var cg = v2ContribGain(P, 100);
+  chron(P, '천하의 칭호 — 「' + name + '」에 올랐다.', true);
+  checkAch(P); saveGame(); Snd.sfx('seal');
+  showTextOverlay('천하의 칭호', name, '무극경의 경지, 200을 넘어선 문파 전력, 네 곳의 동맹.\n강호가 그대를 「' + name + '」라 부른다.\n\n명성 +200 · 공헌 +' + cg, 'ending', '계속', function(){ afterAction(); });
+}
+function v2SectBlock(P){
+  var jr = v2JobReq(P), h = '';
+  h += '<div class="sec-h">개인 신분 <small>신분과 무학(경지)은 따로 자란다</small></div>';
+  h += '<div class="card tight"><div class="jobline">';
+  for(var i=0;i<V2_JOBS.length;i++){
+    h += '<div class="js' + (i < (P.job||0) ? ' done' : i === (P.job||0) ? ' cur' : '') + '">' + V2_JOBS[i] + '</div>';
+  }
+  h += '</div>';
+  if(jr.max){
+    h += '<p class="jade" style="font-size:12px">장문인 공인 — 강호가 한 문파의 주인으로 이름을 올렸다. 문파 운영 수입 +20%.</p>';
+  } else {
+    var r = V2_JOB_REQ[jr.next];
+    h += '<div class="kv"><span>다음 · ' + V2_JOBS[jr.next] + ' 승급 시험</span><span>' + (jr.ok ? '도전 가능' : '준비 중') + '</span></div>';
+    h += '<div class="kv"><span>경지 단계</span><span class="' + (jr.rankOk ? 'jade' : '') + '">' + jr.rk + ' / ' + r.rank + ' (' + rankName(r.rank) + ' 이상)</span></div>';
+    h += '<div class="kv"><span>문파 공헌도</span><span class="' + (jr.contribOk ? 'jade' : '') + '">' + fmtN(jr.contrib) + ' / ' + fmtN(r.contrib) + '</span></div>';
+    h += '<div class="kv"><span>실전 승리</span><span class="' + (jr.winsOk ? 'jade' : '') + '">' + jr.wins + ' / ' + r.wins + '</span></div>';
+    h += '<p style="font-size:11.5px;margin-top:4px">' + esc(V2_JOB_DESC[jr.next]) + '</p>';
+    h += '<button class="btn sm' + (jr.ok ? ' gold' : ' dis') + ' blk" style="margin-top:6px" data-act="v2-promote">' + (jr.ok ? '승급 시험 신청 — ' + V2_JOBS[jr.next] + ' 승급관과 비무' : '승급 조건 미달') + '</button>';
+  }
+  h += '</div>';
+
+  h += '<div class="sec-h">전공당 · 공헌 임무 <small>반복 가능</small></div><div class="card tight">';
+  V2_MISSIONS.forEach(function(m){
+    P.missionClaims = P.missionClaims || {};
+    var done = P.missionClaims[m.id] || 0;
+    var cur = (P.run && P.run[m.field]) || 0;
+    var prog = Math.min(m.goal, Math.max(0, cur - done*m.goal));
+    var ok = cur >= (done+1)*m.goal;
+    var ic = m.id === 'train' ? '武' : m.id === 'patrol' ? '守' : '藥';
+    h += '<div class="mrow"><div class="mi">' + ic + '</div><div class="mt"><b>' + m.n + '</b> <span class="badge d">완료 ' + done + '회</span><small>' + m.desc + ' · ' + prog + ' / ' + m.goal + ' · 공헌 +' + m.contrib + ' · ' + m.silver + '냥</small><div class="pbar"><i style="width:' + Math.round(prog/m.goal*100) + '%"></i></div></div><button class="btn xs' + (ok ? ' gold' : ' dis') + '" data-act="v2-claim" data-id="' + m.id + '">보상 받기</button></div>';
+  });
+  h += '</div>';
+  return h;
+}
+function v2SectLateBlock(P){
+  var h = '';
+  var bsum = 0; BLD_IDS.forEach(function(b){ bsum += (P.bld[b] || 0); });
+  var inc = 20 + P.disciples.length*10 + bsum*10;
+  if(v2Policy(P,'재정') === '상단 투자') inc = Math.round(inc*1.15);
+  if((P.job||0) === 5) inc = Math.round(inc*1.2);
+  h += '<div class="sec-h">문파 운영 <small>7일 일과 → 4계절(1년)</small></div>';
+  h += '<div class="card tight"><p style="font-size:11.5px">제자를 돌보고 전각을 손보며 한 해를 보낸다. 세월이 흐르고 강호도 움직인다.</p>';
+  h += '<div class="kv"><span>예상 수입</span><span>은자 +' + inc + ' · 공헌 +10 · 제자 충성도 +5</span></div>';
+  h += '<button class="btn sm gold blk" style="margin-top:5px" data-act="v2-operate">문파 운영 — 4계절(1년) 보내기</button></div>';
+
+  h += '<div class="sec-h">문파 운영 정책 <small>8분야 · 분야마다 하나</small></div><div class="card tight">';
+  V2_POLICY_GROUPS.forEach(function(g){
+    var cur = v2Policy(P, g);
+    var on = cur ? V2_POLICY_ON[cur] : '';
+    h += '<div class="polrow"><span class="pn">' + g + '</span><span class="pv">' + (cur ? esc(cur) : '<span class="dim2">정하지 않음</span>') + (cur ? '<small class="' + (on ? '' : 'cost') + '">' + (on ? '적용 중 — ' + esc(on) : '기획 항목 — 효과 없음') + '</small>' : '') + '</span><button class="btn xs" data-act="v2-policy-open" data-g="' + g + '">바꾸기</button></div>';
+  });
+  h += '</div>';
+
+  var sp = v2SectPower(P), rk = rankOf(P), al = v2Alliances(P);
+  var okAll = rk >= 40 && sp >= 200 && al >= 4;
+  h += '<div class="sec-h">천하의 목표 <small>' + (P.flags.v2Chingho ? '칭호 「' + esc(P.flags.v2Chingho) + '」' : '장기 목표') + '</small></div><div class="card tight">';
+  h += '<div class="kv"><span>경지 단계</span><span>' + Math.min(rk, 40) + ' / 40 (무극경)</span></div><div class="pbar"><i style="width:' + clamp(Math.round(rk/40*100), 0, 100) + '%"></i></div>';
+  h += '<div class="kv" style="margin-top:6px"><span>문파 전력</span><span>' + sp + ' / 200</span></div><div class="pbar"><i style="width:' + clamp(Math.round(sp/200*100), 0, 100) + '%"></i></div>';
+  h += '<div class="kv" style="margin-top:6px"><span>동맹·복속 세력</span><span>' + al + ' / 4</span></div><div class="pbar"><i style="width:' + clamp(Math.round(al/4*100), 0, 100) + '%"></i></div>';
+  if(P.flags.v2Chingho){
+    h += '<p style="font-size:11.5px;margin-top:7px">강호가 그대를 「' + esc(P.flags.v2Chingho) + '」라 부른다. 엔딩은 강호·정치 탭의 최후의 결전 뒤에.</p>';
+  } else {
+    h += '<p style="font-size:11.5px;margin-top:7px">세 조건을 채우면 천하의 칭호에 도전할 수 있다. 문파 전력 = 경지 단계×2 + 전각 등급 합×8 + 제자×10 + 장로×10 + 동맹·복속×15.</p>';
+    h += '<button class="btn sm' + (okAll ? ' gold' : ' dis') + ' blk" style="margin-top:5px" data-act="v2-chingho">' + (okAll ? '천하의 칭호에 도전한다' : '조건 미달') + '</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
 /* ── 행동 처리(이벤트 위임) ── */
 var ACT = {};
 ACT['nav'] = function(el){ S.tab = el.getAttribute('data-tab'); renderNav(); renderTab(); Snd.sfx('click'); Snd.mood(S.tab==='explore'?'explore':'sect'); };
@@ -6300,6 +6636,13 @@ ACT['tut-next'] = function(el){ openTutorial(parseInt(el.getAttribute('data-i'),
 ACT['toggle-auto'] = function(){ S.set.auto = !S.set.auto; saveSet(); openSettings(); };
 ACT['toggle-speed'] = function(){ S.set.speed = S.set.speed === 2 ? 1 : 2; saveSet(); openSettings(); };
 ACT['to-title'] = function(){ closeSheet(); saveGame(); goTitle(); };
+/* V2 병합 */
+ACT['v2-promote'] = function(){ v2PromoteOpen(); };
+ACT['v2-claim'] = function(el){ v2Claim(el.getAttribute('data-id')); };
+ACT['v2-operate'] = function(){ v2Operate(); };
+ACT['v2-policy-open'] = function(el){ v2PolicyOpen(el.getAttribute('data-g')); };
+ACT['v2-policy-set'] = function(el){ v2PolicySet(el); };
+ACT['v2-chingho'] = function(){ v2Chingho(); };
 /* 타이틀 */
 ACT['title-new'] = function(el){ Snd.unlock(); S.newRun = {slot: parseInt(el.getAttribute('data-slot'), 10), diff:'normal', origin:'', bg:'farmer', body:'guyang', sectName:''}; renderOrigin(); };
 ACT['title-load'] = function(el){
@@ -6309,6 +6652,11 @@ ACT['title-load'] = function(el){
   p.cal = p.cal || {lastAuctionYear:0, lots:null}; p.bonds = p.bonds || {};
   p.bld = p.bld || {}; BLD_IDS.forEach(function(b){ p.bld[b] = p.bld[b] || 0; });
   p.frags = p.frags || {}; p.flags = p.flags || {}; p.run = p.run || {};
+  /* V2 병합 필드 호환 */
+  if(p.job == null) p.job = 0;
+  if(p.res && p.res.contrib == null) p.res.contrib = 0;
+  p.policies = p.policies || {}; p.missionClaims = p.missionClaims || {};
+  if(p.run.trains == null) p.run.trains = 0; if(p.run.explores == null) p.run.explores = 0;
   S.P = p; startGame(p); afterAction();
 };
 ACT['title-del'] = function(el){
