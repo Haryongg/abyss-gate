@@ -866,14 +866,14 @@ var REGIONS = [
 var EVENTS = {
   /* 낙양 스토리 */
   st_luoyang_1: {title:'객잔의 소문', sub:'낙양 · 봄', scene:'gangho',
-    text:'낙양 성문을 넘으니 저잣거리가 조용하다. 흑풍채라는 산적 떼가 삼 개월째 상단을 털어 가고, 관군은 눈감아 주는 눈치다.\n객잔 구석에서 상인 하나가 수레를 잃고 울고 있다. 지갑에는 마지막 은자 서 냥이 남았다.',
+    text:'낙양 성문을 넘으니 저잣거리가 조용하다. 흑풍채라는 산적 떼가 삼 개월째 상단을 털어 가고, 관군은 눈감아 주는 눈치다.\n객잔 구석에서 상인 하나가 수레를 잃고 울고 있다. 지갑에는 마지막 은자 다섯 닢이 남았다.',
     choices:[
-      {t:'상인에게 은자 10냥을 쥐여 주고 흑풍채의 소굴을 묻는다', hint:'은자 -10 · 협의 +3', eff:{silver:-10, right:3, ng:10},
+      {t:'상인에게 은자 10을 쥐여 주고 흑풍채의 소굴을 묻는다', hint:'은자 -10 · 협의 +3', eff:{silver:-10, right:3, ng:10},
        res:'상인이 고맙다고 몇 번이나 절을 했다. 흑풍채는 성 밖 폐광에 자리를 잡았다고 한다.'},
       {t:'객잔 주인에게 술 한 잔을 얻어 마시며 소문만 듣는다', hint:'은자 -3 · 깨달음 +3', eff:{silver:-3, enl:3},
        res:'술잔 너머로 들리는 이야기는 다 비슷했다. 흑풍채주 "흑풍도객"은 도 하나만은 강호에서 다섯 손가락에 꼽힌다고 했다.'},
       {t:'상인의 수레가 탐난다. 흑풍채보다 먼저 털어 간다', hint:'은자 +25 · 악명 +6', eff:{silver:25, evil:6},
-       res:'상인은 욕을 하며 돌아갔다. 손에 쥔 은자 스물다섯 냥이 묵직하다.'}
+       res:'상인은 욕을 하며 돌아갔다. 손에 쥔 은자 스물다섯 닢이 묵직하다.'}
     ]},
   st_luoyang_2: {title:'폐광의 불빛', sub:'낙양 · 흑풍채 소굴', scene:'gangho',
     text:'해가 지자 폐광 입구에 횃불이 하나둘 늘어선다. 산적들은 수레에서 짐을 내리는 데 여념이 없다. 안쪽에서 웃음소리가 새어 나온다.',
@@ -893,7 +893,7 @@ var EVENTS = {
       {t:'선비 옷을 빌려 입고 하급 아전을 만나 장부를 본다', hint:'은자 -12 · 깨달음 +4', eff:{silver:-12, enl:4},
        res:'장부에는 마지막 배가 북쪽 갈대밭으로 들어갔다는 기록이 남아 있었다.'},
       {t:'수적 소굴을 직접 찾아가 은자를 뜯는다', hint:'은자 +20 · 악명 +4', eff:{silver:20, evil:4},
-       res:'수적 하나를 잡아 은자을 뜯었다. 놈은 흑사당이라는 이름을 흘렸다.'}
+       res:'수적 하나를 잡아 은자를 뜯었다. 놈은 흑사당이라는 이름을 흘렸다.'}
     ]},
   st_jiangnan_2: {title:'독의 흔적', sub:'강남 수로 · 갈대밭', scene:'gangho',
     text:'갈대밭 안쪽, 버려진 배에서 독초 냄새가 진동한다. 배 밑창에는 흑사당의 표식이 새겨져 있다.\n사방이 고요하다. 물소리만 들린다.',
@@ -1027,7 +1027,7 @@ var EVENTS = {
     choices:[
       {t:'사슬을 끊어 풀어 준다', hint:'악명 +3 · 인연을 남긴다 (연대기)', eff:{evil:3},
        karma:{kind:'k_boeun', title:'풀어 준 사파 고수', desc:'관아 뒷마차에 묶여 있던 사파 고수를 풀어 줬다.', due:20, data:{}},
-       res:'사내는 사슬을 풀자마자 절반만 남은 절을 했다. "이름은 묻지 마시죠. 은자은 꼭 갚겠습니다."'},
+       res:'사내는 사슬을 풀자마자 절반만 남은 절을 했다. "이름은 묻지 마시죠. 은자는 꼭 갚겠습니다."'},
       {t:'관에 넘기고 상금을 받는다', hint:'은자 +30 · 협의 +3', eff:{silver:30, right:3},
        res:'관리들은 웃으며 상금을 세어 주었다.'},
       {t:'무공의 출처를 캐묻는다', hint:'비급 잔편 +1 · 악명 +4', eff:{frag:1, evil:4},
@@ -1075,7 +1075,7 @@ var EVENTS = {
        res:'사내는 검을 천천히 내렸다. "다음에 다시 보지 않기로 하지."'}
     ]},
   k_boeun: {title:'사파 고수의 보은', sub:'연대기 · 인연의 회수', scene:'gangho', karma:true,
-    text:'검은 옷의 사내가 밤에 찾아왔다. 오래전 풀어 준 사파 고수다.\n"은자은 은자로 갚는 게 도리지."',
+    text:'검은 옷의 사내가 밤에 찾아왔다. 오래전 풀어 준 사파 고수다.\n"은자는 은자로 갚는 게 도리지."',
     choices:[
       {t:'비급 잔편을 받는다', hint:'비급 잔편 +2', eff:{frag:2}},
       {t:'강호의 정보를 듣는다', hint:'명성 +12 · 깨달음 +6', eff:{fame:12, enl:6}},
@@ -1358,7 +1358,7 @@ function BLD_NAME(b){ for(var i=0;i<BUILDINGS.length;i++) if(BUILDINGS[i].id===b
 function teachDisciple(P, id){
   var d = P.disciples.filter(function(x){return x.id===id;})[0]; if(!d) return '제자를 찾을 수 없다.';
   if(d.taughtSeason === P.seasons) return d.name + '은(는) 이번 계절에 이미 가르침을 받았다. 다음 계절에 다시 하자.';
-  if(P.res.silver < 10) return '은자가 부족하다 (10냥 필요).';
+  if(P.res.silver < 10) return '은자가 부족하다 (은자 10 필요).';
   P.res.silver -= 10; d.taughtSeason = P.seasons;
   var gain = 5 + Math.round(P.stats.tong*0.15) + (d.pers==='온순'?2:0) + Math.floor(P.kungfu.music*0.5);
   d.loyalty = clamp(d.loyalty + gain, 0, 100);
@@ -1388,7 +1388,7 @@ function teachDiscipleArt(P, id, artId){
   var d = P.disciples.filter(function(x){return x.id===id;})[0]; if(!d) return '제자를 찾을 수 없다.';
   var t = getTech(P, artId); if(!t || t.kind !== 'atk') return '초식만 전수할 수 있다.';
   if(d.art === artId) return d.name + '은(는) 이미 이 무공을 익혔다.';
-  if(P.res.silver < 15) return '은자가 부족하다 (15냥).';
+  if(P.res.silver < 15) return '은자가 부족하다 (은자 15).';
   P.res.silver -= 15; d.art = artId; d.loyalty = clamp(d.loyalty + 7, 0, 100);
   var cn = (P.customArts[artId] || t.origin==='created') ? true : false;
   if(isCreated(P, artId)){ P.run.taught++; P.taught.push({d:d.id, art:artId, s:P.seasons}); chron(P, d.name + '에게 독자 무공 「' + t.name + '」을(를) 전수했다.'); }
@@ -1548,7 +1548,7 @@ function buildOrUpgrade(P, b){
   var B = BUILDINGS.filter(function(x){return x.id===b;})[0]; var lv = P.bld[b]||0;
   if(lv >= B.max) return B.name + '은(는) 이미 최고 등급이다.';
   var cost = bldCost(P, b);
-  if(P.res.silver < cost) return '은자가 부족하다 (' + cost + '냥 필요).';
+  if(P.res.silver < cost) return '은자가 부족하다 (은자 ' + cost + ' 필요).';
   P.res.silver -= cost; P.bld[b] = lv + 1;
   var msg = lv === 0 ? B.name + '을(를) 세웠다.' : B.name + '을(를) ' + (lv+1) + '등급으로 올렸다.';
   chron(P, msg + ' (은자 -' + cost + ')');
@@ -1648,7 +1648,7 @@ function doCure(P){
   if(P.cond.injury <= 0 && P.cond.meridian <= 0) return '치료할 내상이 없다.';
   if(bLv(P,'clinic') <= 0) return '의약당을 먼저 지어야 한다.';
   var c = cureCost(P);
-  if(P.res.silver < c) return '은자가 부족하다 (' + c + '냥).';
+  if(P.res.silver < c) return '은자가 부족하다 (은자 ' + c + ').';
   P.res.silver -= c; P.cond.injury = 0; P.cond.meridian = 0;
   return '의약당에서 치료를 받았다. 내상과 경맥 손상이 사라졌다. (은자 -' + c + ')';
 }
@@ -1737,7 +1737,7 @@ function researchCost(P){
 }
 function doResearch(P){
   var c = researchCost(P); if(!c) return '장경각을 먼저 지어야 한다.';
-  if(P.res.silver < c.silver) return '은자가 부족하다 (' + c.silver + '냥).';
+  if(P.res.silver < c.silver) return '은자가 부족하다 (은자 ' + c.silver + ').';
   if(P.res.mast < c.mast) return '숙련도가 부족하다 (' + c.mast + ').';
   P.res.silver -= c.silver; P.res.mast -= c.mast;
   return '장경각에서 잔편을 연구했다. ' + addFrag(P, 1);
@@ -1785,7 +1785,7 @@ function doCreateArt(P, xinId, atkId, gongId, name){
   if(!pv) return {ok:false, msg:'재료 무공을 확인하자.'};
   if(!pv.ok) return {ok:false, msg:'숙련이 모자라다. ' + pv.needProf};
   if(P.res.mast < CREATE_COST.mast) return {ok:false, msg:'숙련도가 부족하다 (' + CREATE_COST.mast + ' 필요).'};
-  if(P.res.silver < CREATE_COST.silver) return {ok:false, msg:'은자가 부족하다 (' + CREATE_COST.silver + '냥).'};
+  if(P.res.silver < CREATE_COST.silver) return {ok:false, msg:'은자가 부족하다 (은자 ' + CREATE_COST.silver + ').'};
   P.res.mast -= CREATE_COST.mast; P.res.silver -= CREATE_COST.silver;
   var id = 'cu_' + (P.created.length+1) + '_' + R(9000);
   var x = getTech(P, xinId), a = getTech(P, atkId), g = getTech(P, gongId);
@@ -1825,7 +1825,7 @@ function doFuseArt(P, idA, idB, name){
   if(!pv) return {ok:false, msg:'같은 초식 두 개로는 융합할 수 없다.'};
   if(!pv.ok) return {ok:false, msg:'숙련이 모자라다. ' + pv.need};
   if(P.res.mast < 150) return {ok:false, msg:'숙련도가 부족하다 (150 필요).'};
-  if(P.res.silver < 100) return {ok:false, msg:'은자가 부족하다 (100냥).'};
+  if(P.res.silver < 100) return {ok:false, msg:'은자가 부족하다 (은자 100).'};
   P.res.mast -= 150; P.res.silver -= 100;
   var a = getTech(P, idA), b = getTech(P, idB);
   var id = 'cu_' + (P.created.length+1) + '_' + R(9000);
@@ -1864,7 +1864,7 @@ function craftPill(P, itemId){
   var disc = Math.min(0.4, 0.08*bLv(P,'alchemy'));
   var cost = Math.round(rc.silver * (1 - disc));
   if(P.res.herbs < rc.herb) return '약초가 부족하다 (' + rc.herb + ' 필요).';
-  if(P.res.silver < cost) return '은자가 부족하다 (' + cost + '냥).';
+  if(P.res.silver < cost) return '은자가 부족하다 (은자 ' + cost + ').';
   P.res.herbs -= rc.herb; P.res.silver -= cost;
   var n = 1;
   var extraPct = 8*bLv(P,'alchemy') + 10*P.kungfu.alchemy;
@@ -1878,12 +1878,12 @@ function pillPrice(P, id){
 }
 function buyPill(P, id, n){
   n = n || 1; var cost = pillPrice(P, id)*n;
-  if(P.res.silver < cost) return '은자가 부족하다 (' + cost + '냥).';
+  if(P.res.silver < cost) return '은자가 부족하다 (은자 ' + cost + ').';
   P.res.silver -= cost; P.inv[id] = (P.inv[id]||0)+n;
   return ITEMS[id].name + ' ' + n + '개를 샀다. (은자 -' + cost + ')';
 }
 function buyElixir(P, el){
-  if(P.res.silver < el.price) return '은자가 부족하다 (' + el.price + '냥).';
+  if(P.res.silver < el.price) return '은자가 부족하다 (은자 ' + el.price + ').';
   P.res.silver -= el.price;
   return applyElixir(P, el);
 }
@@ -1906,7 +1906,7 @@ function craftEquip(P, eqId){
   if(P.kungfu.smith < E.tier) return '제련술 ' + E.tier + ' 필요 (현재 ' + P.kungfu.smith + ').';
   var c = forgeCost(eqId, P);
   if(P.res.ore < c.ore) return '철광이 부족하다 (' + c.ore + ' 필요).';
-  if(P.res.silver < c.silver) return '은자가 부족하다 (' + c.silver + '냥).';
+  if(P.res.silver < c.silver) return '은자가 부족하다 (은자 ' + c.silver + ').';
   P.res.ore -= c.ore; P.res.silver -= c.silver;
   P.gear.push(eqId);
   return E.name + '을(를) 제련했다. [철광 -' + c.ore + ', 은자 -' + c.silver + ']';
@@ -1924,7 +1924,7 @@ function kungfuCost(P, id){ var lv = P.kungfu[id]||0; return lv >= 5 ? null : 80
 function trainKungfu(P, id){
   var K = KUNGFU.filter(function(k){return k.id===id;})[0]; var cost = kungfuCost(P, id);
   if(cost == null) return K.name + '은(는) 이미 최고 경지다.';
-  if(P.res.silver < cost) return '은자가 부족하다 (' + cost + '냥).';
+  if(P.res.silver < cost) return '은자가 부족하다 (은자 ' + cost + ').';
   P.res.silver -= cost; P.kungfu[id] = (P.kungfu[id]||0)+1;
   return K.name + ' ' + P.kungfu[id] + '급 — ' + K.desc;
 }
@@ -2016,7 +2016,7 @@ function betrayDisciple(P, d){
   P.disciples.splice(i,1);
   if(P.heirId === d.id) P.heirId = null;
   var stolen = '';
-  if(d.loyalty < 18 && P.res.silver > 40){ var amt = Math.round(P.res.silver*0.2); P.res.silver -= amt; stolen = ' 은자 ' + amt + '냥을 챙겨 갔다.'; }
+  if(d.loyalty < 18 && P.res.silver > 40){ var amt = Math.round(P.res.silver*0.2); P.res.silver -= amt; stolen = ' 은자 ' + amt + '을 챙겨 갔다.'; }
   news(P, '제자 ' + d.name + '이(가) ' + (d.pers==='야심' ? '문파를 등지고' : '짐을 싸') + ' 떠났다.' + stolen, false);
   chron(P, '제자 ' + d.name + '이(가) 이탈했다 (충성도 ' + d.loyalty + ').' + stolen, true);
   addKarma(P, {kind:'k_grudge', title:'떠난 제자 ' + d.name, desc: d.name + '이(가) 원한을 품고 문을 나섰다.', due:24, data:{name:d.name, power: Math.round(70 + P.realm*55)}});
@@ -2077,7 +2077,7 @@ function facExchange(P, key){
   var f = P.factions[key]; if(!f) return '세력을 찾을 수 없다.';
   if(f.status === '멸망') return '이미 무너진 문파다.';
   if(f.relation >= 100) return '이미 최대한 가까운 사이다.';
-  if(P.res.silver < 60) return '은자가 부족하다 (60냥).';
+  if(P.res.silver < 60) return '은자가 부족하다 (은자 60).';
   P.res.silver -= 60; var vg = 12 + v2DiploBonus(P); f.relation = clamp(f.relation + vg, 0, 100);
   return f.name + '에 사절을 보내 교류했다. 관계 +' + vg + ' (→ ' + f.relation + ').';
 }
@@ -2101,7 +2101,7 @@ function spyChance(P, key){
 function facSpy(P, key){
   var f = P.factions[key]; if(!f) return '세력을 찾을 수 없다.';
   if(f.status === '멸망') return '이미 무너진 문파다.';
-  if(P.res.silver < 100) return '은자가 부족하다 (100냥).';
+  if(P.res.silver < 100) return '은자가 부족하다 (은자 100).';
   P.res.silver -= 100;
   var ch = spyChance(P, key);
   if(chance(ch)){
@@ -2787,12 +2787,12 @@ function addEv(o){ EVENTS[o.id] = o; o.choices.forEach(function(c){ if(c.eff){ c
 EVENTS.st_r0_1 = {title:'중원의 소문', sub:'중원 · 봄', scene:'gangho',
   text:'중원 성문을 넘으니 저잣거리가 조용하다. 흑풍채라는 산적 떼가 석 달째 상단을 털어 가는데, 태허도관도 금강선원도 아직 손을 쓰지 않는다.\n객잔 구석에서 상인 하나가 수레를 잃고 울고 있다.',
   choices:[
-    {t:'상인에게 은자 10냥을 쥐여 주고 흑풍채의 소굴을 묻는다', hint:'은자 -10 · 협의 +3', eff:{silver:-10, right:3, ng:10},
+    {t:'상인에게 은자 10을 쥐여 주고 흑풍채의 소굴을 묻는다', hint:'은자 -10 · 협의 +3', eff:{silver:-10, right:3, ng:10},
      res:'상인이 고맙다고 몇 번이나 절을 했다. 흑풍채는 성 밖 폐광에 자리를 잡았다고 한다.'},
     {t:'객잔 주인에게 술 한 잔을 얻어 마시며 소문만 듣는다', hint:'은자 -3 · 깨달음 +3', eff:{silver:-3, enl:3},
      res:'술잔 너머로 들리는 이야기는 다 비슷했다. 흑풍채주 "흑풍도객"은 도 하나만은 강호에서 다섯 손가락에 꼽힌다고 했다.'},
     {t:'상인의 수레가 탐난다. 흑풍채보다 먼저 털어 간다', hint:'은자 +25 · 악명 +6', eff:{silver:25, evil:6},
-     res:'상인은 욕을 하며 돌아갔다. 손에 쥔 은자 스물다섯 냥이 묵직하다.'}]};
+     res:'상인은 욕을 하며 돌아갔다. 손에 쥔 은자 스물다섯 닢이 묵직하다.'}]};
 EVENTS.st_r0_2 = {title:'폐광의 불빛', sub:'중원 · 흑풍채 소굴', scene:'gangho',
   text:'해가 지자 폐광 입구에 횃불이 하나둘 늘어선다. 산적들은 수레에서 짐을 내리는 데 여념이 없다.\n안쪽에서 웃음소리가 새어 나온다.',
   choices:[
@@ -2858,7 +2858,7 @@ EVENTS.st_r4_1 = {title:'불야성', sub:'동부 상업도시 · 밤', scene:'ga
     {t:'은룡루에 정보를 산다', hint:'은자 -30 · 명성 +5 · 깨달음 +4', eff:{silver:-30, fame:5, enl:4},
      res:'은룡루의 서생은 은자를 받고 종이 한 장을 내밀었다. 흑월각이 이 도시에 손을 뻗었다는 내용이다.'},
     {t:'상회의 잡일을 받는다', hint:'은자 +30 · 악명 +2', eff:{silver:30, evil:2},
-     res:'짐을 나르는 일이었다. 땀값으로 은자 서른 냥을 챙겼다.'}]};
+     res:'짐을 나르는 일이었다. 땀값으로 은자 서른 닢을 챙겼다.'}]};
 EVENTS.st_r4_2 = {title:'그림자 살수', sub:'동부 상업도시 · 뒷골목', scene:'duel',
   text:'골목 끝에서 검은 옷의 사내가 검을 빼 든다. 흑월각의 살수, 무영.\n"은룡루가 네 목에 값을 매겼다. 정확히는 흑월각이, 네 목만 노린다고 적었다."',
   choices:[
@@ -4107,7 +4107,7 @@ function renderSect(){
   h += '<span class="chip">제자 <b>' + P.disciples.length + ' / ' + discipleCap(P) + '</b></span>';
   h += '<span class="chip">장로 <b>' + (P.elders||[]).length + ' / ' + elderSlots(P) + '</b></span>';
   h += '<span class="chip">복속 <b>' + Object.keys(P.factions).filter(function(k){return P.factions[k].status==='복속';}).length + '</b></span>';
-  h += '<span class="chip gold">공물 <b>' + tributeTotal(P) + '냥/전투</b></span>';
+  h += '<span class="chip gold">공물 <b>은자 ' + tributeTotal(P) + '/전투</b></span>';
   h += '</div></div>';
 
   /* V2 병합: 개인 신분 · 공헌 임무 */
@@ -4124,7 +4124,7 @@ function renderSect(){
     h += '<div class="row" style="margin-top:6px">';
     if(cost == null) h += '<span class="dim2" style="font-size:11.5px">최고 등급</span>';
     else {
-      h += '<span class="dim" style="font-size:11.5px">' + (lv===0 ? '건설' : '증축') + ' 비용 <b class="gold num">' + cost + '냥</b></span>';
+      h += '<span class="dim" style="font-size:11.5px">' + (lv===0 ? '건설' : '증축') + ' 비용 <b class="gold num">은자 ' + cost + '</b></span>';
       h += '<button class="btn sm' + (P.res.silver>=cost?' gold':' dis') + ' sp" data-act="bld-build" data-b="' + Bd.id + '">' + (lv===0?'짓는다':'올린다') + '</button>';
     }
     h += '</div></div>';
@@ -4147,13 +4147,13 @@ function renderSect(){
     h += '<div class="pbar ' + (d.loyalty<30?'red':d.loyalty>=70?'jade':'') + '"><i style="width:' + d.loyalty + '%"></i></div>';
     h += '<div class="acts">';
     h += '<button class="btn xs" data-act="disc-open" data-id="' + d.id + '">자세히 · 배치 · 전수</button>';
-    h += '<button class="btn xs" data-act="disc-teach" data-id="' + d.id + '">가르침 (10냥)</button>';
+    h += '<button class="btn xs" data-act="disc-teach" data-id="' + d.id + '">가르침 (은자 10)</button>';
     h += '<button class="btn xs" data-act="heir-set" data-id="' + d.id + '">' + (P.heirId===d.id ? '후계 해제' : '후계 지정') + '</button>';
     h += '</div></div>';
   });
   var rc = recruitCost(P);
   var full = P.disciples.length >= discipleCap(P);
-  h += '<button class="btn' + (full||P.res.silver<rc ? ' dis' : '') + ' blk" data-act="disc-recruit">제자 모집 — ' + rc + '냥 · 후보 3명' + (full ? ' (상한 도달)' : '') + '</button>';
+  h += '<button class="btn' + (full||P.res.silver<rc ? ' dis' : '') + ' blk" data-act="disc-recruit">제자 모집 — 은자 ' + rc + ' · 후보 3명' + (full ? ' (상한 도달)' : '') + '</button>';
 
   /* 장로 */
   var eslots = elderSlots(P);
@@ -4217,13 +4217,13 @@ function openDiscSheet(id){
   if(d.assign) h += '<button class="btn sm ghost blk" data-act="disc-assign" data-id="' + d.id + '" data-b="">배치 풀기</button>';
   /* 가르침·관계 */
   h += '<div class="sec-h">사제 사이</div><div class="g2">';
-  h += '<button class="btn sm" data-act="disc-teach" data-id="' + d.id + '">가르침 (10냥 · 충성↑)</button>';
+  h += '<button class="btn sm" data-act="disc-teach" data-id="' + d.id + '">가르침 (은자 10 · 충성↑)</button>';
   h += '<button class="btn sm" data-act="disc-rel" data-id="' + d.id + '" data-rel="의형제">의형제 (충성 80+)</button>';
   h += '<button class="btn sm" data-act="disc-rel" data-id="' + d.id + '" data-rel="연인">연인 (충성 90+)</button>';
   h += '<button class="btn sm" data-act="heir-set" data-id="' + d.id + '">' + (P.heirId===d.id ? '후계 해제' : '후계 지정 (충성 60+)') + '</button>';
   h += '</div>';
   /* 무공 전수 */
-  h += '<div class="sec-h">초식 전수 <small>15냥 · 충성 +7 · 독자 무공은 전수 횟수에 든다</small></div>';
+  h += '<div class="sec-h">초식 전수 <small>은자 15 · 충성 +7 · 독자 무공은 전수 횟수에 든다</small></div>';
   var arts = learnedArts(P).filter(function(id){ var t = getTech(P,id); return t && t.kind === 'atk'; });
   arts.forEach(function(id){
     var t = getTech(P, id);
@@ -4238,14 +4238,14 @@ function openDiscSheet(id){
 function openRecruitSheet(){
   var P = S.P, rc = recruitCost(P);
   if(P.disciples.length >= discipleCap(P)){ toast('제자 상한에 도달했다. 연무장을 올리거나 통솔을 기르자.'); return; }
-  if(P.res.silver < rc){ toast('은자가 부족하다 (' + rc + '냥)'); return; }
+  if(P.res.silver < rc){ toast('은자가 부족하다 (은자 ' + rc + ')'); return; }
   S.cands = genCandidates(P);
   S.candCost = rc;
   renderCandSheet();
 }
 function renderCandSheet(){
   var h = '<div class="sheet-h"><b>제자 후보</b><button data-act="close-sheet">✕</button></div><div class="sheet-b">';
-  h += '<p class="dim" style="font-size:12px">한 명을 고르면 은자 ' + S.candCost + '냥이 든다. 마음에 드는 이가 없으면 거절해도 된다.</p>';
+  h += '<p class="dim" style="font-size:12px">한 명을 고르면 은자 ' + S.candCost + '이 든다. 마음에 드는 이가 없으면 거절해도 된다.</p>';
   S.cands.forEach(function(d, i){
     h += '<button class="origin-card" style="width:100%;text-align:left" data-act="cand-pick" data-i="' + i + '">';
     h += '<div class="row"><b class="hand" style="font-size:15px;color:var(--gold2)">' + esc(d.name) + '</b><span class="badge ' + (d.pers==='야심'?'r':d.pers==='강직'?'b':'d') + '">' + d.pers + '</span><span class="badge j">' + d.sp + '</span><span class="sp dim2" style="font-size:11px">전투력 ' + discPower(d) + '</span></div>';
@@ -4272,7 +4272,7 @@ function renderTrain(){
   else h += '<span class="chip gold">돌파 조건 <b>내공 ' + bi.req.ng + ' · 깨달음 ' + bi.req.enl + '</b></span>';
   h += '</div>';
   if(P.cond.injury>0 || P.cond.meridian>0 || P.cond.simma>0){
-    h += '<div class="warn" style="margin-top:6px">' + (P.cond.injury>0 ? '내상 ' + P.cond.injury + '계절 (공격 -15% · 최대 기혈 -15% · 받는 피해 +10%) ' : '') + (P.cond.meridian>0 ? '경맥 손상 ' + P.cond.meridian + '계절 (최대 내력 -20% · 내력 회복 절반) ' : '') + (P.cond.simma>0 ? '심마 ' + P.cond.simma + '계절 (최대 기혈 -10% · 매 계절 내공을 잡아먹을 수 있다)' : '') + ' <button class="btn xs gold" data-act="cure">의약당 치료 (' + cureCost(P) + '냥)</button></div>';
+    h += '<div class="warn" style="margin-top:6px">' + (P.cond.injury>0 ? '내상 ' + P.cond.injury + '계절 (공격 -15% · 최대 기혈 -15% · 받는 피해 +10%) ' : '') + (P.cond.meridian>0 ? '경맥 손상 ' + P.cond.meridian + '계절 (최대 내력 -20% · 내력 회복 절반) ' : '') + (P.cond.simma>0 ? '심마 ' + P.cond.simma + '계절 (최대 기혈 -10% · 매 계절 내공을 잡아먹을 수 있다)' : '') + ' <button class="btn xs gold" data-act="cure">의약당 치료 (은자 ' + cureCost(P) + ')</button></div>';
   }
   h += '</div>';
 
@@ -4809,7 +4809,7 @@ function discPower(d){ return Math.round((8 + d.talent*5 + d.bone*3) * (d.art ? 
 function teachDisciple(P, id){
   var d = P.disciples.filter(function(x){return x.id===id;})[0]; if(!d) return '제자를 찾을 수 없다.';
   if(d.taughtSeason === P.seasons) return d.name + '은(는) 이번 계절에 이미 가르침을 받았다. 다음 계절에 다시 하자.';
-  if(P.res.silver < 10) return '은자가 부족하다 (10냥 필요).';
+  if(P.res.silver < 10) return '은자가 부족하다 (은자 10 필요).';
   P.res.silver -= 10; d.taughtSeason = P.seasons;
   var gain = 5 + Math.round(P.stats.tong*0.15) + (d.pers==='온순'?2:0) + Math.floor(P.kungfu.music*0.5) + Math.floor(bLv(P,'law')/2);
   d.loyalty = clamp(d.loyalty + gain, 0, 100);
@@ -4859,12 +4859,12 @@ function doSeclude(P, n){
   if(!hasLeader && P.disciples.length >= 3 && chance(45)){
     var loss = Math.min(P.res.silver, Math.round(P.res.silver*0.12) + 20); P.res.silver -= loss;
     P.disciples.forEach(function(d){ d.loyalty = clamp(d.loyalty-6,0,100); });
-    news(P, '문주가 폐관한 사이 문파 안이 어수선해졌다. 장로가 없어 제자들이 다툰 끝에 은자 ' + loss + '냥이 줄었다.', true);
+    news(P, '문주가 폐관한 사이 문파 안이 어수선해졌다. 장로가 없어 제자들이 다툰 끝에 은자 ' + loss + '이 줄었다.', true);
     msg += ' · 문파 내분으로 은자 -' + loss;
   } else if(avgLoy < 40 && chance(50)){
     P.res.silver = Math.max(0, P.res.silver - 30);
-    news(P, '폐관 중 제자들의 불만이 누적됐다. 은자 30냥이 허무하게 나갔다.', false);
-    msg += ' · 문파 재정 악화 (-30냥)';
+    news(P, '폐관 중 제자들의 불만이 누적됐다. 은자 30이 허무하게 나갔다.', false);
+    msg += ' · 문파 재정 악화 (은자 -30)';
   }
   return msg;
 }
@@ -4932,7 +4932,7 @@ function doCure(P){
   if(P.cond.injury <= 0 && P.cond.meridian <= 0 && P.cond.simma <= 0) return '치료할 상처가 없다.';
   if(bLv(P,'clinic') <= 0) return '의약당을 먼저 지어야 한다.';
   var c = cureCost(P);
-  if(P.res.silver < c) return '은자가 부족하다 (' + c + '냥).';
+  if(P.res.silver < c) return '은자가 부족하다 (은자 ' + c + ').';
   P.res.silver -= c; P.cond.injury = 0; P.cond.meridian = 0; P.cond.simma = 0;
   return '의약당에서 치료를 받았다. 내상·경맥 손상·심마가 사라졌다. (은자 -' + c + ')';
 }
@@ -5246,7 +5246,7 @@ function facPact(P, key, kind){
     if(f.align === '마') return '묵천신교와는 불가침협정을 맺을 수 없다.';
     if(f.pact) return '이미 불가침협정이 있다.';
     if(f.relation < 30) return '관계 30 이상 필요 (현재 ' + f.relation + ').';
-    if(P.res.silver < 40) return '은자 40냥 필요.';
+    if(P.res.silver < 40) return '은자 40 필요.';
     P.res.silver -= 40; f.pact = true; var vg1 = 8 + v2DiploBonus(P); f.relation = clamp(f.relation + vg1, 0, 100);
     if(f.status === '중립' || f.status === '적대') f.status = '불가침';
     return f.name + '과(와) 불가침협정을 맺었다. (관계 +' + vg1 + ')';
@@ -5254,14 +5254,14 @@ function facPact(P, key, kind){
   if(kind === 'trade'){
     if(f.trade) return '이미 교역 협정이 있다.';
     if(f.relation < 40) return '관계 40 이상 필요 (현재 ' + f.relation + ').';
-    if(P.res.silver < 60) return '은자 60냥 필요.';
+    if(P.res.silver < 60) return '은자 60 필요.';
     if(bLv(P,'merit') <= 0) return '전공당(상단 교역)을 먼저 지어야 한다.';
     P.res.silver -= 60; f.trade = true; var vg2 = 10 + v2DiploBonus(P); f.relation = clamp(f.relation + vg2, 0, 100);
     return f.name + '과(와) 교역 협정을 맺었다. 모든 전투 은자 +8% · 관계 +' + vg2 + '.';
   }
   if(kind === 'spar'){
     if(f.relation >= 95) return '더는 교류할 것이 없다.';
-    if(P.res.silver < 20) return '은자 20냥 필요.';
+    if(P.res.silver < 20) return '은자 20 필요.';
     P.res.silver -= 20; var vg3 = 8 + v2DiploBonus(P); f.relation = clamp(f.relation + vg3, 0, 100); P.res.mast += 12;
     bond(P, f.leader, 'aff', 8); bond(P, f.leader, 'trust', 5);
     return f.name + '과(와) 비무 교류를 가졌다. 관계 +' + vg3 + ' · 숙련도 +12 · 공헌 +' + v2ContribGain(P, 4) + '.';
@@ -5271,7 +5271,7 @@ function facPact(P, key, kind){
     if(P.spouse) return '이미 혼인한 처지다.';
     if(f.relation < 70) return '관계 70 이상 필요 (현재 ' + f.relation + ').';
     if(P.res.fame < 120) return '명성 120 이상 필요 (현재 ' + P.res.fame + ').';
-    if(P.res.silver < 200) return '은자 200냥 필요.';
+    if(P.res.silver < 200) return '은자 200 필요.';
     P.res.silver -= 200;
     var spName = pick(GIVEN);
     P.spouse = {name: spName, faction: key, since: P.seasons};
@@ -5374,7 +5374,7 @@ function equipModsText(E){
 }
 function buyAuctionLot(P, idx){
   var lots = auctionLots(P); var lot = lots[idx]; if(!lot || lot.bought) return '이미 팔린 물건이다.';
-  if(P.res.silver < lot.price) return '은자가 부족하다 (' + lot.price + '냥).';
+  if(P.res.silver < lot.price) return '은자가 부족하다 (은자 ' + lot.price + ').';
   P.res.silver -= lot.price; lot.bought = true; P.run.auction++;
   if(lot.k === 'pill3' || lot.k === 'pill4'){ P.inv[lot.id] = (P.inv[lot.id]||0)+1; }
   if(lot.k === 'elixir'){ var el = ELIXIRS.filter(function(e){return e.id===lot.id;})[0]; applyElixir(P, el); }
@@ -5447,7 +5447,7 @@ function craftEquip(P, eqId){
   var disc = Math.min(0.45, 0.08*bLv(P,'smith') + 0.1*P.kungfu.smith);
   var ore = E.tier*2, silver = Math.round(E.price*0.4*(1-disc));
   if(P.res.ore < ore) return '철광이 부족하다 (' + ore + ' 필요).';
-  if(P.res.silver < silver) return '은자가 부족하다 (' + silver + '냥).';
+  if(P.res.silver < silver) return '은자가 부족하다 (은자 ' + silver + ').';
   P.res.ore -= ore; P.res.silver -= silver;
   P.gear.push(eqId);
   return E.name + '을(를) 제련했다. [철광 -' + ore + ', 은자 -' + silver + ']';
@@ -5905,7 +5905,7 @@ function doPatrol(){
 }
 function doRest(){
   var P = S.P; var cost = 12 + P.realm*8;
-  if(P.res.silver < cost){ toast('은자가 부족하다 (' + cost + '냥)'); return; }
+  if(P.res.silver < cost){ toast('은자가 부족하다 (은자 ' + cost + ')'); return; }
   P.res.silver -= cost; var st = getStats(P); P.hp = st.maxHp; P.mp = st.maxMp;
   Snd.sfx('heal'); afterAction('객잔에서 하룻밤 쉬었다. 기혈·내력이 가득 찼다. (은자 -' + cost + ')');
 }
@@ -5920,18 +5920,18 @@ function openShop(){
     for(var q=1; q<=maxQ; q++){
       var id = pt.type + '_' + q; var it = ITEMS[id];
       var price = pillPrice(P, id);
-      h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">' + it.name + '</b> <span class="dim2" style="font-size:11px">보유 ' + (P.inv[id]||0) + '</span><br><small class="dim">' + esc(it.desc) + '</small></div><button class="btn xs' + (P.res.silver>=price?' gold':' dis') + '" data-act="shop-buy-pill" data-id="' + id + '">' + price + '냥</button></div>';
+      h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">' + it.name + '</b> <span class="dim2" style="font-size:11px">보유 ' + (P.inv[id]||0) + '</span><br><small class="dim">' + esc(it.desc) + '</small></div><button class="btn xs' + (P.res.silver>=price?' gold':' dis') + '" data-act="shop-buy-pill" data-id="' + id + '">은자 ' + price + '</button></div>';
     }
   });
   h += '<div class="sec-h">영약 <small>즉시 삼켜 능력치 영구 증가</small></div>';
   ELIXIRS.forEach(function(el){
-    h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">' + el.name + '</b><br><small class="dim">' + esc(el.desc || (STAT_NAMES[el.stat] + ' +' + el.amt + ' 영구')) + '</small></div><button class="btn xs' + (P.res.silver>=el.price?' gold':' dis') + '" data-act="shop-buy-elixir" data-id="' + el.id + '">' + el.price + '냥</button></div>';
+    h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">' + el.name + '</b><br><small class="dim">' + esc(el.desc || (STAT_NAMES[el.stat] + ' +' + el.amt + ' 영구')) + '</small></div><button class="btn xs' + (P.res.silver>=el.price?' gold':' dis') + '" data-act="shop-buy-elixir" data-id="' + el.id + '">은자 ' + el.price + '</button></div>';
   });
   var tier = REGIONS[S.region].tier;
   h += '<div class="sec-h">장비 <small>' + REGIONS[S.region].name + ' 상회 — 티어 ' + tier + '</small></div>';
   ['weapon','armor','acc'].forEach(function(sl){
     var eid = EQUIP_BY_TIER[tier][sl]; var E = EQUIP[eid];
-    h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">[' + E.grade + '] ' + E.name + '</b><br><small class="dim">' + esc(equipModsText(E)) + ' · 내구도 ' + E.dura + ' · 제작 ' + E.maker + '</small></div><button class="btn xs' + (P.res.silver>=E.price?' gold':' dis') + '" data-act="shop-buy-equip" data-id="' + eid + '">' + E.price + '냥</button></div>';
+    h += '<div class="row" style="padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><div style="flex:1;min-width:0"><b style="font-size:12.5px">[' + E.grade + '] ' + E.name + '</b><br><small class="dim">' + esc(equipModsText(E)) + ' · 내구도 ' + E.dura + ' · 제작 ' + E.maker + '</small></div><button class="btn xs' + (P.res.silver>=E.price?' gold':' dis') + '" data-act="shop-buy-equip" data-id="' + eid + '">은자 ' + E.price + '</button></div>';
   });
   h += '<div style="height:8px"></div></div>';
   openSheet(h);
@@ -5941,7 +5941,7 @@ function openAuction(){
   var h = '<div class="sheet-h"><b>천하 경매회</b><button data-act="close-sheet">✕</button></div><div class="sheet-b">';
   h += '<p class="dim" style="font-size:12px">동부 상업도시에서 한 해에 한 번 열리는 경매. 해가 바뀌면 물건이 새로 나온다. 은자 <b class="gold">' + fmtN(P.res.silver) + '</b></p>';
   lots.forEach(function(lot, i){
-    h += '<div class="card tight"><div class="ct">' + esc(lot.name) + (lot.bought ? ' <span class="badge d">낙찰됨</span>' : '') + '<small>' + lot.price + '냥</small></div><p>' + esc(lot.desc) + '</p>' + (lot.bought ? '' : '<button class="btn xs' + (P.res.silver>=lot.price?' gold':' dis') + '" style="margin-top:5px" data-act="auction-buy" data-i="' + i + '">낙찰받는다</button>') + '</div>';
+    h += '<div class="card tight"><div class="ct">' + esc(lot.name) + (lot.bought ? ' <span class="badge d">낙찰됨</span>' : '') + '<small>은자 ' + lot.price + '</small></div><p>' + esc(lot.desc) + '</p>' + (lot.bought ? '' : '<button class="btn xs' + (P.res.silver>=lot.price?' gold':' dis') + '" style="margin-top:5px" data-act="auction-buy" data-i="' + i + '">낙찰받는다</button>') + '</div>';
   });
   h += '<div style="height:8px"></div></div>';
   openSheet(h);
@@ -6017,13 +6017,13 @@ function renderPower(){
     if(F.ally) h += '<div class="fd jade">동맹 효과: ' + esc(F.ally) + (f.trade ? ' · 교역 중 (+8% 은자)' : '') + (f.pact ? ' · 불가침' : '') + '</div>';
     h += '<div class="pbar ' + (f.relation>=60?'jade':'') + '"><i style="width:' + f.relation + '%"></i></div><div class="fd" style="margin-top:1px">관계 ' + f.relation + ' / 100' + (F.table ? ' · [무력 ' + F.table[0] + ' 내공 ' + F.table[1] + ' 재정 ' + F.table[2] + ' 정보 ' + F.table[3] + ']' : '') + '</div>';
     h += '<div class="facts">';
-    h += '<button class="btn xs" data-act="fac-exchange" data-k="' + k + '">교류 60냥</button>';
-    h += '<button class="btn xs" data-act="fac-spar" data-k="' + k + '">비무 교류 20냥</button>';
-    if(!f.pact) h += '<button class="btn xs" data-act="fac-pact" data-k="' + k + '">불가침 40냥</button>';
-    if(!f.trade) h += '<button class="btn xs" data-act="fac-trade" data-k="' + k + '">교역 협정 60냥</button>';
+    h += '<button class="btn xs" data-act="fac-exchange" data-k="' + k + '">교류 은자 60</button>';
+    h += '<button class="btn xs" data-act="fac-spar" data-k="' + k + '">비무 교류 은자 20</button>';
+    if(!f.pact) h += '<button class="btn xs" data-act="fac-pact" data-k="' + k + '">불가침 은자 40</button>';
+    if(!f.trade) h += '<button class="btn xs" data-act="fac-trade" data-k="' + k + '">교역 협정 은자 60</button>';
     if(f.status !== '동맹' && f.status !== '복속') h += '<button class="btn xs gold" data-act="fac-ally" data-k="' + k + '">동맹</button>';
-    if(!P.spouse && f.align !== '마') h += '<button class="btn xs gold" data-act="fac-marriage" data-k="' + k + '">혼인 동맹 200냥</button>';
-    h += '<button class="btn xs" data-act="fac-spy" data-k="' + k + '">첩자 100냥 (' + Math.round(spyChance(P, k)) + '%)</button>';
+    if(!P.spouse && f.align !== '마') h += '<button class="btn xs gold" data-act="fac-marriage" data-k="' + k + '">혼인 동맹 은자 200</button>';
+    h += '<button class="btn xs" data-act="fac-spy" data-k="' + k + '">첩자 은자 100 (' + Math.round(spyChance(P, k)) + '%)</button>';
     if(f.align !== '마' && f.status !== '동맹' && f.status !== '복속') h += '<button class="btn xs red" data-act="fac-war" data-k="' + k + '">문파전</button>';
     if(f.status === '동맹') h += '<button class="btn xs red" data-act="fac-betray" data-k="' + k + '">동맹 파기</button>';
     if(f.status !== '적대' && f.status !== '복속' && f.align !== '마') h += '<button class="btn xs" data-act="fac-hostile" data-k="' + k + '">전쟁 선포</button>';
@@ -6128,8 +6128,8 @@ function renderCraft(){
   if(bLv(P,'merit') <= 0) h += '<div class="card tight"><p class="dim2">전공당을 지으면 상단 교역이 열린다.</p></div>';
   else {
     h += '<div class="card tight"><div class="row wrap">';
-    h += '<button class="btn xs" data-act="trade" data-kind="sellHerb">약초 팔기 (6냥)</button><button class="btn xs" data-act="trade" data-kind="buyHerb">약초 사기 (15냥)</button>';
-    h += '<button class="btn xs" data-act="trade" data-kind="sellOre">철광 팔기 (10냥)</button><button class="btn xs" data-act="trade" data-kind="buyOre">철광 사기 (22냥)</button>';
+    h += '<button class="btn xs" data-act="trade" data-kind="sellHerb">약초 팔기 (은자 6)</button><button class="btn xs" data-act="trade" data-kind="buyHerb">약초 사기 (은자 15)</button>';
+    h += '<button class="btn xs" data-act="trade" data-kind="sellOre">철광 팔기 (은자 10)</button><button class="btn xs" data-act="trade" data-kind="buyOre">철광 사기 (은자 22)</button>';
     h += '</div></div>';
   }
   /* 장비 */
@@ -6152,7 +6152,7 @@ function renderCraft(){
   h += '<div class="sec-h">기예 수련 <small>의술·연단·제련·진법·서예·음률</small></div>';
   KUNGFU.forEach(function(K){
     var lv = P.kungfu[K.id]||0, cost = kungfuCost(P, K.id);
-    h += '<div class="card tight"><div class="ct">' + K.name + ' ' + lv + '/5 <small>' + (cost==null ? '최고' : cost + '냥') + '</small></div><p>' + K.desc + '</p>' + (cost==null ? '' : '<button class="btn xs' + (P.res.silver>=cost?' gold':' dis') + '" style="margin-top:4px" data-act="kf-train" data-id="' + K.id + '">수련 (' + cost + '냥)</button>') + '</div>';
+    h += '<div class="card tight"><div class="ct">' + K.name + ' ' + lv + '/5 <small>' + (cost==null ? '최고' : '은자 ' + cost) + '</small></div><p>' + K.desc + '</p>' + (cost==null ? '' : '<button class="btn xs' + (P.res.silver>=cost?' gold':' dis') + '" style="margin-top:4px" data-act="kf-train" data-id="' + K.id + '">수련 (은자 ' + cost + ')</button>') + '</div>';
   });
   h += '<div style="height:8px"></div></div>';
   $('main').innerHTML = h;
@@ -6582,7 +6582,7 @@ function v2SectBlock(P){
     var prog = Math.min(m.goal, Math.max(0, cur - done*m.goal));
     var ok = cur >= (done+1)*m.goal;
     var ic = m.id === 'train' ? '武' : m.id === 'patrol' ? '守' : '藥';
-    h += '<div class="mrow"><div class="mi">' + ic + '</div><div class="mt"><b>' + m.n + '</b> <span class="badge d">완료 ' + done + '회</span><small>' + m.desc + ' · ' + prog + ' / ' + m.goal + ' · 공헌 +' + m.contrib + ' · ' + m.silver + '냥</small><div class="pbar"><i style="width:' + Math.round(prog/m.goal*100) + '%"></i></div></div><button class="btn xs' + (ok ? ' gold' : ' dis') + '" data-act="v2-claim" data-id="' + m.id + '">보상 받기</button></div>';
+    h += '<div class="mrow"><div class="mi">' + ic + '</div><div class="mt"><b>' + m.n + '</b> <span class="badge d">완료 ' + done + '회</span><small>' + m.desc + ' · ' + prog + ' / ' + m.goal + ' · 공헌 +' + m.contrib + ' · 은자 ' + m.silver + '</small><div class="pbar"><i style="width:' + Math.round(prog/m.goal*100) + '%"></i></div></div><button class="btn xs' + (ok ? ' gold' : ' dis') + '" data-act="v2-claim" data-id="' + m.id + '">보상 받기</button></div>';
   });
   h += '</div>';
   return h;
