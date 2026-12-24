@@ -50,9 +50,9 @@ p{margin:0}
 
 /* ── 상단 바 ── */
 #topbar{position:relative;z-index:5;flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(180deg,rgba(12,11,8,.94),rgba(12,11,8,.78));border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.tb-r1{display:flex;align-items:center;gap:8px}
-.tb-sect{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--gold2);white-space:nowrap}
-.tb-title{font-size:10.5px;color:var(--red2);border:1px solid rgba(184,69,47,.55);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.tb-r1{display:flex;align-items:center;gap:8px;min-width:0}
+.tb-sect{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--gold2);white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tb-title{font-size:10.5px;color:var(--red2);border:1px solid rgba(184,69,47,.55);border-radius:4px;padding:1px 5px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .tb-time{margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap}
 .tb-ico{width:32px;height:32px;border:1px solid var(--line2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
 .tb-r2{display:flex;align-items:center;gap:8px;margin-top:6px}
@@ -303,6 +303,25 @@ p{margin:0}
 .polrow .pv{flex:1;min-width:0;font-size:12.5px}
 .polrow .pv small{display:block;font-size:10.5px;color:var(--jade)}
 .polrow .pv small.cost{color:var(--dim2)}
+/* ── 입문 안내 · 도움말 ── */
+.tb-help{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 9px;border:1px solid rgba(201,164,92,.65);border-radius:8px;color:var(--gold2);font-size:11.5px;font-weight:600;white-space:nowrap;flex:0 0 auto;background:rgba(201,164,92,.10)}
+.tb-help:active{background:rgba(201,164,92,.22)}
+.mhint{font-size:10.5px;color:var(--dim2);line-height:1.5;margin:4px 2px 0}
+.mhint b{color:var(--gold2);font-weight:600}
+.bt-tip{font-size:10.5px;color:var(--dim2);text-align:center;line-height:1.45;margin:0 0 5px}
+.gd-chain{font-family:var(--serif);font-size:20px;letter-spacing:.06em;color:var(--gold2);text-align:center;padding:6px 0 2px;font-weight:600}
+.gd-chain small{display:block;font-family:Pretendard,sans-serif;font-size:11px;letter-spacing:0;color:var(--dim);font-weight:400;margin-top:2px}
+.gd-steps{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:8px}
+.gd-steps li{font-size:12.5px;line-height:1.55;color:var(--ink)}
+.gd-steps li b{color:var(--gold2);font-family:var(--serif);font-size:13px;display:block;margin-bottom:1px}
+.gd-steps li small{display:block;color:var(--dim);font-size:11.5px;line-height:1.55}
+.gd-term{font-family:var(--serif);color:var(--gold2);font-weight:600}
+.gd-row{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:1.5}
+.gd-row:last-child{border-bottom:0}
+.gd-row .k{flex:0 0 64px;font-family:var(--serif);font-weight:600;color:var(--gold2)}
+.gd-row .v{flex:1;min-width:0;color:var(--ink)}
+.gd-row .v small{display:block;color:var(--dim);font-size:11px;line-height:1.45}
+.seal-mini{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 auto;background:var(--red);color:#f8ecd6;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(248,236,214,.35)}
 </style>
 </head>
 <body>
@@ -378,20 +397,20 @@ var STAT_DESC = {
 var TECH = {};
 function defT(o){ TECH[o.id] = o; o.fx = o.fx || {}; return o; }
 
-/* 화산파 — 매화검법 (속공 · 화) */
-defT({id:'hwasan_xin', name:'화산심법', kind:'xin', elem:'fire', style:'none', grade:'중급', origin:'hwasan', reqRealm:0,
+/* 화산파 — 매화검법 (속공 · 목) */
+defT({id:'hwasan_xin', name:'자하신공', kind:'xin', elem:'wood', style:'none', grade:'중급', origin:'hwasan', reqRealm:0,
   mods:{mpFlat:20, mpTurn:4}, desc:'최대 내력 +20 · 매 턴 내력 +4'});
-defT({id:'hwasan_gong', name:'화산운기', kind:'gong', elem:'fire', style:'none', grade:'중급', origin:'hwasan', reqRealm:0,
+defT({id:'hwasan_gong', name:'화산운기', kind:'gong', elem:'wood', style:'none', grade:'중급', origin:'hwasan', reqRealm:0,
   gong:{mpGain:14, dmgReduce:55, dodgeUp:10}, desc:'내력 +14 · 이번 턴 받는 피해 -55% · 회피 +10%p'});
-defT({id:'hwasan_1', name:'매화일점', kind:'atk', elem:'fire', style:'sok', grade:'중급', origin:'hwasan', reqRealm:0, mp:10, cd:0, mult:1.35, hits:1,
+defT({id:'hwasan_1', name:'매화일점', kind:'atk', elem:'wood', style:'sok', grade:'중급', origin:'hwasan', reqRealm:0, mp:10, cd:0, mult:1.35, hits:1,
   fx:{critBonus:15}, desc:'1회 피해 135% · 이 공격 치명타율 +15%p'});
-defT({id:'hwasan_2', name:'매화산검', kind:'atk', elem:'fire', style:'sok', grade:'중급', origin:'hwasan', reqRealm:0, mp:22, cd:2, mult:0.55, hits:3,
+defT({id:'hwasan_2', name:'매화산검', kind:'atk', elem:'wood', style:'sok', grade:'중급', origin:'hwasan', reqRealm:0, mp:22, cd:2, mult:0.55, hits:3,
   fx:{}, desc:'3연타 각 55% (총 165%) · 타격마다 치명 판정'});
-defT({id:'hwasan_3', name:'낙화검', kind:'atk', elem:'fire', style:'sok', grade:'상급', origin:'hwasan', reqRealm:1, mp:30, cd:2, mult:1.95, hits:1,
+defT({id:'hwasan_3', name:'낙화검', kind:'atk', elem:'wood', style:'sok', grade:'상급', origin:'hwasan', reqRealm:1, mp:30, cd:2, mult:1.95, hits:1,
   fx:{critAlways:true}, desc:'1회 피해 195% · 치명타 확정'});
-defT({id:'hwasan_4', name:'매화폭풍', kind:'atk', elem:'fire', style:'sok', grade:'절학', origin:'hwasan', reqRealm:3, mp:50, cd:4, mult:3.3, hits:1,
+defT({id:'hwasan_4', name:'매화폭풍', kind:'atk', elem:'wood', style:'sok', grade:'절학', origin:'hwasan', reqRealm:3, mp:50, cd:4, mult:3.3, hits:1,
   fx:{critAlways:true, execMp:20}, desc:'1회 피해 330% · 치명타 확정 · 적 처치 시 내력 +20'});
-defT({id:'hwasan_5', name:'천외매화', kind:'atk', elem:'fire', style:'sok', grade:'신공', origin:'hwasan', reqRealm:5, mp:65, cd:5, mult:0.50, hits:7,
+defT({id:'hwasan_5', name:'천외매화', kind:'atk', elem:'wood', style:'sok', grade:'신공', origin:'hwasan', reqRealm:5, mp:65, cd:5, mult:0.50, hits:7,
   fx:{critExtraHitPct:25}, desc:'7연타 각 50% (총 350%) · 치명타가 터진 타격마다 추가 참격 25%'});
 
 /* 소림사 — 금강불괴 (강공 · 금) */
@@ -510,7 +529,7 @@ var FRAG_KEYS = Object.keys(FRAG_TECHS);
 /* ── 출신 ── */
 var ORIGINS = {
   hwasan: {
-    key:'hwasan', name:'화산파', kind:'정파', elem:'fire', style:'sok', seal:'華',
+    key:'hwasan', name:'화산파', kind:'정파', elem:'wood', style:'sok', seal:'華',
     motto:'매화는 눈 속에서 핀다',
     desc:'명문정파. 매화검법의 빠른 연타와 치명타로 상대의 빈틈을 찌른다.',
     passiveName:'매화검의', passiveDesc:'치명타율 +12% · 치명타 피해 +25%p (기본 150% → 175%)',
@@ -1098,7 +1117,7 @@ var EVENTS = {
 
 /* ── 세력(문파) ── */
 var FACTIONS = {
-  hwasan: {name:'화산파', align:'정', elem:'fire', style:'sok', leader:'유청허', trait:'정도', growth:3, basePower:100,
+  hwasan: {name:'화산파', align:'정', elem:'wood', style:'sok', leader:'유청허', trait:'정도', growth:3, basePower:100,
     ally:'치명타율 +5%p · 치명타 피해 +10%p', allyFx:{crit:5, critDmg:10}},
   shaolin: {name:'소림사', align:'정', elem:'metal', style:'gang', leader:'각원', trait:'수도', growth:3, basePower:110,
     ally:'최대 기혈 +70 · 받는 피해 -4%', allyFx:{hpFlat:70, reduce:4}},
@@ -2490,11 +2509,11 @@ function techDescOf(mv, extraPrefix){
 
 /* 13대 세력 + 신생 문파 */
 var F13 = {
-  hwasan: {name:'화산파', hanja:'華山派', kind:'정파', align:'정', elem:'fire', style:'sok', kit:'multi', region:'서부 산악', st:[5,3,2,2],
+  hwasan: {name:'화산파', hanja:'華山派', kind:'정파', align:'정', elem:'wood', style:'sok', kit:'multi', region:'서부 산악', st:[5,3,2,2],
     spec:'연속 공격 · 경공', trait:'명예와 사제 관계 중시', weak:'장기전 · 방어력', seal:'華', motto:'매화는 눈 속에서 핀다',
     arts:['홍매일점','홍매유영검','매화산검','홍매이십사식','천외홍매','홍매천림'],
     noteAt:3, noteText:'개화식(開花)·유화식(流花)·만화식(滿花)·귀화식(歸花)',
-    xin:'화령심법', gong:'화산운기', passiveName:'매화검의', passiveDesc:'치명타율 +12% · 치명타 피해 +25%p (기본 150% → 175%)', pas:{crit:12, critDmg:25},
+    xin:'자하신공', gong:'화산운기', passiveName:'매화검의', passiveDesc:'치명타율 +12% · 치명타 피해 +25%p (기본 150% → 175%)', pas:{crit:12, critDmg:25},
     stats:{gg:30,os:35,sim:25,gam:30,sin:35,bok:20,tong:25}, xinMods:{mpFlat:20, mpTurn:4}, gongObj:{mpGain:14, dmgReduce:55, dodgeUp:10},
     leader:'유청허', rel:{cheongun:'rival'}, ally:'치명타율 +5%p · 치명타 피해 +10%p', allyFx:{crit:5, critDmg:10},
     intro:'화산 중턱의 낡은 별채. 스승이 세상을 떠나며 남긴 말은 짧았다.\n"문을 닫지 마라."\n제자 둘, 무너진 연무장 하나, 그리고 홍매이십사식의 앞부분만 적힌 비급이 전부다.'},
@@ -2582,7 +2601,7 @@ var F13 = {
     stats:{gg:26,os:30,sim:34,gam:28,sin:28,bok:24,tong:36}, xinMods:{mpFlat:20, mpTurn:5, dodge:3}, gongObj:{mpGain:14, dmgReduce:55, dodgeUp:12},
     leader:'하은', rel:{heugwol:'rival'}, ally:'기연 +8%p · 숙련도 획득 +10%', allyFx:{luck:8, mastPct:10},
     intro:'동부 상업도시 뒷골목, 낡은 누각의 문패에는 이름 대신 용 한 마리만 새겨져 있다.\n"이야기는 칼보다 오래 남는다. 값을 잘 매겨라."\n서생 둘과 서고 한 칸, 그리고 복룡장의 초본이 남았다.'},
-  'new': {name:'무명 문파', hanja:'無名', kind:'무소속', align:'중', elem:'metal', style:'sok', kit:'wander', region:'중원', st:[3,2,1,1],
+  'new': {name:'무명 문파', hanja:'無名', kind:'무소속', align:'중', elem:'earth', style:'sok', kit:'wander', region:'중원', st:[3,2,1,1],
     spec:'기연 · 자유 성장', trait:'정해진 뿌리 없이 자란다', weak:'초반 전력', seal:'俠', motto:'뿌리 없이 피는 풀도 있다',
     arts:['잡식검','돌려치기','노회한 검','필사의 일격','백전의 검','무명검결'],
     xin:'잡기심법', gong:'초근보', passiveName:'강호의 발', passiveDesc:'기연 +10%p · 가한 피해 +8% · 전투 은자 +10%', pas:{luck:10, dmgPct:8, silverPct:10},
@@ -3686,6 +3705,7 @@ function renderBattle(){
     h += '<div class="dim" style="text-align:center;font-size:12px;padding:8px">—</div>';
   } else {
     var dis = B.phase !== 'input';
+    h += '<p class="bt-tip">오행↑ 초식은 유리 +25%, 오행↓는 불리 -20% · 경공은 내력을 채우고 이번 턴 피해를 줄인다</p>';
     h += '<div class="act-row">';
     h += '<button class="act cost0' + (dis?' dis':'') + '" data-act="bt-basic" ' + (dis?'disabled':'') + '><span class="an">일반 공격</span><span class="am">피해 100% · 내력 +8</span></button>';
     var gtip = '경공 ' + (st.gong ? (st.gong.mpGain + (st.gongMp||0)) : 14) + ' · 피해 -' + (st.gong ? st.gong.dmgReduce : 55) + '%';
@@ -3987,9 +4007,10 @@ function renderTitle(){
     }
     h += '</div>';
   }
-  h += '<div class="row" style="margin-top:4px">';
+  h += '<div class="row wrap" style="margin-top:4px">';
   h += '<button class="btn sm ghost" data-act="codex">도감</button>';
   h += '<button class="btn sm ghost" data-act="help">초보자 안내</button>';
+  h += '<button class="btn sm ghost" data-act="guide">? 도움말</button>';
   h += '<button class="btn sm ghost sp" data-act="mute">' + (S.set.muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐') + '</button>';
   h += '</div>';
   h += '<p class="dim2" style="font-size:10.5px;text-align:center;margin-top:4px">같은 문파로 다시 시작해도 기연과 사람은 달라진다 · 자동 저장</p>';
@@ -4012,7 +4033,7 @@ function renderOrigin(){
     var O = ORIGINS[k];
     var sel = nr.origin === k ? ' sel' : '';
     h += '<button class="origin-card' + sel + '" data-act="origin-pick" data-key="' + k + '">';
-    h += '<div class="row"><span class="on">' + O.name + '</span><span class="badge ' + (O.kind==='정파'?'b':O.kind==='사파'?'j':O.kind==='마교'?'r':'d') + '">' + O.kind + '</span>' + elemBadge(O.elem) + styleBadge(O.style) + '<span class="sp dim2" style="font-size:10.5px">' + esc(O.motto) + '</span></div>';
+    h += '<div class="row"><span class="seal-mini" aria-label="문파 인장 ' + esc(O.seal || '') + '">' + esc(O.seal || '') + '</span><span class="on">' + O.name + '</span><span class="badge ' + (O.kind==='정파'?'b':O.kind==='사파'?'j':O.kind==='마교'?'r':'d') + '">' + O.kind + '</span>' + elemBadge(O.elem) + styleBadge(O.style) + '<span class="sp dim2" style="font-size:10.5px">' + esc(O.motto) + '</span></div>';
     h += '<div class="od">' + esc(O.desc) + '</div>';
     h += '<div class="od" style="color:var(--jade)">패시브 「' + O.passiveName + '」 — ' + esc(O.passiveDesc) + '</div>';
     h += '<div class="statgrid">' + STAT_KEYS.map(function(sk){ return '<div class="st"><b>' + O.stats[sk] + '</b><span>' + STAT_NAMES[sk].charAt(0) + '</span></div>'; }).join('') + '</div>';
@@ -4052,6 +4073,7 @@ function renderTop(){
   html += '<span class="tb-sect">' + esc(sectName(P)) + '</span>';
   if(P.alias) html += '<span class="tb-title">' + esc(P.alias) + '</span>'; else if(P.title) html += '<span class="tb-title">' + esc(P.title) + '</span>';
   html += '<span class="tb-time">' + seasonLabel(P.seasons) + ' · ' + P.age + '세</span>';
+  html += '<button class="tb-help" data-act="guide" aria-label="도움말">? 도움말</button>';
   html += '<button class="tb-ico" data-act="mute" aria-label="소리">' + (S.set.muted ? '🔇' : '🔊') + '</button>';
   html += '<button class="tb-ico" data-act="settings" aria-label="설정">⚙</button>';
   html += '</div>';
@@ -4060,12 +4082,12 @@ function renderTop(){
   html += '<div class="bar mp"><i style="width:' + mpPct + '%"></i><span>내력 ' + Math.round(P.mp) + ' / ' + st.maxMp + '</span></div>';
   html += '</div></div>';
   html += '<div class="tb-r3">';
-  html += '<span class="chip gold">은자 <b>' + fmtN(P.res.silver) + '</b></span>';
-  html += '<span class="chip">명성 <b>' + fmtN(Math.round(P.res.fame)) + '</b></span>';
-  html += '<span class="chip gold">신분 <b>' + V2_JOBS[P.job||0] + '</b></span>';
-  html += '<span class="chip">공헌 <b>' + fmtN(P.res.contrib||0) + '</b></span>';
-  html += '<span class="chip blue">협의 <b>' + P.res.right + '</b></span>';
-  html += '<span class="chip red">악명 <b>' + P.res.evil + '</b></span>';
+  html += '<span class="chip gold" title="문파 살림돈 — 전각·제자·외교에 쓴다">은자 <b>' + fmtN(P.res.silver) + '</b></span>';
+  html += '<span class="chip" title="강호의 체면 — 동맹(80 이상)·맹주 선거에 쓰인다">명성 <b>' + fmtN(Math.round(P.res.fame)) + '</b></span>';
+  html += '<span class="chip gold" title="외문제자 → 장문인. 승급 시험으로 오른다">신분 <b>' + V2_JOBS[P.job||0] + '</b></span>';
+  html += '<span class="chip" title="승급 시험 조건 — 전공당 임무·수련·탐험으로 쌓인다">공헌 <b>' + fmtN(P.res.contrib||0) + '</b></span>';
+  html += '<span class="chip blue" title="정파 쪽 평판">협의 <b>' + P.res.right + '</b></span>';
+  html += '<span class="chip red" title="사파 쪽 평판">악명 <b>' + P.res.evil + '</b></span>';
   if(P.cond.injury > 0) html += '<span class="chip red">내상 <b>' + P.cond.injury + '계절</b></span>';
   if(P.cond.meridian > 0) html += '<span class="chip red">경맥 <b>' + P.cond.meridian + '계절</b></span>';
   if(P.cond.simma > 0) html += '<span class="chip purple">심마 <b>' + P.cond.simma + '계절</b></span>';
@@ -4116,6 +4138,7 @@ function renderSect(){
 
   /* 전각 */
   h += '<div class="sec-h">전각 <small>은자로 짓고 올린다</small></div>';
+  h += '<p class="mhint">전각을 올리면 제자 자리·문파 수입·전투 보정이 는다. 지은 전각에 제자를 배치해야 일손이 붙는다.</p>';
   BUILDINGS.forEach(function(Bd){
     var lv = P.bld[Bd.id] || 0, cost = bldCost(P, Bd.id);
     var slots = bldSlots(P, Bd.id), used = countAssign(P, Bd.id);
@@ -4155,10 +4178,12 @@ function renderSect(){
   var rc = recruitCost(P);
   var full = P.disciples.length >= discipleCap(P);
   h += '<button class="btn' + (full||P.res.silver<rc ? ' dis' : '') + ' blk" data-act="disc-recruit">제자 모집 — 은자 ' + rc + ' · 후보 3명' + (full ? ' (상한 도달)' : '') + '</button>';
+  h += '<p class="mhint">마음에 안 드는 후보는 거절해도 된다. 가르침(은자 10)으로 충성을 올리고, 충성 60 이상이면 후계자로 지정할 수 있다.</p>';
 
   /* 장로 */
   var eslots = elderSlots(P);
   h += '<div class="sec-h">장로 <small>집법당 ' + bLv(P,'law') + '등급 · 슬롯 ' + eslots + '</small></div>';
+  h += '<p class="mhint">장로를 임명하면 그 효과가 바로 붙고, 폐관 중 문파가 어수선해지는 일도 막아 준다. 자리는 집법당을 올려 늘린다.</p>';
   ELDERS.forEach(function(E){
     var recruited = P.recruited.indexOf(E.id) >= 0;
     var appointed = (P.elders||[]).indexOf(E.id) >= 0;
@@ -4272,6 +4297,7 @@ function renderTrain(){
   if(bi.max) h += '<span class="chip gold">무극경 극성</span>';
   else h += '<span class="chip gold">돌파 조건 <b>내공 ' + bi.req.ng + ' · 깨달음 ' + bi.req.enl + '</b></span>';
   h += '</div>';
+  h += '<p class="mhint">내공 수련은 내공·숙련도, 정관(靜觀)은 깨달음·숙련도를 준다. 둘 다 모여야 경지를 넘는다.</p>';
   if(P.cond.injury>0 || P.cond.meridian>0 || P.cond.simma>0){
     h += '<div class="warn" style="margin-top:6px">' + (P.cond.injury>0 ? '내상 ' + P.cond.injury + '계절 (공격 -15% · 최대 기혈 -15% · 받는 피해 +10%) ' : '') + (P.cond.meridian>0 ? '경맥 손상 ' + P.cond.meridian + '계절 (최대 내력 -20% · 내력 회복 절반) ' : '') + (P.cond.simma>0 ? '심마 ' + P.cond.simma + '계절 (최대 기혈 -10% · 매 계절 내공을 잡아먹을 수 있다)' : '') + ' <button class="btn xs gold" data-act="cure">의약당 치료 (은자 ' + cureCost(P) + ')</button></div>';
   }
@@ -4285,6 +4311,7 @@ function renderTrain(){
     h += '<p>깨달음이 조건의 1.5배면 정공 성공률 +10%p. 성공하면 근골 +1 · 기감 +1 (경지가 오르면 심성 +2). 기혈·내력이 차오르고, 경지가 오를 때마다 새 초식과 능력이 열린다.</p>';
     if(REALM_ABILITIES[r] && rkNow % 4 === 0) h += '<p class="jade">' + REALM_ABILITIES[r] + '</p>';
     if(nextR && REALM_ABILITIES[Math.floor((rkNow+1)/4)] && rkNow % 4 === 3) h += '<p class="jade">다음 경지에서 열리는 능력: ' + REALM_ABILITIES[Math.floor((rkNow+1)/4)] + '</p>';
+    h += '<p class="mhint" style="margin-bottom:4px">돌파가 불안하면 돌파단(성공률↑)·정신안정약(주화입마↓)을 미리 먹어 둔다.</p>';
     h += '<div class="row" style="margin-top:6px"><button class="btn' + (bi.ready ? ' pri' : ' dis') + ' sp" style="flex:1" data-act="break-open">폐관 돌파 (성공률·위험 보기)</button></div></div>';
   }
   /* 수련 버튼 */
@@ -4308,8 +4335,10 @@ function renderTrain(){
 
   /* 무공 세팅 */
   h += '<div class="sec-h">무공 세팅 <small>초식 4 · 경공 1 · 심법 1</small></div>';
+  h += '<p class="mhint">초식 4칸에 뭘 넣는지가 전투의 절반이다. 적 속성에 이기는 초식을 고르자.</p>';
   var syn = st.syn;
   h += '<div class="card tight">';
+  h += '<div class="dim" style="font-size:10.5px;line-height:1.5;margin-bottom:6px">같은 속성 = 동기 +5% · 심법이 낳는 속성 = 상생 +10% · 서로 극하면 상충(최대 내력 -15%, 받는 피해 +10%)</div>';
   if(syn.conflict) h += '<div class="warn" style="margin-bottom:6px">심법 상충 — 현재 세팅: 최대 내력 -15%, 받는 피해 +10%. 초식의 속성이 심법과 상극(금↔목, 목↔토, 토↔수, 수↔화, 화↔금)이다.</div>';
   h += '<div class="g2">';
   ['s1','s2','s3','s4'].forEach(function(sl, i){
@@ -5476,7 +5505,7 @@ renderOrigin = function(){
   h += '</div>';
   if(nr.origin){
     var O = ORIGINS[nr.origin];
-    h += '<div class="card sel"><div class="row wrap"><b class="hand" style="font-size:16px;color:var(--gold2)">' + O.name + '</b><span class="badge ' + (O.kind==='정파'?'b':O.kind==='사파'?'j':O.kind==='마교'?'r':'d') + '">' + O.kind + '</span>' + elemBadge(O.elem) + styleBadge(O.style) + '</div>';
+    h += '<div class="card sel"><div class="row wrap"><span class="seal-mini" aria-label="문파 인장 ' + esc(O.seal || '') + '">' + esc(O.seal || '') + '</span><b class="hand" style="font-size:16px;color:var(--gold2)">' + O.name + '</b><span class="badge ' + (O.kind==='정파'?'b':O.kind==='사파'?'j':O.kind==='마교'?'r':'d') + '">' + O.kind + '</span>' + elemBadge(O.elem) + styleBadge(O.style) + '</div>';
     h += '<p>' + esc(O.desc) + '</p>';
     h += '<p class="jade">패시브 「' + O.passiveName + '」 — ' + esc(O.passiveDesc) + '</p>';
     h += '<p class="dim2">' + (O.table ? '무력 ' + O.table[0] + ' · 내공 ' + O.table[1] + ' · 재정 ' + O.table[2] + ' · 정보 ' + O.table[3] : '') + (O.region ? ' · 연고 ' + O.region : '') + '</p>';
@@ -5724,6 +5753,7 @@ function renderExplore(){
   /* 행동 */
   var rt = exploreRates(P);
   h += '<div class="sec-h">강호 행동 <small>1회 = 1계절</small></div>';
+  h += '<p class="mhint">행동 한 번에 계절 하나가 간다. 지역 보스를 꺾으면 다음 지역이 열린다.</p>';
   h += '<div class="g2">';
   h += '<button class="btn gold" data-act="explore-go">탐험 · 비경</button>';
   h += '<button class="btn" data-act="patrol-go">토벌</button>';
@@ -5968,6 +5998,7 @@ function renderPower(){
   /* 임무 게시판 */
   var ms = genMissions(P);
   h += '<div class="sec-h">임무 게시판 <small>계절마다 새로 붙는다</small></div>';
+  h += '<p class="mhint">직접 수행은 내가 싸운다. 제자 파견은 1계절이 가고, 실패하면 제자가 다치거나 떠날 수 있다.</p>';
   ms.forEach(function(m, i){
     h += '<div class="card tight"><div class="ct"><span class="badge ' + (m.grade==='특급'?'r':m.grade==='상급'?'p':m.grade==='중급'?'b':'d') + '">' + m.grade + '</span> ' + esc(m.title) + '<small>위험 ' + m.risk + '%</small></div>';
     h += '<p>상대: ' + esc(ENEMIES[m.enemy].name) + ' · 보상 은자 ' + m.rw.silver + ' · 내공 ' + m.rw.ng + ' · 숙련도 ' + m.rw.mast + ' · 명성 ' + m.rw.fame + '</p>';
@@ -6008,6 +6039,7 @@ function renderPower(){
 
   /* 세력 지도 */
   h += '<div class="sec-h">13대 세력 <small>NPC 문파는 계절마다 스스로 자란다</small></div>';
+  h += '<p class="mhint">교류·비무로 관계를 올려 60을 넘기고 명성 80이 되면 동맹을 맺는다. 동맹 효과는 문파마다 다르다.</p>';
   var keys = Object.keys(P.factions);
   keys.forEach(function(k){
     var f = P.factions[k]; if(f.status === '멸망'){ h += '<div class="fac" style="opacity:.5"><div class="fh"><b>' + esc(f.name) + '</b><span class="sp"><span class="badge dim">멸망</span></span></div></div>'; return; }
@@ -6082,6 +6114,7 @@ function renderCraft(){
   h += '<div class="card tight"><div class="row wrap"><span class="chip">약초 <b>' + P.res.herbs + '</b></span><span class="chip">철광 <b>' + P.res.ore + '</b></span><span class="chip gold">은자 <b>' + fmtN(P.res.silver) + '</b></span></div></div>';
   /* 행낭 */
   h += '<div class="sec-h">행낭 <small>전투 밖에서 복용</small></div>';
+  h += '<p class="mhint">전투 중에는 전투 화면 [단약]에서 쓰고, 돌파단·정신안정약은 전투 밖에서 미리 먹는다.</p>';
   var owned = ITEM_KEYS.filter(function(id){ return (P.inv[id]||0) > 0; });
   if(!owned.length) h += '<div class="card tight"><p class="dim2">가진 단약이 없다.</p></div>';
   else {
@@ -6325,6 +6358,7 @@ function openSettings(){
   h += '<button class="btn sm' + (S.set.auto?' gold':'') + '" data-act="toggle-auto">자동 전투 ' + (S.set.auto?'켜짐':'꺼짐') + '</button>';
   h += '<button class="btn sm" data-act="toggle-speed">전투 배속 ' + S.set.speed + 'x</button>';
   h += '<button class="btn sm" data-act="help">초보자 안내</button>';
+  h += '<button class="btn sm gold" data-act="guide">? 도움말</button>';
   h += '<button class="btn sm" data-act="codex">도감</button>';
   if(P) h += '<button class="btn sm" data-act="chronicle">연대기</button>';
   if(P) h += '<button class="btn sm" data-act="bonds">인연</button>';
@@ -6340,6 +6374,67 @@ function openTutorial(i){
   var h = '<div class="sheet-h"><b>초보자 안내 ' + (i+1) + '/' + TUTORIAL.length + '</b><button data-act="close-sheet">✕</button></div><div class="sheet-b">';
   h += '<div class="card"><div class="ct hand" style="font-size:17px;color:var(--gold2)">' + esc(T.t) + '</div><p style="white-space:pre-line;font-size:13px;color:var(--ink);line-height:1.7;margin-top:6px">' + esc(T.b) + '</p></div>';
   h += '<div class="row"><button class="btn sm ghost" data-act="close-sheet">건너뛰기</button><button class="btn sm gold sp" data-act="tut-next" data-i="' + (i+1) + '">' + (i+1 >= TUTORIAL.length ? '문파 열기' : '다음') + '</button></div>';
+  h += '<div style="height:8px"></div></div>';
+  openSheet(h);
+}
+function openGuide(){
+  var h = '<div class="sheet-h"><b>입문 안내</b><button data-act="close-sheet" aria-label="닫기">✕</button></div><div class="sheet-b guide-body">';
+  h += '<p class="dim" style="font-size:12px;line-height:1.6;margin:0">모르는 게 생기면 언제든 <b class="gold">? 도움말</b>을 누르면 된다. 처음엔 아래 네 칸만 알면 흐름이 잡힌다.</p>';
+
+  h += '<div class="sec-h">게임 흐름 한눈에 보기</div>';
+  h += '<div class="card"><ol class="gd-steps">';
+  h += '<li><b>1. 임무·수련으로 밑천 모으기</b><small>[문파·제자]의 전공당 공헌 임무를 받아 두고, [수련·무공]에서 내공 수련과 정관(靜觀)으로 내공·깨달음을 쌓는다. [보상 받기]를 누르면 공헌과 은자가 들어온다.</small></li>';
+  h += '<li><b>2. 승급 시험으로 신분 올리기</b><small>[문파·제자] 맨 위에서 경지 단계·공헌도·실전 승리를 채우고 승급관과 비무를 한다. 이기면 신분이 오르고 보상이 붙는다. 신분은 경지와 따로 간다.</small></li>';
+  h += '<li><b>3. 전각 짓고 제자 키우기</b><small>은자로 전각을 짓고 제자를 모은다. 제자를 전각에 배치하면 수련·연구·약초·단약·진법에 보탬이 된다. 충성도가 30 아래로 내려가면 문을 나간다.</small></li>';
+  h += '<li><b>4. 탐험·외교로 강호 제패</b><small>[탐험·비경]에서 보스를 꺾어 다음 지역을 열고, [강호·정치]에서 교류·동맹으로 세력을 넓힌다. 무림대회 → 정사대전 → 무림맹주(또는 마교 교주) 순서로 이어진다.</small></li>';
+  h += '</ol></div>';
+
+  h += '<div class="sec-h">오행 상성 <small>전투의 뼈대</small></div>';
+  h += '<div class="card tight"><div class="gd-chain">목 → 토 → 수 → 화 → 금 → 목<small>왼쪽 속성이 오른쪽을 이긴다 · 유리 +25% · 불리 -20%</small></div>';
+  h += '<p style="font-size:12px;line-height:1.55;color:var(--ink);margin:6px 0 0">적 이름 옆에 속성이 뜬다. 그 속성을 이기는 초식을 고르면 되고, 초식 버튼마다 <b class="gold">오행↑</b>(유리)·<b>오행↓</b>(불리)가 붙어 있다. 모르면 오행↑ 붙은 걸 누르면 된다.</p>';
+  h += '<p style="font-size:11.5px;line-height:1.5;color:var(--dim);margin:6px 0 0">예: 화산파는 목 속성이다. 토 속성 적(광산 도굴꾼·산채 거한)에게 오행↑, 금 속성 적(흑풍채 산적·청운검문)에게 오행↓가 붙는다.</p></div>';
+
+  h += '<div class="sec-h">무공 세 가지 <small>심법 · 경공 · 초식</small></div>';
+  h += '<div class="card tight">';
+  h += '<div class="gd-row"><span class="k">초식</span><span class="v">때리는 기술. 4칸에 넣고 내력·쿨타임을 본다.<small>강공 → 유공 → 속공 → 독공 → 음공 → 강공 순으로 상성 (유리 +20%, 불리 -15%)</small></span></div>';
+  h += '<div class="gd-row"><span class="k">경공</span><span class="v">그 턴을 버틴다. 내력을 채우고 받는 피해를 크게 줄인다.<small>적이 큰 수를 모을 때 쓰면 좋다.</small></span></div>';
+  h += '<div class="gd-row"><span class="k">내공심법</span><span class="v">몸의 그릇. 최대 내력과 매 턴 내력 회복을 늘린다.<small>1칸뿐이라 바꾸면 초식과의 궁합이 달라진다.</small></span></div>';
+  h += '<p style="font-size:11.5px;line-height:1.55;color:var(--dim);margin:7px 0 0">심법과 같은 속성 초식은 <b class="jade">동기 +5%</b>, 심법이 낳는 속성 초식은 <b class="jade">상생 +10%</b>. 서로 극하는 속성이면 <b class="red">상충</b> — 최대 내력 -15%, 받는 피해 +10%. 자기 문파 초식은 심법과 같은 속성이라 +5%가 기본으로 붙는다.</p>';
+  h += '</div>';
+
+  h += '<div class="sec-h">7대 능력치 <small>한 줄씩</small></div>';
+  h += '<div class="card tight">';
+  var guideStats = [['근골','기혈·공격·방어 — 싸움의 바탕'], ['오성','숙련도 획득·독자 무공 완성도'], ['심성','경지 돌파 성공률·주화입마 저항'], ['기감','최대 내력·내공 수련 효율'], ['신법','회피·치명타율'], ['복연','기연(사건)·은거기인을 만날 확률'], ['통솔','제자 충성도·자리 수·진법 위력']];
+  guideStats.forEach(function(r){ h += '<div class="gd-row"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>'; });
+  h += '<p style="font-size:11.5px;line-height:1.55;color:var(--dim);margin:7px 0 0">능력치는 수련·돌파로 오르고, 숙련도 25를 모아 [기초 단련]으로 하나씩 올릴 수도 있다.</p>';
+  h += '</div>';
+
+  h += '<div class="sec-h">숫자·자원이 어디에 쓰이나</div>';
+  h += '<div class="card tight">';
+  var guideRes = [
+    ['내공','경지 돌파 첫 번째 조건. [내공 수련]·폐관·전투로 쌓는다'],
+    ['깨달음','돌파 두 번째 조건. [정관(靜觀)]·탐험·사건으로 쌓는다'],
+    ['숙련도','초식 연마(25)·기초 단련(25)·비급 연구(장경각)에 쓴다'],
+    ['경지 돌파','삼류에서 무극경까지 11경지, 경지마다 4단계. 내공·깨달음이 차면 [폐관 돌파]. 한 번에 1계절이 가고, 실패하면 내공 절반을 잃는다. 성공률과 주화입마 확률이 늘 떠 있다'],
+    ['은자','문파 살림돈. 전각 건설·증축, 제자 모집·가르침, 장로 초빙, 약방·연단·외교까지 전부 여기서 나간다'],
+    ['공헌도','승급 시험 조건. 전공당 임무(보상 받기)·문파 운영·수련·탐험으로 쌓는다'],
+    ['명성','강호의 체면. 동맹(80 이상)·무림맹주 선거에 쓰인다']
+  ];
+  guideRes.forEach(function(r){ h += '<div class="gd-row"><span class="k" style="flex-basis:72px">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>'; });
+  h += '</div>';
+
+  h += '<div class="sec-h">막힐 때</div>';
+  h += '<div class="card tight">';
+  var guideTips = [
+    ['승급이 안 열린다','[문파·제자] 맨 위 세 줄 — 경지 단계·공헌도·실전 승리 중 빈 칸을 채운다'],
+    ['돌파가 안 열린다','내공·깨달음이 조건만큼 찼는지 본다. 모자란 쪽을 [내공 수련] 또는 [정관]으로 채운다'],
+    ['은자가 없다','전공당 [보상 받기], [문파 운영] 한 해 보내기, [강호·정치]의 임무 게시판과 [탐험·비경]'],
+    ['전투가 버겁다','적 속성에 이기는 초식(오행↑), 경공으로 버티기. ⚙ 설정에서 자동 전투·2배속을 켤 수 있다']
+  ];
+  guideTips.forEach(function(r){ h += '<div class="gd-row"><span class="k" style="flex-basis:78px;font-size:11.5px">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>'; });
+  h += '</div>';
+
+  h += '<div class="row" style="gap:8px"><button class="btn sm ghost" data-act="help">처음 안내 차례대로 보기</button><button class="btn sm gold sp" data-act="close-sheet">닫기</button></div>';
   h += '<div style="height:8px"></div></div>';
   openSheet(h);
 }
@@ -6574,6 +6669,7 @@ function v2SectBlock(P){
     h += '<p style="font-size:11.5px;margin-top:4px">' + esc(V2_JOB_DESC[jr.next]) + '</p>';
     h += '<button class="btn sm' + (jr.ok ? ' gold' : ' dis') + ' blk" style="margin-top:6px" data-act="v2-promote">' + (jr.ok ? '승급 시험 신청 — ' + V2_JOBS[jr.next] + ' 승급관과 비무' : '승급 조건 미달') + '</button>';
   }
+  h += '<p class="mhint">승급 시험은 경지 단계·공헌도·실전 승리 세 칸이 다 차야 열린다. 이기면 신분 보상과 공헌 +20.</p>';
   h += '</div>';
 
   h += '<div class="sec-h">전공당 · 공헌 임무 <small>반복 가능</small></div><div class="card tight">';
@@ -6587,6 +6683,7 @@ function v2SectBlock(P){
     h += '<div class="mrow"><div class="mi">' + ic + '</div><div class="mt"><b>' + m.n + '</b> <span class="badge d">완료 ' + done + '회</span><small>' + m.desc + ' · ' + prog + ' / ' + m.goal + ' · 공헌 +' + m.contrib + ' · 은자 ' + m.silver + '</small><div class="pbar"><i style="width:' + Math.round(prog/m.goal*100) + '%"></i></div></div><button class="btn xs' + (ok ? ' gold' : ' dis') + '" data-act="v2-claim" data-id="' + m.id + '">보상 받기</button></div>';
   });
   h += '</div>';
+  h += '<p class="mhint">임무는 수련·전투·탐험을 한 만큼 저절로 찬다. [보상 받기]를 누르면 공헌과 은자가 들어온다.</p>';
   return h;
 }
 function v2SectLateBlock(P){
@@ -6598,6 +6695,7 @@ function v2SectLateBlock(P){
   h += '<div class="sec-h">문파 운영 <small>7일 일과 → 4계절(1년)</small></div>';
   h += '<div class="card tight"><p style="font-size:11.5px">제자를 돌보고 전각을 손보며 한 해를 보낸다. 세월이 흐르고 강호도 움직인다.</p>';
   h += '<div class="kv"><span>예상 수입</span><span>은자 +' + inc + ' · 공헌 +10 · 제자 충성도 +5</span></div>';
+  h += '<p class="mhint" style="margin-bottom:5px">누르는 순간 4계절(1년)이 간다. 그 사이 나이 한 살, 제자 충성도 +5, 은자·공헌도 따라 들어온다.</p>';
   h += '<button class="btn sm gold blk" style="margin-top:5px" data-act="v2-operate">문파 운영 — 4계절(1년) 보내기</button></div>';
 
   h += '<div class="sec-h">문파 운영 정책 <small>8분야 · 분야마다 하나</small></div><div class="card tight">';
@@ -6630,6 +6728,7 @@ ACT['nav'] = function(el){ S.tab = el.getAttribute('data-tab'); renderNav(); ren
 ACT['mute'] = function(){ Snd.unlock(); Snd.toggleMute(); renderTop(); if(S.modalOpen()) openSettings(); Snd.sfx('click'); };
 ACT['settings'] = function(){ openSettings(); };
 ACT['help'] = function(){ openTutorial(0); };
+ACT['guide'] = function(){ openGuide(); };
 ACT['codex'] = function(){ openCodex(); };
 ACT['chronicle'] = function(){ if(S.P) openChronicleSheet(); };
 ACT['bonds'] = function(){ if(S.P) openBondsSheet(); };
